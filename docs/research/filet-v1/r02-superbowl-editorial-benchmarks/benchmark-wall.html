@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>filet (filet.to) · R02 Super Bowl &amp; Global Culinary Benchmark Wall</title>
+  <style>
+    /* =========================================================================
+       filet (filet.to) · R02 Editorial Benchmark Wall
+       Strict BEM CSS + Semantic Custom Property Tokens · Zero Utility Frameworks
+       ========================================================================= */
+    :root {
+      /* Tier 1: Primitives */
+      --pal-white: #ffffff;
+      --pal-stone-25: #faf7f2;
+      --pal-stone-50: #f5f0e8;
+      --pal-stone-100: #ebe4d8;
+      --pal-stone-200: #d9cfc0;
+      --pal-stone-400: #8c8275;
+      --pal-stone-600: #595248;
+      --pal-stone-800: #26221e;
+      --pal-stone-900: #181512;
+      --pal-stone-950: #100e0c;
+
+      --pal-salmon-50: #fff2ed;
+      --pal-salmon-200: #ffc0ab;
+      --pal-salmon-300: #f48b6c;
+      --pal-salmon-500: #cf4623;
+      --pal-salmon-600: #b23718;
+      --pal-salmon-700: #8f2a11;
+      --pal-salmon-950: #2e0e06;
+
+      --pal-fjord-50: #edf3f7;
+      --pal-fjord-300: #8fb4cc;
+      --pal-fjord-800: #132c3d;
+      --pal-fjord-900: #0c1d29;
+
+      --pal-emerald-50: #ebf7ef;
+      --pal-emerald-300: #7ad19a;
+      --pal-emerald-700: #165e34;
+      --pal-emerald-950: #0b2616;
+
+      --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+
+      /* Tier 2: Semantic Light */
+      --color-bg-canvas: var(--pal-stone-25);
+      --color-bg-surface: var(--pal-white);
+      --color-bg-surface-alt: var(--pal-stone-50);
+      --color-bg-ink-bar: var(--pal-fjord-900);
+
+      --color-fg-primary: var(--pal-stone-900);
+      --color-fg-secondary: var(--pal-stone-600);
+      --color-fg-on-dark: #f7f3ec;
+      --color-fg-accent: var(--pal-salmon-600);
+      --color-fg-accent-hover: var(--pal-salmon-700);
+      --color-fg-ok: var(--pal-emerald-700);
+
+      --color-border-hairline: var(--pal-stone-200);
+      --color-border-strong: var(--pal-stone-600);
+      --color-accent: var(--pal-salmon-600);
+      --color-accent-subtle: var(--pal-salmon-50);
+      --color-ok-subtle: var(--pal-emerald-50);
+      --color-focus-ring: var(--pal-salmon-600);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+
+      --radius-none: 0px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 1px 2px rgba(24, 21, 18, 0.05), 0 8px 24px rgba(24, 21, 18, 0.04);
+      --duration-fast: 150ms;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --color-bg-canvas: var(--pal-stone-950);
+      --color-bg-surface: var(--pal-stone-900);
+      --color-bg-surface-alt: var(--pal-stone-800);
+      --color-bg-ink-bar: #070d12;
+
+      --color-fg-primary: #f5f0e8;
+      --color-fg-secondary: #c2b8aa;
+      --color-fg-on-dark: #f5f0e8;
+      --color-fg-accent: var(--pal-salmon-300);
+      --color-fg-accent-hover: var(--pal-salmon-200);
+      --color-fg-ok: var(--pal-emerald-300);
+
+      --color-border-hairline: #312c26;
+      --color-border-strong: #9c9286;
+      --color-accent: var(--pal-salmon-300);
+      --color-accent-subtle: var(--pal-salmon-950);
+      --color-ok-subtle: var(--pal-emerald-950);
+      --color-focus-ring: var(--pal-salmon-300);
+
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 12px 28px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --duration-fast: 0.01ms; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--color-bg-canvas);
+      color: var(--color-fg-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-bg-ink-bar);
+      color: var(--color-fg-on-dark);
+      z-index: 100;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: var(--space-4); top: var(--space-4); }
+
+    /* ---------- Editorial Masthead ---------- */
+    .masthead {
+      border-bottom: 1px solid var(--color-border-hairline);
+      background: var(--color-bg-surface);
+    }
+
+    .masthead__telemetry-bar {
+      background: var(--color-bg-ink-bar);
+      color: var(--color-fg-on-dark);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-2) var(--space-4);
+    }
+
+    .masthead__telemetry-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-6);
+    }
+
+    .masthead__inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-4) var(--space-6);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-6);
+      align-items: end;
+    }
+
+    .masthead__eyebrow {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-fg-accent);
+      font-weight: 600;
+    }
+
+    .masthead__title {
+      margin: 0 0 var(--space-3);
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.5rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+    }
+
+    .masthead__subtitle {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--color-fg-secondary);
+      font-size: 1rem;
+    }
+
+    .masthead__actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: 1px solid var(--color-border-strong);
+      background: var(--color-bg-surface);
+      color: var(--color-fg-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: var(--space-2) var(--space-4);
+      min-height: 40px;
+      border-radius: var(--radius-none);
+      cursor: pointer;
+      transition: border-color var(--duration-fast);
+    }
+    .theme-toggle:hover {
+      background: var(--color-bg-surface-alt);
+    }
+
+    /* ---------- Summary KPI Strip ---------- */
+    .kpi-ribbon {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--space-4);
+    }
+
+    .kpi-ribbon__grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-left: 1px solid var(--color-border-hairline);
+      border-right: 1px solid var(--color-border-hairline);
+      border-bottom: 1px solid var(--color-border-hairline);
+      background: var(--color-bg-surface);
+    }
+
+    .kpi-ribbon__cell {
+      padding: var(--space-4) var(--space-5);
+      border-right: 1px solid var(--color-border-hairline);
+    }
+    .kpi-ribbon__cell:last-child { border-right: 0; }
+
+    .kpi-ribbon__label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-fg-secondary);
+      margin-bottom: var(--space-1);
+    }
+
+    .kpi-ribbon__value {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-fg-primary);
+    }
+
+    .kpi-ribbon__note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--color-fg-secondary);
+      margin-top: var(--space-1);
+    }
+
+    /* ---------- Controls Toolbar ---------- */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--color-bg-canvas);
+      border-bottom: 1px solid var(--color-border-hairline);
+    }
+
+    .controls__inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .controls__group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .controls__label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-fg-secondary);
+      margin-right: var(--space-1);
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--color-border-hairline);
+      background: var(--color-bg-surface);
+      color: var(--color-fg-primary);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: var(--space-2) var(--space-3);
+      min-height: 36px;
+      border-radius: var(--radius-none);
+      cursor: pointer;
+      transition: border-color var(--duration-fast);
+    }
+    .pill-btn:hover { border-color: var(--color-border-strong); }
+    .pill-btn--active {
+      background: var(--color-bg-ink-bar);
+      color: var(--color-fg-on-dark);
+      border-color: var(--color-bg-ink-bar);
+    }
+
+    .controls__select {
+      border: 1px solid var(--color-border-hairline);
+      background: var(--color-bg-surface);
+      color: var(--color-fg-primary);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      padding: var(--space-2) var(--space-3);
+      min-height: 36px;
+      border-radius: var(--radius-none);
+    }
+
+    .controls__count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-fg-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------- Benchmark Wall Grid ---------- */
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-4) var(--space-12);
+    }
+
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .wall-grid[data-view="desktop"] .device-frame--mobile { display: none; }
+    .wall-grid[data-view="desktop"] .bench-card__stage { grid-template-columns: minmax(0, 1fr); }
+    .wall-grid[data-view="mobile"] .device-frame--desktop { display: none; }
+    .wall-grid[data-view="mobile"] .bench-card__stage { grid-template-columns: minmax(0, 260px); justify-content: center; }
+
+    .bench-card {
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-hairline);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .bench-card--hidden { display: none; }
+
+    .bench-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-3);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--color-border-hairline);
+    }
+
+    .bench-card__identity {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .bench-card__index {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--color-fg-accent);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .bench-card__titles { min-width: 0; }
+
+    .bench-card__name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .bench-card__link {
+      color: var(--color-fg-primary);
+      text-decoration: none;
+    }
+    .bench-card__link:hover {
+      color: var(--color-fg-accent);
+      text-decoration: underline;
+    }
+
+    .bench-card__meta {
+      margin: var(--space-1) 0 0;
+      font-size: 0.8125rem;
+      color: var(--color-fg-secondary);
+    }
+
+    .bench-card__badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    .bench-card__score {
+      font-family: var(--font-mono);
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-fg-primary);
+      background: var(--color-bg-surface-alt);
+      border: 1px solid var(--color-border-hairline);
+      padding: var(--space-1) var(--space-2);
+    }
+
+    .bench-card__score-den {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--color-fg-secondary);
+    }
+
+    .bench-card__shots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-1);
+    }
+
+    .bench-card__shot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      background: var(--color-accent-subtle);
+      color: var(--color-fg-accent);
+      border: 1px solid var(--color-border-hairline);
+    }
+
+    .bench-card__verdict {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      line-height: 1.35;
+      color: var(--color-fg-primary);
+    }
+
+    /* ---------- Device Screenshot Stage ---------- */
+    .bench-card__stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px;
+      gap: var(--space-3);
+      align-items: start;
+    }
+
+    .device-frame {
+      margin: 0;
+      border: 1px solid var(--color-border-hairline);
+      background: var(--color-bg-surface-alt);
+      overflow: hidden;
+    }
+
+    .device-frame__chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--color-border-hairline);
+      background: var(--color-bg-surface);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--color-fg-secondary);
+    }
+
+    .device-frame__dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .device-frame__dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-border-hairline);
+    }
+
+    .device-frame__notch {
+      width: 24px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--color-border-hairline);
+    }
+
+    .device-frame__trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+
+    .device-frame__img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* ---------- Telemetry & Swatches ---------- */
+    .telemetry-strip {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+      padding: var(--space-3);
+      background: var(--color-bg-surface-alt);
+      border: 1px solid var(--color-border-hairline);
+    }
+
+    .telemetry-strip__label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-fg-secondary);
+    }
+
+    .telemetry-strip__val {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-fg-primary);
+      overflow-wrap: anywhere;
+    }
+    .telemetry-strip__val--num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .telemetry-strip__val--ok { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--color-fg-ok); }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .swatch {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid var(--color-border-hairline);
+      background: var(--color-bg-surface);
+      color: var(--color-fg-primary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .swatch:hover { border-color: var(--color-border-strong); }
+
+    .swatch__chip {
+      width: 14px;
+      height: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    /* ---------- Rubric Bars ---------- */
+    .rubric-bars {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .rubric-bars__item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rubric-bars__name {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--color-fg-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rubric-bars__track {
+      height: 5px;
+      background: var(--color-bg-surface-alt);
+      border: 1px solid var(--color-border-hairline);
+      overflow: hidden;
+    }
+
+    .rubric-bars__fill {
+      display: block;
+      height: 100%;
+      background: var(--color-accent);
+    }
+
+    .rubric-bars__val {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ---------- Takeaways ---------- */
+    .bench-card__takeaways {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-top: auto;
+    }
+
+    .takeaway {
+      padding: var(--space-3);
+      border-left: 3px solid transparent;
+      background: var(--color-bg-surface-alt);
+    }
+    .takeaway--steal { border-left-color: var(--color-fg-ok); }
+    .takeaway--kill { border-left-color: var(--color-fg-accent); }
+
+    .takeaway__title {
+      margin: 0 0 var(--space-1);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .takeaway--steal .takeaway__title { color: var(--color-fg-ok); }
+    .takeaway--kill .takeaway__title { color: var(--color-fg-accent); }
+
+    .takeaway__body {
+      margin: 0;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: var(--color-fg-primary);
+    }
+
+    /* ---------- Editorial Manifesto Diptych (7 Laws + 10 Clichés) ---------- */
+    .manifesto {
+      margin-top: var(--space-12);
+      padding-top: var(--space-8);
+      border-top: 2px solid var(--color-fg-primary);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+
+    .manifesto__eyebrow {
+      margin: 0 0 var(--space-1);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-fg-accent);
+    }
+
+    .manifesto__heading {
+      margin: 0 0 var(--space-5);
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      line-height: 1.15;
+    }
+
+    .law-list, .cliche-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .law-item, .cliche-item {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-hairline);
+    }
+
+    .law-item__num, .cliche-item__code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .law-item__num { color: var(--color-fg-ok); }
+    .cliche-item__code { color: var(--color-fg-accent); }
+
+    .law-item__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+
+    .law-item__title, .cliche-item__title {
+      margin: 0 0 var(--space-1);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .law-item__stat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-fg-secondary);
+    }
+
+    .law-item__desc, .cliche-item__desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--color-fg-secondary);
+      line-height: 1.45;
+    }
+
+    /* ---------- Accessible Lightbox ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(12, 10, 8, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+    .lightbox--open { display: flex; }
+
+    .lightbox__panel {
+      width: min(1240px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-strong);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .lightbox__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      border-bottom: 1px solid var(--color-border-hairline);
+      padding-bottom: var(--space-3);
+    }
+
+    .lightbox__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+    }
+
+    .lightbox__nav {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .lightbox__body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .lightbox__img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid var(--color-border-hairline);
+    }
+
+    .lightbox__caption {
+      margin: var(--space-2) 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-fg-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: var(--space-4);
+      right: var(--space-4);
+      background: var(--color-bg-ink-bar);
+      color: var(--color-fg-on-dark);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--color-border-strong);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--duration-fast);
+      z-index: 80;
+    }
+    .toast--visible { opacity: 1; }
+
+    .footer {
+      border-top: 1px solid var(--color-border-hairline);
+      padding: var(--space-6) var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-fg-secondary);
+    }
+    .footer__inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    /* ---------- Responsive Breakpoints ---------- */
+    @media (max-width: 1100px) {
+      .wall-grid { grid-template-columns: minmax(0, 1fr); }
+      .manifesto { grid-template-columns: minmax(0, 1fr); }
+      .kpi-ribbon__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-ribbon__cell { border-bottom: 1px solid var(--color-border-hairline); }
+    }
+
+    @media (max-width: 680px) {
+      .masthead__inner { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-5); }
+      .kpi-ribbon__grid { grid-template-columns: minmax(0, 1fr); }
+      .kpi-ribbon__cell { border-right: 0; }
+      .bench-card { padding: var(--space-4); }
+      .bench-card__stage { grid-template-columns: minmax(0, 1fr); }
+      .device-frame--mobile { max-width: 240px; margin: 0 auto; }
+      .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rubric-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bench-card__takeaways { grid-template-columns: minmax(0, 1fr); }
+      .lightbox__body { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#benchmark-wall">Skip to benchmark wall</a>
+
+  <header class="masthead">
+    <div class="masthead__telemetry-bar">
+      <div class="masthead__telemetry-inner">
+        <span>FILET (FILET.TO) · EDITION FILET-V1 · ANCHOR L5A 4E6 MISSISSAUGA</span>
+        <span>R02 VISUAL BENCHMARK WALL · 12 LIVE SITES · 24 PLAYWRIGHT CAPTURES (1280PX + 360PX) · VERIFIED 2026-12-24</span>
+      </div>
+    </div>
+    <div class="masthead__inner">
+      <div>
+        <p class="masthead__eyebrow">Phase 1 Deep Research · Study R02 · Super Bowl &amp; Global Culinary Art Direction</p>
+        <h1 class="masthead__title">10× Better Than a Super Bowl Commercial.</h1>
+        <p class="masthead__subtitle">
+          Live Playwright screenshots (1280px desktop &amp; 360px grocery-aisle mobile) and computed DOM telemetry across 12 world-class seafood, Italian gastronomy, luxury editorial, and precision-interface benchmarks — dissecting what creates unstoppable first-3-second magnetism and what generic clichés <strong>filet.to</strong> will ruthlessly annihilate.
+        </p>
+      </div>
+      <div class="masthead__actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false">Dark Theme</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-ribbon" aria-label="Measured benchmark summary statistics">
+    <div class="kpi-ribbon__grid">
+      <div class="kpi-ribbon__cell">
+        <span class="kpi-ribbon__label">Live Verified Sites</span>
+        <span class="kpi-ribbon__value">12 / 24 PNGs</span>
+        <span class="kpi-ribbon__note">1280×800 desktop + 360×800 mobile (2× DPR)</span>
+      </div>
+      <div class="kpi-ribbon__cell">
+        <span class="kpi-ribbon__label">Median Display : Body Scale</span>
+        <span class="kpi-ribbon__value">3.00×</span>
+        <span class="kpi-ribbon__note">Peak 4.50× (Graza) · 3.38× (Brightland) · 3.29× (Apple)</span>
+      </div>
+      <div class="kpi-ribbon__cell">
+        <span class="kpi-ribbon__label">Median Desktop Nav Height</span>
+        <span class="kpi-ribbon__value">58px</span>
+        <span class="kpi-ribbon__note">Ultra-quiet headers: 41px–76px · zero promo sprawl</span>
+      </div>
+      <div class="kpi-ribbon__cell">
+        <span class="kpi-ribbon__label">360px Mobile Integrity</span>
+        <span class="kpi-ribbon__value">100% Zero Overflow</span>
+        <span class="kpi-ribbon__note">12 of 12 sites hold exact 360px scrollWidth</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="controls" aria-label="Filter and view controls">
+    <div class="controls__inner">
+      <div class="controls__group" role="group" aria-label="Viewport display mode">
+        <span class="controls__label">View</span>
+        <button type="button" class="pill-btn pill-btn--active" data-view-mode="split">Split (1280 + 360)</button>
+        <button type="button" class="pill-btn" data-view-mode="desktop">Desktop 1280px</button>
+        <button type="button" class="pill-btn" data-view-mode="mobile">Mobile 360px</button>
+      </div>
+
+      <div class="controls__group" role="group" aria-label="Filter by archetype">
+        <span class="controls__label">Archetype</span>
+        <button type="button" class="pill-btn pill-btn--active" data-filter-group="all">All (12)</button>
+        <button type="button" class="pill-btn" data-filter-group="seafood">Seafood</button>
+        <button type="button" class="pill-btn" data-filter-group="italian">Italian / Milan</button>
+        <button type="button" class="pill-btn" data-filter-group="editorial">Culinary &amp; Luxury</button>
+        <button type="button" class="pill-btn" data-filter-group="precision">Apple &amp; Stripe</button>
+      </div>
+
+      <div class="controls__group">
+        <label class="controls__label" for="shotFilter">Shot</label>
+        <select class="controls__select" id="shotFilter">
+          <option value="all">All Shots (A–F)</option>
+          <option value="A">Shot A · Hero &amp; Catch</option>
+          <option value="B">Shot B · Leaderboard</option>
+          <option value="C">Shot C · Radar &amp; Dossier</option>
+          <option value="D">Shot D · Calc &amp; Lista</option>
+          <option value="E">Shot E · Buyer's Guide</option>
+          <option value="F">Shot F · States &amp; Focus</option>
+        </select>
+
+        <label class="controls__label" for="sortBy">Sort</label>
+        <select class="controls__select" id="sortBy">
+          <option value="rank">Curated Order</option>
+          <option value="first3s">First-3s Impact</option>
+          <option value="typography">Typography Craft</option>
+          <option value="mobile">Mobile 360px</option>
+          <option value="ratio">H1:Body Ratio</option>
+        </select>
+        <span class="controls__count" id="visibleCount" aria-live="polite">Showing 12 of 12</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main" id="benchmark-wall">
+    <section class="wall-grid" id="wallGrid" data-view="split" aria-label="Benchmark comparison cards">
+      
+      <article class="bench-card" data-slug="01-fishwife" data-group="seafood" data-shots="A,E" data-rank="1" data-first3s="9.6" data-typography="9.2" data-mobile="8.6" data-ratio="3">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">01</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://eatfishwife.com/" target="_blank" rel="noopener noreferrer">Fishwife</a>
+              </h2>
+              <p class="bench-card__meta">Seafood Storytelling · Los Angeles, USA · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.4 out of 10">9.4<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot A</span><span class="bench-card__shot-tag">Shot E</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Joyful high-chroma seafood charm without sacrificing legibility</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="01-fishwife" data-focus="desktop" aria-label="Inspect Fishwife desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/01-fishwife-1280.png" alt="Fishwife live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="01-fishwife" data-focus="mobile" aria-label="Inspect Fishwife mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/01-fishwife-360.png" alt="Fishwife live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">Recoleta</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">48px / 16px (3.00×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">Fluid</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Fishwife observed color palette">
+          <button type="button" class="swatch" data-hex="#c6132b" aria-label="Copy color #c6132b" title="#c6132b"><span class="swatch__chip" style="background:#c6132b"></span><span class="swatch__label">#c6132b</span></button><button type="button" class="swatch" data-hex="#fffcf3" aria-label="Copy color #fffcf3" title="#fffcf3"><span class="swatch__chip" style="background:#fffcf3"></span><span class="swatch__label">#fffcf3</span></button><button type="button" class="swatch" data-hex="#fdcd62" aria-label="Copy color #fdcd62" title="#fdcd62"><span class="swatch__chip" style="background:#fdcd62"></span><span class="swatch__label">#fdcd62</span></button><button type="button" class="swatch" data-hex="#1738b8" aria-label="Copy color #1738b8" title="#1738b8"><span class="swatch__chip" style="background:#1738b8"></span><span class="swatch__label">#1738b8</span></button><button type="button" class="swatch" data-hex="#010101" aria-label="Copy color #010101" title="#010101"><span class="swatch__chip" style="background:#010101"></span><span class="swatch__label">#010101</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:96%"></span></span>
+            <span class="rubric-bars__val">9.6</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:92%"></span></span>
+            <span class="rubric-bars__val">9.2</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:98%"></span></span>
+            <span class="rubric-bars__val">9.8</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:98%"></span></span>
+            <span class="rubric-bars__val">9.8</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:86%"></span></span>
+            <span class="rubric-bars__val">8.6</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Pair a warm butter-cream editorial card (#fffcf3) against saturated crimson/salmon tension so price &amp; headline sit on effortless high-contrast paper while bespoke culinary artwork explodes right beside it.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Skip the auto-scrolling top recall/promo ticker that clips into icons at 360px and trim the redundant stacked header pill buttons on mobile.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="02-kvaroy-arctic" data-group="seafood" data-shots="A,E" data-rank="2" data-first3s="8.4" data-typography="6.4" data-mobile="6.8" data-ratio="0">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">02</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://www.kvaroyarctic.com/" target="_blank" rel="noopener noreferrer">Kvarøy Arctic</a>
+              </h2>
+              <p class="bench-card__meta">Luxury Salmon Purveyor · Arctic Circle, Norway · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 7.92 out of 10">7.9<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot A</span><span class="bench-card__shot-tag">Shot E</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Appetite-inducing macro salmon sheen—undercut by baked-in image text</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="02-kvaroy-arctic" data-focus="desktop" aria-label="Inspect Kvarøy Arctic desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/02-kvaroy-arctic-1280.png" alt="Kvarøy Arctic live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="02-kvaroy-arctic" data-focus="mobile" aria-label="Inspect Kvarøy Arctic mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/02-kvaroy-arctic-360.png" alt="Kvarøy Arctic live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">Image-baked (Montserrat, Poppins)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">Img / 18px (Image)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">111px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Kvarøy Arctic observed color palette">
+          <button type="button" class="swatch" data-hex="#f16a37" aria-label="Copy color #f16a37" title="#f16a37"><span class="swatch__chip" style="background:#f16a37"></span><span class="swatch__label">#f16a37</span></button><button type="button" class="swatch" data-hex="#b6cadb" aria-label="Copy color #b6cadb" title="#b6cadb"><span class="swatch__chip" style="background:#b6cadb"></span><span class="swatch__label">#b6cadb</span></button><button type="button" class="swatch" data-hex="#003764" aria-label="Copy color #003764" title="#003764"><span class="swatch__chip" style="background:#003764"></span><span class="swatch__label">#003764</span></button><button type="button" class="swatch" data-hex="#00b4c5" aria-label="Copy color #00b4c5" title="#00b4c5"><span class="swatch__chip" style="background:#00b4c5"></span><span class="swatch__label">#00b4c5</span></button><button type="button" class="swatch" data-hex="#ffffff" aria-label="Copy color #ffffff" title="#ffffff"><span class="swatch__chip" style="background:#ffffff"></span><span class="swatch__label">#ffffff</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:84%"></span></span>
+            <span class="rubric-bars__val">8.4</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:64%"></span></span>
+            <span class="rubric-bars__val">6.4</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:87%"></span></span>
+            <span class="rubric-bars__val">8.7</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:93%"></span></span>
+            <span class="rubric-bars__val">9.3</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:68%"></span></span>
+            <span class="rubric-bars__val">6.8</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Use visceral, cold-ice marble-striated salmon fillet art direction and deep cold-fjord slate/navy accents to make fresh cuts look cold, firm, and unmistakably appetizing.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">NEVER bake hero headlines into JPEG carousel slides (zero semantic H1 in DOM!), never place thin white text directly over bright white crushed ice, and never overlap carousel chevrons onto mobile headlines.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="03-peck-milano" data-group="italian" data-shots="A,B,C" data-rank="3" data-first3s="8.9" data-typography="8.6" data-mobile="7.4" data-ratio="2">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">03</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://peck.it/en/" target="_blank" rel="noopener noreferrer">Peck Milano</a>
+              </h2>
+              <p class="bench-card__meta">Milanese Gastronomy (1883) · Milano, Italy · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 8.62 out of 10">8.6<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot A</span><span class="bench-card__shot-tag">Shot B</span><span class="bench-card__shot-tag">Shot C</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Architectural Milanese crimson slab breaking cleanly across photography</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="03-peck-milano" data-focus="desktop" aria-label="Inspect Peck Milano desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/03-peck-milano-1280.png" alt="Peck Milano live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="03-peck-milano" data-focus="mobile" aria-label="Inspect Peck Milano mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/03-peck-milano-360.png" alt="Peck Milano live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">Raleway</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">32px / 16px (2.00×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">58px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Peck Milano observed color palette">
+          <button type="button" class="swatch" data-hex="#af0019" aria-label="Copy color #af0019" title="#af0019"><span class="swatch__chip" style="background:#af0019"></span><span class="swatch__label">#af0019</span></button><button type="button" class="swatch" data-hex="#003153" aria-label="Copy color #003153" title="#003153"><span class="swatch__chip" style="background:#003153"></span><span class="swatch__label">#003153</span></button><button type="button" class="swatch" data-hex="#f5c742" aria-label="Copy color #f5c742" title="#f5c742"><span class="swatch__chip" style="background:#f5c742"></span><span class="swatch__label">#f5c742</span></button><button type="button" class="swatch" data-hex="#ffffff" aria-label="Copy color #ffffff" title="#ffffff"><span class="swatch__chip" style="background:#ffffff"></span><span class="swatch__label">#ffffff</span></button><button type="button" class="swatch" data-hex="#221f1c" aria-label="Copy color #221f1c" title="#221f1c"><span class="swatch__chip" style="background:#221f1c"></span><span class="swatch__label">#221f1c</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:89%"></span></span>
+            <span class="rubric-bars__val">8.9</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:86%"></span></span>
+            <span class="rubric-bars__val">8.6</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:94%"></span></span>
+            <span class="rubric-bars__val">9.4</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:88%"></span></span>
+            <span class="rubric-bars__val">8.8</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:74%"></span></span>
+            <span class="rubric-bars__val">7.4</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Borrow the bold overlapping heritage ribbon (&quot;Since 1883&quot; energy -&gt; &quot;L5A 4E6 · Verified Live&quot;) with sharp 0px editorial corners and uncompromising high-contrast white-on-crimson authority.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Never let desktop hero photography auto-crop blindly on 360px mobile (Peck crops to an unfocused silver tray corner), and never bloat the top bar with 12 links plus emoji holiday strips.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="04-eataly" data-group="italian" data-shots="B,C,D" data-rank="4" data-first3s="9" data-typography="8.8" data-mobile="9.5" data-ratio="1.5">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">04</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://www.eataly.com/" target="_blank" rel="noopener noreferrer">Eataly</a>
+              </h2>
+              <p class="bench-card__meta">Italian Market Hall · Torino / Global &amp; GTA · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.06 out of 10">9.1<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot B</span><span class="bench-card__shot-tag">Shot C</span><span class="bench-card__shot-tag">Shot D</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Warm stone parchment + asymmetric culinary bento that excels at 360px</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="04-eataly" data-focus="desktop" aria-label="Inspect Eataly desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/04-eataly-1280.png" alt="Eataly live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="04-eataly" data-focus="mobile" aria-label="Inspect Eataly mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/04-eataly-360.png" alt="Eataly live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">Lora</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">24px / 16px (1.50×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">72px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Eataly observed color palette">
+          <button type="button" class="swatch" data-hex="#451a07" aria-label="Copy color #451a07" title="#451a07"><span class="swatch__chip" style="background:#451a07"></span><span class="swatch__label">#451a07</span></button><button type="button" class="swatch" data-hex="#f5f0ec" aria-label="Copy color #f5f0ec" title="#f5f0ec"><span class="swatch__chip" style="background:#f5f0ec"></span><span class="swatch__label">#f5f0ec</span></button><button type="button" class="swatch" data-hex="#231917" aria-label="Copy color #231917" title="#231917"><span class="swatch__chip" style="background:#231917"></span><span class="swatch__label">#231917</span></button><button type="button" class="swatch" data-hex="#c2291c" aria-label="Copy color #c2291c" title="#c2291c"><span class="swatch__chip" style="background:#c2291c"></span><span class="swatch__label">#c2291c</span></button><button type="button" class="swatch" data-hex="#d7cbbd" aria-label="Copy color #d7cbbd" title="#d7cbbd"><span class="swatch__chip" style="background:#d7cbbd"></span><span class="swatch__label">#d7cbbd</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:90%"></span></span>
+            <span class="rubric-bars__val">9.0</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:88%"></span></span>
+            <span class="rubric-bars__val">8.8</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:89%"></span></span>
+            <span class="rubric-bars__val">8.9</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:91%"></span></span>
+            <span class="rubric-bars__val">9.1</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:95%"></span></span>
+            <span class="rubric-bars__val">9.5</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Adopt the warm travertine canvas (#f5f0ec) + espresso ink (#231917) and Eataly’s crisp 1-hero + 2×2 mobile bento rhythm for scanning Mississauga salmon categories and neighborhood counters at 360px.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Increase display-to-body contrast beyond Eataly’s modest 1.50× tile headings so the #1 Catch of the Week price ($8.88/lb · $19.58/kg) commands the screen instantaneously.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="05-formafantasma" data-group="italian" data-shots="E,F" data-rank="5" data-first3s="8.7" data-typography="9.5" data-mobile="8.1" data-ratio="0.6">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">05</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://formafantasma.com/" target="_blank" rel="noopener noreferrer">Formafantasma</a>
+              </h2>
+              <p class="bench-card__meta">Milanese Editorial Studio · Milano / Rotterdam · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 8.8 out of 10">8.8<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot E</span><span class="bench-card__shot-tag">Shot F</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Radical Milanese monograph restraint—70% negative space, zero chrome</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="05-formafantasma" data-focus="desktop" aria-label="Inspect Formafantasma desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/05-formafantasma-1280.png" alt="Formafantasma live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="05-formafantasma" data-focus="mobile" aria-label="Inspect Formafantasma mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/05-formafantasma-360.png" alt="Formafantasma live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">Times</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">18px / 30px (0.60×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">41px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Formafantasma observed color palette">
+          <button type="button" class="swatch" data-hex="#ffffff" aria-label="Copy color #ffffff" title="#ffffff"><span class="swatch__chip" style="background:#ffffff"></span><span class="swatch__label">#ffffff</span></button><button type="button" class="swatch" data-hex="#000000" aria-label="Copy color #000000" title="#000000"><span class="swatch__chip" style="background:#000000"></span><span class="swatch__label">#000000</span></button><button type="button" class="swatch" data-hex="#0000ff" aria-label="Copy color #0000ff" title="#0000ff"><span class="swatch__chip" style="background:#0000ff"></span><span class="swatch__label">#0000ff</span></button><button type="button" class="swatch" data-hex="#121212" aria-label="Copy color #121212" title="#121212"><span class="swatch__chip" style="background:#121212"></span><span class="swatch__label">#121212</span></button><button type="button" class="swatch" data-hex="#d8d8d8" aria-label="Copy color #d8d8d8" title="#d8d8d8"><span class="swatch__chip" style="background:#d8d8d8"></span><span class="swatch__label">#d8d8d8</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:87%"></span></span>
+            <span class="rubric-bars__val">8.7</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:95%"></span></span>
+            <span class="rubric-bars__val">9.5</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:92%"></span></span>
+            <span class="rubric-bars__val">9.2</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:85%"></span></span>
+            <span class="rubric-bars__val">8.5</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:81%"></span></span>
+            <span class="rubric-bars__val">8.1</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Channel Milanese numbered monograph indexing (1.0 / 1.1) and unafraid typographic whitespace for Shot E (Salmon Cut &amp; Freshness Buyer’s Guide) and minimalist 3-item navigation.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Never let accent links fail WCAG AA contrast in dark mode (Formafantasma’s dark-mode blue nav links drop well below 4.5:1 on #121212).</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="06-brightland" data-group="editorial" data-shots="A,E" data-rank="6" data-first3s="9.5" data-typography="9.4" data-mobile="9.4" data-ratio="3.38">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">06</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://brightland.co/" target="_blank" rel="noopener noreferrer">Brightland</a>
+              </h2>
+              <p class="bench-card__meta">Culinary Art Direction · California, USA · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.42 out of 10">9.4<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot A</span><span class="bench-card__shot-tag">Shot E</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Sunlit editorial photography + 3.38× serif contrast + razor-clean trust strip</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="06-brightland" data-focus="desktop" aria-label="Inspect Brightland desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/06-brightland-1280.png" alt="Brightland live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="06-brightland" data-focus="mobile" aria-label="Inspect Brightland mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/06-brightland-360.png" alt="Brightland live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">Advercase</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">54px / 16px (3.38×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">63px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Brightland observed color palette">
+          <button type="button" class="swatch" data-hex="#9d1c63" aria-label="Copy color #9d1c63" title="#9d1c63"><span class="swatch__chip" style="background:#9d1c63"></span><span class="swatch__label">#9d1c63</span></button><button type="button" class="swatch" data-hex="#c88c42" aria-label="Copy color #c88c42" title="#c88c42"><span class="swatch__chip" style="background:#c88c42"></span><span class="swatch__label">#c88c42</span></button><button type="button" class="swatch" data-hex="#ffffff" aria-label="Copy color #ffffff" title="#ffffff"><span class="swatch__chip" style="background:#ffffff"></span><span class="swatch__label">#ffffff</span></button><button type="button" class="swatch" data-hex="#1b1b1b" aria-label="Copy color #1b1b1b" title="#1b1b1b"><span class="swatch__chip" style="background:#1b1b1b"></span><span class="swatch__label">#1b1b1b</span></button><button type="button" class="swatch" data-hex="#f8f6f2" aria-label="Copy color #f8f6f2" title="#f8f6f2"><span class="swatch__chip" style="background:#f8f6f2"></span><span class="swatch__label">#f8f6f2</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:95%"></span></span>
+            <span class="rubric-bars__val">9.5</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:94%"></span></span>
+            <span class="rubric-bars__val">9.4</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:92%"></span></span>
+            <span class="rubric-bars__val">9.2</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:96%"></span></span>
+            <span class="rubric-bars__val">9.6</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:94%"></span></span>
+            <span class="rubric-bars__val">9.4</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Replicate the tight visual choreography: luminous culinary hero -&gt; crisp 3.4× editorial headline -&gt; hairline solid CTA -&gt; immediately anchored single-row verification trust bar (&quot;Verified Dec 24 · 26 L5A 4E6 Stores · Zero Fabricated Prices&quot;).</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Eliminate floating third-party accessibility overlay icons at bottom-right (build native WCAG 2.2 AA semantics and keyboard focus rings directly into CSS/HTML instead).</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="07-flamingo-estate" data-group="editorial" data-shots="A,C,D" data-rank="7" data-first3s="9.4" data-typography="9.3" data-mobile="8.9" data-ratio="3.14">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">07</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://flamingoestate.com/" target="_blank" rel="noopener noreferrer">Flamingo Estate</a>
+              </h2>
+              <p class="bench-card__meta">Tactile Luxury Editorial · Los Angeles, USA · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.36 out of 10">9.4<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot A</span><span class="bench-card__shot-tag">Shot C</span><span class="bench-card__shot-tag">Shot D</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Inset framed hero window on alabaster paper with inviting mobile card peek</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="07-flamingo-estate" data-focus="desktop" aria-label="Inspect Flamingo Estate desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/07-flamingo-estate-1280.png" alt="Flamingo Estate live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="07-flamingo-estate" data-focus="mobile" aria-label="Inspect Flamingo Estate mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/07-flamingo-estate-360.png" alt="Flamingo Estate live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">exposure</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">44px / 14px (3.14×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">54px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Flamingo Estate observed color palette">
+          <button type="button" class="swatch" data-hex="#fcfbf6" aria-label="Copy color #fcfbf6" title="#fcfbf6"><span class="swatch__chip" style="background:#fcfbf6"></span><span class="swatch__label">#fcfbf6</span></button><button type="button" class="swatch" data-hex="#1c2b1e" aria-label="Copy color #1c2b1e" title="#1c2b1e"><span class="swatch__chip" style="background:#1c2b1e"></span><span class="swatch__label">#1c2b1e</span></button><button type="button" class="swatch" data-hex="#45523e" aria-label="Copy color #45523e" title="#45523e"><span class="swatch__chip" style="background:#45523e"></span><span class="swatch__label">#45523e</span></button><button type="button" class="swatch" data-hex="#d9b56a" aria-label="Copy color #d9b56a" title="#d9b56a"><span class="swatch__chip" style="background:#d9b56a"></span><span class="swatch__label">#d9b56a</span></button><button type="button" class="swatch" data-hex="#ffffff" aria-label="Copy color #ffffff" title="#ffffff"><span class="swatch__chip" style="background:#ffffff"></span><span class="swatch__label">#ffffff</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:94%"></span></span>
+            <span class="rubric-bars__val">9.4</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:93%"></span></span>
+            <span class="rubric-bars__val">9.3</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:95%"></span></span>
+            <span class="rubric-bars__val">9.5</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:97%"></span></span>
+            <span class="rubric-bars__val">9.7</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:89%"></span></span>
+            <span class="rubric-bars__val">8.9</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Frame dramatic hero media inside a generous alabaster (#fcfbf6) margin so the page breathes like an Italian print magazine, and surface top leaderboard deals peeking cleanly into the bottom of the 360px fold.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Never let floating chat bubbles and accessibility badges stack over product cards at 360px, and keep body copy ≥15–16px (above Flamingo Estate’s delicate 14px).</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="08-graza" data-group="editorial" data-shots="A,D" data-rank="8" data-first3s="9.7" data-typography="9.7" data-mobile="8.3" data-ratio="4.5">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">08</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://www.graza.co/" target="_blank" rel="noopener noreferrer">Graza</a>
+              </h2>
+              <p class="bench-card__meta">High-Voltage Culinary Brand · New York / Spain · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.4 out of 10">9.4<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot A</span><span class="bench-card__shot-tag">Shot D</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">4.50× condensed Garamond + monospace typewriter + electric accent tension</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="08-graza" data-focus="desktop" aria-label="Inspect Graza desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/08-graza-1280.png" alt="Graza live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="08-graza" data-focus="mobile" aria-label="Inspect Graza mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/08-graza-360.png" alt="Graza live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">ITC Garamond Condensed</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">72px / 16px (4.50×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">Fluid</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Graza observed color palette">
+          <button type="button" class="swatch" data-hex="#d9e021" aria-label="Copy color #d9e021" title="#d9e021"><span class="swatch__chip" style="background:#d9e021"></span><span class="swatch__label">#d9e021</span></button><button type="button" class="swatch" data-hex="#f6e6d9" aria-label="Copy color #f6e6d9" title="#f6e6d9"><span class="swatch__chip" style="background:#f6e6d9"></span><span class="swatch__label">#f6e6d9</span></button><button type="button" class="swatch" data-hex="#3c422e" aria-label="Copy color #3c422e" title="#3c422e"><span class="swatch__chip" style="background:#3c422e"></span><span class="swatch__label">#3c422e</span></button><button type="button" class="swatch" data-hex="#fff4ec" aria-label="Copy color #fff4ec" title="#fff4ec"><span class="swatch__chip" style="background:#fff4ec"></span><span class="swatch__label">#fff4ec</span></button><button type="button" class="swatch" data-hex="#1d1c19" aria-label="Copy color #1d1c19" title="#1d1c19"><span class="swatch__chip" style="background:#1d1c19"></span><span class="swatch__label">#1d1c19</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:97%"></span></span>
+            <span class="rubric-bars__val">9.7</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:97%"></span></span>
+            <span class="rubric-bars__val">9.7</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:98%"></span></span>
+            <span class="rubric-bars__val">9.8</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:95%"></span></span>
+            <span class="rubric-bars__val">9.5</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:83%"></span></span>
+            <span class="rubric-bars__val">8.3</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Use Graza’s unstoppable 4.5× condensed editorial serif + tabular monospace utility pairing (&quot;Cart [0]&quot; -&gt; &quot;La Mia Lista [3]&quot;) and moody low-key table lighting so warm salmon highlights glow.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">NEVER permit bottom-corner floating cookie/accessibility badges to collide directly over the primary full-width mobile CTA at 360px.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="09-aesop" data-group="editorial" data-shots="C,D,E" data-rank="9" data-first3s="9.1" data-typography="9.2" data-mobile="8.4" data-ratio="2.58">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">09</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://www.aesop.com/" target="_blank" rel="noopener noreferrer">Aesop</a>
+              </h2>
+              <p class="bench-card__meta">Architectural Parchment · Melbourne / Global · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.06 out of 10">9.1<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot C</span><span class="bench-card__shot-tag">Shot D</span><span class="bench-card__shot-tag">Shot E</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Warm vellum #fffef2, 1px hairline ghost CTAs, and unhurried apothecary calm</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="09-aesop" data-focus="desktop" aria-label="Inspect Aesop desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/09-aesop-1280.png" alt="Aesop live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="09-aesop" data-focus="mobile" aria-label="Inspect Aesop mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/09-aesop-360.png" alt="Aesop live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">Zapf-Humanist</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">31px / 12px (2.58×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">57px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Aesop observed color palette">
+          <button type="button" class="swatch" data-hex="#fffef2" aria-label="Copy color #fffef2" title="#fffef2"><span class="swatch__chip" style="background:#fffef2"></span><span class="swatch__label">#fffef2</span></button><button type="button" class="swatch" data-hex="#333333" aria-label="Copy color #333333" title="#333333"><span class="swatch__chip" style="background:#333333"></span><span class="swatch__label">#333333</span></button><button type="button" class="swatch" data-hex="#191817" aria-label="Copy color #191817" title="#191817"><span class="swatch__chip" style="background:#191817"></span><span class="swatch__label">#191817</span></button><button type="button" class="swatch" data-hex="#8c5a32" aria-label="Copy color #8c5a32" title="#8c5a32"><span class="swatch__chip" style="background:#8c5a32"></span><span class="swatch__label">#8c5a32</span></button><button type="button" class="swatch" data-hex="#d6d2c4" aria-label="Copy color #d6d2c4" title="#d6d2c4"><span class="swatch__chip" style="background:#d6d2c4"></span><span class="swatch__label">#d6d2c4</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:91%"></span></span>
+            <span class="rubric-bars__val">9.1</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:92%"></span></span>
+            <span class="rubric-bars__val">9.2</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:91%"></span></span>
+            <span class="rubric-bars__val">9.1</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:95%"></span></span>
+            <span class="rubric-bars__val">9.5</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:84%"></span></span>
+            <span class="rubric-bars__val">8.4</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Adopt Aesop’s quiet architectural discipline—warm vellum backgrounds, 1px hairline dividers, crisp directional arrows (→), and tactile apothecary-label structure—for the Store Fishmonger Dossier Drawer and Butcher-Ticket Shortlist.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Never shrink base copy to 12px or cram 17 visible top-nav links into the desktop header, and prevent mobile announcement tickers from clipping mid-word.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="10-kinfolk" data-group="editorial" data-shots="A,E" data-rank="10" data-first3s="9.4" data-typography="9.8" data-mobile="9.7" data-ratio="2.22">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">10</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://www.kinfolk.com/" target="_blank" rel="noopener noreferrer">Kinfolk</a>
+              </h2>
+              <p class="bench-card__meta">Editorial Magazine Craft · Copenhagen, Denmark · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.5 out of 10">9.5<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot A</span><span class="bench-card__shot-tag">Shot E</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Museum-grade negative space, bespoke 4-cut serif system, and spotless 360px rhythm</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="10-kinfolk" data-focus="desktop" aria-label="Inspect Kinfolk desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/10-kinfolk-1280.png" alt="Kinfolk live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="10-kinfolk" data-focus="mobile" aria-label="Inspect Kinfolk mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/10-kinfolk-360.png" alt="Kinfolk live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">Kinfolk-Serif-Deck</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">40px / 18px (2.22×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">54px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Kinfolk observed color palette">
+          <button type="button" class="swatch" data-hex="#ffffff" aria-label="Copy color #ffffff" title="#ffffff"><span class="swatch__chip" style="background:#ffffff"></span><span class="swatch__label">#ffffff</span></button><button type="button" class="swatch" data-hex="#000000" aria-label="Copy color #000000" title="#000000"><span class="swatch__chip" style="background:#000000"></span><span class="swatch__label">#000000</span></button><button type="button" class="swatch" data-hex="#cfc8be" aria-label="Copy color #cfc8be" title="#cfc8be"><span class="swatch__chip" style="background:#cfc8be"></span><span class="swatch__label">#cfc8be</span></button><button type="button" class="swatch" data-hex="#295b7a" aria-label="Copy color #295b7a" title="#295b7a"><span class="swatch__chip" style="background:#295b7a"></span><span class="swatch__label">#295b7a</span></button><button type="button" class="swatch" data-hex="#f4f2ee" aria-label="Copy color #f4f2ee" title="#f4f2ee"><span class="swatch__chip" style="background:#f4f2ee"></span><span class="swatch__label">#f4f2ee</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:94%"></span></span>
+            <span class="rubric-bars__val">9.4</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:98%"></span></span>
+            <span class="rubric-bars__val">9.8</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:90%"></span></span>
+            <span class="rubric-bars__val">9.0</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:96%"></span></span>
+            <span class="rubric-bars__val">9.6</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:97%"></span></span>
+            <span class="rubric-bars__val">9.7</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Emulate Kinfolk’s surgical typography-first hierarchy, ultra-quiet 54px masthead, and crisp mobile edition indicator (&quot;1 / 16&quot; -&gt; &quot;L5A 4E6 · Dec 24&quot;) that lets the centerpiece artifact breathe.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">For a utility-first local price finder, pair Kinfolk’s editorial calm with immediate numeric payoff above the fold so shoppers see $8.88/lb ($19.58/kg) within 1.5 seconds rather than clicking through an issue cover.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="11-apple" data-group="precision" data-shots="A,F" data-rank="11" data-first3s="9.8" data-typography="9.6" data-mobile="9.8" data-ratio="3.29">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">11</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://www.apple.com/" target="_blank" rel="noopener noreferrer">Apple</a>
+              </h2>
+              <p class="bench-card__meta">Super Bowl Magnetism · Cupertino, USA · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.64 out of 10">9.6<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot A</span><span class="bench-card__shot-tag">Shot F</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Unrivaled 3-second single-focal-point command with 3.29× scale &amp; zero clutter</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="11-apple" data-focus="desktop" aria-label="Inspect Apple desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/11-apple-1280.png" alt="Apple live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="11-apple" data-focus="mobile" aria-label="Inspect Apple mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/11-apple-360.png" alt="Apple live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">SF Pro Display</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">56px / 17px (3.29×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">44px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Apple observed color palette">
+          <button type="button" class="swatch" data-hex="#e8f6ff" aria-label="Copy color #e8f6ff" title="#e8f6ff"><span class="swatch__chip" style="background:#e8f6ff"></span><span class="swatch__label">#e8f6ff</span></button><button type="button" class="swatch" data-hex="#1d1d1f" aria-label="Copy color #1d1d1f" title="#1d1d1f"><span class="swatch__chip" style="background:#1d1d1f"></span><span class="swatch__label">#1d1d1f</span></button><button type="button" class="swatch" data-hex="#0071e3" aria-label="Copy color #0071e3" title="#0071e3"><span class="swatch__chip" style="background:#0071e3"></span><span class="swatch__label">#0071e3</span></button><button type="button" class="swatch" data-hex="#f5f5f7" aria-label="Copy color #f5f5f7" title="#f5f5f7"><span class="swatch__chip" style="background:#f5f5f7"></span><span class="swatch__label">#f5f5f7</span></button><button type="button" class="swatch" data-hex="#ffffff" aria-label="Copy color #ffffff" title="#ffffff"><span class="swatch__chip" style="background:#ffffff"></span><span class="swatch__label">#ffffff</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:98%"></span></span>
+            <span class="rubric-bars__val">9.8</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:96%"></span></span>
+            <span class="rubric-bars__val">9.6</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:93%"></span></span>
+            <span class="rubric-bars__val">9.3</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:97%"></span></span>
+            <span class="rubric-bars__val">9.7</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:98%"></span></span>
+            <span class="rubric-bars__val">9.8</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Enforce Apple’s ruthless one-hero-per-viewport rule (44px translucent top bar, one monumental subject, 2-line display claim, one decisive primary CTA) and clean vertical pacing where the next module peeks into the 360px fold.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Avoid Apple’s cool sterile tech-blue palette—translate its structural discipline into warm Milanese terracotta-salmon, stone parchment, and nocturnal slate ink.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="bench-card" data-slug="12-stripe" data-group="precision" data-shots="B,D,F" data-rank="12" data-first3s="9.5" data-typography="9.7" data-mobile="9.6" data-ratio="3">
+        <header class="bench-card__header">
+          <div class="bench-card__identity">
+            <span class="bench-card__index">12</span>
+            <div class="bench-card__titles">
+              <h2 class="bench-card__name">
+                <a class="bench-card__link" href="https://stripe.com/en-ca" target="_blank" rel="noopener noreferrer">Stripe</a>
+              </h2>
+              <p class="bench-card__meta">Precision Numerical Craft · San Francisco / Dublin · HTTP 200</p>
+            </div>
+          </div>
+          <div class="bench-card__badges">
+            <span class="bench-card__score" aria-label="Composite editorial score 9.52 out of 10">9.5<span class="bench-card__score-den">/10</span></span>
+            <div class="bench-card__shots"><span class="bench-card__shot-tag">Shot B</span><span class="bench-card__shot-tag">Shot D</span><span class="bench-card__shot-tag">Shot F</span></div>
+          </div>
+        </header>
+
+        <p class="bench-card__verdict">Live tabular-nums micro-telemetry + 1px architectural column gridlines</p>
+
+        <div class="bench-card__stage">
+          <figure class="device-frame device-frame--desktop">
+            <div class="device-frame__chrome">
+              <span class="device-frame__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="device-frame__label">Desktop · 1280×800</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="12-stripe" data-focus="desktop" aria-label="Inspect Stripe desktop 1280px screenshot">
+              <img class="device-frame__img" src="screenshots/12-stripe-1280.png" alt="Stripe live homepage captured at 1280px desktop viewport" width="1280" height="800" loading="lazy">
+            </button>
+          </figure>
+          <figure class="device-frame device-frame--mobile">
+            <div class="device-frame__chrome">
+              <span class="device-frame__notch" aria-hidden="true"></span>
+              <span class="device-frame__label">360px</span>
+            </div>
+            <button type="button" class="device-frame__trigger" data-lightbox="12-stripe" data-focus="mobile" aria-label="Inspect Stripe mobile 360px screenshot">
+              <img class="device-frame__img" src="screenshots/12-stripe-360.png" alt="Stripe live homepage captured at 360px mobile viewport" width="720" height="1600" loading="lazy">
+            </button>
+          </figure>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Display Type</dt>
+            <dd class="telemetry-strip__val">sohne-var</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">H1 / Body</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">48px / 16px (3.00×)</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">Nav Height</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--num">76px</dd>
+          </div>
+          <div class="telemetry-strip__cell">
+            <dt class="telemetry-strip__label">360px Overflow</dt>
+            <dd class="telemetry-strip__val telemetry-strip__val--ok">0px (360px)</dd>
+          </div>
+        </dl>
+
+        <div class="swatch-row" role="group" aria-label="Stripe observed color palette">
+          <button type="button" class="swatch" data-hex="#ffffff" aria-label="Copy color #ffffff" title="#ffffff"><span class="swatch__chip" style="background:#ffffff"></span><span class="swatch__label">#ffffff</span></button><button type="button" class="swatch" data-hex="#0a2540" aria-label="Copy color #0a2540" title="#0a2540"><span class="swatch__chip" style="background:#0a2540"></span><span class="swatch__label">#0a2540</span></button><button type="button" class="swatch" data-hex="#533afd" aria-label="Copy color #533afd" title="#533afd"><span class="swatch__chip" style="background:#533afd"></span><span class="swatch__label">#533afd</span></button><button type="button" class="swatch" data-hex="#f97316" aria-label="Copy color #f97316" title="#f97316"><span class="swatch__chip" style="background:#f97316"></span><span class="swatch__label">#f97316</span></button><button type="button" class="swatch" data-hex="#e6ebf1" aria-label="Copy color #e6ebf1" title="#e6ebf1"><span class="swatch__chip" style="background:#e6ebf1"></span><span class="swatch__label">#e6ebf1</span></button>
+        </div>
+
+        <div class="rubric-bars" aria-label="Editorial rubric breakdown">
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">First 3s</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:95%"></span></span>
+            <span class="rubric-bars__val">9.5</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Typography</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:97%"></span></span>
+            <span class="rubric-bars__val">9.7</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Color Tension</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:94%"></span></span>
+            <span class="rubric-bars__val">9.4</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Art Direction</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:94%"></span></span>
+            <span class="rubric-bars__val">9.4</span>
+          </div>
+          <div class="rubric-bars__item">
+            <span class="rubric-bars__name">Mobile 360px</span>
+            <span class="rubric-bars__track"><span class="rubric-bars__fill" style="width:96%"></span></span>
+            <span class="rubric-bars__val">9.6</span>
+          </div>
+        </div>
+
+        <div class="bench-card__takeaways">
+          <div class="takeaway takeaway--steal">
+            <h3 class="takeaway__title">Translate for filet.to</h3>
+            <p class="takeaway__body">Steal Stripe’s live precision telemetry strip (&quot;Global GDP: 1.77168981%&quot; -&gt; &quot;L5A 4E6 Active Fillet Median: $23.12/kg · Best Today: $19.58/kg&quot;), 1px subtle vertical layout hairlines, and razor-crisp interactive utility controls for Shots B &amp; D.</p>
+          </div>
+          <div class="takeaway takeaway--kill">
+            <h3 class="takeaway__title">Avoid / Annihilate</h3>
+            <p class="takeaway__body">Do NOT import SaaS violet/magenta gradient meshes into a culinary fishmonger brand—keep Stripe’s structural precision and tabular rigor while staying 100% Milanese gastronomic in color and texture.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="manifesto" aria-label="Design synthesis and anti-pattern hit list">
+      <div>
+        <p class="manifesto__eyebrow">Synthesis · Measured Across 12 Global Icons</p>
+        <h2 class="manifesto__heading">The 7 Laws of 10× Super Bowl Impact</h2>
+        <ol class="law-list">
+          
+    <li class="law-item">
+      <span class="law-item__num">01</span>
+      <div class="law-item__content">
+        <div class="law-item__head">
+          <h3 class="law-item__title">Monumental Scale Contrast (≥ 3.0×)</h3>
+          <span class="law-item__stat">3.00× median · up to 4.50×</span>
+        </div>
+        <p class="law-item__desc">Graza (4.50×), Brightland (3.38×), Apple (3.29×), Flamingo Estate (3.14×), Fishwife (3.00×), and Stripe (3.00×) hit the eye in &lt;0.8s using tight 1.0–1.15 leading and negative tracking. For filet.to, &quot;$8.88/lb&quot; and &quot;$19.58/kg&quot; must command 3.2×–4.0× scale over body copy.</p>
+      </div>
+    </li>
+
+    <li class="law-item">
+      <span class="law-item__num">02</span>
+      <div class="law-item__content">
+        <div class="law-item__head">
+          <h3 class="law-item__title">Warm Editorial Paper Over Sterile White</h3>
+          <span class="law-item__stat">5/7 culinary &amp; luxury leaders</span>
+        </div>
+        <p class="law-item__desc">Fishwife (#fffcf3), Flamingo Estate (#fcfbf6), Aesop (#fffef2), Eataly (#f5f0ec), and Graza (#f6e6d9) replace cold clinical #ffffff with warm parchment/stone grounds so terracotta-salmon hues feel edible and Milanese.</p>
+      </div>
+    </li>
+
+    <li class="law-item">
+      <span class="law-item__num">03</span>
+      <div class="law-item__content">
+        <div class="law-item__head">
+          <h3 class="law-item__title">Single-Focal-Point Hero Discipline</h3>
+          <span class="law-item__stat">1 subject · 1 claim · 1 CTA</span>
+        </div>
+        <p class="law-item__desc">Apple, Kinfolk, Brightland, and Flamingo Estate never compete with themselves above the fold. Shot A spotlights ONE undisputed #1 Catch of the Week near L5A 4E6 with savings vs median, expiry countdown, and one-tap directions.</p>
+      </div>
+    </li>
+
+    <li class="law-item">
+      <span class="law-item__num">04</span>
+      <div class="law-item__content">
+        <div class="law-item__head">
+          <h3 class="law-item__title">Editorial Serif + Tabular Utility Pairing</h3>
+          <span class="law-item__stat">8/12 serif display + sans/mono</span>
+        </div>
+        <p class="law-item__desc">Pairing a high-contrast Milanese editorial serif for voice and headlines with geometric sans + monospace tabular-nums (Stripe SourceCodePro, Graza GT Alpina Typewriter) marries culinary soul with ruthless price-per-kg truth.</p>
+      </div>
+    </li>
+
+    <li class="law-item">
+      <span class="law-item__num">05</span>
+      <div class="law-item__content">
+        <div class="law-item__head">
+          <h3 class="law-item__title">Live Numerical Proof Above the Fold</h3>
+          <span class="law-item__stat">Stripe live GDP · Brightland trust bar</span>
+        </div>
+        <p class="law-item__desc">Stripe proves a single live tabular readout (&quot;1.77168981%&quot;) establishes instant technical credibility; Brightland anchors a 1-row verification strip under the hero. filet.to pairs &quot;Verified Dec 24 · 26 L5A 4E6 Stores · $23.12/kg Median&quot; right into the fold.</p>
+      </div>
+    </li>
+
+    <li class="law-item">
+      <span class="law-item__num">06</span>
+      <div class="law-item__content">
+        <div class="law-item__head">
+          <h3 class="law-item__title">Architectural Hairlines &amp; Generous Air</h3>
+          <span class="law-item__stat">58px median nav · 1px rules</span>
+        </div>
+        <p class="law-item__desc">Kinfolk (54px header), Formafantasma (41px, 3 links), Apple (44px), and Stripe (1px vertical grid dividers) replace heavy drop-shadow card soup with crisp 1px borders and fearless whitespace.</p>
+      </div>
+    </li>
+
+    <li class="law-item">
+      <span class="law-item__num">07</span>
+      <div class="law-item__content">
+        <div class="law-item__head">
+          <h3 class="law-item__title">Grocery-Aisle 360px Native Framing</h3>
+          <span class="law-item__stat">12/12 zero overflow · Eataly bento</span>
+        </div>
+        <p class="law-item__desc">Every single benchmark ships 0px horizontal scroll at 360px. Eataly’s 1+2×2 mobile bento, Kinfolk’s &quot;1 / 16&quot; bar, and Apple’s clean fold peek beat desktop-shrunk crops (Peck) and colliding corner widgets (Graza/Flamingo).</p>
+      </div>
+    </li>
+        </ol>
+      </div>
+      <div>
+        <p class="manifesto__eyebrow">Ruthless Deletion List · Zero Exceptions</p>
+        <h2 class="manifesto__heading">10 Generic Clichés filet.to Must Annihilate</h2>
+        <ol class="cliche-list">
+          
+    <li class="cliche-item">
+      <span class="cliche-item__code">C01</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">SaaS Purple-Indigo Gradients &amp; Glassmorphism Blobs</h3>
+        <p class="cliche-item__desc">Signals generic AI/fintech template—destroys culinary appetite and Milanese authority immediately.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C02</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Supermarket Flyer Starbursts &amp; Screaming Red-Yellow Clutter</h3>
+        <p class="cliche-item__desc">Mimics junk circular spam and cheapens verified unit-price intelligence into bargain-bin noise.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C03</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Text Baked Into Hero Images (Kvarøy Anti-Pattern)</h3>
+        <p class="cliche-item__desc">Zero semantic H1 for screen readers/SEO, pixel blur on zoom, and guaranteed WCAG contrast failure over highlights.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C04</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Aggressive First-Load Promo Popups (Sitka Anti-Pattern)</h3>
+        <p class="cliche-item__desc">Blocking a grocery-aisle shopper with an email wall kills trust in 0.5 seconds. filet.to has zero popups and zero sign-up walls.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C05</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Colliding Floating Corner Widgets at 360px (Graza/Flamingo Trap)</h3>
+        <p class="cliche-item__desc">Chat bubbles, cookie buttons, and third-party accessibility overlays crash into mobile CTAs. Build WCAG natively; zero floating junk.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C06</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Unaligned Proportional Price Digits</h3>
+        <p class="cliche-item__desc">Without font-variant-numeric: tabular-nums, scanning $8.88/lb vs $19.58/kg vs $44.25/kg across rows feels jittery and amateur.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C07</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Generic Rounded Card Soup &amp; Heavy Drop Shadows</h3>
+        <p class="cliche-item__desc">Thick gray drop shadows on pure white cards look like a 2016 Bootstrap dashboard instead of Milanese print craft.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C08</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Desktop-First Blind Photo Crops at 360px (Peck Mobile Trap)</h3>
+        <p class="cliche-item__desc">Center-cropping a wide landscape photo cuts off the focal subject on a 360px phone. Art-direct dedicated 360px framing.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C09</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">14-Item Mega-Navigation Bars &amp; Multi-Row Tickers</h3>
+        <p class="cliche-item__desc">Aesop’s 17 desktop links and Fishwife’s clipping mobile ticker steal precious first-3-second focus on a single-purpose app.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C10</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Hidden Expiry Dates &amp; Fake Urgency Timers</h3>
+        <p class="cliche-item__desc">Fake countdowns destroy credibility; real Ontario Thursday flyer timestamps (Dec 17–24) and honest T&amp;T/Nations stale badges earn devotion.</p>
+      </div>
+    </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>filet (filet.to) · docs/research/filet-v1/r02-superbowl-editorial-benchmarks/benchmark-wall.html</span>
+      <span>Research reference only — third-party marks belong to their respective owners; filet.to ships 100% original craft.</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox__panel">
+      <div class="lightbox__header">
+        <div>
+          <h2 class="lightbox__title" id="lightboxTitle">Benchmark Inspection</h2>
+          <p class="bench-card__meta" id="lightboxMeta"></p>
+        </div>
+        <div class="lightbox__nav">
+          <button type="button" class="pill-btn" id="lightboxPrev" aria-label="Previous benchmark">← Prev</button>
+          <button type="button" class="pill-btn" id="lightboxNext" aria-label="Next benchmark">Next →</button>
+          <button type="button" class="pill-btn pill-btn--active" id="lightboxClose" aria-label="Close inspection dialog">Close [Esc]</button>
+        </div>
+      </div>
+      <div class="lightbox__body">
+        <div>
+          <img class="lightbox__img" id="lightboxDesktopImg" src="screenshots/01-fishwife-1280.png" alt="Fishwife desktop 1280px full view">
+          <p class="lightbox__caption" id="lightboxDesktopCap"></p>
+        </div>
+        <div>
+          <img class="lightbox__img" id="lightboxMobileImg" src="screenshots/01-fishwife-360.png" alt="Fishwife mobile 360px full view">
+          <p class="lightbox__caption" id="lightboxMobileCap"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const DATA = [{"slug":"01-fishwife","name":"Fishwife","archetype":"Seafood Storytelling","verifiedUrl":"https://eatfishwife.com/","desktopImg":"screenshots/01-fishwife-1280.png","mobileImg":"screenshots/01-fishwife-360.png","desktopMeta":"Recoleta · H1/Body 48px/16px (3.00x) · Header Fluidpx","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 30px"},{"slug":"02-kvaroy-arctic","name":"Kvarøy Arctic","archetype":"Luxury Salmon Purveyor","verifiedUrl":"https://www.kvaroyarctic.com/","desktopImg":"screenshots/02-kvaroy-arctic-1280.png","mobileImg":"screenshots/02-kvaroy-arctic-360.png","desktopMeta":"Image-baked (Montserrat, Poppins) · H1/Body Img/18px (N/A) · Header 111px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: Img"},{"slug":"03-peck-milano","name":"Peck Milano","archetype":"Milanese Gastronomy (1883)","verifiedUrl":"https://peck.it/en/","desktopImg":"screenshots/03-peck-milano-1280.png","mobileImg":"screenshots/03-peck-milano-360.png","desktopMeta":"Raleway · H1/Body 32px/16px (2.00x) · Header 58px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"04-eataly","name":"Eataly","archetype":"Italian Market Hall","verifiedUrl":"https://www.eataly.com/","desktopImg":"screenshots/04-eataly-1280.png","mobileImg":"screenshots/04-eataly-360.png","desktopMeta":"Lora · H1/Body 24px/16px (1.50x) · Header 72px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 24px"},{"slug":"05-formafantasma","name":"Formafantasma","archetype":"Milanese Editorial Studio","verifiedUrl":"https://formafantasma.com/","desktopImg":"screenshots/05-formafantasma-1280.png","mobileImg":"screenshots/05-formafantasma-360.png","desktopMeta":"Times · H1/Body 18px/30px (0.60x) · Header 41px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 16px"},{"slug":"06-brightland","name":"Brightland","archetype":"Culinary Art Direction","verifiedUrl":"https://brightland.co/","desktopImg":"screenshots/06-brightland-1280.png","mobileImg":"screenshots/06-brightland-360.png","desktopMeta":"Advercase · H1/Body 54px/16px (3.38x) · Header 63px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"07-flamingo-estate","name":"Flamingo Estate","archetype":"Tactile Luxury Editorial","verifiedUrl":"https://flamingoestate.com/","desktopImg":"screenshots/07-flamingo-estate-1280.png","mobileImg":"screenshots/07-flamingo-estate-360.png","desktopMeta":"exposure · H1/Body 44px/14px (3.14x) · Header 54px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 22px"},{"slug":"08-graza","name":"Graza","archetype":"High-Voltage Culinary Brand","verifiedUrl":"https://www.graza.co/","desktopImg":"screenshots/08-graza-1280.png","mobileImg":"screenshots/08-graza-360.png","desktopMeta":"ITC Garamond Condensed · H1/Body 72px/16px (4.50x) · Header Fluidpx","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 72px"},{"slug":"09-aesop","name":"Aesop","archetype":"Architectural Parchment","verifiedUrl":"https://www.aesop.com/","desktopImg":"screenshots/09-aesop-1280.png","mobileImg":"screenshots/09-aesop-360.png","desktopMeta":"Zapf-Humanist · H1/Body 31px/12px (2.58x) · Header 57px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 25px"},{"slug":"10-kinfolk","name":"Kinfolk","archetype":"Editorial Magazine Craft","verifiedUrl":"https://www.kinfolk.com/","desktopImg":"screenshots/10-kinfolk-1280.png","mobileImg":"screenshots/10-kinfolk-360.png","desktopMeta":"Kinfolk-Serif-Deck · H1/Body 40px/18px (2.22x) · Header 54px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 25px"},{"slug":"11-apple","name":"Apple","archetype":"Super Bowl Magnetism","verifiedUrl":"https://www.apple.com/","desktopImg":"screenshots/11-apple-1280.png","mobileImg":"screenshots/11-apple-360.png","desktopMeta":"SF Pro Display · H1/Body 56px/17px (3.29x) · Header 44px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"12-stripe","name":"Stripe","archetype":"Precision Numerical Craft","verifiedUrl":"https://stripe.com/en-ca","desktopImg":"screenshots/12-stripe-1280.png","mobileImg":"screenshots/12-stripe-360.png","desktopMeta":"sohne-var · H1/Body 48px/16px (3.00x) · Header 76px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 34px"}];
+
+      const root = document.documentElement;
+      const wallGrid = document.getElementById('wallGrid');
+      const cards = Array.from(wallGrid.querySelectorAll('.bench-card'));
+      const visibleCount = document.getElementById('visibleCount');
+      const shotFilter = document.getElementById('shotFilter');
+      const sortBy = document.getElementById('sortBy');
+      const themeToggle = document.getElementById('themeToggle');
+      const toast = document.getElementById('toast');
+
+      let activeGroup = 'all';
+      let activeLightboxIdx = -1;
+      let lastTrigger = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('toast--visible');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove('toast--visible'), 1800);
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
+        themeToggle.textContent = next === 'dark' ? 'Light Theme' : 'Dark Theme';
+      });
+
+      document.querySelectorAll('[data-view-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-view-mode]').forEach((b) => b.classList.remove('pill-btn--active'));
+          btn.classList.add('pill-btn--active');
+          wallGrid.setAttribute('data-view', btn.getAttribute('data-view-mode'));
+        });
+      });
+
+      function applyFiltersAndSort() {
+        const shot = shotFilter.value;
+        const sort = sortBy.value;
+        const sorted = [...cards].sort((a, b) => {
+          if (sort === 'rank') return Number(a.dataset.rank) - Number(b.dataset.rank);
+          return Number(b.dataset[sort]) - Number(a.dataset[sort]);
+        });
+        let shown = 0;
+        for (const card of sorted) {
+          const matchGroup = activeGroup === 'all' || card.dataset.group === activeGroup;
+          const matchShot = shot === 'all' || (card.dataset.shots || '').split(',').includes(shot);
+          card.classList.toggle('bench-card--hidden', !(matchGroup && matchShot));
+          if (matchGroup && matchShot) shown++;
+          wallGrid.appendChild(card);
+        }
+        visibleCount.textContent = 'Showing ' + shown + ' of ' + cards.length;
+      }
+
+      document.querySelectorAll('[data-filter-group]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-filter-group]').forEach((b) => b.classList.remove('pill-btn--active'));
+          btn.classList.add('pill-btn--active');
+          activeGroup = btn.getAttribute('data-filter-group');
+          applyFiltersAndSort();
+        });
+      });
+
+      shotFilter.addEventListener('change', applyFiltersAndSort);
+      sortBy.addEventListener('change', applyFiltersAndSort);
+
+      document.querySelectorAll('.swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const hex = btn.getAttribute('data-hex');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(hex).catch(() => {});
+          }
+          showToast('Copied ' + hex);
+        });
+      });
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbTitle = document.getElementById('lightboxTitle');
+      const lbMeta = document.getElementById('lightboxMeta');
+      const lbDImg = document.getElementById('lightboxDesktopImg');
+      const lbMImg = document.getElementById('lightboxMobileImg');
+      const lbDCap = document.getElementById('lightboxDesktopCap');
+      const lbMCap = document.getElementById('lightboxMobileCap');
+      const lbClose = document.getElementById('lightboxClose');
+
+      function renderLightbox(idx) {
+        activeLightboxIdx = (idx + DATA.length) % DATA.length;
+        const item = DATA[activeLightboxIdx];
+        lbTitle.textContent = item.name + ' — ' + item.archetype;
+        lbMeta.textContent = item.verifiedUrl;
+        lbDImg.src = item.desktopImg;
+        lbDImg.alt = item.name + ' desktop 1280px full view';
+        lbDCap.textContent = 'Desktop 1280×800 · ' + item.desktopMeta;
+        lbMImg.src = item.mobileImg;
+        lbMImg.alt = item.name + ' mobile 360px full view';
+        lbMCap.textContent = item.mobileMeta;
+      }
+
+      function openLightbox(slug, trigger) {
+        const idx = DATA.findIndex((d) => d.slug === slug);
+        if (idx === -1) return;
+        lastTrigger = trigger;
+        renderLightbox(idx);
+        lightbox.classList.add('lightbox--open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('lightbox--open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      document.querySelectorAll('[data-lightbox]').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(btn.getAttribute('data-lightbox'), btn));
+      });
+      document.getElementById('lightboxPrev').addEventListener('click', () => renderLightbox(activeLightboxIdx - 1));
+      document.getElementById('lightboxNext').addEventListener('click', () => renderLightbox(activeLightboxIdx + 1));
+      lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('lightbox--open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') renderLightbox(activeLightboxIdx - 1);
+        if (e.key === 'ArrowRight') renderLightbox(activeLightboxIdx + 1);
+      });
+    })();
+  </script>
+</body>
+</html>

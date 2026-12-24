@@ -1,0 +1,1438 @@
+{
+  "studyId": "r02-superbowl-editorial-benchmarks",
+  "edition": "filet-v1",
+  "brand": "filet (filet.to)",
+  "anchorPostalCode": "L5A 4E6",
+  "capturedDate": "2026-12-24",
+  "generatedAt": "2026-12-24T09:34:32.007Z",
+  "captureSpec": {
+    "desktopViewport": "1280x800 (1x DPR)",
+    "mobileViewport": "360x800 (2x DPR, isMobile: true)",
+    "browser": "Playwright Chromium 1.66.1"
+  },
+  "summaryStats": {
+    "totalCandidatesProbed": 20,
+    "primaryBenchmarksSelected": 12,
+    "totalScreenshotsVerified": 24,
+    "mobileZeroOverflowRate": "12/12 (100%)",
+    "medianDesktopDisplayToBodyRatio": 3,
+    "medianDesktopHeaderHeightPx": 58,
+    "warmOffWhiteGroundShare": "5/12 culinary/luxury sites (#fffcf3, #fcfbf6, #fffef2, #f5f0ec, #f6e6d9)"
+  },
+  "benchmarks": [
+    {
+      "rank": 1,
+      "slug": "01-fishwife",
+      "name": "Fishwife",
+      "archetype": "Seafood Storytelling",
+      "region": "Los Angeles, USA",
+      "requestedUrl": "https://eatfishwife.com/",
+      "verifiedUrl": "https://eatfishwife.com/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:26:01.015Z",
+      "canonicalShots": [
+        "A",
+        "E"
+      ],
+      "paletteSwatches": [
+        "#c6132b",
+        "#fffcf3",
+        "#fdcd62",
+        "#1738b8",
+        "#010101"
+      ],
+      "impactScores": {
+        "first3s": 9.6,
+        "typography": 9.2,
+        "colorTension": 9.8,
+        "artDirection": 9.8,
+        "mobile360": 8.6
+      },
+      "compositeScore": 9.4,
+      "verdictHeadline": "Joyful high-chroma seafood charm without sacrificing legibility",
+      "stealForFilet": "Pair a warm butter-cream editorial card (#fffcf3) against saturated crimson/salmon tension so price & headline sit on effortless high-contrast paper while bespoke culinary artwork explodes right beside it.",
+      "annihilateFromHere": "Skip the auto-scrolling top recall/promo ticker that clips into icons at 360px and trim the redundant stacked header pill buttons on mobile.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/01-fishwife-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 667938,
+        "dismissedOverlays": [],
+        "pageTitle": "Fishwife Tinned Seafood Co.",
+        "pageBgHex": "#fffcf3",
+        "heroHeading": {
+          "tag": "h2",
+          "text": "Give the Gift of the World's Tastiest Tinned Fish!",
+          "fontFamily": "Recoleta, serif",
+          "fontSizePx": 48,
+          "fontWeight": "500",
+          "lineHeight": "48px",
+          "letterSpacing": "normal",
+          "color": "rgb(1, 1, 1)",
+          "top": 358,
+          "height": 144,
+          "isH1": false
+        },
+        "body": {
+          "fontFamily": "Recoleta, serif",
+          "fontSizePx": 16,
+          "lineHeight": "24px",
+          "colorHex": "#010101"
+        },
+        "h1ToBodyRatio": 3,
+        "headerHeightPx": null,
+        "visibleTopNavItems": 0,
+        "foldHeroMediaRatio": 0.82,
+        "loadedWebfonts": [
+          "Albert Sans",
+          "Recoleta",
+          "Alia-Recoleta"
+        ],
+        "aboveFoldCtas": [
+          {
+            "text": "SHOP FISHWIFE",
+            "bg": "rgb(253, 205, 98)",
+            "fg": "rgb(1, 1, 1)",
+            "borderRadius": "70px",
+            "fontSizePx": 18
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/01-fishwife-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 823150,
+        "dismissedOverlays": [],
+        "pageBgHex": "#fffcf3",
+        "heroFontSizePx": 30,
+        "bodyFontSizePx": 15,
+        "h1ToBodyRatio": 2,
+        "headerHeightPx": null,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 2,
+      "slug": "02-kvaroy-arctic",
+      "name": "Kvarøy Arctic",
+      "archetype": "Luxury Salmon Purveyor",
+      "region": "Arctic Circle, Norway",
+      "requestedUrl": "https://www.kvaroyarctic.com/",
+      "verifiedUrl": "https://www.kvaroyarctic.com/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:29:12.486Z",
+      "canonicalShots": [
+        "A",
+        "E"
+      ],
+      "paletteSwatches": [
+        "#f16a37",
+        "#b6cadb",
+        "#003764",
+        "#00b4c5",
+        "#ffffff"
+      ],
+      "impactScores": {
+        "first3s": 8.4,
+        "typography": 6.4,
+        "colorTension": 8.7,
+        "artDirection": 9.3,
+        "mobile360": 6.8
+      },
+      "compositeScore": 7.92,
+      "verdictHeadline": "Appetite-inducing macro salmon sheen—undercut by baked-in image text",
+      "stealForFilet": "Use visceral, cold-ice marble-striated salmon fillet art direction and deep cold-fjord slate/navy accents to make fresh cuts look cold, firm, and unmistakably appetizing.",
+      "annihilateFromHere": "NEVER bake hero headlines into JPEG carousel slides (zero semantic H1 in DOM!), never place thin white text directly over bright white crushed ice, and never overlap carousel chevrons onto mobile headlines.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/02-kvaroy-arctic-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 1381703,
+        "dismissedOverlays": [
+          "button:has-text(\"OK\")"
+        ],
+        "pageTitle": "Kvarøy Arctic",
+        "pageBgHex": "#ffffff",
+        "heroHeading": null,
+        "body": {
+          "fontFamily": "sans-serif",
+          "fontSizePx": 18,
+          "lineHeight": "normal",
+          "colorHex": "#003764"
+        },
+        "h1ToBodyRatio": null,
+        "headerHeightPx": 111,
+        "visibleTopNavItems": 10,
+        "foldHeroMediaRatio": 0.84,
+        "loadedWebfonts": [
+          "Montserrat",
+          "Poppins"
+        ],
+        "aboveFoldCtas": [],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/02-kvaroy-arctic-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 583113,
+        "dismissedOverlays": [
+          "button:has-text(\"OK\")"
+        ],
+        "pageBgHex": "#ffffff",
+        "heroFontSizePx": null,
+        "bodyFontSizePx": 18,
+        "h1ToBodyRatio": null,
+        "headerHeightPx": 80,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 3,
+      "slug": "03-peck-milano",
+      "name": "Peck Milano",
+      "archetype": "Milanese Gastronomy (1883)",
+      "region": "Milano, Italy",
+      "requestedUrl": "https://www.peck.it/en",
+      "verifiedUrl": "https://peck.it/en/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:26:27.485Z",
+      "canonicalShots": [
+        "A",
+        "B",
+        "C"
+      ],
+      "paletteSwatches": [
+        "#af0019",
+        "#003153",
+        "#f5c742",
+        "#ffffff",
+        "#221f1c"
+      ],
+      "impactScores": {
+        "first3s": 8.9,
+        "typography": 8.6,
+        "colorTension": 9.4,
+        "artDirection": 8.8,
+        "mobile360": 7.4
+      },
+      "compositeScore": 8.62,
+      "verdictHeadline": "Architectural Milanese crimson slab breaking cleanly across photography",
+      "stealForFilet": "Borrow the bold overlapping heritage ribbon (\"Since 1883\" energy -> \"L5A 4E6 · Verified Live\") with sharp 0px editorial corners and uncompromising high-contrast white-on-crimson authority.",
+      "annihilateFromHere": "Never let desktop hero photography auto-crop blindly on 360px mobile (Peck crops to an unfocused silver tray corner), and never bloat the top bar with 12 links plus emoji holiday strips.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/03-peck-milano-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 523648,
+        "dismissedOverlays": [],
+        "pageTitle": "Home - Peck",
+        "pageBgHex": "#ffffff",
+        "heroHeading": {
+          "tag": "h1",
+          "text": "The first food hall in Milan, since 1883",
+          "fontFamily": "Raleway, sans-serif",
+          "fontSizePx": 32,
+          "fontWeight": "900",
+          "lineHeight": "40px",
+          "letterSpacing": "-1px",
+          "color": "rgb(255, 255, 255)",
+          "top": 628,
+          "height": 40,
+          "isH1": true
+        },
+        "body": {
+          "fontFamily": "Raleway, sans-serif",
+          "fontSizePx": 16,
+          "lineHeight": "24px",
+          "colorHex": "#000000"
+        },
+        "h1ToBodyRatio": 2,
+        "headerHeightPx": 58,
+        "visibleTopNavItems": 12,
+        "foldHeroMediaRatio": 0.7,
+        "loadedWebfonts": [
+          "Raleway"
+        ],
+        "aboveFoldCtas": [
+          {
+            "text": "CHRISTMAS MENU",
+            "bg": "rgb(255, 255, 255)",
+            "fg": "rgb(175, 0, 25)",
+            "borderRadius": "0px",
+            "fontSizePx": 16
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/03-peck-milano-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 220568,
+        "dismissedOverlays": [],
+        "pageBgHex": "#ffffff",
+        "heroFontSizePx": 32,
+        "bodyFontSizePx": 16,
+        "h1ToBodyRatio": 2,
+        "headerHeightPx": 72,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 4,
+      "slug": "04-eataly",
+      "name": "Eataly",
+      "archetype": "Italian Market Hall",
+      "region": "Torino / Global & GTA",
+      "requestedUrl": "https://www.eataly.com/us_en",
+      "verifiedUrl": "https://www.eataly.com/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:30:17.226Z",
+      "canonicalShots": [
+        "B",
+        "C",
+        "D"
+      ],
+      "paletteSwatches": [
+        "#451a07",
+        "#f5f0ec",
+        "#231917",
+        "#c2291c",
+        "#d7cbbd"
+      ],
+      "impactScores": {
+        "first3s": 9,
+        "typography": 8.8,
+        "colorTension": 8.9,
+        "artDirection": 9.1,
+        "mobile360": 9.5
+      },
+      "compositeScore": 9.06,
+      "verdictHeadline": "Warm stone parchment + asymmetric culinary bento that excels at 360px",
+      "stealForFilet": "Adopt the warm travertine canvas (#f5f0ec) + espresso ink (#231917) and Eataly’s crisp 1-hero + 2×2 mobile bento rhythm for scanning Mississauga salmon categories and neighborhood counters at 360px.",
+      "annihilateFromHere": "Increase display-to-body contrast beyond Eataly’s modest 1.50× tile headings so the #1 Catch of the Week price ($8.88/lb · $19.58/kg) commands the screen instantaneously.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/04-eataly-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 651121,
+        "dismissedOverlays": [],
+        "pageTitle": "Italian Marketplace, Restaurants & Cooking Classes",
+        "pageBgHex": "#f5f0ec",
+        "heroHeading": {
+          "tag": "p",
+          "text": "Holidays at Eataly",
+          "fontFamily": "Lora, ui-serif, Georgia, \"Times New Roman\", Times, serif",
+          "fontSizePx": 24,
+          "fontWeight": "600",
+          "lineHeight": "32px",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "top": 512,
+          "height": 32,
+          "isH1": false
+        },
+        "body": {
+          "fontFamily": "\"Hanken Grotesk\", ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "fontSizePx": 16,
+          "lineHeight": "24px",
+          "colorHex": "#231917"
+        },
+        "h1ToBodyRatio": 1.5,
+        "headerHeightPx": 72,
+        "visibleTopNavItems": 2,
+        "foldHeroMediaRatio": 0.2,
+        "loadedWebfonts": [],
+        "aboveFoldCtas": [
+          {
+            "text": "Restaurants",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(35, 25, 23)",
+            "borderRadius": "0px",
+            "fontSizePx": 16
+          },
+          {
+            "text": "Shop Online",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(35, 25, 23)",
+            "borderRadius": "0px",
+            "fontSizePx": 16
+          },
+          {
+            "text": "Classes",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(35, 25, 23)",
+            "borderRadius": "0px",
+            "fontSizePx": 16
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/04-eataly-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 914837,
+        "dismissedOverlays": [],
+        "pageBgHex": "#f5f0ec",
+        "heroFontSizePx": 24,
+        "bodyFontSizePx": 16,
+        "h1ToBodyRatio": 1.5,
+        "headerHeightPx": 116,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 5,
+      "slug": "05-formafantasma",
+      "name": "Formafantasma",
+      "archetype": "Milanese Editorial Studio",
+      "region": "Milano / Rotterdam",
+      "requestedUrl": "https://formafantasma.com/",
+      "verifiedUrl": "https://formafantasma.com/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:32:36.641Z",
+      "canonicalShots": [
+        "E",
+        "F"
+      ],
+      "paletteSwatches": [
+        "#ffffff",
+        "#000000",
+        "#0000ff",
+        "#121212",
+        "#d8d8d8"
+      ],
+      "impactScores": {
+        "first3s": 8.7,
+        "typography": 9.5,
+        "colorTension": 9.2,
+        "artDirection": 8.5,
+        "mobile360": 8.1
+      },
+      "compositeScore": 8.8,
+      "verdictHeadline": "Radical Milanese monograph restraint—70% negative space, zero chrome",
+      "stealForFilet": "Channel Milanese numbered monograph indexing (1.0 / 1.1) and unafraid typographic whitespace for Shot E (Salmon Cut & Freshness Buyer’s Guide) and minimalist 3-item navigation.",
+      "annihilateFromHere": "Never let accent links fail WCAG AA contrast in dark mode (Formafantasma’s dark-mode blue nav links drop well below 4.5:1 on #121212).",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/05-formafantasma-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 82176,
+        "dismissedOverlays": [
+          "button:has-text(\"Allow selection\")"
+        ],
+        "pageTitle": "FormaFantasma",
+        "pageBgHex": "#ffffff",
+        "heroHeading": {
+          "tag": "h2",
+          "text": "PREFACE",
+          "fontFamily": "Times, \"Times New Roman\", serif",
+          "fontSizePx": 17.76,
+          "fontWeight": "400",
+          "lineHeight": "24.864px",
+          "letterSpacing": "1.776px",
+          "color": "rgb(0, 0, 0)",
+          "top": 148,
+          "height": 25,
+          "isH1": false
+        },
+        "body": {
+          "fontFamily": "Times, \"Times New Roman\", serif",
+          "fontSizePx": 29.6,
+          "lineHeight": "41.44px",
+          "colorHex": "#000000"
+        },
+        "h1ToBodyRatio": 0.6,
+        "headerHeightPx": 41,
+        "visibleTopNavItems": 3,
+        "foldHeroMediaRatio": 0,
+        "loadedWebfonts": [],
+        "aboveFoldCtas": [
+          {
+            "text": "Studio",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(0, 0, 255)",
+            "borderRadius": "0px",
+            "fontSizePx": 29.6
+          },
+          {
+            "text": "Profile",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(0, 0, 255)",
+            "borderRadius": "0px",
+            "fontSizePx": 29.6
+          },
+          {
+            "text": "Contacts",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(0, 0, 255)",
+            "borderRadius": "0px",
+            "fontSizePx": 29.6
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/05-formafantasma-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 145541,
+        "dismissedOverlays": [
+          "button:has-text(\"Allow selection\")"
+        ],
+        "pageBgHex": "#121212",
+        "heroFontSizePx": 15.68,
+        "bodyFontSizePx": 22.4,
+        "h1ToBodyRatio": 0.7,
+        "headerHeightPx": 31,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 6,
+      "slug": "06-brightland",
+      "name": "Brightland",
+      "archetype": "Culinary Art Direction",
+      "region": "California, USA",
+      "requestedUrl": "https://brightland.co/",
+      "verifiedUrl": "https://brightland.co/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:26:01.015Z",
+      "canonicalShots": [
+        "A",
+        "E"
+      ],
+      "paletteSwatches": [
+        "#9d1c63",
+        "#c88c42",
+        "#ffffff",
+        "#1b1b1b",
+        "#f8f6f2"
+      ],
+      "impactScores": {
+        "first3s": 9.5,
+        "typography": 9.4,
+        "colorTension": 9.2,
+        "artDirection": 9.6,
+        "mobile360": 9.4
+      },
+      "compositeScore": 9.42,
+      "verdictHeadline": "Sunlit editorial photography + 3.38× serif contrast + razor-clean trust strip",
+      "stealForFilet": "Replicate the tight visual choreography: luminous culinary hero -> crisp 3.4× editorial headline -> hairline solid CTA -> immediately anchored single-row verification trust bar (\"Verified Dec 24 · 26 L5A 4E6 Stores · Zero Fabricated Prices\").",
+      "annihilateFromHere": "Eliminate floating third-party accessibility overlay icons at bottom-right (build native WCAG 2.2 AA semantics and keyboard focus rings directly into CSS/HTML instead).",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/06-brightland-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 815347,
+        "dismissedOverlays": [],
+        "pageTitle": "California's Finest Olive Oil & Gift Sets",
+        "pageBgHex": "#ffffff",
+        "heroHeading": {
+          "tag": "h1",
+          "text": "A better pantry starts here.",
+          "fontFamily": "Advercase, sans-serif",
+          "fontSizePx": 54,
+          "fontWeight": "300",
+          "lineHeight": "70.2px",
+          "letterSpacing": "0.5px",
+          "color": "rgb(255, 255, 255)",
+          "top": 228,
+          "height": 140,
+          "isH1": true
+        },
+        "body": {
+          "fontFamily": "CircularXXWeb",
+          "fontSizePx": 16,
+          "lineHeight": "25.6px",
+          "colorHex": "#1b1b1b"
+        },
+        "h1ToBodyRatio": 3.38,
+        "headerHeightPx": 63,
+        "visibleTopNavItems": 8,
+        "foldHeroMediaRatio": 0.6,
+        "loadedWebfonts": [
+          "CircularXXWeb",
+          "Advercase",
+          "Alia-Circular",
+          "Alia-Sailing-Club",
+          "Alia-Adverse",
+          "Alia-Advercase-Bold"
+        ],
+        "aboveFoldCtas": [
+          {
+            "text": "SHOP THE SET",
+            "bg": "rgb(255, 255, 255)",
+            "fg": "rgb(11, 2, 0)",
+            "borderRadius": "0px",
+            "fontSizePx": 12
+          },
+          {
+            "text": "Shop All →",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(10, 2, 0)",
+            "borderRadius": "0px",
+            "fontSizePx": 13
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/06-brightland-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 1413487,
+        "dismissedOverlays": [],
+        "pageBgHex": "#ffffff",
+        "heroFontSizePx": 32,
+        "bodyFontSizePx": 16,
+        "h1ToBodyRatio": 2,
+        "headerHeightPx": 57,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 7,
+      "slug": "07-flamingo-estate",
+      "name": "Flamingo Estate",
+      "archetype": "Tactile Luxury Editorial",
+      "region": "Los Angeles, USA",
+      "requestedUrl": "https://flamingoestate.com/",
+      "verifiedUrl": "https://flamingoestate.com/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:26:01.015Z",
+      "canonicalShots": [
+        "A",
+        "C",
+        "D"
+      ],
+      "paletteSwatches": [
+        "#fcfbf6",
+        "#1c2b1e",
+        "#45523e",
+        "#d9b56a",
+        "#ffffff"
+      ],
+      "impactScores": {
+        "first3s": 9.4,
+        "typography": 9.3,
+        "colorTension": 9.5,
+        "artDirection": 9.7,
+        "mobile360": 8.9
+      },
+      "compositeScore": 9.36,
+      "verdictHeadline": "Inset framed hero window on alabaster paper with inviting mobile card peek",
+      "stealForFilet": "Frame dramatic hero media inside a generous alabaster (#fcfbf6) margin so the page breathes like an Italian print magazine, and surface top leaderboard deals peeking cleanly into the bottom of the 360px fold.",
+      "annihilateFromHere": "Never let floating chat bubbles and accessibility badges stack over product cards at 360px, and keep body copy ≥15–16px (above Flamingo Estate’s delicate 14px).",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/07-flamingo-estate-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 890524,
+        "dismissedOverlays": [],
+        "pageTitle": "Flamingo Estate",
+        "pageBgHex": "#fcfbf6",
+        "heroHeading": {
+          "tag": "h1",
+          "text": "Bring the Garden Inside",
+          "fontFamily": "exposure, sans-serif",
+          "fontSizePx": 44,
+          "fontWeight": "400",
+          "lineHeight": "44px",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "top": 647,
+          "height": 57,
+          "isH1": true
+        },
+        "body": {
+          "fontFamily": "maison-neue, Helvetica, Arial, sans-serif",
+          "fontSizePx": 14,
+          "lineHeight": "22.4px",
+          "colorHex": "#45523e"
+        },
+        "h1ToBodyRatio": 3.14,
+        "headerHeightPx": 54,
+        "visibleTopNavItems": 0,
+        "foldHeroMediaRatio": 0.82,
+        "loadedWebfonts": [
+          "maison-neue",
+          "maison-neue-medium",
+          "exposure",
+          "Exposure VAR"
+        ],
+        "aboveFoldCtas": [],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/07-flamingo-estate-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 741786,
+        "dismissedOverlays": [],
+        "pageBgHex": "#fcfbf6",
+        "heroFontSizePx": 22,
+        "bodyFontSizePx": 14,
+        "h1ToBodyRatio": 1.57,
+        "headerHeightPx": 37,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 8,
+      "slug": "08-graza",
+      "name": "Graza",
+      "archetype": "High-Voltage Culinary Brand",
+      "region": "New York / Spain",
+      "requestedUrl": "https://www.graza.co/",
+      "verifiedUrl": "https://www.graza.co/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:32:12.827Z",
+      "canonicalShots": [
+        "A",
+        "D"
+      ],
+      "paletteSwatches": [
+        "#d9e021",
+        "#f6e6d9",
+        "#3c422e",
+        "#fff4ec",
+        "#1d1c19"
+      ],
+      "impactScores": {
+        "first3s": 9.7,
+        "typography": 9.7,
+        "colorTension": 9.8,
+        "artDirection": 9.5,
+        "mobile360": 8.3
+      },
+      "compositeScore": 9.4,
+      "verdictHeadline": "4.50× condensed Garamond + monospace typewriter + electric accent tension",
+      "stealForFilet": "Use Graza’s unstoppable 4.5× condensed editorial serif + tabular monospace utility pairing (\"Cart [0]\" -> \"La Mia Lista [3]\") and moody low-key table lighting so warm salmon highlights glow.",
+      "annihilateFromHere": "NEVER permit bottom-corner floating cookie/accessibility badges to collide directly over the primary full-width mobile CTA at 360px.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/08-graza-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 931942,
+        "dismissedOverlays": [
+          "button:has-text(\"Decline\")"
+        ],
+        "pageTitle": "GRAZA | High Quality Olive Oil | Graza",
+        "pageBgHex": "#f6e6d9",
+        "heroHeading": {
+          "tag": "h1",
+          "text": "Extra Virgin Olive Oil makes everything better.",
+          "fontFamily": "\"ITC Garamond Condensed\", \"serif\"",
+          "fontSizePx": 72,
+          "fontWeight": "400",
+          "lineHeight": "72px",
+          "letterSpacing": "-2.16px",
+          "color": "rgb(255, 244, 236)",
+          "top": 558,
+          "height": 144,
+          "isH1": true
+        },
+        "body": {
+          "fontFamily": "\"GT Alpina Typewriter\", \"monospace\"",
+          "fontSizePx": 16,
+          "lineHeight": "24px",
+          "colorHex": "#3c422e"
+        },
+        "h1ToBodyRatio": 4.5,
+        "headerHeightPx": null,
+        "visibleTopNavItems": 6,
+        "foldHeroMediaRatio": 1,
+        "loadedWebfonts": [
+          "GT Alpina Typewriter",
+          "ITC Garamond Condensed",
+          "Apercu",
+          "launcher_icons_v2",
+          "Schibsted Grotesk"
+        ],
+        "aboveFoldCtas": [
+          {
+            "text": "SHOP NOW",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(60, 66, 46)",
+            "borderRadius": "0px",
+            "fontSizePx": 16
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/08-graza-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 779425,
+        "dismissedOverlays": [
+          "button:has-text(\"Decline\")"
+        ],
+        "pageBgHex": "#f6e6d9",
+        "heroFontSizePx": 72,
+        "bodyFontSizePx": 15,
+        "h1ToBodyRatio": 4.8,
+        "headerHeightPx": null,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 9,
+      "slug": "09-aesop",
+      "name": "Aesop",
+      "archetype": "Architectural Parchment",
+      "region": "Melbourne / Global",
+      "requestedUrl": "https://www.aesop.com/",
+      "verifiedUrl": "https://www.aesop.com/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:27:11.127Z",
+      "canonicalShots": [
+        "C",
+        "D",
+        "E"
+      ],
+      "paletteSwatches": [
+        "#fffef2",
+        "#333333",
+        "#191817",
+        "#8c5a32",
+        "#d6d2c4"
+      ],
+      "impactScores": {
+        "first3s": 9.1,
+        "typography": 9.2,
+        "colorTension": 9.1,
+        "artDirection": 9.5,
+        "mobile360": 8.4
+      },
+      "compositeScore": 9.06,
+      "verdictHeadline": "Warm vellum #fffef2, 1px hairline ghost CTAs, and unhurried apothecary calm",
+      "stealForFilet": "Adopt Aesop’s quiet architectural discipline—warm vellum backgrounds, 1px hairline dividers, crisp directional arrows (→), and tactile apothecary-label structure—for the Store Fishmonger Dossier Drawer and Butcher-Ticket Shortlist.",
+      "annihilateFromHere": "Never shrink base copy to 12px or cram 17 visible top-nav links into the desktop header, and prevent mobile announcement tickers from clipping mid-word.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/09-aesop-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 842000,
+        "dismissedOverlays": [],
+        "pageTitle": "Aesop USA | Formulations for Skin, Hair & Body",
+        "pageBgHex": "#fffef2",
+        "heroHeading": {
+          "tag": "h2",
+          "text": "Festive Gift Kits",
+          "fontFamily": "Zapf-Humanist, sans-serif",
+          "fontSizePx": 31,
+          "fontWeight": "400",
+          "lineHeight": "41.23px",
+          "letterSpacing": "normal",
+          "color": "rgb(51, 51, 51)",
+          "top": 787,
+          "height": 41,
+          "isH1": false
+        },
+        "body": {
+          "fontFamily": "SuisseIntl, sans-serif",
+          "fontSizePx": 12,
+          "lineHeight": "18px",
+          "colorHex": "#333333"
+        },
+        "h1ToBodyRatio": 2.58,
+        "headerHeightPx": 57,
+        "visibleTopNavItems": 17,
+        "foldHeroMediaRatio": 0.68,
+        "loadedWebfonts": [
+          "SuisseIntl",
+          "SuisseIntl-Medium",
+          "Zapf-Humanist"
+        ],
+        "aboveFoldCtas": [
+          {
+            "text": "Discover gifts",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(255, 254, 242)",
+            "borderRadius": "0px",
+            "fontSizePx": 14
+          },
+          {
+            "text": "Discover",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(255, 254, 242)",
+            "borderRadius": "0px",
+            "fontSizePx": 14
+          },
+          {
+            "text": "Explore Gift Kits",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(255, 254, 242)",
+            "borderRadius": "0px",
+            "fontSizePx": 14
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/09-aesop-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 919660,
+        "dismissedOverlays": [],
+        "pageBgHex": "#fffef2",
+        "heroFontSizePx": 25,
+        "bodyFontSizePx": 12,
+        "h1ToBodyRatio": 2.08,
+        "headerHeightPx": 99,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 10,
+      "slug": "10-kinfolk",
+      "name": "Kinfolk",
+      "archetype": "Editorial Magazine Craft",
+      "region": "Copenhagen, Denmark",
+      "requestedUrl": "https://www.kinfolk.com/",
+      "verifiedUrl": "https://www.kinfolk.com/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:27:11.127Z",
+      "canonicalShots": [
+        "A",
+        "E"
+      ],
+      "paletteSwatches": [
+        "#ffffff",
+        "#000000",
+        "#cfc8be",
+        "#295b7a",
+        "#f4f2ee"
+      ],
+      "impactScores": {
+        "first3s": 9.4,
+        "typography": 9.8,
+        "colorTension": 9,
+        "artDirection": 9.6,
+        "mobile360": 9.7
+      },
+      "compositeScore": 9.5,
+      "verdictHeadline": "Museum-grade negative space, bespoke 4-cut serif system, and spotless 360px rhythm",
+      "stealForFilet": "Emulate Kinfolk’s surgical typography-first hierarchy, ultra-quiet 54px masthead, and crisp mobile edition indicator (\"1 / 16\" -> \"L5A 4E6 · Dec 24\") that lets the centerpiece artifact breathe.",
+      "annihilateFromHere": "For a utility-first local price finder, pair Kinfolk’s editorial calm with immediate numeric payoff above the fold so shoppers see $8.88/lb ($19.58/kg) within 1.5 seconds rather than clicking through an issue cover.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/10-kinfolk-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 212680,
+        "dismissedOverlays": [],
+        "pageTitle": "Home - Kinfolk",
+        "pageBgHex": "transparent",
+        "heroHeading": {
+          "tag": "h1",
+          "text": "ISSUE 62",
+          "fontFamily": "Kinfolk-Serif-Deck, serif",
+          "fontSizePx": 40.069,
+          "fontWeight": "400",
+          "lineHeight": "41.6717px",
+          "letterSpacing": "-0.40069px",
+          "color": "rgb(0, 0, 0)",
+          "top": 115,
+          "height": 42,
+          "isH1": true
+        },
+        "body": {
+          "fontFamily": "Kinfolk-Serif-Text, serif",
+          "fontSizePx": 18.0138,
+          "lineHeight": "27.0207px",
+          "colorHex": "#000000"
+        },
+        "h1ToBodyRatio": 2.22,
+        "headerHeightPx": 54,
+        "visibleTopNavItems": 0,
+        "foldHeroMediaRatio": 1,
+        "loadedWebfonts": [
+          "Kinfolk-Sans",
+          "Kinfolk-Serif-Deck",
+          "Kinfolk-Serif-Display",
+          "Kinfolk-Serif-Text"
+        ],
+        "aboveFoldCtas": [
+          {
+            "text": "Buy",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(0, 0, 0)",
+            "borderRadius": "0px",
+            "fontSizePx": 14.0069
+          },
+          {
+            "text": "Read",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(0, 0, 0)",
+            "borderRadius": "0px",
+            "fontSizePx": 14.0069
+          },
+          {
+            "text": "Shop",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(0, 0, 0)",
+            "borderRadius": "0px",
+            "fontSizePx": 14.0069
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/10-kinfolk-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 656675,
+        "dismissedOverlays": [],
+        "pageBgHex": "transparent",
+        "heroFontSizePx": 25,
+        "bodyFontSizePx": 16,
+        "h1ToBodyRatio": 1.56,
+        "headerHeightPx": 50,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 11,
+      "slug": "11-apple",
+      "name": "Apple",
+      "archetype": "Super Bowl Magnetism",
+      "region": "Cupertino, USA",
+      "requestedUrl": "https://www.apple.com/",
+      "verifiedUrl": "https://www.apple.com/",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:27:34.230Z",
+      "canonicalShots": [
+        "A",
+        "F"
+      ],
+      "paletteSwatches": [
+        "#e8f6ff",
+        "#1d1d1f",
+        "#0071e3",
+        "#f5f5f7",
+        "#ffffff"
+      ],
+      "impactScores": {
+        "first3s": 9.8,
+        "typography": 9.6,
+        "colorTension": 9.3,
+        "artDirection": 9.7,
+        "mobile360": 9.8
+      },
+      "compositeScore": 9.64,
+      "verdictHeadline": "Unrivaled 3-second single-focal-point command with 3.29× scale & zero clutter",
+      "stealForFilet": "Enforce Apple’s ruthless one-hero-per-viewport rule (44px translucent top bar, one monumental subject, 2-line display claim, one decisive primary CTA) and clean vertical pacing where the next module peeks into the 360px fold.",
+      "annihilateFromHere": "Avoid Apple’s cool sterile tech-blue palette—translate its structural discipline into warm Milanese terracotta-salmon, stone parchment, and nocturnal slate ink.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/11-apple-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 134762,
+        "dismissedOverlays": [
+          "button[aria-label*=\"Close\" i]"
+        ],
+        "pageTitle": "Apple",
+        "pageBgHex": "#ffffff",
+        "heroHeading": {
+          "tag": "h2",
+          "text": "Last-minute gifts they’ll love.",
+          "fontFamily": "\"SF Pro Display\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+          "fontSizePx": 56,
+          "fontWeight": "600",
+          "lineHeight": "60px",
+          "letterSpacing": "-0.28px",
+          "color": "rgb(29, 29, 31)",
+          "top": 506,
+          "height": 120,
+          "isH1": false
+        },
+        "body": {
+          "fontFamily": "\"SF Pro Text\", \"SF Pro Icons\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+          "fontSizePx": 17,
+          "lineHeight": "25px",
+          "colorHex": "#1d1d1f"
+        },
+        "h1ToBodyRatio": 3.29,
+        "headerHeightPx": 44,
+        "visibleTopNavItems": 13,
+        "foldHeroMediaRatio": 0.86,
+        "loadedWebfonts": [
+          "SF Pro Display",
+          "SF Pro Text",
+          "SF Pro Icons"
+        ],
+        "aboveFoldCtas": [
+          {
+            "text": "Shop gifts",
+            "bg": "rgba(0, 0, 0, 0)",
+            "fg": "rgb(0, 102, 204)",
+            "borderRadius": "0px",
+            "fontSizePx": 14
+          },
+          {
+            "text": "Shop gifts",
+            "bg": "rgb(0, 113, 227)",
+            "fg": "rgb(255, 255, 255)",
+            "borderRadius": "980px",
+            "fontSizePx": 17
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/11-apple-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 207139,
+        "dismissedOverlays": [
+          "button[aria-label*=\"Close\" i]"
+        ],
+        "pageBgHex": "#ffffff",
+        "heroFontSizePx": 32,
+        "bodyFontSizePx": 17,
+        "h1ToBodyRatio": 1.88,
+        "headerHeightPx": 48,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    },
+    {
+      "rank": 12,
+      "slug": "12-stripe",
+      "name": "Stripe",
+      "archetype": "Precision Numerical Craft",
+      "region": "San Francisco / Dublin",
+      "requestedUrl": "https://stripe.com/",
+      "verifiedUrl": "https://stripe.com/en-ca",
+      "httpStatus": 200,
+      "capturedAt": "2026-12-24T09:27:34.230Z",
+      "canonicalShots": [
+        "B",
+        "D",
+        "F"
+      ],
+      "paletteSwatches": [
+        "#ffffff",
+        "#0a2540",
+        "#533afd",
+        "#f97316",
+        "#e6ebf1"
+      ],
+      "impactScores": {
+        "first3s": 9.5,
+        "typography": 9.7,
+        "colorTension": 9.4,
+        "artDirection": 9.4,
+        "mobile360": 9.6
+      },
+      "compositeScore": 9.52,
+      "verdictHeadline": "Live tabular-nums micro-telemetry + 1px architectural column gridlines",
+      "stealForFilet": "Steal Stripe’s live precision telemetry strip (\"Global GDP: 1.77168981%\" -> \"L5A 4E6 Active Fillet Median: $23.12/kg · Best Today: $19.58/kg\"), 1px subtle vertical layout hairlines, and razor-crisp interactive utility controls for Shots B & D.",
+      "annihilateFromHere": "Do NOT import SaaS violet/magenta gradient meshes into a culinary fishmonger brand—keep Stripe’s structural precision and tabular rigor while staying 100% Milanese gastronomic in color and texture.",
+      "desktop": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "screenshot": "screenshots/12-stripe-1280.png",
+        "imageDimensions": {
+          "width": 1280,
+          "height": 800
+        },
+        "bytes": 464501,
+        "dismissedOverlays": [
+          "button:has-text(\"Reject All\")",
+          "button:has-text(\"Accept\")",
+          "button[aria-label*=\"Close\" i]"
+        ],
+        "pageTitle": "Stripe | Financial Infrastructure to Grow Your Revenue",
+        "pageBgHex": "transparent",
+        "heroHeading": {
+          "tag": "h1",
+          "text": "Financial infrastructure to grow your revenue. Accept payments, offer financial services and implement custom revenue models – from your fir",
+          "fontFamily": "sohne-var, \"SF Pro Display\", sans-serif",
+          "fontSizePx": 48,
+          "fontWeight": "300",
+          "lineHeight": "55.2px",
+          "letterSpacing": "-0.96px",
+          "color": "rgb(129, 184, 26)",
+          "top": 224,
+          "height": 221,
+          "isH1": true
+        },
+        "body": {
+          "fontFamily": "sohne-var, \"SF Pro Display\", sans-serif",
+          "fontSizePx": 16,
+          "lineHeight": "normal",
+          "colorHex": "#000000"
+        },
+        "h1ToBodyRatio": 3,
+        "headerHeightPx": 76,
+        "visibleTopNavItems": 7,
+        "foldHeroMediaRatio": 0.8,
+        "loadedWebfonts": [
+          "sohne-var",
+          "SourceCodePro"
+        ],
+        "aboveFoldCtas": [
+          {
+            "text": "Get started",
+            "bg": "rgb(83, 58, 253)",
+            "fg": "rgb(255, 255, 255)",
+            "borderRadius": "4px",
+            "fontSizePx": 16
+          },
+          {
+            "text": "Sign up with Google",
+            "bg": "rgba(255, 255, 255, 0.65)",
+            "fg": "rgb(83, 58, 253)",
+            "borderRadius": "4px",
+            "fontSizePx": 16
+          }
+        ],
+        "hasHorizontalOverflow": false
+      },
+      "mobile": {
+        "viewport": {
+          "width": 360,
+          "height": 800
+        },
+        "deviceScaleFactor": 2,
+        "screenshot": "screenshots/12-stripe-360.png",
+        "imageDimensions": {
+          "width": 720,
+          "height": 1600
+        },
+        "bytes": 389085,
+        "dismissedOverlays": [
+          "button:has-text(\"Reject All\")",
+          "button:has-text(\"Accept\")"
+        ],
+        "pageBgHex": "transparent",
+        "heroFontSizePx": 34,
+        "bodyFontSizePx": 16,
+        "h1ToBodyRatio": 2.13,
+        "headerHeightPx": 66,
+        "scrollWidth": 360,
+        "hasHorizontalOverflow": false
+      }
+    }
+  ],
+  "supplementaryAuditedAndExcluded": [
+    {
+      "name": "Sitka Seafood Market",
+      "url": "https://sitkaseafoodmarket.com/",
+      "status": "audited_supplementary",
+      "httpStatus": 200,
+      "note": "Live-captured during candidate curation (H1 68.9px, 0px mobile overflow). Surfaced a textbook culinary anti-pattern on first load: an aggressive \"FREE SHRIMP FOR A YEAR & MORE!\" full-viewport email-capture interstitial covering the fisherman hero before dismissal."
+    },
+    {
+      "name": "Bona Furtuna",
+      "url": "https://bonafurtuna.com/",
+      "status": "audited_supplementary",
+      "httpStatus": 200,
+      "note": "Live-captured during candidate curation (63px crimson display on Carrara marble, 0px mobile overflow). Noted strong Italian holiday editorial voice alongside a mobile anti-pattern where a sticky left-edge \"GET 15% OFF\" tab clips into hero photography at 360px."
+    },
+    {
+      "name": "Osteria Francescana",
+      "url": "https://osteriafrancescana.it/",
+      "status": "audited_supplementary",
+      "httpStatus": 200,
+      "note": "Live-captured during candidate curation (dark gallery Italian luxury, crimson BOOK CTA, 0px mobile overflow). Persistent bottom cookie dialog overlapped lower-left hero framing in automated load."
+    },
+    {
+      "name": "MICHELIN Guide Ontario",
+      "url": "https://guide.michelin.com/ca/en/ontario/toronto/restaurants",
+      "status": "excluded_blocked",
+      "httpStatus": 403,
+      "note": "Returned CloudFront HTTP 403 (\"ERROR: The request could not be satisfied\") to automated Playwright. Never bypassed or fabricated."
+    },
+    {
+      "name": "Noma",
+      "url": "https://noma.dk/",
+      "status": "excluded_blocked",
+      "httpStatus": 403,
+      "note": "Returned HTTP 403 (\"Checking your browser...\") anti-bot challenge. Respected boundary without bypass."
+    },
+    {
+      "name": "Awwwards Food & Drink",
+      "url": "https://www.awwwards.com/websites/food-drink/",
+      "status": "excluded_blocked",
+      "httpStatus": 403,
+      "note": "Returned HTTP 403 anti-bot challenge. Respected boundary without bypass."
+    },
+    {
+      "name": "Eataly Canada",
+      "url": "https://www.eataly.ca/",
+      "status": "excluded_protocol_error",
+      "httpStatus": null,
+      "note": "Failed with net::ERR_HTTP2_PROTOCOL_ERROR in headless Chromium; substituted Eataly live flagship portal (https://www.eataly.com/)."
+    },
+    {
+      "name": "Pasticceria Marchesi 1824",
+      "url": "https://www.pasticceriamarchesi.com/en.html",
+      "status": "excluded_protocol_error",
+      "httpStatus": null,
+      "note": "Failed with net::ERR_HTTP2_PROTOCOL_ERROR in headless Chromium; Milanese heritage gastronomy covered by Peck Milano (1883) and Formafantasma."
+    }
+  ]
+}
