@@ -97,7 +97,12 @@ Every phase of the hill-climb, mock set, and UI verification maps against these 
 
 ---
 
-## 6. Skills, ATDD & Playwright Page Object Model (POM)
+## 6. Skills, Issue Tracking, ATDD & Playwright Page Object Model (POM)
+
+### Issue Tracking
+- Issues and epics live as numbered Markdown files in `docs/issues/` (`NNN-short-slug.md`), created from [docs/issues/TEMPLATE.md](docs/issues/TEMPLATE.md) and indexed in [docs/issues/README.md](docs/issues/README.md).
+- **Do not use GitHub Issues** for task or slice tracking in this repository.
+- Browse issues locally with `npm run issues` (serves `tools/issues-viewer/` at `http://127.0.0.1:4321`, or override via `PORT=<port> npm run issues`).
 
 ### Skills-First Workflow
 Before starting any task, inspect `.agents/skills/` and `.claude/skills/` and read every relevant `SKILL.md` (including its `references/`, `scripts/`, and checklists):
@@ -140,7 +145,8 @@ Before starting any task, inspect `.agents/skills/` and `.claude/skills/` and re
 | `docs/mocks/` | Static HTML + strict BEM + token mocks for every screen and state |
 | `docs/design-system/` | Extracted Figma-grade design system (`tokens.css`, `tokens.json`, components) |
 | `docs/detailed-designs/` | Detailed software design documents written prior to code |
-| `docs/issues/` | Numbered vertical-slice implementation issues |
+| `docs/issues/` | Numbered vertical-slice implementation issues and epics (`README.md`, `TEMPLATE.md`) |
+| `tools/issues-viewer/` | Zero-dependency local Issues Viewer (`npm run issues` → `http://127.0.0.1:4321`) + unit & Playwright POM tests |
 | `frontend/` | Angular standalone + signals static app, BEM SCSS, catalog assets, and Playwright POM E2E suite |
 | `.agents/skills/` & `.claude/skills/` | Repository agent skills and verification scripts |
 
