@@ -16,8 +16,8 @@
     "totalScreenshotsVerified": 24,
     "mobileZeroOverflowRate": "12/12 (100%)",
     "medianDesktopDisplayToBodyRatio": 3,
-    "medianDesktopHeaderHeightPx": 58,
-    "warmOffWhiteGroundShare": "5/12 culinary/luxury sites (#fffcf3, #fcfbf6, #fffef2, #f5f0ec, #f6e6d9)"
+    "medianDesktopHeaderHeightPx": 57.5,
+    "warmOffWhiteGroundShare": "5/8 culinary/luxury consumer brands (5/12 overall: #fffcf3, #f5f0ec, #fcfbf6, #f6e6d9, #fffef2)"
   },
   "benchmarks": [
     {
@@ -158,7 +158,7 @@
       "compositeScore": 7.92,
       "verdictHeadline": "Appetite-inducing macro salmon sheen—undercut by baked-in image text",
       "stealForFilet": "Use visceral, cold-ice marble-striated salmon fillet art direction and deep cold-fjord slate/navy accents to make fresh cuts look cold, firm, and unmistakably appetizing.",
-      "annihilateFromHere": "NEVER bake hero headlines into JPEG carousel slides (zero semantic H1 in DOM!), never place thin white text directly over bright white crushed ice, and never overlap carousel chevrons onto mobile headlines.",
+      "annihilateFromHere": "NEVER bake hero headlines into JPEG carousel slides (zero semantic H1 in DOM!), never place thin white text directly over bright white crushed ice, and never stamp carousel chevrons across the focal salmon photo right beneath the mobile headline.",
       "desktop": {
         "viewport": {
           "width": 1280,

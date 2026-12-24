@@ -16,8 +16,11 @@
       --pal-stone-50: #f5f0e8;
       --pal-stone-100: #ebe4d8;
       --pal-stone-200: #d9cfc0;
+      --pal-stone-300: #c2b8aa;
       --pal-stone-400: #8c8275;
+      --pal-stone-500: #9c9286;
       --pal-stone-600: #595248;
+      --pal-stone-750: #312c26;
       --pal-stone-800: #26221e;
       --pal-stone-900: #181512;
       --pal-stone-950: #100e0c;
@@ -34,11 +37,15 @@
       --pal-fjord-300: #8fb4cc;
       --pal-fjord-800: #132c3d;
       --pal-fjord-900: #0c1d29;
+      --pal-fjord-950: #070d12;
 
       --pal-emerald-50: #ebf7ef;
       --pal-emerald-300: #7ad19a;
       --pal-emerald-700: #165e34;
       --pal-emerald-950: #0b2616;
+
+      --pal-scrim: rgba(12, 10, 8, 0.88);
+      --pal-chip-border: rgba(0, 0, 0, 0.22);
 
       --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -49,10 +56,13 @@
       --color-bg-surface: var(--pal-white);
       --color-bg-surface-alt: var(--pal-stone-50);
       --color-bg-ink-bar: var(--pal-fjord-900);
+      --color-bg-pill-active: var(--pal-fjord-900);
+      --color-fg-pill-active: var(--pal-stone-25);
+      --color-border-pill-active: var(--pal-fjord-900);
 
       --color-fg-primary: var(--pal-stone-900);
       --color-fg-secondary: var(--pal-stone-600);
-      --color-fg-on-dark: #f7f3ec;
+      --color-fg-on-dark: var(--pal-stone-25);
       --color-fg-accent: var(--pal-salmon-600);
       --color-fg-accent-hover: var(--pal-salmon-700);
       --color-fg-ok: var(--pal-emerald-700);
@@ -87,17 +97,20 @@
       --color-bg-canvas: var(--pal-stone-950);
       --color-bg-surface: var(--pal-stone-900);
       --color-bg-surface-alt: var(--pal-stone-800);
-      --color-bg-ink-bar: #070d12;
+      --color-bg-ink-bar: var(--pal-fjord-950);
+      --color-bg-pill-active: var(--pal-stone-50);
+      --color-fg-pill-active: var(--pal-stone-950);
+      --color-border-pill-active: var(--pal-stone-50);
 
-      --color-fg-primary: #f5f0e8;
-      --color-fg-secondary: #c2b8aa;
-      --color-fg-on-dark: #f5f0e8;
+      --color-fg-primary: var(--pal-stone-50);
+      --color-fg-secondary: var(--pal-stone-300);
+      --color-fg-on-dark: var(--pal-stone-50);
       --color-fg-accent: var(--pal-salmon-300);
       --color-fg-accent-hover: var(--pal-salmon-200);
       --color-fg-ok: var(--pal-emerald-300);
 
-      --color-border-hairline: #312c26;
-      --color-border-strong: #9c9286;
+      --color-border-hairline: var(--pal-stone-750);
+      --color-border-strong: var(--pal-stone-500);
       --color-accent: var(--pal-salmon-300);
       --color-accent-subtle: var(--pal-salmon-950);
       --color-ok-subtle: var(--pal-emerald-950);
@@ -330,9 +343,10 @@
     }
     .pill-btn:hover { border-color: var(--color-border-strong); }
     .pill-btn--active {
-      background: var(--color-bg-ink-bar);
-      color: var(--color-fg-on-dark);
-      border-color: var(--color-bg-ink-bar);
+      background: var(--color-bg-pill-active);
+      color: var(--color-fg-pill-active);
+      border-color: var(--color-border-pill-active);
+      font-weight: 600;
     }
 
     .controls__select {
@@ -596,7 +610,7 @@
     .swatch__chip {
       width: 14px;
       height: 14px;
-      border: 1px solid rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--pal-chip-border);
       flex-shrink: 0;
     }
 
@@ -756,12 +770,41 @@
       line-height: 1.45;
     }
 
+    .empty-state {
+      display: none;
+      margin-top: var(--space-4);
+      padding: var(--space-8) var(--space-6);
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border-hairline);
+      text-align: center;
+    }
+    .empty-state--visible { display: block; }
+    .empty-state__eyebrow {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-fg-accent);
+    }
+    .empty-state__title {
+      margin: 0 0 var(--space-2);
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+    }
+    .empty-state__body {
+      margin: 0 auto var(--space-5);
+      max-width: 52ch;
+      color: var(--color-fg-secondary);
+      font-size: 0.9rem;
+    }
+
     /* ---------- Accessible Lightbox ---------- */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(12, 10, 8, 0.88);
+      background: var(--pal-scrim);
       display: none;
       align-items: center;
       justify-content: center;
@@ -915,8 +958,8 @@
       </div>
       <div class="kpi-ribbon__cell">
         <span class="kpi-ribbon__label">Median Desktop Nav Height</span>
-        <span class="kpi-ribbon__value">58px</span>
-        <span class="kpi-ribbon__note">Ultra-quiet headers: 41px–76px · zero promo sprawl</span>
+        <span class="kpi-ribbon__value">57.5px</span>
+        <span class="kpi-ribbon__note">Quiet headers: 41px–76px · zero promo sprawl</span>
       </div>
       <div class="kpi-ribbon__cell">
         <span class="kpi-ribbon__label">360px Mobile Integrity</span>
@@ -930,18 +973,18 @@
     <div class="controls__inner">
       <div class="controls__group" role="group" aria-label="Viewport display mode">
         <span class="controls__label">View</span>
-        <button type="button" class="pill-btn pill-btn--active" data-view-mode="split">Split (1280 + 360)</button>
-        <button type="button" class="pill-btn" data-view-mode="desktop">Desktop 1280px</button>
-        <button type="button" class="pill-btn" data-view-mode="mobile">Mobile 360px</button>
+        <button type="button" class="pill-btn pill-btn--active" data-view-mode="split" aria-pressed="true">Split (1280 + 360)</button>
+        <button type="button" class="pill-btn" data-view-mode="desktop" aria-pressed="false">Desktop 1280px</button>
+        <button type="button" class="pill-btn" data-view-mode="mobile" aria-pressed="false">Mobile 360px</button>
       </div>
 
       <div class="controls__group" role="group" aria-label="Filter by archetype">
         <span class="controls__label">Archetype</span>
-        <button type="button" class="pill-btn pill-btn--active" data-filter-group="all">All (12)</button>
-        <button type="button" class="pill-btn" data-filter-group="seafood">Seafood</button>
-        <button type="button" class="pill-btn" data-filter-group="italian">Italian / Milan</button>
-        <button type="button" class="pill-btn" data-filter-group="editorial">Culinary &amp; Luxury</button>
-        <button type="button" class="pill-btn" data-filter-group="precision">Apple &amp; Stripe</button>
+        <button type="button" class="pill-btn pill-btn--active" data-filter-group="all" aria-pressed="true">All (12)</button>
+        <button type="button" class="pill-btn" data-filter-group="seafood" aria-pressed="false">Seafood</button>
+        <button type="button" class="pill-btn" data-filter-group="italian" aria-pressed="false">Italian / Milan</button>
+        <button type="button" class="pill-btn" data-filter-group="editorial" aria-pressed="false">Culinary &amp; Luxury</button>
+        <button type="button" class="pill-btn" data-filter-group="precision" aria-pressed="false">Apple &amp; Stripe</button>
       </div>
 
       <div class="controls__group">
@@ -1173,7 +1216,7 @@
           </div>
           <div class="takeaway takeaway--kill">
             <h3 class="takeaway__title">Avoid / Annihilate</h3>
-            <p class="takeaway__body">NEVER bake hero headlines into JPEG carousel slides (zero semantic H1 in DOM!), never place thin white text directly over bright white crushed ice, and never overlap carousel chevrons onto mobile headlines.</p>
+            <p class="takeaway__body">NEVER bake hero headlines into JPEG carousel slides (zero semantic H1 in DOM!), never place thin white text directly over bright white crushed ice, and never stamp carousel chevrons across the focal salmon photo right beneath the mobile headline.</p>
           </div>
         </div>
       </article>
@@ -2209,6 +2252,13 @@
       </article>
     </section>
 
+    <div class="empty-state" id="emptyState" role="status" aria-live="polite">
+      <p class="empty-state__eyebrow">Zero Matching Benchmarks</p>
+      <h2 class="empty-state__title">No benchmark matches that Archetype + Canonical Shot filter.</h2>
+      <p class="empty-state__body">Reset the filters below to inspect all 12 live visual benchmarks across desktop (1280px) and grocery-aisle mobile (360px).</p>
+      <button type="button" class="pill-btn pill-btn--active" id="resetFiltersBtn">Reset Filters</button>
+    </div>
+
     <section class="manifesto" aria-label="Design synthesis and anti-pattern hit list">
       <div>
         <p class="manifesto__eyebrow">Synthesis · Measured Across 12 Global Icons</p>
@@ -2231,7 +2281,7 @@
       <div class="law-item__content">
         <div class="law-item__head">
           <h3 class="law-item__title">Warm Editorial Paper Over Sterile White</h3>
-          <span class="law-item__stat">5/7 culinary &amp; luxury leaders</span>
+          <span class="law-item__stat">5/8 culinary &amp; luxury leaders</span>
         </div>
         <p class="law-item__desc">Fishwife (#fffcf3), Flamingo Estate (#fcfbf6), Aesop (#fffef2), Eataly (#f5f0ec), and Graza (#f6e6d9) replace cold clinical #ffffff with warm parchment/stone grounds so terracotta-salmon hues feel edible and Milanese.</p>
       </div>
@@ -2275,7 +2325,7 @@
       <div class="law-item__content">
         <div class="law-item__head">
           <h3 class="law-item__title">Architectural Hairlines &amp; Generous Air</h3>
-          <span class="law-item__stat">58px median nav · 1px rules</span>
+          <span class="law-item__stat">57.5px median nav · 1px rules</span>
         </div>
         <p class="law-item__desc">Kinfolk (54px header), Formafantasma (41px, 3 links), Apple (44px), and Stripe (1px vertical grid dividers) replace heavy drop-shadow card soup with crisp 1px borders and fearless whitespace.</p>
       </div>
@@ -2295,7 +2345,7 @@
       </div>
       <div>
         <p class="manifesto__eyebrow">Ruthless Deletion List · Zero Exceptions</p>
-        <h2 class="manifesto__heading">10 Generic Clichés filet.to Must Annihilate</h2>
+        <h2 class="manifesto__heading">12 Generic Clichés filet.to Must Annihilate</h2>
         <ol class="cliche-list">
           
     <li class="cliche-item">
@@ -2373,6 +2423,22 @@
     <li class="cliche-item">
       <span class="cliche-item__code">C10</span>
       <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Dark-Mode Low-Contrast Accent Links (Formafantasma Trap)</h3>
+        <p class="cliche-item__desc">Unadjusted dark-mode link colors drop below WCAG AA on obsidian surfaces. filet.to lifts every dark-mode accent token to ≥ 4.5:1.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C11</span>
+      <div class="cliche-item__content">
+        <h3 class="cliche-item__title">Desktop-Shrunk Horizontal-Scroll Data Tables</h3>
+        <p class="cliche-item__desc">Pinch-zooming a 7-column price table in a grocery aisle is unforgivable. Desktop tabular precision adapts to stacked butcher-ticket cards at 360px.</p>
+      </div>
+    </li>
+
+    <li class="cliche-item">
+      <span class="cliche-item__code">C12</span>
+      <div class="cliche-item__content">
         <h3 class="cliche-item__title">Hidden Expiry Dates &amp; Fake Urgency Timers</h3>
         <p class="cliche-item__desc">Fake countdowns destroy credibility; real Ontario Thursday flyer timestamps (Dec 17–24) and honest T&amp;T/Nations stale badges earn devotion.</p>
       </div>
@@ -2419,12 +2485,14 @@
 
   <script>
     (function () {
-      const DATA = [{"slug":"01-fishwife","name":"Fishwife","archetype":"Seafood Storytelling","verifiedUrl":"https://eatfishwife.com/","desktopImg":"screenshots/01-fishwife-1280.png","mobileImg":"screenshots/01-fishwife-360.png","desktopMeta":"Recoleta · H1/Body 48px/16px (3.00x) · Header Fluidpx","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 30px"},{"slug":"02-kvaroy-arctic","name":"Kvarøy Arctic","archetype":"Luxury Salmon Purveyor","verifiedUrl":"https://www.kvaroyarctic.com/","desktopImg":"screenshots/02-kvaroy-arctic-1280.png","mobileImg":"screenshots/02-kvaroy-arctic-360.png","desktopMeta":"Image-baked (Montserrat, Poppins) · H1/Body Img/18px (N/A) · Header 111px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: Img"},{"slug":"03-peck-milano","name":"Peck Milano","archetype":"Milanese Gastronomy (1883)","verifiedUrl":"https://peck.it/en/","desktopImg":"screenshots/03-peck-milano-1280.png","mobileImg":"screenshots/03-peck-milano-360.png","desktopMeta":"Raleway · H1/Body 32px/16px (2.00x) · Header 58px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"04-eataly","name":"Eataly","archetype":"Italian Market Hall","verifiedUrl":"https://www.eataly.com/","desktopImg":"screenshots/04-eataly-1280.png","mobileImg":"screenshots/04-eataly-360.png","desktopMeta":"Lora · H1/Body 24px/16px (1.50x) · Header 72px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 24px"},{"slug":"05-formafantasma","name":"Formafantasma","archetype":"Milanese Editorial Studio","verifiedUrl":"https://formafantasma.com/","desktopImg":"screenshots/05-formafantasma-1280.png","mobileImg":"screenshots/05-formafantasma-360.png","desktopMeta":"Times · H1/Body 18px/30px (0.60x) · Header 41px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 16px"},{"slug":"06-brightland","name":"Brightland","archetype":"Culinary Art Direction","verifiedUrl":"https://brightland.co/","desktopImg":"screenshots/06-brightland-1280.png","mobileImg":"screenshots/06-brightland-360.png","desktopMeta":"Advercase · H1/Body 54px/16px (3.38x) · Header 63px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"07-flamingo-estate","name":"Flamingo Estate","archetype":"Tactile Luxury Editorial","verifiedUrl":"https://flamingoestate.com/","desktopImg":"screenshots/07-flamingo-estate-1280.png","mobileImg":"screenshots/07-flamingo-estate-360.png","desktopMeta":"exposure · H1/Body 44px/14px (3.14x) · Header 54px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 22px"},{"slug":"08-graza","name":"Graza","archetype":"High-Voltage Culinary Brand","verifiedUrl":"https://www.graza.co/","desktopImg":"screenshots/08-graza-1280.png","mobileImg":"screenshots/08-graza-360.png","desktopMeta":"ITC Garamond Condensed · H1/Body 72px/16px (4.50x) · Header Fluidpx","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 72px"},{"slug":"09-aesop","name":"Aesop","archetype":"Architectural Parchment","verifiedUrl":"https://www.aesop.com/","desktopImg":"screenshots/09-aesop-1280.png","mobileImg":"screenshots/09-aesop-360.png","desktopMeta":"Zapf-Humanist · H1/Body 31px/12px (2.58x) · Header 57px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 25px"},{"slug":"10-kinfolk","name":"Kinfolk","archetype":"Editorial Magazine Craft","verifiedUrl":"https://www.kinfolk.com/","desktopImg":"screenshots/10-kinfolk-1280.png","mobileImg":"screenshots/10-kinfolk-360.png","desktopMeta":"Kinfolk-Serif-Deck · H1/Body 40px/18px (2.22x) · Header 54px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 25px"},{"slug":"11-apple","name":"Apple","archetype":"Super Bowl Magnetism","verifiedUrl":"https://www.apple.com/","desktopImg":"screenshots/11-apple-1280.png","mobileImg":"screenshots/11-apple-360.png","desktopMeta":"SF Pro Display · H1/Body 56px/17px (3.29x) · Header 44px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"12-stripe","name":"Stripe","archetype":"Precision Numerical Craft","verifiedUrl":"https://stripe.com/en-ca","desktopImg":"screenshots/12-stripe-1280.png","mobileImg":"screenshots/12-stripe-360.png","desktopMeta":"sohne-var · H1/Body 48px/16px (3.00x) · Header 76px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 34px"}];
+      const DATA = [{"slug":"01-fishwife","name":"Fishwife","archetype":"Seafood Storytelling","verifiedUrl":"https://eatfishwife.com/","desktopImg":"screenshots/01-fishwife-1280.png","mobileImg":"screenshots/01-fishwife-360.png","desktopMeta":"Recoleta · H1/Body 48px/16px (3.00x) · Header Fluid","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 30px"},{"slug":"02-kvaroy-arctic","name":"Kvarøy Arctic","archetype":"Luxury Salmon Purveyor","verifiedUrl":"https://www.kvaroyarctic.com/","desktopImg":"screenshots/02-kvaroy-arctic-1280.png","mobileImg":"screenshots/02-kvaroy-arctic-360.png","desktopMeta":"Image-baked (Montserrat, Poppins) · H1/Body Img/18px (N/A) · Header 111px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: Img"},{"slug":"03-peck-milano","name":"Peck Milano","archetype":"Milanese Gastronomy (1883)","verifiedUrl":"https://peck.it/en/","desktopImg":"screenshots/03-peck-milano-1280.png","mobileImg":"screenshots/03-peck-milano-360.png","desktopMeta":"Raleway · H1/Body 32px/16px (2.00x) · Header 58px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"04-eataly","name":"Eataly","archetype":"Italian Market Hall","verifiedUrl":"https://www.eataly.com/","desktopImg":"screenshots/04-eataly-1280.png","mobileImg":"screenshots/04-eataly-360.png","desktopMeta":"Lora · H1/Body 24px/16px (1.50x) · Header 72px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 24px"},{"slug":"05-formafantasma","name":"Formafantasma","archetype":"Milanese Editorial Studio","verifiedUrl":"https://formafantasma.com/","desktopImg":"screenshots/05-formafantasma-1280.png","mobileImg":"screenshots/05-formafantasma-360.png","desktopMeta":"Times · H1/Body 18px/30px (0.60x) · Header 41px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 15.7px (22.4px text)"},{"slug":"06-brightland","name":"Brightland","archetype":"Culinary Art Direction","verifiedUrl":"https://brightland.co/","desktopImg":"screenshots/06-brightland-1280.png","mobileImg":"screenshots/06-brightland-360.png","desktopMeta":"Advercase · H1/Body 54px/16px (3.38x) · Header 63px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"07-flamingo-estate","name":"Flamingo Estate","archetype":"Tactile Luxury Editorial","verifiedUrl":"https://flamingoestate.com/","desktopImg":"screenshots/07-flamingo-estate-1280.png","mobileImg":"screenshots/07-flamingo-estate-360.png","desktopMeta":"exposure · H1/Body 44px/14px (3.14x) · Header 54px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 22px"},{"slug":"08-graza","name":"Graza","archetype":"High-Voltage Culinary Brand","verifiedUrl":"https://www.graza.co/","desktopImg":"screenshots/08-graza-1280.png","mobileImg":"screenshots/08-graza-360.png","desktopMeta":"ITC Garamond Condensed · H1/Body 72px/16px (4.50x) · Header Fluid","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 72px"},{"slug":"09-aesop","name":"Aesop","archetype":"Architectural Parchment","verifiedUrl":"https://www.aesop.com/","desktopImg":"screenshots/09-aesop-1280.png","mobileImg":"screenshots/09-aesop-360.png","desktopMeta":"Zapf-Humanist · H1/Body 31px/12px (2.58x) · Header 57px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 25px"},{"slug":"10-kinfolk","name":"Kinfolk","archetype":"Editorial Magazine Craft","verifiedUrl":"https://www.kinfolk.com/","desktopImg":"screenshots/10-kinfolk-1280.png","mobileImg":"screenshots/10-kinfolk-360.png","desktopMeta":"Kinfolk-Serif-Deck · H1/Body 40px/18px (2.22x) · Header 54px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 25px"},{"slug":"11-apple","name":"Apple","archetype":"Super Bowl Magnetism","verifiedUrl":"https://www.apple.com/","desktopImg":"screenshots/11-apple-1280.png","mobileImg":"screenshots/11-apple-360.png","desktopMeta":"SF Pro Display · H1/Body 56px/17px (3.29x) · Header 44px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 32px"},{"slug":"12-stripe","name":"Stripe","archetype":"Precision Numerical Craft","verifiedUrl":"https://stripe.com/en-ca","desktopImg":"screenshots/12-stripe-1280.png","mobileImg":"screenshots/12-stripe-360.png","desktopMeta":"sohne-var · H1/Body 48px/16px (3.00x) · Header 76px","mobileMeta":"360x800 (2x DPR) · Overflow: 0px · Mobile H1: 34px"}];
 
       const root = document.documentElement;
       const wallGrid = document.getElementById('wallGrid');
       const cards = Array.from(wallGrid.querySelectorAll('.bench-card'));
       const visibleCount = document.getElementById('visibleCount');
+      const emptyState = document.getElementById('emptyState');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
       const shotFilter = document.getElementById('shotFilter');
       const sortBy = document.getElementById('sortBy');
       const themeToggle = document.getElementById('themeToggle');
@@ -2450,8 +2518,12 @@
 
       document.querySelectorAll('[data-view-mode]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-view-mode]').forEach((b) => b.classList.remove('pill-btn--active'));
+          document.querySelectorAll('[data-view-mode]').forEach((b) => {
+            b.classList.remove('pill-btn--active');
+            b.setAttribute('aria-pressed', 'false');
+          });
           btn.classList.add('pill-btn--active');
+          btn.setAttribute('aria-pressed', 'true');
           wallGrid.setAttribute('data-view', btn.getAttribute('data-view-mode'));
         });
       });
@@ -2472,15 +2544,32 @@
           wallGrid.appendChild(card);
         }
         visibleCount.textContent = 'Showing ' + shown + ' of ' + cards.length;
+        emptyState.classList.toggle('empty-state--visible', shown === 0);
       }
 
       document.querySelectorAll('[data-filter-group]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-filter-group]').forEach((b) => b.classList.remove('pill-btn--active'));
+          document.querySelectorAll('[data-filter-group]').forEach((b) => {
+            b.classList.remove('pill-btn--active');
+            b.setAttribute('aria-pressed', 'false');
+          });
           btn.classList.add('pill-btn--active');
+          btn.setAttribute('aria-pressed', 'true');
           activeGroup = btn.getAttribute('data-filter-group');
           applyFiltersAndSort();
         });
+      });
+
+      resetFiltersBtn.addEventListener('click', () => {
+        activeGroup = 'all';
+        shotFilter.value = 'all';
+        sortBy.value = 'rank';
+        document.querySelectorAll('[data-filter-group]').forEach((b) => {
+          const isAll = b.getAttribute('data-filter-group') === 'all';
+          b.classList.toggle('pill-btn--active', isAll);
+          b.setAttribute('aria-pressed', String(isAll));
+        });
+        applyFiltersAndSort();
       });
 
       shotFilter.addEventListener('change', applyFiltersAndSort);
@@ -2496,7 +2585,7 @@
         });
       });
 
-      // Lightbox
+      // Lightbox with focus trap
       const lightbox = document.getElementById('lightbox');
       const lbTitle = document.getElementById('lightboxTitle');
       const lbMeta = document.getElementById('lightboxMeta');
@@ -2504,7 +2593,10 @@
       const lbMImg = document.getElementById('lightboxMobileImg');
       const lbDCap = document.getElementById('lightboxDesktopCap');
       const lbMCap = document.getElementById('lightboxMobileCap');
+      const lbPrev = document.getElementById('lightboxPrev');
+      const lbNext = document.getElementById('lightboxNext');
       const lbClose = document.getElementById('lightboxClose');
+      const lbFocusable = [lbPrev, lbNext, lbClose];
 
       function renderLightbox(idx) {
         activeLightboxIdx = (idx + DATA.length) % DATA.length;
@@ -2538,8 +2630,8 @@
       document.querySelectorAll('[data-lightbox]').forEach((btn) => {
         btn.addEventListener('click', () => openLightbox(btn.getAttribute('data-lightbox'), btn));
       });
-      document.getElementById('lightboxPrev').addEventListener('click', () => renderLightbox(activeLightboxIdx - 1));
-      document.getElementById('lightboxNext').addEventListener('click', () => renderLightbox(activeLightboxIdx + 1));
+      lbPrev.addEventListener('click', () => renderLightbox(activeLightboxIdx - 1));
+      lbNext.addEventListener('click', () => renderLightbox(activeLightboxIdx + 1));
       lbClose.addEventListener('click', closeLightbox);
       lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
       document.addEventListener('keydown', (e) => {
@@ -2547,6 +2639,14 @@
         if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowLeft') renderLightbox(activeLightboxIdx - 1);
         if (e.key === 'ArrowRight') renderLightbox(activeLightboxIdx + 1);
+        if (e.key === 'Tab') {
+          const idx = lbFocusable.indexOf(document.activeElement);
+          e.preventDefault();
+          const nextIdx = e.shiftKey
+            ? (idx <= 0 ? lbFocusable.length - 1 : idx - 1)
+            : (idx === -1 || idx >= lbFocusable.length - 1 ? 0 : idx + 1);
+          lbFocusable[nextIdx].focus();
+        }
       });
     })();
   </script>
