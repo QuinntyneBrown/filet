@@ -42,3 +42,7 @@ The distance no longer breaks between "1.8" and "km".
 **Keep.** 42.0 against 22.0, no dimension down.
 
 Still open from the judge: the ice tray drawing is weak, the card floats narrow and centred on desktop, and "ranked" is system wording.
+
+## Later copy fix (after round 30, not rescored)
+
+A review against the `frontend-design` skill found "2 ranked" to be system wording; the judge had said the same. It now reads "2 offers to compare". Rechecked: both drop buttons and "Clear filters" leave the empty state and show offers, and `no-matches` is clean from 320 to 1440px with no axe violations at 360 and 1280px. The `f-no-matches` renders are retaken.
