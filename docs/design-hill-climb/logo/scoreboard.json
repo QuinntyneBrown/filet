@@ -5444,6 +5444,762 @@
           "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
         }
       }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/a-baffa-spina",
+      "verdict": "rejected: total 53 against 69",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 69,
+        "scores": {
+          "distinctiveness": 14,
+          "reads-salmon-filet": 7,
+          "small-size-silhouette": 11,
+          "geometry": 12,
+          "wordmark": 10,
+          "character": 6,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 9,
+          "reason": "A tapered blob with three chevrons reads as a stock stylised fish, leaf or speed icon."
+        },
+        "reads-salmon-filet": {
+          "score": 9,
+          "reason": "Wedge and fat-line chevrons evoke a filet, but the pointed tip also looks like a leaf, fin or whole fish."
+        },
+        "small-size-silhouette": {
+          "score": 6,
+          "reason": "At 16 px the chevrons turn to noise and the outline is a vague wedge."
+        },
+        "geometry": {
+          "score": 8,
+          "reason": "Lumpy outline with a knob at the tip, chevrons of differing weight and mass heavy to the lower left."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "Same flared type; the low, tilted mark aligns with neither baseline nor ascenders."
+        },
+        "character": {
+          "score": 5,
+          "reason": "The sporty chevrons pull toward an athletic or delivery brand."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "All three colourways are clean large and muddy small; one colour loses most of the salmon reading."
+        }
+      },
+      "total": 53,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/b-pelle",
+      "verdict": "rejected: total 57 against 66",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 66,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 7,
+          "small-size-silhouette": 11,
+          "geometry": 11,
+          "wordmark": 9,
+          "character": 6,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "A filet with a peeled skin strip is a real idea, but triple chevrons read as fast-forward."
+        },
+        "reads-salmon-filet": {
+          "score": 10,
+          "reason": "Shape, chevrons and separate skin suggest a salmon filet, though also a fish, mouth or arrow."
+        },
+        "small-size-silhouette": {
+          "score": 6,
+          "reason": "At 16 px the chevrons and the gap above the strip break into noise."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "Fluid curves, but knobbed tips, hard chevron edges and left-heavy mass feel assembled."
+        },
+        "wordmark": {
+          "score": 8,
+          "reason": "The short, wide mark shares neither the ascender line nor the baseline."
+        },
+        "character": {
+          "score": 5,
+          "reason": "The chevrons feel more like a courier graphic than a counter."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Consistent large; the small one-colour versions are muddy."
+        }
+      },
+      "total": 57,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/c-trancio-banco",
+      "verdict": "rejected: total 52 against 71",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 71,
+        "scores": {
+          "distinctiveness": 15,
+          "reads-salmon-filet": 8,
+          "small-size-silhouette": 11,
+          "geometry": 12,
+          "wordmark": 10,
+          "character": 6,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 9,
+          "reason": "Stacked wavy layers with chevrons read as a generic food or speed icon."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "The striped slab hints at salmon, but reads as fast-forward, a stack of slices or a sandwich."
+        },
+        "small-size-silhouette": {
+          "score": 5,
+          "reason": "At 16 px the chevrons and thin gaps turn into an indistinct oval."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "Fairly smooth, but shrinking flat chevrons, chopped layer ends and a left lean."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "The short, wide mark matches neither ascender nor baseline and looks undersized."
+        },
+        "character": {
+          "score": 4,
+          "reason": "Sports or delivery-app energy that fights the Milan counter voice."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Consistent large; the thin separations weaken when small."
+        }
+      },
+      "total": 52,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/d-lucido",
+      "verdict": "rejected: total 68 against 67",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 67,
+        "scores": {
+          "distinctiveness": 14,
+          "reads-salmon-filet": 8,
+          "small-size-silhouette": 9,
+          "geometry": 11,
+          "wordmark": 10,
+          "character": 7,
+          "versions": 8
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 14,
+          "reason": "The same ownable steak idea as the champion, close to generic ring shapes."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "Reads at best as a salmon steak rather than a filet, and relies on colour and the name."
+        },
+        "small-size-silhouette": {
+          "score": 9,
+          "reason": "At 16 px the notched disc holds, but the openings blur into one arch, like concentric rings."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Symmetrical and smooth, with soft terminals and uneven weight between top and flanks."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "The round stop is cleaner and matches the i dot; the f-i-l rhythm still reads tight."
+        },
+        "character": {
+          "score": 7,
+          "reason": "Lettering and colour give a restrained Italian shop feel, slightly plainer at the stop."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "All three consistent large, with a weak interior at 16 px."
+        }
+      },
+      "total": 68,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/e-lamelle",
+      "verdict": "rejected: total 56 against 66",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 66,
+        "scores": {
+          "distinctiveness": 14,
+          "reads-salmon-filet": 8,
+          "small-size-silhouette": 8,
+          "geometry": 11,
+          "wordmark": 11,
+          "character": 6,
+          "versions": 8
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 10,
+          "reason": "A fish shape cut by curved slits is easy to draw, but sliced fish marks are stock."
+        },
+        "reads-salmon-filet": {
+          "score": 7,
+          "reason": "Reads as a sliced generic fish, a sushi cut or an arrow more than a filet."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "The wedge survives, but at 16 px it uses half the height and the slits smear."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "Straight inner edges clash with curves, slice ends are chopped and mass sits left."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "The mark is much shorter than the letters and floats above the baseline."
+        },
+        "character": {
+          "score": 5,
+          "reason": "The mark feels like a generic food or speed icon."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Same shapes in all three, but one colour loses the salmon meaning."
+        }
+      },
+      "total": 56,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/f-punto-filetto",
+      "verdict": "rejected: total 63 against 66",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 66,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 8,
+          "small-size-silhouette": 9,
+          "geometry": 11,
+          "wordmark": 11,
+          "character": 6,
+          "versions": 8
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "Ring and keyhole are one drawable idea on the familiar steak cross-section."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "Suggests a salmon steak, not a filet; an emblem or face in one colour."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "The notched disc survives, but the two slots blur into a soft arch."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Symmetrical and smooth, with bulbous slot ends and heavier lower half."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "The tiny fish-like stop is jammed between the t's and reads as a smudge or play button."
+        },
+        "character": {
+          "score": 6,
+          "reason": "A mild Italian shopfront feel from the lettering only."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Holds large; the fish stop gets weaker in one colour."
+        }
+      },
+      "total": 63,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/g-rifinito",
+      "verdict": "rejected: total 66 against 65",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 65,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 8,
+          "small-size-silhouette": 7,
+          "geometry": 11,
+          "wordmark": 10,
+          "character": 7,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "The same single idea as the champion, open to horseshoe, face or keyhole readings."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "Suggests a salmon steak more than a filet and relies on colour and the name."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "The openings and arch stay slightly more legible at 16 px, but the outline is a plain disc."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Symmetrical and controlled, with soft knobbed ends and a narrow divider."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "Judged identical to the champion: characterful type, spacing not fully refined."
+        },
+        "character": {
+          "score": 7,
+          "reason": "Warm coral and incised letters suggest a counter quietly."
+        },
+        "versions": {
+          "score": 9,
+          "reason": "All equally solid, with the same loss of salmon identity in one colour."
+        }
+      },
+      "total": 66,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/h-pelle-viva",
+      "verdict": "rejected: total 60 against 68",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet. This is the corrected sheet: the first render had a wrong markViewBox that clipped the mark (49 against 69), so the folder was fixed and judged again by a new judge.",
+      "championOnSameSheet": {
+        "total": 68,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 6,
+          "small-size-silhouette": 11,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 6,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "A leaf-shaped cut with curved fat lines and a skin stripe is close to stock food marks."
+        },
+        "reads-salmon-filet": {
+          "score": 10,
+          "reason": "Suggests a salmon filet large, but could be a mussel, shell, leaf or croissant."
+        },
+        "small-size-silhouette": {
+          "score": 6,
+          "reason": "At 16 px the stripes and sliver break into checkerboard noise."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "Lively sweep, but three differing curves, knobbed tips and a lower-left lean."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "The small tilted mark shares no top or baseline with the ascenders."
+        },
+        "character": {
+          "score": 7,
+          "reason": "Calligraphic strokes and flared type give a hand-cut counter feel."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "Matched large; thin cuts are fragile at 32 and 16 px."
+        }
+      },
+      "total": 60,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
+    },
+    {
+      "round": 10,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-10/i-due-filetti",
+      "verdict": "rejected: total 57 against 67",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 08 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 67,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 7,
+          "small-size-silhouette": 10,
+          "geometry": 12,
+          "wordmark": 10,
+          "character": 6,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "The offset split is unusual but muddies the idea and is harder to draw from memory."
+        },
+        "reads-salmon-filet": {
+          "score": 5,
+          "reason": "Staggered halves read as two commas, parentheses or a monogram."
+        },
+        "small-size-silhouette": {
+          "score": 7,
+          "reason": "At 16 px the slit smears into a grey column and the openings speckle."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "The hard cut fights the soft curves and the stagger looks slipped."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "The taller staggered mark overshoots above and below the text."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The knife split adds a hint of the counter but looks more tech than fishmonger."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Large sizes match; the slit antialiases differently when small."
+        }
+      },
+      "total": 57,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Vectors written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Every SVG, icons included, has a non-empty title and desc."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Salmon #D9552B 3.72:1 on light and #FF8A5C 8.24:1 on dark; ink or cream parts stand on the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge of this sheet saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms, drawn icons included."
+        }
+      }
     }
   ]
 }
