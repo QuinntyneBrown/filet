@@ -57,25 +57,346 @@ Verified on **2026-12-24** via the authenticated `magic-patterns` MagicOS MCP se
 
 | Frame Name | Kind | `osFile` ID | Parent Frame | Stable Frame Link | Purpose |
 | --- | --- | --- | --- | --- | --- |
-| `Page 1` | `canvas` | `pmKBQFLmoNnrcFFBPE7Fjx` | *(root canvas)* | <https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=pmKBQFLmoNnrcFFBPE7Fjx> | Primary workspace page placing the seeded `Project Brief` frame (`project-brief` at `(0, 0)`) |
+| `Page 1` | `canvas` | `pmKBQFLmoNnrcFFBPE7Fjx` | *(root canvas)* | <https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=pmKBQFLmoNnrcFFBPE7Fjx> | Primary workspace page placing the `Project Brief` frame (`project-brief` at `(0, 0)`), then the `filet` design and each of its other screens in a row |
 | `Project Brief` | `markdown` | `toZqSUsmCta1F8uxyFgk8y` | `pmKBQFLmoNnrcFFBPE7Fjx` | <https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=toZqSUsmCta1F8uxyFgk8y> | Seeded summary of [docs/project-brief.md](project-brief.md) (`filet.to`, `L5A 4E6` Mississauga salmon prices, 10x Super Bowl commercial quality bar, 8 pillars, canonical shots A–F) |
 
 ---
 
-## Canonical Review Shots (`filet-v1`) — Design Coverage Tracker
+## Baseline design (hill-climb round 0)
 
-Downstream design exploration and the 50-round MagicOS hill-climb (see [docs/design-hill-climb/README.md](design-hill-climb/README.md)) populate frames in project `4QKLgrmmqXcN9Q9euLSFvN` covering all six canonical review shots across desktop (`1280px`) and phone (`360px`) in both light and dark themes:
+Built 2026-12-24 to 25 in the project above from the R01 offers verified on 2026-12-24. It is the starting champion for the 50-round hill climb.
 
-| Shot | Scope | MagicOS Frame / Link | Status |
+- **The design (play it):** [filet](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=qbx8YkqCuTXkfvFfcADJHV)
+- **Every state side by side:** [State inventory page](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=vLwMsSBaP4WxqZtrc7oc7k), with shots A to F repeated at phone and desktop width in both themes
+- **Screens:** 14 screens, 88 states
+- **Champion renders:** [design-hill-climb/renders/](design-hill-climb/renders/)
+
+**How to review one state:** follow the screen link, then pick the state in the `state` control. On the State inventory page each state is a placement named `<screen>: <state>`. Magic Patterns links address a frame, not a state, so the render columns below are the direct per-state links. Links need a Magic Patterns sign-in; the renders do not.
+
+Renders are baseline review images, fixed at the revision that added them. Long pages are cut at 1500px (desktop) or 1600px (phone). Dialog, sheet and notification renders are one window tall. In long phone renders the fixed bottom navigation shows where the first screen ends, not at the foot of the image.
+
+## Canonical review shots
+
+| Shot | Scope | Screen frames | Renders (1280 and 360, light and dark) |
 | --- | --- | --- | --- |
-| **A** | Super Bowl Hero & Catch of the Week Spotlight (desktop `1280px` & phone `360px`, light & dark) | *(pending design exploration & hill-climb)* | Planned |
-| **B** | Live Salmon Price Leaderboard with `$/lb` · `$/kg` · `$/100g` Switcher, Filter Ribbon & `'Il Taglio'` Value Index | *(pending design exploration & hill-climb)* | Planned |
-| **C** | Interactive `L5A 4E6` Mississauga Store Radar & Store Fishmonger Dossier Drawer with Directions | *(pending design exploration & hill-climb)* | Planned |
-| **D** | Price-Per-Kg Truth Calculator, Side-by-Side Deal Comparator & `'La Mia Lista'` Butcher-Ticket Shortlist | *(pending design exploration & hill-climb)* | Planned |
-| **E** | Salmon Cut & Freshness Editorial Buyer's Guide + Freshness Verification & Flyer Expiry Transparency | *(pending design exploration & hill-climb)* | Planned |
-| **F** | Complete Interactive States: Empty/No-Matches, Loading Skeletons, Stale-Flyer Warning, Offline/Error & Focus Rings | *(pending design exploration & hill-climb)* | Planned |
+| **A** | Catch of the Week hero | [Home: Catch of the Week](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=j62EsZA9boTSSKVoih2xH6) | hero: [1280L](design-hill-climb/renders/a-1280-light.jpg) [1280D](design-hill-climb/renders/a-1280-dark.jpg) [360L](design-hill-climb/renders/a-360-light.jpg) [360D](design-hill-climb/renders/a-360-dark.jpg) |
+| **B** | Leaderboard, units, filters, Il Taglio | [Leaderboard](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=iZbPfa1q7ckUhuvyUVGien), [Filter sheet](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=uPZbzLhz6JsM8RJrPmrSg3), [How this is scored](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=oF4bZHU89vxBwnDeWGwaLk) | leaderboard: [1280L](design-hill-climb/renders/b-1280-light.jpg) [1280D](design-hill-climb/renders/b-1280-dark.jpg) [360L](design-hill-climb/renders/b-360-light.jpg) [360D](design-hill-climb/renders/b-360-dark.jpg) |
+| **C** | Store radar, dossier, directions | [Store radar](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=wTgLbGSBTJ5afJSsg2dCSF), [Store dossier](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=tP5ToagJY54mtpsP5GXTBG) | radar: [1280L](design-hill-climb/renders/c-1280-light.jpg) [1280D](design-hill-climb/renders/c-1280-dark.jpg) [360L](design-hill-climb/renders/c-360-light.jpg) [360D](design-hill-climb/renders/c-360-dark.jpg)<br>dossier: [1280L](design-hill-climb/renders/c-dossier-1280-light.jpg) [1280D](design-hill-climb/renders/c-dossier-1280-dark.jpg) [360L](design-hill-climb/renders/c-dossier-360-light.jpg) [360D](design-hill-climb/renders/c-dossier-360-dark.jpg) |
+| **D** | Calculator, comparator, La Mia Lista, deal card | [Truth Calculator](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=gWdcW9ebqVAgVRz5rXbrxH), [Compare](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=bP7CXDbUx3ti29dHufCKu4), [La Mia Lista](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=uNkxq85YdeKdqrXHuupoSn), [Deal card](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=wwqNCtHwk5gPboWQYHKmUa) | calculator: [1280L](design-hill-climb/renders/d-calculator-1280-light.jpg) [1280D](design-hill-climb/renders/d-calculator-1280-dark.jpg) [360L](design-hill-climb/renders/d-calculator-360-light.jpg) [360D](design-hill-climb/renders/d-calculator-360-dark.jpg)<br>compare: [1280L](design-hill-climb/renders/d-compare-1280-light.jpg) [1280D](design-hill-climb/renders/d-compare-1280-dark.jpg) [360L](design-hill-climb/renders/d-compare-360-light.jpg) [360D](design-hill-climb/renders/d-compare-360-dark.jpg)<br>list: [1280L](design-hill-climb/renders/d-lista-1280-light.jpg) [1280D](design-hill-climb/renders/d-lista-1280-dark.jpg) [360L](design-hill-climb/renders/d-lista-360-light.jpg) [360D](design-hill-climb/renders/d-lista-360-dark.jpg) |
+| **E** | Buyer's guide and provenance | [Buyer's guide](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=bbhFvNc4qgPM6j5pUPp6fm), [Price source](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=uXuBhuZnak1DpPtnQLrAms) | guide: [1280L](design-hill-climb/renders/e-1280-light.jpg) [1280D](design-hill-climb/renders/e-1280-dark.jpg) [360L](design-hill-climb/renders/e-360-light.jpg) [360D](design-hill-climb/renders/e-360-dark.jpg)<br>source: [1280L](design-hill-climb/renders/e-source-1280-light.jpg) [1280D](design-hill-climb/renders/e-source-1280-dark.jpg) [360L](design-hill-climb/renders/e-source-360-light.jpg) [360D](design-hill-climb/renders/e-source-360-dark.jpg) |
+| **F** | Empty, loading, stale, errors, focus | [Home: Catch of the Week](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=j62EsZA9boTSSKVoih2xH6), [Leaderboard](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=iZbPfa1q7ckUhuvyUVGien), [Not found](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=uNk7aUny2Gjh314SPVZ1Wa), [Notifications](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=vcSfXNnjJyiyLsxDFdsuDe) | no matches: [1280L](design-hill-climb/renders/f-no-matches-1280-light.jpg) [1280D](design-hill-climb/renders/f-no-matches-1280-dark.jpg) [360L](design-hill-climb/renders/f-no-matches-360-light.jpg) [360D](design-hill-climb/renders/f-no-matches-360-dark.jpg)<br>load error: [1280L](design-hill-climb/renders/f-load-error-1280-light.jpg) [1280D](design-hill-climb/renders/f-load-error-1280-dark.jpg) [360L](design-hill-climb/renders/f-load-error-360-light.jpg) [360D](design-hill-climb/renders/f-load-error-360-dark.jpg)<br>loading: [1280L](design-hill-climb/renders/f-loading-1280-light.jpg) [1280D](design-hill-climb/renders/f-loading-1280-dark.jpg) [360L](design-hill-climb/renders/f-loading-360-light.jpg) [360D](design-hill-climb/renders/f-loading-360-dark.jpg)<br>stale: [1280L](design-hill-climb/renders/f-stale-1280-light.jpg) [1280D](design-hill-climb/renders/f-stale-1280-dark.jpg) [360L](design-hill-climb/renders/f-stale-360-light.jpg) [360D](design-hill-climb/renders/f-stale-360-dark.jpg)<br>focus: [1280L](design-hill-climb/renders/f-focus-1280-light.jpg) [1280D](design-hill-climb/renders/f-focus-1280-dark.jpg) [360L](design-hill-climb/renders/f-focus-360-light.jpg) [360D](design-hill-climb/renders/f-focus-360-dark.jpg) |
 
----
+## Visual direction: "al banco" (at the fish counter)
+
+The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh with its curved fat lines and silver skin edge. The slab carries the single biggest thing on screen, the true `$/kg`. Everything else stays quiet. The same fat lines rule off sections, the shortlist is a torn butcher ticket, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
+
+- **Display type:** Bodoni Moda (Parma's Bodoni, OFL) for prices and headings. Lower optical sizes at small sizes so hairlines survive.
+- **Interface type:** Archivo (OFL), tabular figures everywhere.
+- **Shape:** the hero slab has one deep corner, like the tail of a fillet; pills for controls; 6px and 14px radii for notices and cards.
+- **Motion:** sheets and dialogs rise 200ms; skeletons pulse. Both stop under reduced motion.
+- **Art:** the fillet marbling, rules, radar and not-found fish are original inline SVG. There is no photography and no retailer artwork.
+- **Logo:** [assets/logo-light.svg](assets/logo-light.svg) and [assets/logo-dark.svg](assets/logo-dark.svg), used unchanged.
+
+The canvas loads both fonts from Google Fonts. The static app must self-host them (L2-036, L2-052).
+
+### Type scale
+
+| Role | Size | Family, weight |
+| --- | --- | --- |
+| Hero price | `clamp(60px, 18vw, 150px)` | Bodoni Moda 800 |
+| Page heading | `clamp(32px, 6vw, 64px)` | Bodoni Moda 700 |
+| Section heading | `clamp(28px, 4vw, 42px)` | Bodoni Moda 700 |
+| Row price | 30px | Bodoni Moda 800 |
+| Sub-heading | 21px | Bodoni Moda 700 |
+| Body | 16px / 1.5 | Archivo 400 to 750 |
+| Small | 13.5px | Archivo |
+
+Spacing: 4, 8, 12, 16, 24, 32, 48, 72px. Breakpoints: 576, 768, 992, 1200px.
+
+### Colour tokens
+
+The values live as CSS custom properties on `.f` in the design's `index.css`, styled with BEM class names, ready to lift into `docs/design-system/tokens/`.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--ground` | `#edf3f4` | `#0b1a22` | Page (crushed ice) |
+| `--surface` | `#ffffff` | `#13262f` | Cards, sheets |
+| `--ink` | `#13232c` | `#fbf6ee` | Text (logo ink) |
+| `--muted` | `#425561` | `#b8c7d1` | Secondary text |
+| `--line` | `#c3d3da` | `#2c4654` | Decorative rules |
+| `--line-strong` | `#647a86` | `#7f98a6` | Control borders |
+| `--salmon` | `#e1523d` | `#ff7a63` | Marble rules, selection marks |
+| `--salmon-text` | `#ad321f` | `#ff9681` | Links, ranks |
+| `--flesh` | `#f57a62` | `#f26852` | Hero and result slabs |
+| `--flesh-deep` | `#ea6a53` | `#e2604a` | Slab gradient end |
+| `--on-flesh` | `#13232c` | `#0b1a22` | Text on slabs |
+| `--marble` | `#fff4e8` | `#fff4e8` | Fat lines, slab badges |
+| `--peach` | `#f7c59f` | `#f7c59f` | Fine marbling |
+| `--skin` | `#9ac6d3` | `#b4dce8` | Silver-skin edge, radar rings |
+| `--action` | `#13232c` | `#f7c59f` | Primary action |
+| `--on-action` | `#ffffff` | `#0b1a22` | Text on action |
+| `--focus` | `#0b63b6` | `#ffd166` | Focus ring |
+| `--good` | `#14644a` | `#86dcbc` | Current, lowest |
+| `--good-bg` | `#dcf1e8` | `#103a2f` |  |
+| `--warn` | `#664400` | `#ffd66b` | Ends tonight, caveats |
+| `--warn-bg` | `#ffedb8` | `#3b2f09` |  |
+| `--danger` | `#9b1c16` | `#ffa79e` | Errors, expired |
+| `--danger-bg` | `#fde4e1` | `#44191a` |  |
+
+### Contrast (computed, WCAG 2.2)
+
+| Pair | Minimum | Light | Dark |
+| --- | ---: | ---: | ---: |
+| `ink` on `ground` | 4.5:1 | 14.36 | 16.47 |
+| `ink` on `surface` | 4.5:1 | 16.10 | 14.50 |
+| `muted` on `ground` | 4.5:1 | 6.93 | 10.23 |
+| `muted` on `surface` | 4.5:1 | 7.77 | 9.01 |
+| `salmon-text` on `ground` | 4.5:1 | 5.76 | 8.38 |
+| `salmon-text` on `surface` | 4.5:1 | 6.46 | 7.38 |
+| `on-flesh` on `flesh` | 4.5:1 | 6.01 | 5.80 |
+| `on-flesh` on `flesh-deep` | 4.5:1 | 5.12 | 5.07 |
+| `on-action` on `action` | 4.5:1 | 16.10 | 11.34 |
+| `good` on `good-bg` | 4.5:1 | 6.03 | 7.78 |
+| `warn` on `warn-bg` | 4.5:1 | 7.55 | 9.45 |
+| `danger` on `danger-bg` | 4.5:1 | 6.75 | 8.05 |
+| `line-strong` on `surface` | 3:1 | 4.50 | 5.16 |
+| `line-strong` on `ground` | 3:1 | 4.01 | 5.86 |
+| `focus` on `ground` | 3:1 | 5.39 | 12.29 |
+| `focus` on `surface` | 3:1 | 6.04 | 10.82 |
+
+## Inventory: pages, dialogs and notifications
+
+Render links: **D** desktop 1280px, **P** phone 360px, light theme. Dark renders exist for the canonical shots above; every state was audited in dark.
+
+### Pages and page sections
+
+#### [Home: Catch of the Week](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=j62EsZA9boTSSKVoih2xH6) (route `/`, shot A, F)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | Hero: Loblaws $19.58/kg, ties, median saving, countdown, directions; leaderboard, radar and calculator below | L2-001–004 | [D](designs/renders/home--default--1280.jpg) · [P](designs/renders/home--default--360.jpg) |
+| `christmas-day` | Clock at Dec 25: Food Basics hero, recalculated median | L2-001, 003 | [D](designs/renders/home--christmas-day--1280.jpg) · [P](designs/renders/home--christmas-day--360.jpg) |
+| `boxing-day` | Clock at Dec 26: Adonis hero | L2-001 | [D](designs/renders/home--boxing-day--1280.jpg) · [P](designs/renders/home--boxing-day--360.jpg) |
+| `no-current-deal` | Clock at Jan 1, 2027: no current fresh fillet, stale banner, reveal control | L2-001, 030 | [D](designs/renders/home--no-current-deal--1280.jpg) · [P](designs/renders/home--no-current-deal--360.jpg) |
+| `loading` | Skeletons shaped like hero and leaderboard, announced | L2-043 | [D](designs/renders/home--loading--1280.jpg) · [P](designs/renders/home--loading--360.jpg) |
+| `load-error` | Catalog request failed; Retry recovers | L2-046 | [D](designs/renders/home--load-error--1280.jpg) · [P](designs/renders/home--load-error--360.jpg) |
+| `offline-at-load` | Device offline at first load; Retry | L2-046 | [D](designs/renders/home--offline-at-load--1280.jpg) · [P](designs/renders/home--offline-at-load--360.jpg) |
+| `offline-after-load` | Loaded content with offline banner | L2-046 | [D](designs/renders/home--offline-after-load--1280.jpg) · [P](designs/renders/home--offline-after-load--360.jpg) |
+| `catalog-version-error` | Different major catalog version: no price shown | L2-038 | [D](designs/renders/home--catalog-version-error--1280.jpg) · [P](designs/renders/home--catalog-version-error--360.jpg) |
+| `invalid-record` | One offer excluded, with notice | L2-045 | [D](designs/renders/home--invalid-record--1280.jpg) · [P](designs/renders/home--invalid-record--360.jpg) |
+| `storage-unavailable` | Storage blocked or full notice | L2-040 | [D](designs/renders/home--storage-unavailable--1280.jpg) · [P](designs/renders/home--storage-unavailable--360.jpg) |
+| `storage-reset` | Corrupted stored value reset notice | L2-041 | [D](designs/renders/home--storage-reset--1280.jpg) · [P](designs/renders/home--storage-reset--360.jpg) |
+| `focus-rings` | Skip link and hero control focus rings | L2-047 | [D](designs/renders/home--focus-rings--1280.jpg) · [P](designs/renders/home--focus-rings--360.jpg) |
+
+#### [Leaderboard](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=iZbPfa1q7ckUhuvyUVGien) (route `/` (section), shot B, F)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | 47 ranked, 3 unranked, unpriced stores; sort, filter ribbon, unit switch | L2-005–009, 016–018 | [D](designs/renders/leaderboard--default--1280.jpg) · [P](designs/renders/leaderboard--default--360.jpg) |
+| `filtered` | Coho filter with removable chip | L2-016, 018 | [D](designs/renders/leaderboard--filtered--1280.jpg) · [P](designs/renders/leaderboard--filtered--360.jpg) |
+| `no-matches` | Named filters and Clear filters | L2-044 | [D](designs/renders/leaderboard--no-matches--1280.jpg) · [P](designs/renders/leaderboard--no-matches--360.jpg) |
+| `expired-shown` | Expired offers revealed, struck through, labelled | L2-030 | [D](designs/renders/leaderboard--expired-shown--1280.jpg) · [P](designs/renders/leaderboard--expired-shown--360.jpg) |
+| `loading` | Row skeletons | L2-043 | [D](designs/renders/leaderboard--loading--1280.jpg) · [P](designs/renders/leaderboard--loading--360.jpg) |
+| `no-current-offers` | Clock at Jan 2: nothing current | L2-044 | [D](designs/renders/leaderboard--no-current-offers--1280.jpg) · [P](designs/renders/leaderboard--no-current-offers--360.jpg) |
+| `section-error` | Section failure with Try again | L2-046 | [D](designs/renders/leaderboard--section-error--1280.jpg) · [P](designs/renders/leaderboard--section-error--360.jpg) |
+| `focus-rings` | Focus rings on unit switch, sort, row action | L2-047 | [D](designs/renders/leaderboard--focus-rings--1280.jpg) · [P](designs/renders/leaderboard--focus-rings--360.jpg) |
+
+#### [Store radar](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=wTgLbGSBTJ5afJSsg2dCSF) (route `/` (section), shot C, F)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | 26 stores by bearing and distance, shapes for unpriced and Oakville, equivalent list | L2-019, 023 | [D](designs/renders/radar--default--1280.jpg) · [P](designs/renders/radar--default--360.jpg) |
+| `loading` | Radar and list skeletons | L2-043 | [D](designs/renders/radar--loading--1280.jpg) · [P](designs/renders/radar--loading--360.jpg) |
+| `section-error` | Radar failed; rest works | L2-046 | [D](designs/renders/radar--section-error--1280.jpg) · [P](designs/renders/radar--section-error--360.jpg) |
+| `focus-rings` | Focused map pin | L2-047 | [D](designs/renders/radar--focus-rings--1280.jpg) · [P](designs/renders/radar--focus-rings--360.jpg) |
+
+#### [Truth Calculator](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=gWdcW9ebqVAgVRz5rXbrxH) (route `/` (section), shot D)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `empty` | No input yet | L2-010 | [D](designs/renders/calculator--empty--1280.jpg) · [P](designs/renders/calculator--empty--360.jpg) |
+| `result-pack` | 113g tray: $44.16/kg, compared with the hero | L2-010 | [D](designs/renders/calculator--result-pack--1280.jpg) · [P](designs/renders/calculator--result-pack--360.jpg) |
+| `result-yield` | Whole salmon at 62% yield: $17.03/kg edible; expired source labelled | L2-010 | [D](designs/renders/calculator--result-yield--1280.jpg) · [P](designs/renders/calculator--result-yield--360.jpg) |
+| `result-fillets` | Two 170g fillets: $35.29/kg | L2-010 | [D](designs/renders/calculator--result-fillets--1280.jpg) · [P](designs/renders/calculator--result-fillets--360.jpg) |
+| `invalid` | Comma decimal and zero weight: inline messages, no result | L2-011 | [D](designs/renders/calculator--invalid--1280.jpg) · [P](designs/renders/calculator--invalid--360.jpg) |
+| `no-current-deal` | Result with no hero to compare | L2-010 | [D](designs/renders/calculator--no-current-deal--1280.jpg) · [P](designs/renders/calculator--no-current-deal--360.jpg) |
+| `focus-rings` | Focused price field | L2-047 | [D](designs/renders/calculator--focus-rings--1280.jpg) · [P](designs/renders/calculator--focus-rings--360.jpg) |
+
+#### [Compare](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=bP7CXDbUx3ti29dHufCKu4) (route `/compare`, shot D)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `empty` | Nothing selected | L2-024 | [D](designs/renders/compare--empty--1280.jpg) · [P](designs/renders/compare--empty--360.jpg) |
+| `one` | Asks for one more | L2-024 | [D](designs/renders/compare--one--1280.jpg) · [P](designs/renders/compare--one--360.jpg) |
+| `two` | Side by side, lowest marked with text and icon | L2-024, 025 | [D](designs/renders/compare--two--1280.jpg) · [P](designs/renders/compare--two--360.jpg) |
+| `three` | Three offers | L2-025 | [D](designs/renders/compare--three--1280.jpg) · [P](designs/renders/compare--three--360.jpg) |
+| `full-refused` | Fourth refused with message | L2-024 | [D](designs/renders/compare--full-refused--1280.jpg) · [P](designs/renders/compare--full-refused--360.jpg) |
+| `dropped-ids` | Saved id no longer listed notice | L2-024 | [D](designs/renders/compare--dropped-ids--1280.jpg) · [P](designs/renders/compare--dropped-ids--360.jpg) |
+| `expired-offer` | Expired columns labelled; whole-fish yield | L2-025 | [D](designs/renders/compare--expired-offer--1280.jpg) · [P](designs/renders/compare--expired-offer--360.jpg) |
+
+#### [La Mia Lista](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=uNkxq85YdeKdqrXHuupoSn) (route `/lista`, shot D)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | Butcher ticket with three offers | L2-026 | [D](designs/renders/lista--default--1280.jpg) · [P](designs/renders/lista--default--360.jpg) |
+| `empty` | How to add, link to leaderboard | L2-026 | [D](designs/renders/lista--empty--1280.jpg) · [P](designs/renders/lista--empty--360.jpg) |
+| `removed-undo` | Removed with Undo | L2-026 | [D](designs/renders/lista--removed-undo--1280.jpg) · [P](designs/renders/lista--removed-undo--360.jpg) |
+| `expired-and-unlisted` | Expired line and "No longer listed" | L2-026 | [D](designs/renders/lista--expired-and-unlisted--1280.jpg) · [P](designs/renders/lista--expired-and-unlisted--360.jpg) |
+| `full` | 30 offers; 31st refused | L2-026 | [D](designs/renders/lista--full--1280.jpg) · [P](designs/renders/lista--full--360.jpg) |
+| `storage-unavailable` | Storage notice | L2-040 | [D](designs/renders/lista--storage-unavailable--1280.jpg) · [P](designs/renders/lista--storage-unavailable--360.jpg) |
+
+#### [Deal card](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=wwqNCtHwk5gPboWQYHKmUa) (route `/deal/<offer id>`, shot D)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | Shareable card | L2-027 | [D](designs/renders/deal--default--1280.jpg) · [P](designs/renders/deal--default--360.jpg) |
+| `copied` | Clipboard fallback toast | L2-027 | [D](designs/renders/deal--copied--1280.jpg) · [P](designs/renders/deal--copied--360.jpg) |
+| `manual-copy` | Dialog with selected text when share and clipboard fail | L2-027 | [D](designs/renders/deal--manual-copy--1280.jpg) · [P](designs/renders/deal--manual-copy--360.jpg) |
+| `expired` | Says it expired and when | L2-027 | [D](designs/renders/deal--expired--1280.jpg) · [P](designs/renders/deal--expired--360.jpg) |
+| `loading` | Skeleton | L2-043 | [D](designs/renders/deal--loading--1280.jpg) · [P](designs/renders/deal--loading--360.jpg) |
+
+#### [Buyer's guide](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=bbhFvNc4qgPM6j5pUPp6fm) (route `/guide`, shot E)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | Table of contents, nine topics, how we verify | L2-028 | [D](designs/renders/guide--default--1280.jpg) · [P](designs/renders/guide--default--360.jpg) |
+| `stale` | With stale-data banner | L2-030 | [D](designs/renders/guide--stale--1280.jpg) · [P](designs/renders/guide--stale--360.jpg) |
+
+#### [Not found](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=uNk7aUny2Gjh314SPVZ1Wa) (route `404`, unknown ids, shot F)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `page` | Unknown path | L2-037 | [D](designs/renders/notfound--page--1280.jpg) · [P](designs/renders/notfound--page--360.jpg) |
+| `store` | Unknown store id | L2-020 | [D](designs/renders/notfound--store--1280.jpg) · [P](designs/renders/notfound--store--360.jpg) |
+| `offer` | Unknown offer id | L2-027 | [D](designs/renders/notfound--offer--1280.jpg) · [P](designs/renders/notfound--offer--360.jpg) |
+
+### Dialogs, drawers and sheets
+
+#### [Filter sheet](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=uPZbzLhz6JsM8RJrPmrSg3) (route `/` below 768px, shot B, F)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | Open, live count, all choices, zero-count choices disabled | L2-016, 018 | [D](designs/renders/filters--default--1280.jpg) · [P](designs/renders/filters--default--360.jpg) |
+| `selected` | Chips applied | L2-018 | [D](designs/renders/filters--selected--1280.jpg) · [P](designs/renders/filters--selected--360.jpg) |
+| `no-matches` | Zero results inside the sheet, clear | L2-044 | [D](designs/renders/filters--no-matches--1280.jpg) · [P](designs/renders/filters--no-matches--360.jpg) |
+
+#### [How this is scored](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=oF4bZHU89vxBwnDeWGwaLk) (route `/`, shot B)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | Score, four weights and component values | L2-012–015 | [D](designs/renders/score--default--1280.jpg) · [P](designs/renders/score--default--360.jpg) |
+| `not-rated` | Reason an offer has no score | L2-014 | [D](designs/renders/score--not-rated--1280.jpg) · [P](designs/renders/score--not-rated--360.jpg) |
+
+#### [Store dossier](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=tP5ToagJY54mtpsP5GXTBG) (route `/store/<id>`, shot C)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | Loblaws: drawer from 768px, sheet below; directions, hours, counter, cycle, offers | L2-020–023 | [D](designs/renders/dossier--default--1280.jpg) · [P](designs/renders/dossier--default--360.jpg) |
+| `starting-soon` | Oakville Sobeys with upcoming Boxing Week offer and closure note | L2-021, 032 | [D](designs/renders/dossier--starting-soon--1280.jpg) · [P](designs/renders/dossier--starting-soon--360.jpg) |
+| `no-price` | FreshCo: audit note, no placeholder price | L2-021 | [D](designs/renders/dossier--no-price--1280.jpg) · [P](designs/renders/dossier--no-price--360.jpg) |
+| `expired` | T&T: lapsed offer only | L2-021, 030 | [D](designs/renders/dossier--expired--1280.jpg) · [P](designs/renders/dossier--expired--360.jpg) |
+| `hours-not-published` | Montanha: hours not published | L2-021 | [D](designs/renders/dossier--hours-not-published--1280.jpg) · [P](designs/renders/dossier--hours-not-published--360.jpg) |
+| `closure-note` | Food World Plus: Highland Farms closure | L2-007 | [D](designs/renders/dossier--closure-note--1280.jpg) · [P](designs/renders/dossier--closure-note--360.jpg) |
+| `no-weekly-flyer` | Angelo's: counter board, no invented Thursday window | L2-021 | [D](designs/renders/dossier--no-weekly-flyer--1280.jpg) · [P](designs/renders/dossier--no-weekly-flyer--360.jpg) |
+| `loading` | Drawer skeleton | L2-043 | [D](designs/renders/dossier--loading--1280.jpg) · [P](designs/renders/dossier--loading--360.jpg) |
+
+#### [Price source](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=uXuBhuZnak1DpPtnQLrAms) (route from any offer, shot E)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `default` | Verified date, validity, printed metric, source, proof on file | L2-029 | [D](designs/renders/provenance--default--1280.jpg) · [P](designs/renders/provenance--default--360.jpg) |
+| `no-proof-image` | "No proof image" | L2-029 | [D](designs/renders/provenance--no-proof-image--1280.jpg) · [P](designs/renders/provenance--no-proof-image--360.jpg) |
+| `member-price` | Member condition | L2-029, 035 | [D](designs/renders/provenance--member-price--1280.jpg) · [P](designs/renders/provenance--member-price--360.jpg) |
+| `anomaly` | Unranked online anomaly caveat | L2-006 | [D](designs/renders/provenance--anomaly--1280.jpg) · [P](designs/renders/provenance--anomaly--360.jpg) |
+| `expired` | Expired offer source | L2-030 | [D](designs/renders/provenance--expired--1280.jpg) · [P](designs/renders/provenance--expired--360.jpg) |
+
+### Notifications
+
+#### [Notifications](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=vcSfXNnjJyiyLsxDFdsuDe) (route over any page, shot F)
+
+| State | What it shows | Requirements | Renders |
+| --- | --- | --- | --- |
+| `list-added` | Success toast with View | L2-026 | [D](designs/renders/notifications--list-added--1280.jpg) · [P](designs/renders/notifications--list-added--360.jpg) |
+| `list-removed` | Info toast with Undo | L2-026 | [D](designs/renders/notifications--list-removed--1280.jpg) · [P](designs/renders/notifications--list-removed--360.jpg) |
+| `compare-added` | Success toast with Compare | L2-024 | [D](designs/renders/notifications--compare-added--1280.jpg) · [P](designs/renders/notifications--compare-added--360.jpg) |
+| `compare-full` | Warning toast | L2-024 | [D](designs/renders/notifications--compare-full--1280.jpg) · [P](designs/renders/notifications--compare-full--360.jpg) |
+| `list-full` | Danger toast | L2-026 | [D](designs/renders/notifications--list-full--1280.jpg) · [P](designs/renders/notifications--list-full--360.jpg) |
+| `copied` | Success toast | L2-027 | [D](designs/renders/notifications--copied--1280.jpg) · [P](designs/renders/notifications--copied--360.jpg) |
+| `back-online` | Success toast | L2-046 | [D](designs/renders/notifications--back-online--1280.jpg) · [P](designs/renders/notifications--back-online--360.jpg) |
+| `deal-lapsed` | Recalculated after expiry | L2-004 | [D](designs/renders/notifications--deal-lapsed--1280.jpg) · [P](designs/renders/notifications--deal-lapsed--360.jpg) |
+| `stacked` | Three toasts | L2-047 | [D](designs/renders/notifications--stacked--1280.jpg) · [P](designs/renders/notifications--stacked--360.jpg) |
+| `offline-banner` | Persistent warning banner | L2-046 | [D](designs/renders/notifications--offline-banner--1280.jpg) · [P](designs/renders/notifications--offline-banner--360.jpg) |
+| `stale-banner` | Persistent warning banner | L2-030 | [D](designs/renders/notifications--stale-banner--1280.jpg) · [P](designs/renders/notifications--stale-banner--360.jpg) |
+| `storage-banner` | Dismissible banner | L2-040 | [D](designs/renders/notifications--storage-banner--1280.jpg) · [P](designs/renders/notifications--storage-banner--360.jpg) |
+| `reset-banner` | Dismissible banner | L2-041 | [D](designs/renders/notifications--reset-banner--1280.jpg) · [P](designs/renders/notifications--reset-banner--360.jpg) |
+| `invalid-record-banner` | Dismissible banner | L2-045 | [D](designs/renders/notifications--invalid-record-banner--1280.jpg) · [P](designs/renders/notifications--invalid-record-banner--360.jpg) |
+| `dropped-ids-banner` | Dismissible banner | L2-024 | [D](designs/renders/notifications--dropped-ids-banner--1280.jpg) · [P](designs/renders/notifications--dropped-ids-banner--360.jpg) |
+
+The manual-copy dialog is the `manual-copy` state of the deal card. No dialog here submits to a server, so none has a busy or failed state. filet has no destructive action, so there is no confirmation dialog: removing from La Mia Lista offers Undo. There are no accounts, so there are no sign-in or forbidden screens.
+
+### Frames
+
+| Frame | Kind | ID |
+| --- | --- | --- |
+| `Page 1` | page | `pmKBQFLmoNnrcFFBPE7Fjx` |
+| `Project Brief` | markdown | `toZqSUsmCta1F8uxyFgk8y` |
+| `State inventory` | page | `vLwMsSBaP4WxqZtrc7oc7k` |
+| `filet` | design | `qbx8YkqCuTXkfvFfcADJHV` |
+| `Home: Catch of the Week` | screen | `j62EsZA9boTSSKVoih2xH6` |
+| `Leaderboard` | screen | `iZbPfa1q7ckUhuvyUVGien` |
+| `Filter sheet` | screen | `uPZbzLhz6JsM8RJrPmrSg3` |
+| `How this is scored` | screen | `oF4bZHU89vxBwnDeWGwaLk` |
+| `Store radar` | screen | `wTgLbGSBTJ5afJSsg2dCSF` |
+| `Store dossier` | screen | `tP5ToagJY54mtpsP5GXTBG` |
+| `Truth Calculator` | screen | `gWdcW9ebqVAgVRz5rXbrxH` |
+| `Compare` | screen | `bP7CXDbUx3ti29dHufCKu4` |
+| `La Mia Lista` | screen | `uNkxq85YdeKdqrXHuupoSn` |
+| `Deal card` | screen | `wwqNCtHwk5gPboWQYHKmUa` |
+| `Price source` | screen | `uXuBhuZnak1DpPtnQLrAms` |
+| `Buyer's guide` | screen | `bbhFvNc4qgPM6j5pUPp6fm` |
+| `Not found` | screen | `uNk7aUny2Gjh314SPVZ1Wa` |
+| `Notifications` | screen | `vcSfXNnjJyiyLsxDFdsuDe` |
+
+Shared code on the canvas: `shared/data.ts` (R01 offers and stores), `shared/logic.ts` (conversion, status, score, hero), `shared/app.tsx`, `shared/deals.tsx`, `shared/tools.tsx`. It is canvas code and must not be copied into the repository app.
+
+## Flow audit against the brief
+
+| Brief item | Where it is designed | Result |
+| --- | --- | --- |
+| 1. Catch of the Week: saving, badges, drive time, countdown, directions | Home `default` and date states | Covered |
+| 2. Leaderboard across verified stores | Leaderboard, unpriced list | Covered. FreshCo, Whole Foods, Costco, BTrust, Yuan Ming, Food World Plus, Montanha, T&T and Nations show no current price |
+| 3. Unit switcher and Truth Calculator | Header switch on every page; calculator | Covered |
+| 4. Il Taglio index | Row chips; scoring dialog | Covered |
+| 5. Filter and sort: species, cut, wild/farmed, fresh/frozen/sashimi, distance, store | Ribbon; filter sheet | Covered |
+| 6. Radar and dossier with drive, transit, hours, tips, flyer cycle, offers, maps | Radar; dossier | Covered |
+| 7. Compare 2–3, La Mia Lista, share card | Compare; La Mia Lista; deal card | Covered |
+| 8. Buyer's guide, verified dates, stale badges | Guide; price source; stale states | Covered |
+| Light and dark, 360 to 1440px, keyboard, reduced motion | All screens | Covered in the design; see checks below |
+| Static site, CNAME, catalog script, Angular, Playwright tests | Not a design item | Not started |
+
+## Checks run on the baseline
+
+Run against a build of the design in Chromium, with scripts that are not part of the repository.
+
+| Check | Result |
+| --- | --- |
+| Canvas data against `verified-prices.json` (55 offers, 26 stores; fields, prices, windows, URLs) | Matches |
+| Spec figures and journeys (hero on four dates, median, counts, five scores, calculator values, filters, dialog Escape, focus trap, skip link, Retry, Undo) | 33 of 33 pass |
+| Horizontal overflow at 320, 576, 768, 992, 1200, 1440px, every state | None |
+| Clipped elements, undersized targets and console errors at 360 and 1280px, every state, both themes | None |
+| axe WCAG 2.0 to 2.2 A and AA, every state, both themes, 360 and 1280px | No violations at 1280px (176 checks). At 360px, 8 of 176 report `target-size` "partially obscured" in four states (filtered, no current offers, invalid calculator, empty compare): a sticky bar covers the control at the first scroll position. All clear once scrolled into view, and none is covered when focused |
+
+This is design verification, not the acceptance suite in L2-057. No L2 status changes.
+
+## Open items for mock review and the hill climb
+
+- **Sticky bars at 360px:** axe can report a control as partly covered by the bottom navigation or header at the first scroll position. It scrolls clear; the app should keep `scroll-padding` and test focus is not obscured.
+- **Radar crowding:** some pins overlap near the centre-west. The list beside it is the equivalent control (L2-019.4).
+- **Store counter notes** are R01's wording, including "today" claims. They are shown dated; the catalog should get neutral, original copy.
+- **Proof screenshots** contain retailer artwork, so the design links to them and does not embed them.
+- **Per-state links:** Magic Patterns has none; renders stand in.
+- **Simulated on the canvas:** clock changes, failures and storage faults are states, not real behaviour. Sorting, filtering, units, dialogs, lists and the calculator are interactive.
+- **Data expiry:** most dated offers ended 2026-12-24 or 25. The design is pinned to 2026-12-24 at noon; refresh R01 before showing any price as current.
 
 ## MagicOS Styling & Architecture Boundary
 
