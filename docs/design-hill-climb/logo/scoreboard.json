@@ -2420,6 +2420,762 @@
           "evidence": "Harness found light and dark identical in shapes, paths and transforms."
         }
       }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/a-raggi",
+      "verdict": "rejected: total 57 against 61; small size drops 6",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 61,
+        "scores": {
+          "distinctiveness": 9,
+          "reads-salmon-filet": 4,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 10,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "The radiating slits are more ownable than the plain ring, but drift towards a scallop shell, fan or sunburst."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "Slits and coral suggest a salmon steak cross-section rather than a filet, and the shell reading competes."
+        },
+        "small-size-silhouette": {
+          "score": 7,
+          "reason": "At 16 px the slits break into checkerboard noise, leaving only the notched disc legible."
+        },
+        "geometry": {
+          "score": 10,
+          "reason": "The radial construction is deliberate, but slits differ in length and angle and have blunt hooked ends."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "Flared lettering has character, but the f, i-dot and l are crowded and the dot looks incidental."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The engraved-looking cuts add a hint of market-counter craft that pairs with the type, without cliche."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "All three versions work large, but all of them turn muddy at 32 px and especially at 16 px."
+        }
+      },
+      "total": 57,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/b-anelli",
+      "verdict": "rejected: total 56 against 60; small size drops 4",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 60,
+        "scores": {
+          "distinctiveness": 11,
+          "reads-salmon-filet": 4,
+          "small-size-silhouette": 10,
+          "geometry": 12,
+          "wordmark": 10,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 12,
+          "reason": "Nested bands round a keyhole notch form an ownable figure, but recall a fingerprint or signal arcs."
+        },
+        "reads-salmon-filet": {
+          "score": 7,
+          "reason": "Curved stripes and coral suggest salmon flesh, but it reads as a steak cross-section or a symbol."
+        },
+        "small-size-silhouette": {
+          "score": 6,
+          "reason": "At 16 px the bands turn into a checkerboard, leaving a round blob with a bottom notch."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "Arcs are smooth large, but needle-thin tips and uneven stripe weights look fussy and unresolved."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "The flared lettering has personality, but f, i and l are crowded and the spiky dot feels unresolved."
+        },
+        "character": {
+          "score": 5,
+          "reason": "Flared letters and banded flesh give a mild shop-sign feel, though little of it says a Milan counter."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "Versions match well at large sizes, but all of them break down at 16 px and get busy at 32 px."
+        }
+      },
+      "total": 56,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/c-filetto",
+      "verdict": "rejected: total 52 against 67; small size drops 7",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 67,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 7,
+          "small-size-silhouette": 13,
+          "geometry": 11,
+          "wordmark": 9,
+          "character": 5,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 10,
+          "reason": "A slanted blob cut by curved stripes is a familiar food device that would be hard to redraw."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "Curved bands suggest a portion of salmon fillet, but it can also read as sushi, bread or a barrel."
+        },
+        "small-size-silhouette": {
+          "score": 6,
+          "reason": "At 16 px the thin gaps turn into grey noise, leaving a smudged oval with one solid end."
+        },
+        "geometry": {
+          "score": 8,
+          "reason": "Stripes have rhythm, but the outline has flat facets and abrupt corners and the right end outweighs the rest."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "Same wordmark as the champion, and the slanted mark shares no clear alignment with the upright f."
+        },
+        "character": {
+          "score": 4,
+          "reason": "The cuts hint at counter preparation, but the overall feel is a generic modern food brand."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "All versions exist and work large, but every small version, colour or one ink, breaks down."
+        }
+      },
+      "total": 52,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/d-due-tagli",
+      "verdict": "rejected: total 57 against 65; small size drops 6",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 65,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 4,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 10,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "A sliced oval is a familiar device that could equally be a coffee bean, a ball or a bread loaf."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "Curved gaps in coral suggest fat lines in salmon flesh, but the plump oval could also read as sushi."
+        },
+        "small-size-silhouette": {
+          "score": 7,
+          "reason": "At 16 px the gaps and the left sliver break into mottled pixels, especially in one colour."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "The cuts have rhythm, but band widths are uneven, the right lobe is heavy and the outline is lumpy."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "Same letterforms as the champion; the striped mark sits tight to the f and competes with its verticals."
+        },
+        "character": {
+          "score": 5,
+          "reason": "Cut-flesh rhythm and flared type hint at a food counter, but nothing feels specifically Milanese."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "All three colourways look good large, but the one-colour and small versions lose clarity."
+        }
+      },
+      "total": 57,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/e-virgole",
+      "verdict": "rejected: total 62 against 56, but small size drops 2",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 56,
+        "scores": {
+          "distinctiveness": 9,
+          "reads-salmon-filet": 3,
+          "small-size-silhouette": 10,
+          "geometry": 11,
+          "wordmark": 10,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "The steak cross-section with inner arcs is one memorable idea, though the darne is a familiar motif."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "Colour and shape suggest a fish steak, not a fillet, and in one ink it could be an ornament or a hoof."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "The outline and bottom notch survive at 16 px, but the white arcs break into a checkered haze."
+        },
+        "geometry": {
+          "score": 10,
+          "reason": "Outer form and notch are smooth, but the arcs end in needle points and the bulbs at the top look unresolved."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "Flared letterforms sit well beside the mark, but fil is tight and uneven and the square dot fussy."
+        },
+        "character": {
+          "score": 5,
+          "reason": "The butcher-cut drawing and flared lettering evoke an old shop counter, nothing specifically Milanese."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "All three versions hold at large sizes, but the thin arcs weaken all of them when small."
+        }
+      },
+      "total": 62,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/f-arco",
+      "verdict": "rejected: total 58 against 63; small size drops 5",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 63,
+        "scores": {
+          "distinctiveness": 10,
+          "reads-salmon-filet": 5,
+          "small-size-silhouette": 12,
+          "geometry": 12,
+          "wordmark": 10,
+          "character": 5,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "The outline with one fat line has an idea behind it, but also suggests a horseshoe, rainbow or signal."
+        },
+        "reads-salmon-filet": {
+          "score": 7,
+          "reason": "Coral and a pale stripe suggest salmon, but the shape is a cross-cut steak rather than a fillet."
+        },
+        "small-size-silhouette": {
+          "score": 7,
+          "reason": "At 16 px the thin rings and gaps break into a checker of half-tones round the notch."
+        },
+        "geometry": {
+          "score": 10,
+          "reason": "Large curves are mostly smooth, but the crescent ends in needle points that pinch into the ring."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "The flared lettering has a consistent voice, but fil is crowded around the oversized i dot."
+        },
+        "character": {
+          "score": 6,
+          "reason": "Carved-sign lettering and a marbled cut give a mild shop-counter feel without cliches."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "All versions work large, but all of them degrade at 16 px, especially the reversed ones."
+        }
+      },
+      "total": 58,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/g-virgole-piene",
+      "verdict": "rejected: total 62 against 56, but small size drops 4",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 56,
+        "scores": {
+          "distinctiveness": 9,
+          "reads-salmon-filet": 3,
+          "small-size-silhouette": 11,
+          "geometry": 11,
+          "wordmark": 10,
+          "character": 3,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "A cut steak with spine and rib windows is one memorable idea, though fish-steak icons are a convention."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "It reads as a salmon steak, convincing for fish and salmon in colour, but the wrong cut for filet."
+        },
+        "small-size-silhouette": {
+          "score": 7,
+          "reason": "At 32 px the structure mostly holds, but at 16 px the windows and spine blur into banding."
+        },
+        "geometry": {
+          "score": 10,
+          "reason": "Deliberate symmetry, but needle window tips and a thin spine bridge clash with the rounded feet."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "Same wordmark with a better-related gap, but the detailed mark shares little with the letters."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The fish-counter cut and flared lettering suggest a printed shop emblem without cliches."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "All three versions work large, but the thin openings fill in or shimmer at small sizes."
+        }
+      },
+      "total": 62,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/h-corona",
+      "verdict": "rejected: total 55 against 60; small size drops 3",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 60,
+        "scores": {
+          "distinctiveness": 12,
+          "reads-salmon-filet": 4,
+          "small-size-silhouette": 11,
+          "geometry": 11,
+          "wordmark": 9,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 10,
+          "reason": "Ring, crescent window and notch are three competing shapes that recall headphones or a horseshoe."
+        },
+        "reads-salmon-filet": {
+          "score": 5,
+          "reason": "Coral and the belly flaps hint at a salmon steak, but nothing says fillet without the name."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "At 16 px the crescent and the thin outer ring break into grey stripes round a notched circle."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "The crescent ends in needle points and the thin top ring is out of proportion with the lower mass."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "The flared serif has editorial voice and matches height, but looks like a lightly adjusted typeface."
+        },
+        "character": {
+          "score": 5,
+          "reason": "The lettering suggests an old shop sign, while the mark feels like a generic audio symbol."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "All three versions hold at large sizes, but all of them muddy at 16 px."
+        }
+      },
+      "total": 55,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 6,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-06/i-onda",
+      "verdict": "rejected: total 57 against 62; small size drops 4",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 62,
+        "scores": {
+          "distinctiveness": 11,
+          "reads-salmon-filet": 4,
+          "small-size-silhouette": 11,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 12,
+          "reason": "The waved band over the notch is ownable but intricate, and suggests a mouth, moustache or tooth."
+        },
+        "reads-salmon-filet": {
+          "score": 5,
+          "reason": "Colour and belly flaps hint at a steak, but the wave reads as lips or mountains rather than fat lines."
+        },
+        "small-size-silhouette": {
+          "score": 7,
+          "reason": "Outline and notch survive at 16 px, but the wave slot breaks into grey, patchy pixels."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "Symmetrical, but the needle tips leave thin uneven walls near the rim and clash with the round feet."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "The flared letterforms have personality, but f, i and l are crowded and unrelated to the mark."
+        },
+        "character": {
+          "score": 5,
+          "reason": "The flared lettering has some shop-sign flavour, while the mark feels like a generic emblem."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "All three versions hold at large sizes, but all of them muddy at 16 px."
+        }
+      },
+      "total": 57,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points written by a small script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #C8432C 4.58:1 and #181512 17.02:1 on #FAF7F2; dark #FF7A5C 7.46:1 and #F5F0E8 16.86:1 on #110F0D. Marbling is a cut through to the ground."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Mark and wordmark bounds measured in Chromium inside the lockup viewBox, and the mark inside its crop."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
     }
   ]
 }
