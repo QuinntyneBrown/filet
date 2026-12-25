@@ -87,7 +87,7 @@ Built 2026-12-24 to 25 in the project above from the R01 offers verified on 2026
 
 **How to review one state:** follow the screen link, then pick the state in the `state` control. On the State inventory page each state is a placement named `<screen>: <state>`. Magic Patterns links address a frame, not a state, so the render columns below are the direct per-state links. Links need a Magic Patterns sign-in; the renders do not.
 
-The shot A, shot B leaderboard, shot C and shot D renders in `design-hill-climb/renders/` show the current hill-climb champion. All other renders, including the per-state home renders below, are baseline review images, fixed at the revision that added them. Long pages are cut at 1500px (desktop) or 1600px (phone). Dialog, sheet and notification renders are one window tall. In long phone renders the fixed bottom navigation shows where the first screen ends, not at the foot of the image.
+The shot A, shot B leaderboard, shot C, shot D and shot E renders in `design-hill-climb/renders/` show the current hill-climb champion. All other renders, including the per-state home renders below, are baseline review images, fixed at the revision that added them. Long pages are cut at 1500px (desktop) or 1600px (phone). Dialog, sheet and notification renders are one window tall. In long phone renders the fixed bottom navigation shows where the first screen ends, not at the foot of the image.
 
 ## Hill-climb tracker
 
@@ -119,6 +119,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 22 | E | Species become illustrated cards with a price tag each (candidate) | 36.0 | 36.5 | Revert ([log](design-hill-climb/iterations/round-22.md)) |
 | 23 | E | A flyer expiry board for all 55 prices (candidate) | 37.0 | 38.0 | Revert ([log](design-hill-climb/iterations/round-23.md)) |
 | 24 | E | A compact expiry strip above the cut chart (candidate) | 37.0 | 37.5 | Revert ([log](design-hill-climb/iterations/round-24.md)) |
+| 25 | E | The price source dialog becomes a proof ticket with its arithmetic | 32.0 | 42.0 | Keep ([log](design-hill-climb/iterations/round-25.md)) |
 
 ## Canonical review shots
 
@@ -133,14 +134,14 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 
 ## Visual direction: "al banco" (at the fish counter)
 
-The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh. A drawn fillet on crushed ice sits above it on phones and down its right side from 1200px. The slab carries the verdict, led by the biggest thing on screen, the true `$/kg`, then the saving, the store and the expiry ([hill-climb rounds 01 and 02](design-hill-climb/iterations/round-02.md)). Everything else stays quiet. The leaderboard is a ledger with one price column, its first row a salmon slab under a band of ice, and on phones its filters and sort ride in a thumb dock above the tab bar ([rounds 06 to 08](design-hill-climb/iterations/round-08.md)). The store radar opens with the lowest fillet price on a smaller slab, its pins are told apart by shape, its list states price and directions, and a store's dossier leads with its offers ([rounds 11 to 15](design-hill-climb/iterations/round-15.md)). The calculator leads with its answer and writes out the sum, the comparator sets offers head to head one row per fact, and the shortlist and deal card are cream counter tickets with their working shown ([rounds 16 to 19](design-hill-climb/iterations/round-19.md)). The same fat lines rule off sections, the shortlist and deal card are torn butcher tickets, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
+The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh. A drawn fillet on crushed ice sits above it on phones and down its right side from 1200px. The slab carries the verdict, led by the biggest thing on screen, the true `$/kg`, then the saving, the store and the expiry ([hill-climb rounds 01 and 02](design-hill-climb/iterations/round-02.md)). Everything else stays quiet. The leaderboard is a ledger with one price column, its first row a salmon slab under a band of ice, and on phones its filters and sort ride in a thumb dock above the tab bar ([rounds 06 to 08](design-hill-climb/iterations/round-08.md)). The store radar opens with the lowest fillet price on a smaller slab, its pins are told apart by shape, its list states price and directions, and a store's dossier leads with its offers ([rounds 11 to 15](design-hill-climb/iterations/round-15.md)). The calculator leads with its answer and writes out the sum, the comparator sets offers head to head one row per fact, and the shortlist and deal card are cream counter tickets with their working shown ([rounds 16 to 19](design-hill-climb/iterations/round-19.md)). The buyer's guide opens with a drawn cut chart that prices each cut, and a price's source is a proof ticket: what was advertised, the arithmetic, and when it was checked ([rounds 21 and 25](design-hill-climb/iterations/round-25.md)). The same fat lines rule off sections, the shortlist and deal card are torn butcher tickets, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
 
 - **Display type:** Bodoni Moda (Parma's Bodoni, OFL) for prices and headings. Lower optical sizes at small sizes so hairlines survive.
 - **Interface type:** Archivo (OFL), tabular figures everywhere.
 - **Shape:** the hero slab has one deep corner, like the tail of a fillet; pills for controls; 6px and 14px radii for notices and cards.
 - **Motion:** sheets and dialogs rise 200ms; skeletons pulse. Both stop under reduced motion.
 - **Art:** the fillet on ice, rules, radar and not-found fish are original inline SVG. There is no photography and no retailer artwork.
-- **Logo:** the design draws the published champion, [assets/logo-light.svg](assets/logo-light.svg) and [assets/logo-dark.svg](assets/logo-dark.svg) ([brand guide](assets/brand/README.md)). It replaced the round 00 placeholder before hill-climb round 01. Only the shot A, shot B leaderboard, shot C and shot D renders have been retaken since: the other renders still show the placeholder.
+- **Logo:** the design draws the published champion, [assets/logo-light.svg](assets/logo-light.svg) and [assets/logo-dark.svg](assets/logo-dark.svg) ([brand guide](assets/brand/README.md)). It replaced the round 00 placeholder before hill-climb round 01. Only the shot A, shot B leaderboard, shot C, shot D and shot E renders have been retaken since: the other renders still show the placeholder.
 
 The canvas loads both fonts from Google Fonts. The static app must self-host them (L2-036, L2-052).
 
