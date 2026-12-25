@@ -138,6 +138,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 41 | E | Counter questions become spoken "Ask at the banco" lines | 40.5 | 42.5 | Keep ([log](design-hill-climb/iterations/round-41.md)) |
 | 42 | F | The empty result answers like a fishmonger, *niente* on the ice | 42.0 | 44.5 | Keep ([log](design-hill-climb/iterations/round-42.md)) |
 | 43 | F | A failed load's sticker sum becomes a paper price tag | 35.5 | 40.5 | Keep ([log](design-hill-climb/iterations/round-43.md)) |
+| 44 | E | The source and proof links are pinned to the sheet's foot | 38.5 | 45.0 | Keep ([log](design-hill-climb/iterations/round-44.md)) |
 
 ## Canonical review shots
 
