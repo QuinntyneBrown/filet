@@ -21,7 +21,7 @@ Not checked: road distances, drive and transit times, hours and addresses were n
 
 1. `npm test` failed 5 of 6 browser tests on Windows (`EPERM` creating a directory symlink). The fixture now uses a junction.
 2. `docs/definition-of-done.md` was missing. It is now [written](definition-of-done.md).
-3. `implementing-issues` pointed at Tutti's Magic Patterns file, library layout and Git hooks. `implementing-incrementally` pointed at a missing definition of done. The older `.claude` copy of `angular-developer` now matches `.agents`.
+3. `implementing-issues` pointed at Tutti's Magic Patterns file, library layout and Git hooks. `implementing-incrementally` pointed at a missing definition of done and two skills this repository does not have. The older `.claude` copy of `angular-developer` now matches `.agents`.
 4. R01: one `$/100g` rounding error; the regular-shelf price range (`$28.64–$39.66/kg`, not `$33.05–$39.66`); "19 retailers with live prices" (17 current, 2 expired only); a "7–8 min" drive claim that the directory puts at 7–11 min.
 
 ## What later jobs must know
