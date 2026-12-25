@@ -656,6 +656,762 @@
           "evidence": "Harness found light and dark identical in shapes, paths and transforms."
         }
       }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/a-compasso",
+      "verdict": "rejected: total 56 against 66 is not a 3-point gain; small-size-silhouette drops 3; geometry drops 4",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 66,
+        "scores": {
+          "distinctiveness": 11,
+          "reads-salmon-filet": 6,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 10,
+          "reason": "The two-lobed outline with a cut-out core has more incident than A, but it reads as a heart or a tooth, and the inner shape is too fussy to draw from memory."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "It reads first as a heart, tooth or dental logo; a salmon steak with spine and belly gap can be found, but only with the word and some effort, and it is not a fillet."
+        },
+        "small-size-silhouette": {
+          "score": 10,
+          "reason": "The heart-like outline holds at 16 px, but the central bump, shoulders and narrow slot turn into an irregular blurred hole."
+        },
+        "geometry": {
+          "score": 8,
+          "reason": "The outer lobes are smooth, but the inner cut mixes circles, kinks and straight angled edges with sharp tips, so it looks assembled from unrelated parts."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "It is the same clean sans with a coloured .to; the mark sits a little closer to the letter height than A's, but its busy interior clashes with the simple letterforms."
+        },
+        "character": {
+          "score": 3,
+          "reason": "It avoids tricolour and cartoon clichés, but the heart, tooth or wrench associations suggest health or repair services rather than a Milanese fishmonger."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Light, dark and one-colour are consistent flat shapes, though the small inner details fill in and weaken at small sizes, especially in the lockups."
+        }
+      },
+      "total": 56,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/b-trancio",
+      "verdict": "rejected: total 65 against 65 is not a 3-point gain; small-size-silhouette drops 5; geometry drops 2",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 65,
+        "scores": {
+          "distinctiveness": 12,
+          "reads-salmon-filet": 5,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 10,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 12,
+          "reason": "Fat lines cut through a slanted slab over a board bar is a real idea, but slanted stripes are a familiar device and it could be mistaken for a sail or speed mark."
+        },
+        "reads-salmon-filet": {
+          "score": 10,
+          "reason": "The coral colour and curved white stripes suggest salmon flesh on a board, but in one colour it drifts towards a sail, bread loaf or generic stripes."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "At 32 px the stripes and bar still hold, but at 16 px the thin gaps turn into a checkered blur and only a slanted striped block remains."
+        },
+        "geometry": {
+          "score": 10,
+          "reason": "The stripe curves are smooth and the slant matches the bar, but the top edge is broken into uneven arcs, the slices differ in weight and the mass leans right."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "A clean, sturdy sans with angled ascender cuts that echo the mark; it still looks close to a typeface, and the mark is small and light beside it."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The cut slab on a counter or board has a restrained, crafted shop feel without cliché, though it is more modern-sporty than Milanese."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Light, dark and one colour all hold at large sizes, but one colour loses the salmon cue and the 16 px versions are noisy."
+        }
+      },
+      "total": 65,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/c-spina",
+      "verdict": "rejected: total 60 against 68 is not a 3-point gain; reads-salmon-filet drops 2; small-size-silhouette drops 3",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 68,
+        "scores": {
+          "distinctiveness": 12,
+          "reads-salmon-filet": 6,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 5,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "The mirrored halves with a bulb-shaped gap are ownable in detail, but the overall figure recalls a hoof print, organ icon or seed pod and is harder to redraw."
+        },
+        "reads-salmon-filet": {
+          "score": 4,
+          "reason": "Apart from the salmon colour nothing reads as fish or filet; a butterflied cut is only visible once someone explains it."
+        },
+        "small-size-silhouette": {
+          "score": 10,
+          "reason": "The two lobes and central hole survive at 32 px, but at 16 px the thin slit greys out and the lower tips break into faint pixels."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "It is symmetrical and deliberate, but the sharp shoulders at the slit, flat mushroom-shaped cavity and thin tapering tails create tension and uneven weight."
+        },
+        "wordmark": {
+          "score": 12,
+          "reason": "It uses the same clean lettering as A, and the taller mark matches the letter height better, though the gap and baseline relationship still feel loosely set."
+        },
+        "character": {
+          "score": 4,
+          "reason": "It avoids clichés and has some elegant, emblem-like poise, but reads more medical or botanical than like a Milan fish counter."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Light, dark and one-colour are consistent at large sizes, but the thin slit and tails render weaker at small sizes, particularly on dark."
+        }
+      },
+      "total": 60,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/d-trancio-uno",
+      "verdict": "rejected: total 65 against 66 is not a 3-point gain; small-size-silhouette drops 5; geometry drops 3",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 66,
+        "scores": {
+          "distinctiveness": 12,
+          "reads-salmon-filet": 6,
+          "small-size-silhouette": 13,
+          "geometry": 13,
+          "wordmark": 10,
+          "character": 3,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "A slanted cut with a swooping fat line on a slab is an ownable idea, but it has several parts and would be hard to draw accurately from memory."
+        },
+        "reads-salmon-filet": {
+          "score": 9,
+          "reason": "The coral colour and curved stripe suggest a cut of salmon on a board, but it can also read as a figure 2, a hat or an abstract book, and in one colour the salmon cue largely goes."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "At 32 px the stripe and bar hold, but at 16 px the thin right sliver, the gap and the soft bar edges break into fragments."
+        },
+        "geometry": {
+          "score": 10,
+          "reason": "The stripe curves are smooth, but the thin right piece, the flattened top arcs, the pointed stripe ends and the bottom-left lean make the balance feel uneasy."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "It is a clean, sturdy sans with angled ascender cuts and a mark that sits on the baseline, though it looks close to a lightly modified font and the square dot is tight."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The italic cut-and-counter shape has some Italian deli-signage energy without cliché, but it is more modernist than fishmonger."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Light, dark and one colour are consistent at large sizes, though the one-colour version loses the food reading and the small sizes stay fragile."
+        }
+      },
+      "total": 65,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/e-anello",
+      "verdict": "rejected: total 57 against 64 is not a 3-point gain; distinctiveness drops 4; reads-salmon-filet drops 3; character drops 2",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 64,
+        "scores": {
+          "distinctiveness": 11,
+          "reads-salmon-filet": 6,
+          "small-size-silhouette": 11,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 7,
+          "reason": "A circle with a straight arched slot is easy to draw from memory, but it is a very generic primitive that could belong to any tunnel, lock or tech brand."
+        },
+        "reads-salmon-filet": {
+          "score": 3,
+          "reason": "Only the coral colour suggests salmon. The shape reads as an arch or doorway, with nothing that says fish or filet without the word."
+        },
+        "small-size-silhouette": {
+          "score": 13,
+          "reason": "The disc and wide slot stay clear at 32 and 16 px in every colourway. The slot edges blur slightly at 16 px, but the outline survives."
+        },
+        "geometry": {
+          "score": 12,
+          "reason": "It is cleanly built from a circle and a round-headed slot, with smooth curves. The sharp bottom tips and open base make it feel bottom-light and somewhat mechanical."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "The sturdy letters with angled terminals and a coral '.to' are consistent and legible. The mark sits a little light and detached beside the tall ascenders, and the dot and t spacing looks uneven."
+        },
+        "character": {
+          "score": 2,
+          "reason": "It avoids every cliché but carries no Milan counter or fishmonger feeling. It reads as a neutral tech symbol."
+        },
+        "versions": {
+          "score": 9,
+          "reason": "The solid single shape holds equally well in light, dark and one colour. The colour versions lose nothing when flattened."
+        }
+      },
+      "total": 57,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/f-cupola",
+      "verdict": "rejected: total 62 against 69 is not a 3-point gain; distinctiveness drops 3; small-size-silhouette drops 5",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 69,
+        "scores": {
+          "distinctiveness": 14,
+          "reads-salmon-filet": 6,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "Nested arches over a slab make a tidy emblem, but it resembles many arch, rainbow, padlock and sushi icons."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "The concentric bands hint at flesh flakes and fat lines, but the form reads first as nigiri, a lock or a tunnel and needs the wordmark."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "At 32 px the arches still separate, but at 16 px the thin gaps and bottom bar blur into grey rows and it looks like a padlock or a smudged A."
+        },
+        "geometry": {
+          "score": 12,
+          "reason": "The construction is clearly deliberate, symmetrical and smooth, though the thick outer band, small inner dome and detached slab feel uneven in weight."
+        },
+        "wordmark": {
+          "score": 12,
+          "reason": "The same clean lettering pairs better here, because the mark sits on the baseline and roughly matches the ascender height with a comfortable gap."
+        },
+        "character": {
+          "score": 5,
+          "reason": "The arches and plinth have a faint Italian arcade or deco shop-sign quality without clichés, but no clear fishmonger voice."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Light, dark and one-colour are consistent at large sizes, but the fine gaps weaken in every version at 16 px."
+        }
+      },
+      "total": 62,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/g-trancio-pieno",
+      "verdict": "rejected: total rises 5; small-size-silhouette drops 3",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 64,
+        "scores": {
+          "distinctiveness": 12,
+          "reads-salmon-filet": 5,
+          "small-size-silhouette": 13,
+          "geometry": 11,
+          "wordmark": 10,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 12,
+          "reason": "A slanted cut block split by one curved fat line is a simple, memorable idea, though it can pass for generic speed stripes or double slashes."
+        },
+        "reads-salmon-filet": {
+          "score": 9,
+          "reason": "In salmon colour the curved white stripe and cut-portion shape suggest a fillet, but in one colour or when tiny it reads as two slashes."
+        },
+        "small-size-silhouette": {
+          "score": 10,
+          "reason": "The two slanted bars stay separate at 32 px, but at 16 px the edges blur and the result reads as '//' more than a fillet."
+        },
+        "geometry": {
+          "score": 12,
+          "reason": "The confident curves and parallel slant look deliberate, but the domed top, sharp bottom corners and unequal halves leave the mark leaning and slightly uneven."
+        },
+        "wordmark": {
+          "score": 12,
+          "reason": "The same clean wordmark pairs better here, since the mark matches the ascender height and baseline and its slant echoes the angled terminals."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The crisp cut and marbling stripe evoke a fishmonger's slice with Italian design restraint and no cliché, though the Milan counter feel is faint."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Light and dark are strong, but one colour loses the salmon cue and leaves the shape looking like abstract stripes."
+        }
+      },
+      "total": 69,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/h-trancio-pelle",
+      "verdict": "rejected: total 65 against 74 is not a 3-point gain; distinctiveness drops 4; reads-salmon-filet drops 2; small-size-silhouette drops 2",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 74,
+        "scores": {
+          "distinctiveness": 15,
+          "reads-salmon-filet": 8,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 5,
+          "versions": 10
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "A slanted domed block with a slice beneath is tidy and drawable, but it could stand for bread, an eraser or a generic abstract tech brand."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "The colour hints at salmon and the separated strip hints at cutting, but with no flesh lines or fish form it does not read as either without the word."
+        },
+        "small-size-silhouette": {
+          "score": 11,
+          "reason": "The two pieces stay separate at 16 px, but the gap and bottom bar blur into half-tone rows and the outline alone says little."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "The parallel slants and crisp dome are deliberate, but the flat thin bar, the abrupt dome corners and the rightward lean make it feel unbalanced."
+        },
+        "wordmark": {
+          "score": 12,
+          "reason": "The same well-made sans pairs a little better here, since the mark spans ascender to baseline and its slanted cuts echo the letter terminals."
+        },
+        "character": {
+          "score": 4,
+          "reason": "The sliced slab has a faint deli-counter restraint and avoids clichés, but it reads more corporate than fishmonger."
+        },
+        "versions": {
+          "score": 10,
+          "reason": "The flat two-piece shape holds up equally on light, on dark and in one colour."
+        }
+      },
+      "total": 65,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 3,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-03/i-darne-netta",
+      "verdict": "rejected: total 53 against 63 is not a 3-point gain; distinctiveness drops 3; reads-salmon-filet drops 3; geometry drops 3; character drops 2",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 63,
+        "scores": {
+          "distinctiveness": 11,
+          "reads-salmon-filet": 6,
+          "small-size-silhouette": 10,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 8,
+          "reason": "A circle with a keyhole-shaped notch is a simple idea you can draw from memory, but it closely matches existing keyhole icons, especially the Open Source Initiative logo."
+        },
+        "reads-salmon-filet": {
+          "score": 3,
+          "reason": "Salmon colour is the only cue. The shape reads as a keyhole, not a fish or a filet, and needs the word to mean anything."
+        },
+        "small-size-silhouette": {
+          "score": 11,
+          "reason": "The bold ring and open notch survive at 32 and 16 px, but at 16 px it becomes a generic horseshoe or keyhole with little to identify it."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "The outer circle is clean, but there are visible kinks where the inner circle meets the straight taper, and hard flat feet that look mechanical."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "The sturdy humanist letters, angled terminals and accent-coloured .to are clear and consistent. The mark is small and light in presence beside the tall ascenders."
+        },
+        "character": {
+          "score": 2,
+          "reason": "It avoids clichés, but it feels like a security or software brand, with nothing of a Milan fish counter."
+        },
+        "versions": {
+          "score": 9,
+          "reason": "Light, dark and one-colour all hold the same solid shape with strong contrast. One colour loses the salmon cue, which is the only food signal."
+        }
+      },
+      "total": 53,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Same two inks and grounds as round 01: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
     }
   ]
 }
