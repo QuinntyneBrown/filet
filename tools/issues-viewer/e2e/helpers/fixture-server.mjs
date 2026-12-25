@@ -15,7 +15,7 @@ export async function startFixtureServer({ docs = {}, createIssuesDir = true } =
   await fs.symlink(
     path.join(repoRoot, 'tools', 'issues-viewer'),
     path.join(tmpRoot, 'tools', 'issues-viewer'),
-    'dir',
+    'junction', // Windows needs no elevation for junctions; POSIX ignores the type.
   );
   if (createIssuesDir) {
     await fs.mkdir(path.join(tmpRoot, 'docs', 'issues'), { recursive: true });
