@@ -96,6 +96,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | Round | Shot | Change | Champion | Candidate | Verdict |
 | --- | --- | --- | ---: | ---: | --- |
 | 01 | A | The slab states the whole verdict at 360px | 34.5 | 42.5 | Keep ([log](design-hill-climb/iterations/round-01.md)) |
+| 02 | A | A drawn fillet on crushed ice replaces the stripes | 37.5 | 41.5 | Keep ([log](design-hill-climb/iterations/round-02.md)) |
 
 ## Canonical review shots
 
