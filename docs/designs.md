@@ -128,6 +128,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 31 | A, B | A thick side of salmon on a petrol-dark ice counter | 41.5 | 44.0 | Keep ([log](design-hill-climb/iterations/round-31.md)) |
 | 32 | B | The winning price, poster size, on the ice (candidate) | 42.0 | 41.0 | Revert ([log](design-hill-climb/iterations/round-32.md)) |
 | 33 | A, B | One header row on phones holds the wordmark, unit switch and theme | 42.5 | 44.5 | Keep ([log](design-hill-climb/iterations/round-33.md)) |
+| 34 | A | The phone hero ends with directions, verified date and source | 40.5 | 43.5 | Keep ([log](design-hill-climb/iterations/round-34.md)) |
 
 ## Canonical review shots
 
