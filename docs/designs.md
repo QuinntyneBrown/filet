@@ -115,6 +115,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 18 | D | La Mia Lista becomes a paper counter ticket with its sums | 35.0 | 43.5 | Keep ([log](design-hill-climb/iterations/round-18.md)) |
 | 19 | D | The deal card becomes a ticket with the fillet on ice and its sums | 33.5 | 44.5 | Keep ([log](design-hill-climb/iterations/round-19.md)) |
 | 20 | D | Solid price figures with a heavy raised "$" (candidate) | 45.0 | 46.5 | Revert ([log](design-hill-climb/iterations/round-20.md)) |
+| 21 | E | A drawn cut chart with a real price per cut opens the guide | 33.0 | 39.0 | Keep ([log](design-hill-climb/iterations/round-21.md)) |
 
 ## Canonical review shots
 
