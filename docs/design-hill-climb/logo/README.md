@@ -6,8 +6,9 @@ An agentic hill climb for the logo: each round changes one thing, a blind judge 
 
 | Path | Contents |
 | --- | --- |
-| `champion/` | The incumbent. Round 00 is an exact copy of [logo-light.svg](../../assets/logo-light.svg) and [logo-dark.svg](../../assets/logo-dark.svg) plus `logo.json`. |
-| `rounds/round-NN/` | One folder per challenger: its logo files and `notes.md` (defect targeted, change made, scores, gate results, verdict). Kept whether it wins or loses. |
+| `champion/` | The incumbent. The current champion comes from [round 01](rounds/01.md). The round 00 placeholder was an exact copy of [logo-light.svg](../../assets/logo-light.svg) and [logo-dark.svg](../../assets/logo-dark.svg) plus `logo.json`; those two files are unchanged. |
+| `rounds/NN.md`, `rounds/NN.png` | The round record (critique, hypothesis, challengers, blind scores, verdict, what next) and the winning or best sheet. |
+| `rounds/round-NN/<name>/` | One logo folder per challenger, kept whether it wins or loses. |
 | `scoreboard.json` | Rubric, gates, the current champion and every scored round. Checked by `npm test`. |
 | `.cache/logo-climb/` | Scratch sheets and keys. Never committed. |
 
@@ -41,7 +42,7 @@ It prints only the sheet path and the key path. The sheet shows both sides as **
 4. **Judge blind.** Start a fresh judge. Give it `sheet.png` and the rubric below, nothing else. It must not see the key, the folders, the scoreboard or earlier notes. It scores A and B on every criterion with a reason for each number.
 5. **Open the key,** then check the gates the harness cannot (original, device fonts, contrast, clipping).
 6. **Decide** with the promotion rule.
-7. **Record** the round in `notes.md` and `scoreboard.json`, run `npm test`, commit and push. On promotion also copy the files into `champion/`.
+7. **Record** the round in `rounds/NN.md` and `scoreboard.json`, run `npm test`, commit and push. On promotion also copy the files into `champion/`.
 
 Blindness has a limit: a judge that has seen the champion before can recognise it. Use a new judge every round, and compare the two scores from the same sheet rather than against older numbers.
 
@@ -77,7 +78,8 @@ The harness also requires the one-colour files. The geometry check is strict: th
 
 - The challenger passes every hard gate, **and**
 - while the champion is the round 00 placeholder: its total is at least the champion's on the same sheet;
-- afterwards: its total is at least **3 points** higher and no criterion drops by more than 2.
+- afterwards: its total is at least **3 points** higher.
+- In both cases no criterion drops by more than **1** point.
 
 Ties keep the champion. Stop when the champion scores 85 or more, after 5 rejected rounds in a row, or at round 20.
 

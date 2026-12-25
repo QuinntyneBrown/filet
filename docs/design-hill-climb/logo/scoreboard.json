@@ -2,24 +2,84 @@
   "schemaVersion": 1,
   "edition": "filet-v1",
   "rubric": [
-    { "id": "distinctiveness", "label": "Distinctiveness and memorability", "max": 20 },
-    { "id": "reads-salmon-filet", "label": "Reads as salmon and as filet within one second", "max": 15 },
-    { "id": "small-size-silhouette", "label": "Silhouette at 16 and 32 px", "max": 15 },
-    { "id": "geometry", "label": "Geometry, optical balance and curve quality", "max": 15 },
-    { "id": "wordmark", "label": "Wordmark craft and lockup spacing", "max": 15 },
-    { "id": "character", "label": "Milanese fishmonger character without cliche", "max": 10 },
-    { "id": "versions", "label": "Light, dark and one-colour versions", "max": 10 }
+    {
+      "id": "distinctiveness",
+      "label": "Distinctiveness and memorability",
+      "max": 20
+    },
+    {
+      "id": "reads-salmon-filet",
+      "label": "Reads as salmon and as filet within one second",
+      "max": 15
+    },
+    {
+      "id": "small-size-silhouette",
+      "label": "Silhouette at 16 and 32 px",
+      "max": 15
+    },
+    {
+      "id": "geometry",
+      "label": "Geometry, optical balance and curve quality",
+      "max": 15
+    },
+    {
+      "id": "wordmark",
+      "label": "Wordmark craft and lockup spacing",
+      "max": 15
+    },
+    {
+      "id": "character",
+      "label": "Milanese fishmonger character without cliche",
+      "max": 10
+    },
+    {
+      "id": "versions",
+      "label": "Light, dark and one-colour versions",
+      "max": 10
+    }
   ],
   "gates": [
-    { "id": "original", "label": "Original work", "check": "judged" },
-    { "id": "external-reference", "label": "No external fonts, rasters or scripts in the SVG", "check": "harness, plus judged for device fonts" },
-    { "id": "live-text", "label": "Wordmark drawn as outlines so it renders the same everywhere", "check": "harness" },
-    { "id": "title-desc", "label": "Accessible title and desc", "check": "harness" },
-    { "id": "contrast", "label": "Text and essential shapes meet WCAG 2.2 AA contrast on their background", "check": "measured" },
-    { "id": "clipped", "label": "Nothing clipped", "check": "judged" },
-    { "id": "geometry", "label": "Light and dark share one geometry", "check": "harness" }
+    {
+      "id": "original",
+      "label": "Original work",
+      "check": "judged"
+    },
+    {
+      "id": "external-reference",
+      "label": "No external fonts, rasters or scripts in the SVG",
+      "check": "harness, plus judged for device fonts"
+    },
+    {
+      "id": "live-text",
+      "label": "Wordmark drawn as outlines so it renders the same everywhere",
+      "check": "harness"
+    },
+    {
+      "id": "title-desc",
+      "label": "Accessible title and desc",
+      "check": "harness"
+    },
+    {
+      "id": "contrast",
+      "label": "Text and essential shapes meet WCAG 2.2 AA contrast on their background",
+      "check": "measured"
+    },
+    {
+      "id": "clipped",
+      "label": "Nothing clipped",
+      "check": "judged"
+    },
+    {
+      "id": "geometry",
+      "label": "Light and dark share one geometry",
+      "check": "harness"
+    }
   ],
-  "champion": { "round": 0, "dir": "champion", "total": 40 },
+  "champion": {
+    "round": 1,
+    "dir": "champion",
+    "total": 59
+  },
   "rounds": [
     {
       "round": 0,
@@ -28,23 +88,321 @@
       "verdict": "baseline (placeholder logo, fails hard gates)",
       "scoredBy": "Author of the harness, not blind. Rounds 01 onward use a fresh blind judge.",
       "scores": {
-        "distinctiveness": { "score": 6, "reason": "A salmon slice in a rounded-square app tile beside an off-the-shelf Georgia wordmark is a generic food-app construction. Nothing in it is ownable or would be redrawn from memory; the two nested rounded squares add no idea." },
-        "reads-salmon-filet": { "score": 10, "reason": "Coral flesh with cream marbling says salmon at once. The rounded, striped lozenge reads as a sushi or nigiri slice more than a butcher's filet: there is no taper, belly or cut face. The word filet in the lockup carries the second half." },
-        "small-size-silhouette": { "score": 6, "reason": "At 32 px the slanted slice and three stripes survive. At 16 px the stripes blur into pink bands, the skin edge turns grey and the outline is a soft blob inside a square. The silhouette that identifies it is the generic tile, not the fish." },
-        "geometry": { "score": 7, "reason": "The tile's inner keyline is concentric (rx 18, inset 5, rx 13). The fish sits high: 16.5 units clear above it and about 19.9 below the skin stroke. The skin stroke's round caps overshoot the flesh at both ends, stripes are cut unevenly by the clip and the curves are unrefined single beziers." },
-        "wordmark": { "score": 4, "reason": "Unmodified Georgia Bold as live text: the f terminal crowds the i dot. The right edges of the wordmark (268), strapline (311) and rule (334) do not agree, the cap line and strapline do not align with the tile, and the 9 px strapline shrinks to about 8 px at the README width of 320." },
-        "character": { "score": 3, "reason": "Avoids cliche (no anchor, cartoon fish or tricolour) but shows almost no Milanese or fishmonger character: a serif alone does not suggest an Italian counter, and the tile reads as a sushi app." },
-        "versions": { "score": 4, "reason": "Light and dark versions exist with tuned colours and strong text contrast. There is no one-colour version: forcing one ink turns the mark into a solid square. The dark tile is nearly invisible on its ground (1.32:1) and adds a stroke the light version lacks." }
+        "distinctiveness": {
+          "score": 6,
+          "reason": "A salmon slice in a rounded-square app tile beside an off-the-shelf Georgia wordmark is a generic food-app construction. Nothing in it is ownable or would be redrawn from memory; the two nested rounded squares add no idea."
+        },
+        "reads-salmon-filet": {
+          "score": 10,
+          "reason": "Coral flesh with cream marbling says salmon at once. The rounded, striped lozenge reads as a sushi or nigiri slice more than a butcher's filet: there is no taper, belly or cut face. The word filet in the lockup carries the second half."
+        },
+        "small-size-silhouette": {
+          "score": 6,
+          "reason": "At 32 px the slanted slice and three stripes survive. At 16 px the stripes blur into pink bands, the skin edge turns grey and the outline is a soft blob inside a square. The silhouette that identifies it is the generic tile, not the fish."
+        },
+        "geometry": {
+          "score": 7,
+          "reason": "The tile's inner keyline is concentric (rx 18, inset 5, rx 13). The fish sits high: 16.5 units clear above it and about 19.9 below the skin stroke. The skin stroke's round caps overshoot the flesh at both ends, stripes are cut unevenly by the clip and the curves are unrefined single beziers."
+        },
+        "wordmark": {
+          "score": 4,
+          "reason": "Unmodified Georgia Bold as live text: the f terminal crowds the i dot. The right edges of the wordmark (268), strapline (311) and rule (334) do not agree, the cap line and strapline do not align with the tile, and the 9 px strapline shrinks to about 8 px at the README width of 320."
+        },
+        "character": {
+          "score": 3,
+          "reason": "Avoids cliche (no anchor, cartoon fish or tricolour) but shows almost no Milanese or fishmonger character: a serif alone does not suggest an Italian counter, and the tile reads as a sushi app."
+        },
+        "versions": {
+          "score": 4,
+          "reason": "Light and dark versions exist with tuned colours and strong text contrast. There is no one-colour version: forcing one ink turns the mark into a solid square. The dark tile is nearly invisible on its ground (1.32:1) and adds a stroke the light version lacks."
+        }
       },
       "total": 40,
       "gates": {
-        "original": { "pass": true, "evidence": "Hand-written vectors added to this repository in commit e60743e with no traced or embedded asset. No trademark search was done." },
-        "external-reference": { "pass": false, "harnessPass": true, "evidence": "No file is fetched and there is no raster or script (harness passes), but both SVGs name device fonts (Georgia, the system UI stack) that the file does not contain." },
-        "live-text": { "pass": false, "harnessPass": false, "evidence": "Both files draw the wordmark and strapline with <text> and <tspan> elements." },
-        "title-desc": { "pass": true, "harnessPass": true, "evidence": "Both files have non-empty <title> and <desc>, referenced by aria-labelledby with role=img." },
-        "contrast": { "pass": false, "evidence": "Text passes (4.70:1 to 17.78:1). The marbling that makes the shape salmon is below 3:1 on the dark version (2.66:1 on flesh, 2.26:1 on the highlight) and on the light highlight (2.70:1)." },
-        "clipped": { "pass": true, "evidence": "With Georgia installed on Windows, all text stays inside the 356 x 96 viewBox (rightmost 311.4). Not verified with fallback fonts, which can change widths." },
-        "geometry": { "pass": false, "harnessPass": false, "evidence": "The dark tile adds a 1.25-unit stroke that the light tile does not have (harness: differs at the tile <rect>)." }
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vectors added to this repository in commit e60743e with no traced or embedded asset. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": false,
+          "harnessPass": true,
+          "evidence": "No file is fetched and there is no raster or script (harness passes), but both SVGs name device fonts (Georgia, the system UI stack) that the file does not contain."
+        },
+        "live-text": {
+          "pass": false,
+          "harnessPass": false,
+          "evidence": "Both files draw the wordmark and strapline with <text> and <tspan> elements."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Both files have non-empty <title> and <desc>, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": false,
+          "evidence": "Text passes (4.70:1 to 17.78:1). The marbling that makes the shape salmon is below 3:1 on the dark version (2.66:1 on flesh, 2.26:1 on the highlight) and on the light highlight (2.70:1)."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "With Georgia installed on Windows, all text stays inside the 356 x 96 viewBox (rightmost 311.4). Not verified with fallback fonts, which can change widths."
+        },
+        "geometry": {
+          "pass": false,
+          "harnessPass": false,
+          "evidence": "The dark tile adds a 1.25-unit stroke that the light tile does not have (harness: differs at the tile <rect>)."
+        }
+      }
+    },
+    {
+      "round": 1,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-01/a-effe",
+      "verdict": "promoted",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 00 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 36,
+        "scores": {
+          "distinctiveness": 6,
+          "reads-salmon-filet": 7,
+          "small-size-silhouette": 3,
+          "geometry": 9,
+          "wordmark": 6,
+          "character": 3,
+          "versions": 2
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 12,
+          "reason": "An italic f whose stem becomes a chevron-cut fillet tail is one ownable, drawable idea. The top two thirds is still a fairly ordinary bold italic f."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "Without the word it reads as an f first, and the tail could be a carrot, screw, feather or chilli. Only the salmon colour and chevrons hint at fish."
+        },
+        "small-size-silhouette": {
+          "score": 10,
+          "reason": "The f is recognisable at 16 px by outline. The chevron tail breaks into grey noise at 16 px and is muddy at 32 px."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "Deliberate flat shapes, but the heavy head and crossbar sit on a thin fragmented tail, so it looks top-heavy and off-centre."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "Clean, well spaced and aligned to the mark top and bottom, but it looks like a stock sans and its upright forms do not share the mark slant."
+        },
+        "character": {
+          "score": 5,
+          "reason": "Restrained and free of fish cliche, but reads more like a sports or tech brand than a Milanese fishmonger."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Light, dark and one-colour all hold at large sizes; the thin tail gaps degrade at 32 px and below."
+        }
+      },
+      "total": 59,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done. The judge noted that a lowercase f invites comparison with Facebook and other f marks, though the slant and striped tail keep it from being a copy."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Against the ground: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D. Fat lines are cut-outs showing the ground, so they have the same ratios."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Path bounding boxes sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths, transforms and mask."
+        }
+      }
+    },
+    {
+      "round": 1,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-01/b-taglio",
+      "verdict": "rejected: reads-salmon-filet drops 2 points",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 00 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 31,
+        "scores": {
+          "distinctiveness": 4,
+          "reads-salmon-filet": 7,
+          "small-size-silhouette": 3,
+          "geometry": 8,
+          "wordmark": 5,
+          "character": 3,
+          "versions": 1
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "A leaf-like body cut by a slash and a chevron is drawable, but close to generic sliced-shape tech marks and can read as a leaf, seed or XD."
+        },
+        "reads-salmon-filet": {
+          "score": 5,
+          "reason": "Without the word it is an abstract segmented oval; only the coral colour hints at salmon and nothing says filet."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "Recognisable at 32 px; at 16 px the thin gaps break into grey speckle."
+        },
+        "geometry": {
+          "score": 8,
+          "reason": "Clean arcs, but the right piece is much heavier and higher than the left, with an odd flat top."
+        },
+        "wordmark": {
+          "score": 10,
+          "reason": "Clean and aligned to the mark height with angled terminals, but still a lightly modified geometric sans."
+        },
+        "character": {
+          "score": 3,
+          "reason": "Feels like a modern fintech or software brand with no editorial voice or market wit."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "Light, dark and one-colour are consistent at large sizes and degrade equally at 16 px."
+        }
+      },
+      "total": 53,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done. "
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Against the ground: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D. Fat lines are cut-outs showing the ground, so they have the same ratios."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Path bounding boxes sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths, transforms and mask."
+        }
+      }
+    },
+    {
+      "round": 1,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-01/c-monogramma",
+      "verdict": "rejected: reads-salmon-filet drops 4 points and character drops 2",
+      "scoredBy": "Fresh blind subagent that saw only this sheet (one judge per sheet). Scores for the round 00 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 38,
+        "scores": {
+          "distinctiveness": 6,
+          "reads-salmon-filet": 8,
+          "small-size-silhouette": 4,
+          "geometry": 8,
+          "wordmark": 5,
+          "character": 5,
+          "versions": 2
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 7,
+          "reason": "A white italic f in a skewed bowed tile is drawable but is a letter in a tile."
+        },
+        "reads-salmon-filet": {
+          "score": 4,
+          "reason": "Only the coral colour hints at salmon; in one colour nothing fishy remains."
+        },
+        "small-size-silhouette": {
+          "score": 9,
+          "reason": "The f stays legible at 16 px; the outline alone is a tilted blob."
+        },
+        "geometry": {
+          "score": 9,
+          "reason": "Clean and confident, but arbitrary bows and unequal corners make the tile lopsided."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "Solid and collision-free, but a stock geometric sans whose upright f ignores the italic f in the mark."
+        },
+        "character": {
+          "score": 3,
+          "reason": "Reads as a tech or social app with no fishmonger or Milanese quality."
+        },
+        "versions": {
+          "score": 9,
+          "reason": "Light, dark and one-colour are equally crisp with no lost information."
+        }
+      },
+      "total": 50,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-written vector paths drawn for this round; nothing traced or embedded. No trademark search was done. The judge flagged a strong Facebook association."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Against the ground: light salmon #C8432C 4.58:1 and ink 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink 16.86:1 on #110F0D. Fat lines are cut-outs showing the ground, so they have the same ratios."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Path bounding boxes sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths, transforms and mask."
+        }
       }
     }
   ]
