@@ -135,6 +135,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 38 | D | The comparator opens with the fishmonger's call | 35.5 | 41.0 | Keep ([log](design-hill-climb/iterations/round-38.md)) |
 | 39 | C | Counter, distance and hours in the drawer head (candidate) | 42.5 | 43.5 | Revert ([log](design-hill-climb/iterations/round-39.md)) |
 | 40 | D | La Mia Lista opens with what it adds up to (candidate) | 44.5 | 42.5 | Revert ([log](design-hill-climb/iterations/round-40.md)) |
+| 41 | E | Counter questions become spoken "Ask at the banco" lines | 40.5 | 42.5 | Keep ([log](design-hill-climb/iterations/round-41.md)) |
 
 ## Canonical review shots
 
