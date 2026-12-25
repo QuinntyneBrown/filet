@@ -87,7 +87,7 @@ Built 2026-12-24 to 25 in the project above from the R01 offers verified on 2026
 
 **How to review one state:** follow the screen link, then pick the state in the `state` control. On the State inventory page each state is a placement named `<screen>: <state>`. Magic Patterns links address a frame, not a state, so the render columns below are the direct per-state links. Links need a Magic Patterns sign-in; the renders do not.
 
-Renders are baseline review images, fixed at the revision that added them. Long pages are cut at 1500px (desktop) or 1600px (phone). Dialog, sheet and notification renders are one window tall. In long phone renders the fixed bottom navigation shows where the first screen ends, not at the foot of the image.
+The shot A renders in `design-hill-climb/renders/` show the current hill-climb champion. All other renders, including the per-state home renders below, are baseline review images, fixed at the revision that added them. Long pages are cut at 1500px (desktop) or 1600px (phone). Dialog, sheet and notification renders are one window tall. In long phone renders the fixed bottom navigation shows where the first screen ends, not at the foot of the image.
 
 ## Hill-climb tracker
 
@@ -99,6 +99,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 02 | A | A drawn fillet on crushed ice replaces the stripes | 37.5 | 41.5 | Keep ([log](design-hill-climb/iterations/round-02.md)) |
 | 03 | A | A paper price tag names the product (candidate) | 38.5 | 40.0 | Revert ([log](design-hill-climb/iterations/round-03.md)) |
 | 04 | A | Claim and product name beside the price (candidate) | 40.0 | 38.5 | Revert ([log](design-hill-climb/iterations/round-04.md)) |
+| 05 | A | The saving box leads with "Lowest fillet price" (candidate) | 40.5 | 41.0 | Revert ([log](design-hill-climb/iterations/round-05.md)) |
 
 ## Canonical review shots
 
@@ -113,13 +114,13 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 
 ## Visual direction: "al banco" (at the fish counter)
 
-The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh with its curved fat lines and silver skin edge. The slab carries the single biggest thing on screen, the true `$/kg`. Everything else stays quiet. The same fat lines rule off sections, the shortlist is a torn butcher ticket, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
+The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh. A drawn fillet on crushed ice sits above it on phones and down its right side from 1200px. The slab carries the verdict, led by the biggest thing on screen, the true `$/kg`, then the saving, the store and the expiry ([hill-climb rounds 01 and 02](design-hill-climb/iterations/round-02.md)). Everything else stays quiet. The same fat lines rule off sections, the shortlist is a torn butcher ticket, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
 
 - **Display type:** Bodoni Moda (Parma's Bodoni, OFL) for prices and headings. Lower optical sizes at small sizes so hairlines survive.
 - **Interface type:** Archivo (OFL), tabular figures everywhere.
 - **Shape:** the hero slab has one deep corner, like the tail of a fillet; pills for controls; 6px and 14px radii for notices and cards.
 - **Motion:** sheets and dialogs rise 200ms; skeletons pulse. Both stop under reduced motion.
-- **Art:** the fillet marbling, rules, radar and not-found fish are original inline SVG. There is no photography and no retailer artwork.
+- **Art:** the fillet on ice, rules, radar and not-found fish are original inline SVG. There is no photography and no retailer artwork.
 - **Logo:** the design draws the published champion, [assets/logo-light.svg](assets/logo-light.svg) and [assets/logo-dark.svg](assets/logo-dark.svg) ([brand guide](assets/brand/README.md)). It replaced the round 00 placeholder before hill-climb round 01. Only the shot A renders have been retaken since: the other renders still show the placeholder.
 
 The canvas loads both fonts from Google Fonts. The static app must self-host them (L2-036, L2-052).
@@ -128,7 +129,7 @@ The canvas loads both fonts from Google Fonts. The static app must self-host the
 
 | Role | Size | Family, weight |
 | --- | --- | --- |
-| Hero price | `clamp(60px, 18vw, 150px)` | Bodoni Moda 800 |
+| Hero price | `clamp(68px, 22vw, 156px)`; 122px from 1200px | Bodoni Moda 800 |
 | Page heading | `clamp(32px, 6vw, 64px)` | Bodoni Moda 700 |
 | Section heading | `clamp(28px, 4vw, 42px)` | Bodoni Moda 700 |
 | Row price | 30px | Bodoni Moda 800 |
@@ -140,7 +141,7 @@ Spacing: 4, 8, 12, 16, 24, 32, 48, 72px. Breakpoints: 576, 768, 992, 1200px.
 
 ### Colour tokens
 
-The values live as CSS custom properties on `.f` in the design's `index.css`, styled with BEM class names, ready to lift into `docs/design-system/tokens/`.
+The values live as CSS custom properties on `.f` in the design's `index.css` (the hero art adds `--ice` and `--ice-facet`; its other colours are still literals in the SVG), styled with BEM class names, ready to lift into `docs/design-system/tokens/`.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
