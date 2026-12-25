@@ -133,6 +133,29 @@
     }
   });
 
+  // The sort select: the static file for that order stands in for re-sorting in place.
+  var sort = document.querySelector('[data-sort]');
+  if (sort) sort.addEventListener('change', function () {
+    location.href = carried(sort.options[sort.selectedIndex].getAttribute('data-href'));
+  });
+
+  // Links that act as buttons (the phone sort dock) also answer to Space.
+  document.addEventListener('keydown', function (event) {
+    var button = event.target.closest('a[role="button"]');
+    if (button && event.key === ' ') { event.preventDefault(); button.click(); }
+  });
+
+  // The sticker sum on the failed load. Only the worked example has a result file.
+  var sum = document.querySelector('[data-sum]');
+  if (sum) sum.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var price = sum.querySelector('input').value.trim();
+    var valid = /^\d{1,4}(\.\d{1,2})?$/.test(price) && Number(price) > 0;
+    if (!price) return;
+    if (!valid) location.href = carried('invalid.html?focus=sticker');
+    else if (price === '8.88' && sum.querySelector('select').value === 'lb') location.href = carried('success.html?focus=sticker');
+  });
+
   var wanted = params.get('focus');
   var target = wanted && document.getElementById(wanted);
   if (!target && dialog) target = dialog.querySelector('[autofocus]');

@@ -164,8 +164,9 @@ html { scroll-padding: var(--size-80) 0; }
 .dock__chip { flex: 0 0 auto; min-height: var(--size-40); }
 .dock__bar { gap: var(--space-2); display: flex; }
 .dock__sort { border: var(--border-1_5) solid var(--color-line-strong); border-radius: var(--radius-full); flex: 1 1 0%; grid-template-columns: repeat(3, 1fr); padding: var(--size-3); display: grid; }
-.dock__opt { cursor: pointer; background: 0 0; border: 0; border-radius: var(--radius-full); min-height: var(--size-40); padding: 0 var(--size-2); font-size: var(--font-size-13); font-weight: 700; }
-.dock__opt[aria-pressed="true"] { background: var(--color-action); color: var(--color-on-action); }
+.dock__opt { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; background: 0 0; border: 0; border-radius: var(--radius-full); min-height: var(--size-40); padding: 0 var(--size-2); font-size: var(--font-size-13); font-weight: 700; }
+.app a.dock__opt { color: var(--color-ink); text-decoration: none; }
+.dock__opt[aria-pressed="true"], .app a.dock__opt[aria-pressed="true"] { background: var(--color-action); color: var(--color-on-action); }
 .dock__filters { align-items: center; gap: var(--space-1); min-height: var(--space-7); padding: 0 var(--space-3); background: var(--color-action); cursor: pointer; white-space: nowrap; border: 0; border-radius: var(--radius-full); font-size: var(--font-size-14); font-weight: 750; display: inline-flex; color: var(--color-on-action) !important; }
 @media (width <= 767px) {
   html { scroll-padding-bottom: var(--size-184); }
@@ -250,6 +251,7 @@ html { scroll-padding: var(--size-80) 0; }
 :root[data-theme="dark"] .app .closed__sum { background: var(--color-shadow-2885); }
 .app .closed__out { align-items: center; gap: var(--space-3); min-height: var(--size-64); padding-top: var(--space-2); border-top: var(--border-2) dashed var(--color-shadow-dad2); font-size: var(--font-size-14); font-weight: 700; line-height: 1.35; display: flex; }
 .app .closed__out :is(.slab__price, .lapsed__figure, .nomatch__price, .score-card__total, .score-card__value, .closed__figure) { font-variation-settings: "opsz" 6; font-size: var(--font-size-52); font-weight: 800; line-height: 1; }
+.app .closed__figure { flex: none; }
 .closed__hint { color: var(--color-shadow-74cc); font-weight: 500; }
 .app .closed__sum :focus-visible { outline-color: var(--color-shadow-cc96); }
 @media (width <= 767px) {

@@ -20,6 +20,16 @@ export class LeaderboardPage extends MockPage {
     this.harvest = this.main.getByLabel('Harvest');
     this.distance = this.main.getByLabel('Max driving distance');
     this.cohoChip = this.main.getByRole('group', { name: 'Species' }).getByText(/^Coho/);
+    this.resultsHeading = page.getByRole('heading', { name: 'Salmon price leaderboard' });
+    this.sortSelect = page.getByRole('combobox', { name: 'Sort by' });
+    this.dockSort = page.getByRole('group', { name: 'Sort by' });
+  }
+  sortOption(name) {
+    return this.dockSort.getByRole('button', { name, exact: true });
+  }
+  /** Position of the first ranked or unranked row that mentions the text. */
+  async position(text) {
+    return (await this.rows.allInnerTexts()).findIndex((row) => row.includes(text));
   }
   goto(state = 'default', query) {
     return this.open(`pages/leaderboard/${state}.html`, query);

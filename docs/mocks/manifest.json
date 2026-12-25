@@ -12,6 +12,9 @@
         "L2-003",
         "L2-004",
         "L2-008",
+        "L2-009",
+        "L2-010",
+        "L2-011",
         "L2-030",
         "L2-043",
         "L2-046",
@@ -26,9 +29,21 @@
         "empty",
         "lapsed-shown",
         "loading",
-        "error"
+        "error",
+        "invalid",
+        "success"
       ],
-      "not_applicable": {}
+      "not_applicable": {
+        "no-results": "The hero has no search or filter of its own; the no-match state is on the leaderboard.",
+        "partial": "The page reads one price catalogue, so it loads or fails as a whole.",
+        "submitting": "The sticker sum is worked out as you type; there is nothing to submit or wait for.",
+        "offline": "The Home frame's offline states are shot F mocks, not part of shots A and B.",
+        "forbidden": "There are no accounts or permissions.",
+        "long": "The hero shows one deal; the long list is the leaderboard default.",
+        "edge": "The longest real store names are shown by the christmas-day and boxing-day heroes.",
+        "selected": "The hero has nothing to select.",
+        "read-only": "Nothing on the page is editable catalogue content."
+      }
     },
     {
       "id": "leaderboard",
@@ -40,6 +55,9 @@
         "L2-006",
         "L2-008",
         "L2-009",
+        "L2-012",
+        "L2-014",
+        "L2-015",
         "L2-016",
         "L2-017",
         "L2-018",
@@ -53,6 +71,8 @@
         "default",
         "unit-lb",
         "unit-100g",
+        "sort-value",
+        "sort-drive",
         "filtered",
         "row-open",
         "expired-shown",
@@ -62,7 +82,18 @@
         "no-results",
         "error"
       ],
-      "not_applicable": {}
+      "not_applicable": {
+        "partial": "The list reads one price catalogue; a failed section is the error state.",
+        "invalid": "Every control is a fixed list of choices, so nothing invalid can be entered.",
+        "submitting": "Sorting and filtering apply at once to data already in the page.",
+        "success": "There is no completing flow; a change shows in the list and its count.",
+        "offline": "Loaded prices stay usable offline; the offline indicator is a shot F notification.",
+        "forbidden": "There are no accounts or permissions.",
+        "long": "The default state already lists all 50 current offers.",
+        "edge": "The default state holds the longest real product and store names.",
+        "selected": "Comparison selection belongs to shot D.",
+        "read-only": "Nothing on the page is editable catalogue content."
+      }
     },
     {
       "id": "filter-sheet",

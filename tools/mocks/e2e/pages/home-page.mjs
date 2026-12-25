@@ -7,6 +7,16 @@ export class HomePage extends MockPage {
     this.googleMaps = this.hero.getByRole('link', { name: 'Directions to Loblaws in Google Maps', exact: true });
     this.retry = page.getByRole('link', { name: 'Retry' });
     this.showLapsed = page.getByRole('link', { name: /Show expired and stale offers/ }).first();
+    this.sum = page.getByRole('form', { name: 'Show me the sticker.' });
+    this.stickerPrice = this.sum.getByRole('textbox', { name: 'Sticker price $' });
+  }
+  async checkSticker(price) {
+    await this.stickerPrice.fill(price);
+    await this.stickerPrice.press('Enter');
+  }
+  /** Pixels by which any part of the sticker result spills out of its own box. */
+  sumOverflow() {
+    return this.sum.locator('[aria-live] > *').evaluateAll((parts) => Math.max(...parts.map((part) => part.scrollWidth - part.clientWidth)));
   }
   goto(state = 'default', query) {
     return this.open(`pages/home/${state}.html`, query);

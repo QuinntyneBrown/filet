@@ -75,3 +75,19 @@ test('the skip link is first and the theme control names the theme', async ({ pa
   await expect(home.themeToggle).toHaveAccessibleName('Theme: dark. Switch to light');
   expect(await home.theme()).toBe('dark');
 });
+
+// Traces to: L2-009, L2-010, L2-011, L2-046
+test('a failed load checks a sticker price, rejects a comma and recovers', async ({ page }) => {
+  const home = new HomePage(page);
+  await home.goto('error');
+  await home.checkSticker('8,88');
+  await expect(home.sum).toContainText('Use digits and a point, such as 8.88.');
+  await expect(home.stickerPrice).toHaveAttribute('aria-invalid', 'true');
+  await expect(home.stickerPrice).toHaveAccessibleDescription(/Use digits and a point/);
+  await expect(home.stickerPrice).toBeFocused();
+  await home.checkSticker('8.88');
+  await expect(home.sum).toContainText('$19.58');
+  await expect(home.sum).toContainText('$3.33 for 170 g');
+  await expect(home.stickerPrice).toHaveAttribute('aria-invalid', 'false');
+  await expect(home.stickerPrice).toBeFocused();
+});

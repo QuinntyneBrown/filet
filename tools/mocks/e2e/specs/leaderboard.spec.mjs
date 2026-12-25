@@ -122,3 +122,43 @@ test('a choice with no offers is disabled', async ({ page }) => {
   await board.goto('empty');
   await expect(board.cohoChip).toBeDisabled();
 });
+
+// Traces to: L2-015, L2-017
+test('sorting by Il Taglio from the keyboard reorders the same offers and keeps focus', async ({ page }) => {
+  const board = new LeaderboardPage(page);
+  await board.goto();
+  await board.sortSelect.focus();
+  await board.sortSelect.selectOption({ label: 'Highest Il Taglio' });
+  await expect(board.sortSelect).toHaveValue('value');
+  await expect(board.sortSelect).toBeFocused();
+  await expect(board.rows.first()).toContainText('Top Il Taglio score');
+  await expect(board.rows.first()).toContainText('Loblaws');
+  expect(await board.position('Loblaws')).toBeLessThan(await board.position("Vito's No Frills"));
+  await expect(board.rows).toHaveCount(50);
+  await expect(board.rows.nth(1)).toContainText("Vito's No Frills");
+});
+
+// Traces to: L2-017, L2-018, L2-047
+test('the phone dock sorts by closest drive and back to cheapest', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const board = new LeaderboardPage(page);
+  await board.goto();
+  await board.sortOption('Closest').press('Space');
+  await expect(board.sortOption('Closest')).toHaveAttribute('aria-pressed', 'true');
+  await expect(board.sortOption('Closest')).toBeFocused();
+  await expect(board.rows.first()).toContainText('Closest drive');
+  await expect(board.rows.first()).toContainText('Food Basics');
+  await expect(board.rows.first()).toContainText('$19.80');
+  await expect(board.rows).toHaveCount(50);
+  await board.sortOption('Cheapest').press('Enter');
+  await expect(board.rows.first()).toContainText('Fresh Palace');
+});
+
+// Traces to: L2-044
+test('clearing filters moves focus to the results heading', async ({ page }) => {
+  const board = new LeaderboardPage(page);
+  await board.goto('no-results');
+  await board.clearFilters.first().press('Enter');
+  await expect(board.rows).toHaveCount(50);
+  await expect(board.resultsHeading).toBeFocused();
+});
