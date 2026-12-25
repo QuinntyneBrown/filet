@@ -144,6 +144,9 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 47 | All | One title style with a salmon bar beside it (candidate) | 43.5 | 42.0 | Revert ([log](design-hill-climb/iterations/round-47.md)) |
 | 48 | B | Phone dock folded into one row (candidate) | 42.0 | 42.5 | Revert ([log](design-hill-climb/iterations/round-48.md)) |
 | 49 | All | Every price figure uses one sturdy optical size | 46.5 | 48.5 | Keep ([log](design-hill-climb/iterations/round-49.md)) |
+| 50 | All | Dimmer paper and ice in the dark theme (candidate) | 47.0 | 48.0 | Revert ([log](design-hill-climb/iterations/round-50.md)) |
+
+All 50 rounds have been run. Left open by rounds 46 to 50: page titles still come in several sizes, the phone leaderboard's filter dock takes two rows, "Il Taglio" is not explained on the list, and the cream tickets and coral slabs stay at daylight brightness in the dark theme.
 
 ## Canonical review shots
 
