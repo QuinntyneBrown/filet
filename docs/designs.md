@@ -140,6 +140,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 43 | F | A failed load's sticker sum becomes a paper price tag | 35.5 | 40.5 | Keep ([log](design-hill-climb/iterations/round-43.md)) |
 | 44 | E | The source and proof links are pinned to the sheet's foot | 38.5 | 45.0 | Keep ([log](design-hill-climb/iterations/round-44.md)) |
 | 45 | F | An edge bar and price plate mark the focused offer (candidate) | 49.5 | 48.0 | Revert ([log](design-hill-climb/iterations/round-45.md)) |
+| 46 | All | One title style with a salmon rule under it (candidate) | 44.5 | 45.0 | Revert ([log](design-hill-climb/iterations/round-46.md)) |
 
 ## Canonical review shots
 
