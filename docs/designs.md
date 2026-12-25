@@ -104,6 +104,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 07 | B | Filters and sort move into a thumb dock on phones | 30.5 | 33.0 | Keep ([log](design-hill-climb/iterations/round-07.md)) |
 | 08 | B | The top ledger row becomes a salmon slab on ice | 33.5 | 40.0 | Keep ([log](design-hill-climb/iterations/round-08.md)) |
 | 09 | B | The unit switch joins the thumb dock (candidate) | 39.5 | 39.0 | Revert ([log](design-hill-climb/iterations/round-09.md)) |
+| 10 | B | Heavy grotesque price column (candidate) | 40.5 | 40.5 | Revert ([log](design-hill-climb/iterations/round-10.md)) |
 
 ## Canonical review shots
 
@@ -118,7 +119,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 
 ## Visual direction: "al banco" (at the fish counter)
 
-The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh. A drawn fillet on crushed ice sits above it on phones and down its right side from 1200px. The slab carries the verdict, led by the biggest thing on screen, the true `$/kg`, then the saving, the store and the expiry ([hill-climb rounds 01 and 02](design-hill-climb/iterations/round-02.md)). Everything else stays quiet. The same fat lines rule off sections, the shortlist is a torn butcher ticket, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
+The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh. A drawn fillet on crushed ice sits above it on phones and down its right side from 1200px. The slab carries the verdict, led by the biggest thing on screen, the true `$/kg`, then the saving, the store and the expiry ([hill-climb rounds 01 and 02](design-hill-climb/iterations/round-02.md)). Everything else stays quiet. The leaderboard is a ledger with one price column, its first row a salmon slab under a band of ice, and on phones its filters and sort ride in a thumb dock above the tab bar ([rounds 06 to 08](design-hill-climb/iterations/round-08.md)). The same fat lines rule off sections, the shortlist is a torn butcher ticket, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
 
 - **Display type:** Bodoni Moda (Parma's Bodoni, OFL) for prices and headings. Lower optical sizes at small sizes so hairlines survive.
 - **Interface type:** Archivo (OFL), tabular figures everywhere.
