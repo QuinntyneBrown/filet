@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Il Taglio value index
+enum FormatClass { fillet
+ steak
+ portion
+ frozen
+ smoked
+ whole }
+class Score { +total: number
+ +p: Rational
+ +q: Rational
+ +d: Rational
+ +f: Rational }
+class Scoring { +formatClass(f): FormatClass
+ +qualityPoints(o): Rational
+ +scoreAll(offers, stores, today): Map }
+class ScoreBadgeComponent { +view: Input<OfferView> }
+class ScoreExplainerComponent { +view: Input<OfferView> }
+Scoring ..> Score : creates
+Scoring ..> FormatClass
+ScoreBadgeComponent --> Score
+ScoreExplainerComponent --> Score
+@enduml

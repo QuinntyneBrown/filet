@@ -1,0 +1,26 @@
+@startuml
+title Il Taglio value index — score offers and explain one
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "ScoreBadge" as b
+  participant "ScoreExplainer" as e
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "OfferIndex" as i
+  participant "scoreAll" as s
+end box
+i -> s : rankable offers, stores, today
+s -> s : P by format class (L2-012)
+s -> s : Q, D and F (L2-013, L2-014)
+s --> i : score per offer
+i --> b : score or Not rated reason
+u -> e : "How this is scored"
+e -> i : components of this offer
+i --> e : P, Q, D, F
+e --> u : Weights and four values (L2-015)
+@enduml

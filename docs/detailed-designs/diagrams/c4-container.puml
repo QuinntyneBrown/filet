@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — filet
+
+Person(shopper, "Shopper", "Phone or desktop browser")
+Person(maintainer, "Maintainer", "Verifies prices")
+System_Boundary(filet, "filet") {
+  Container(tools, "Catalog and build tools", "Node, TypeScript", "Validates data and produces static output")
+  ContainerDb(source, "Catalog source and schema", "JSON in Git", "Human-verified facts")
+  Container(host, "Static host", "Static files", "Pages, scripts, fonts, catalog")
+  Container(spa, "filet application", "Angular", "Runs in the browser")
+  ContainerDb(store, "Device storage", "localStorage", "Unit, theme, comparison, shortlist")
+}
+Rel(maintainer, source, "Edits")
+Rel(tools, source, "Reads")
+Rel(tools, host, "Produces files for")
+Rel(shopper, spa, "Uses")
+Rel(spa, host, "GETs files from", "HTTPS")
+Rel(spa, store, "Reads and writes")
+@enduml

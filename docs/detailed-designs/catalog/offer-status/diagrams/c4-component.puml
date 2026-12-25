@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Flyer windows, staleness and Toronto time
+Container_Boundary(box, "filet single-page application") {
+  Component(clock, "Clock", "Injection token", "Current instant")
+  Component(fn, "offerStatus", "Pure function", "Derives status in Toronto time")
+  Component(time, "TimeStore", "Signal service", "Ticks and reports boundaries")
+  Component(index, "OfferIndex", "Computed signals", "Offers joined with status")
+  Component(views, "Feature views", "Angular components", "Hero, lists, dossier")
+}
+Rel(time, clock, "reads")
+Rel(index, time, "recomputes on boundaryKey")
+Rel(index, fn, "calls")
+Rel(views, index, "read")
+@enduml

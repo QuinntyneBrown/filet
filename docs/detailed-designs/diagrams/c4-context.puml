@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context — filet
+
+Person(shopper, "Shopper", "Looks for salmon near L5A 4E6")
+Person(maintainer, "Maintainer", "Verifies prices by hand")
+System(filet, "filet", "Static salmon price website")
+System_Ext(sources, "Retailer sources", "Flyers, shops and product pages")
+System_Ext(maps, "Google and Apple Maps", "Directions")
+
+Rel(shopper, filet, "Reads prices and builds a list", "HTTPS")
+Rel(shopper, sources, "Follows source links")
+Rel(shopper, maps, "Follows directions links")
+Rel(maintainer, sources, "Checks facts in")
+Rel(maintainer, filet, "Records verified facts in")
+@enduml

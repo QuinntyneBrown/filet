@@ -1,0 +1,27 @@
+@startuml
+title Unit prices and Truth Calculator — switch units
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "UnitSwitcher" as s
+  participant "PriceComponent" as p
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "UnitStore" as us
+  participant "conversion" as c
+end box
+box "Frontend — Browser platform" #FFF4E5
+  participant "localStorage" as st
+end box
+u -> s : Arrow to $/lb (L2-008)
+s -> us : set('lb')
+us -> st : Persist, guarded (L2-041)
+us --> p : unit signal changes
+p -> c : convert unrounded $/kg
+c --> p : formatted price
+p --> u : All visible prices in $/lb, no request
+@enduml

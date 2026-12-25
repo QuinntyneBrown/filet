@@ -1,0 +1,28 @@
+@startuml
+title Unit prices and Truth Calculator — calculate and correct an input
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "TruthCalculator" as f
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "parseCalculatorField" as x
+  participant "conversion" as c
+end box
+u -> f : Type price and basis
+f -> x : parse fields
+alt a field is invalid
+  x --> f : range message
+  f --> u : Inline error, no result (L2-011)
+  u -> f : Correct the field
+  f -> x : parse again
+end
+x --> f : values
+f -> c : calculate (L2-009)
+c --> f : unit prices and serving cost
+f --> u : Result and comparison with hero (L2-010)
+@enduml

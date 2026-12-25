@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Unit prices and Truth Calculator
+Container_Boundary(box, "filet single-page application") {
+  Component(sw, "UnitSwitcherComponent", "Angular component", "Radio group")
+  Component(price, "PriceComponent", "Angular component", "Shows a price in the chosen unit")
+  Component(calc, "TruthCalculatorComponent", "Angular component", "Form and result")
+  Component(unit, "UnitStore", "Signal service", "Chosen unit")
+  Component(conv, "conversion", "Pure functions", "Exact arithmetic")
+  Component(storage, "DeviceStorage", "Angular service", "Safe persistence")
+}
+Rel(sw, unit, "sets")
+Rel(price, unit, "reads")
+Rel(price, conv, "formats with")
+Rel(calc, conv, "calculates with")
+Rel(unit, storage, "persists through")
+@enduml

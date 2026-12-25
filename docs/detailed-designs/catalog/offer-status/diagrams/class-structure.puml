@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Flyer windows, staleness and Toronto time
+interface Clock { +now(): number }
+class OfferStatus { +kind: StatusKind
+ +expiresAt: number
+ +ageDays: number }
+enum StatusKind { upcoming
+ active
+ endsToday
+ expired
+ stale }
+class TimeStore { +now: Signal<number>
+ +boundaryKey: Signal<string> }
+class OfferIndex { +current: Signal<OfferView[]>
+ +upcoming: Signal<OfferView[]>
+ +lapsed: Signal<OfferView[]> }
+TimeStore ..> Clock
+OfferIndex --> TimeStore
+OfferIndex ..> OfferStatus : offerStatus()
+OfferStatus --> StatusKind
+@enduml

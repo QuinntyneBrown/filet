@@ -1,0 +1,192 @@
+# filet detailed designs
+
+Detailed software design for **filet** (`filet.to`, edition `filet-v1`), written against the [L2 requirements](../specs/L2.md) and [L1 requirements](../specs/L1.md). No application code exists yet, so every component named here is proposed. [AGENTS.md](../../AGENTS.md) wins where a design disagrees with an engineering rule.
+
+## Coverage
+
+15 of 59 L2 requirements and 72 of 262 acceptance criteria are designed.
+
+## Feature designs
+
+| Feature | L2 requirements | Acceptance tests |
+|---|---|---|
+| [Catalog schema, validation and delivery](catalog/catalog-validation/README.md) | L2-031, L2-034, L2-035, L2-038, L2-045 | [21 scenarios](catalog/catalog-validation/acceptance-tests.md) |
+| [Flyer windows, staleness and Toronto time](catalog/offer-status/README.md) | L2-032, L2-033 | [9 scenarios](catalog/offer-status/acceptance-tests.md) |
+| [Il Taglio value index](pricing/il-taglio/README.md) | L2-012, L2-013, L2-014, L2-015 | [18 scenarios](pricing/il-taglio/acceptance-tests.md) |
+| [Unit prices and Truth Calculator](pricing/units-calculator/README.md) | L2-008, L2-009, L2-010, L2-011 | [24 scenarios](pricing/units-calculator/acceptance-tests.md) |
+
+## Architecture
+
+filet is a static Angular single-page application with no backend. The only runtime request beyond the application files is one catalog JSON file from the same origin. Retailer sources and map providers open only when a shopper follows a link.
+
+![C4 system context for filet](diagrams/c4-context.png)
+
+The build machine turns a human-verified source file into the hashed catalog and the static output. The browser holds the device-only choices.
+
+![C4 container view for filet](diagrams/c4-container.png)
+
+### Layers
+
+| Layer | Location | Rule |
+|---|---|---|
+| Domain | `frontend/src/app/domain/` | Pure TypeScript: conversions, time status, scores, selection, sorting. No Angular or DOM imports, so the Node catalog tools share it. |
+| Services | `frontend/src/app/core/` | Catalog, time, device state, notices. Signals expose state. |
+| Features | `frontend/src/app/features/<feature>/` | Standalone components, one folder each, separate `.ts`, `.html` and `.scss`. |
+| Shared UI | `frontend/src/app/ui/` | Price, badge, drawer, button and provenance components. |
+| Tools | `tools/catalog/`, `tools/build/` | Catalog build and validation, static route copies, budget and secret checks. |
+| Data | `data/` | Source catalog and JSON Schema. |
+
+### Routes
+
+| Path | View |
+|---|---|
+| `/` | Hero, leaderboard, calculator and radar |
+| `/store/:id` | Home view with the store dossier open |
+| `/lista` | La Mia Lista |
+| `/compare` | Comparator |
+| `/guide` | Buyer's guide |
+| `/deal/:id` | Deal card |
+| any other | Page not found |
+
+### State ownership
+
+| State | Owner | Persisted |
+|---|---|---|
+| Catalog | `CatalogRepository` | no |
+| Current instant | `TimeStore` | no |
+| Joined offers, status, score | `OfferIndex` | no |
+| Unit, theme, comparison, shortlist | one store each, over `DeviceStorage` | `localStorage`, `filet.v1.*` |
+| Filters and sort | `LeaderboardStore` | no |
+
+## Dependencies
+
+Features depend downward only. An arrow points from a feature to what it needs.
+
+![Dependency graph of the feature designs](diagrams/dependencies.png)
+
+### Build order
+
+1. Catalog validation, offer status and static build skeleton.
+2. Units, app shell, device state and states.
+3. Il Taglio, Catch of the Week and leaderboard.
+4. Radar and dossier, comparator, shortlist and deal card, guide and provenance.
+5. Canonical-shot verification.
+
+### External dependencies and open items
+
+| Item | State on 2026-12-24 | Effect |
+|---|---|---|
+| Magic Patterns champion frames | Pending, per [designs.md](../designs.md) | Visual layout, type and artwork are `<TO SUPPLY>`. |
+| `docs/mocks/` and `docs/design-system/` | Not present | BEM block names and token values are taken from them when they exist. |
+| Angular, Vitest, Playwright and axe versions | `<TO SUPPLY>` at scaffold, pinned in the lockfile | None on design. |
+| Self-hosted fonts and licences | `<TO SUPPLY>` | Counts against the 100 KB font budget. |
+| Price data refresh | Most dated offers end on 2026-12-24 or 2026-12-25 | No current fresh fillet from 2027-01-01 without it. |
+| Guide copy and food-safety sources | `<TO SUPPLY>`, written from named sources | Blocks `L2-028`. |
+
+The [foundation check](../foundation-check.md) lists the data gaps the designs display rather than fill.
+
+## Security
+
+The site has no accounts, secrets or server. Catalog text, route parameters, calculator input and stored values are untrusted. A Content Security Policy in the built page limits scripts, connections and fonts to the same origin. Details are in the static build design (design pending).
+
+## Test strategy
+
+Every acceptance criterion has one scenario in its feature's `acceptance-tests.md`.
+
+| Level | Tool | Scope |
+|---|---|---|
+| Unit | Vitest | Domain functions and services |
+| Script | Vitest running the real commands | Catalog and build tooling |
+| E2E | Playwright with the Page Object Model against the served production build | Browser journeys |
+| Manual | Recorded review | Only where the requirement says so |
+
+### ATDD order
+
+1. Write the test with `// Traces to: L2-xxx` and the criterion id in its title.
+2. Add the smallest scaffold that lets it run, such as an empty route or a stub function.
+3. Run it and record a failure on the missing behaviour. A setup, import or build error is not RED.
+4. Make the smallest change that passes, rerun, refactor, then run `npm test`.
+5. Report criterion, test path, commands, RED, GREEN and regression output.
+
+### Playwright structure
+
+```
+frontend/e2e/
+  fixtures/   catalog.fixture.json, test.ts (clock, catalog routing, console and request guards)
+  pages/      HomePage, ComparePage, ListaPage, GuidePage, DealPage, NotFoundPage
+  components/ Hero, Leaderboard, FilterRibbon, UnitSwitcher, Calculator, Radar, Dossier, Ticket, ...
+  specs/      visible assertions only
+```
+
+- Page and component objects own all locators, by role, label and text. Specs contain no CSS or XPath selector.
+- The shared fixture serves the frozen catalog, sets `page.clock` to `2026-12-24T12:00:00-05:00` unless a test overrides it, and fails a test on a console error or a request to another origin. A test of a handled failure declares the one message it expects.
+- Waiting uses web-first assertions. No fixed sleep, skipped test or weakened assertion is allowed.
+- Specs run in Chromium. Coverage of other engines is `<TO SUPPLY>`.
+
+### Commands (to be created by implementation)
+
+`npm test` runs catalog validation, unit, script, budget and Playwright suites in addition to the existing tooling tests.
+
+## Traceability
+
+| L2 | L1 | Criteria | Feature design |
+|---|---|---|---|
+| `L2-001` Catch of the Week selection | `L1-001` | 6 | Not yet designed |
+| `L2-002` Catch of the Week content | `L1-001` | 5 | Not yet designed |
+| `L2-003` Savings against the Mississauga median | `L1-001` | 4 | Not yet designed |
+| `L2-004` Flyer countdown | `L1-001` | 5 | Not yet designed |
+| `L2-005` Leaderboard coverage and unpriced stores | `L1-002` | 5 | Not yet designed |
+| `L2-006` Leaderboard rows and ranking | `L1-002` | 6 | Not yet designed |
+| `L2-007` Retailer list integrity | `L1-002` | 2 | Not yet designed |
+| `L2-008` Instant unit switcher | `L1-003` | 6 | [pricing/units-calculator](pricing/units-calculator/README.md) |
+| `L2-009` Exact conversion and rounding | `L1-003` | 7 | [pricing/units-calculator](pricing/units-calculator/README.md) |
+| `L2-010` Truth Calculator conversions | `L1-003` | 6 | [pricing/units-calculator](pricing/units-calculator/README.md) |
+| `L2-011` Truth Calculator validation and recovery | `L1-003` | 5 | [pricing/units-calculator](pricing/units-calculator/README.md) |
+| `L2-012` Il Taglio price component | `L1-004` | 4 | [pricing/il-taglio](pricing/il-taglio/README.md) |
+| `L2-013` Il Taglio quality component | `L1-004` | 5 | [pricing/il-taglio](pricing/il-taglio/README.md) |
+| `L2-014` Il Taglio score | `L1-004` | 5 | [pricing/il-taglio](pricing/il-taglio/README.md) |
+| `L2-015` Il Taglio explanation and tie-breaks | `L1-004` | 4 | [pricing/il-taglio](pricing/il-taglio/README.md) |
+| `L2-016` Filters | `L1-005` | 6 | Not yet designed |
+| `L2-017` Sorting | `L1-005` | 4 | Not yet designed |
+| `L2-018` Filter ribbon usability | `L1-005` | 4 | Not yet designed |
+| `L2-019` Neighbourhood store radar | `L1-006` | 5 | Not yet designed |
+| `L2-020` Store dossier drawer | `L1-006` | 5 | Not yet designed |
+| `L2-021` Dossier content | `L1-006` | 6 | Not yet designed |
+| `L2-022` Directions | `L1-006` | 4 | Not yet designed |
+| `L2-023` Distance and travel-time labelling | `L1-006` | 3 | Not yet designed |
+| `L2-024` Comparator selection | `L1-007` | 5 | Not yet designed |
+| `L2-025` Comparator content | `L1-007` | 6 | Not yet designed |
+| `L2-026` La Mia Lista shortlist | `L1-007` | 7 | Not yet designed |
+| `L2-027` Shareable deal card | `L1-007` | 6 | Not yet designed |
+| `L2-028` Buyer's guide | `L1-008` | 5 | Not yet designed |
+| `L2-029` Verification provenance on every offer | `L1-008` | 4 | Not yet designed |
+| `L2-030` Stale and expired warnings | `L1-008` | 4 | Not yet designed |
+| `L2-031` Catalog schema | `L1-009` | 5 | [catalog/catalog-validation](catalog/catalog-validation/README.md) |
+| `L2-032` Flyer window status in Toronto time | `L1-010` | 6 | [catalog/offer-status](catalog/offer-status/README.md) |
+| `L2-033` Staleness of prices without a flyer window | `L1-010` | 3 | [catalog/offer-status](catalog/offer-status/README.md) |
+| `L2-034` Reproducible refresh and validation script | `L1-009` | 6 | [catalog/catalog-validation](catalog/catalog-validation/README.md) |
+| `L2-035` No invented or unsupported facts | `L1-009` | 4 | [catalog/catalog-validation](catalog/catalog-validation/README.md) |
+| `L2-036` Static production build | `L1-011` | 4 | Not yet designed |
+| `L2-037` Custom domain and direct paths | `L1-011` | 4 | Not yet designed |
+| `L2-038` Catalog delivery and versioning | `L1-011` | 3 | [catalog/catalog-validation](catalog/catalog-validation/README.md) |
+| `L2-039` What is stored on the device | `L1-012` | 2 | Not yet designed |
+| `L2-040` Storage unavailable or full | `L1-012` | 3 | Not yet designed |
+| `L2-041` Corrupted or outdated stored state | `L1-012` | 4 | Not yet designed |
+| `L2-042` Theme choice | `L1-012` | 3 | Not yet designed |
+| `L2-043` Loading state | `L1-013` | 3 | Not yet designed |
+| `L2-044` Empty and no-match states | `L1-013` | 3 | Not yet designed |
+| `L2-045` Invalid records | `L1-013` | 3 | [catalog/catalog-validation](catalog/catalog-validation/README.md) |
+| `L2-046` Load failure, offline and retry | `L1-013` | 5 | Not yet designed |
+| `L2-047` Keyboard and screen reader operation | `L1-014` | 6 | Not yet designed |
+| `L2-048` Visual accessibility | `L1-014` | 6 | Not yet designed |
+| `L2-049` Motion, language and comfort | `L1-014` | 3 | Not yet designed |
+| `L2-050` Original brand and editorial craft | `L1-015` | 4 | Not yet designed |
+| `L2-051` Responsive layout | `L1-015` | 5 | Not yet designed |
+| `L2-052` Page load performance | `L1-016` | 5 | Not yet designed |
+| `L2-053` Interaction performance | `L1-016` | 3 | Not yet designed |
+| `L2-054` No accounts, secrets or privileged surface | `L1-017` | 3 | Not yet designed |
+| `L2-055` Privacy and third parties | `L1-017` | 3 | Not yet designed |
+| `L2-056` Untrusted input and content security | `L1-017` | 4 | Not yet designed |
+| `L2-057` Canonical shots verification | `L1-018` | 3 | Not yet designed |
+| `L2-058` Code structure and ATDD traceability | `L1-018` | 4 | Not yet designed |
+| `L2-059` Build and data diagnostics | `L1-018` | 3 | Not yet designed |

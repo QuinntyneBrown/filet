@@ -1,0 +1,25 @@
+@startuml
+title Catalog schema, validation and delivery — build and validate
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Maintainer" as u
+box "Build machine — Node tooling" #FFF4E5
+  participant "build.ts" as b
+  participant "validate.ts" as v
+  participant "domain functions" as dom
+end box
+u -> b : npm run catalog:build
+b -> b : Sort records and write hashed file (L2-034)
+u -> v : npm run catalog:validate --date
+v -> v : Apply JSON Schema (L2-031)
+v -> dom : Check conversions, windows and scores
+dom --> v : Differences
+alt any failure
+  v --> u : Exit 1, one line per record and field
+else
+  v --> u : Exit 0 and status counts
+end
+@enduml

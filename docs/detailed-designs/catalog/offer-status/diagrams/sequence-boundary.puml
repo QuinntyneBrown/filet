@@ -1,0 +1,32 @@
+@startuml
+title Flyer windows, staleness and Toronto time — an offer lapses while the page is open
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "Hero and leaderboard" as v
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "OfferIndex" as i
+  participant "TimeStore" as t
+  participant "offerStatus" as f
+end box
+box "Frontend — Browser platform" #FFF4E5
+  participant "Clock" as c
+end box
+t -> c : now()
+c --> t : instant
+t -> t : effectiveNow (L2-032)
+alt boundary crossed
+  t -> i : boundaryKey changes
+  i -> f : status per offer
+  f --> i : expired or stale (L2-033)
+  i --> v : new current list, median and hero
+else no boundary
+  t --> v : countdown text only
+end
+u -> v : Read current prices
+@enduml

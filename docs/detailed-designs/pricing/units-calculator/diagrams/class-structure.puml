@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Unit prices and Truth Calculator
+class Rational { -num: bigint
+ -den: bigint
+ +times(o): Rational
+ +div(o): Rational
+ +compare(o): number
+ +roundHalfUp(places): string }
+class Conversions { +pricePerKg(price, basis, grams): Rational
+ +convert(perKg): UnitPrices }
+class CalcInput { +price: string
+ +basis: CalcBasis
+ +grams: string
+ +count: string
+ +yieldPct: string }
+class UnitStore { +unit: Signal<Unit>
+ +set(u: Unit): void }
+class TruthCalculatorComponent { +result: Signal<CalcResult>
+ +errors: Signal<FieldErrors> }
+class PriceComponent { +perKg: Input<Rational> }
+Conversions ..> Rational
+TruthCalculatorComponent ..> CalcInput
+TruthCalculatorComponent ..> Conversions
+PriceComponent --> UnitStore
+PriceComponent ..> Conversions
+@enduml

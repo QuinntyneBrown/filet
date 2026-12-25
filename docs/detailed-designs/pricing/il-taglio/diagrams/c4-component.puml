@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Il Taglio value index
+Container_Boundary(box, "filet single-page application") {
+  Component(badge, "ScoreBadgeComponent", "Angular component", "Score or Not rated")
+  Component(exp, "ScoreExplainerComponent", "Angular component", "Weights and components")
+  Component(score, "scoreAll", "Pure function", "Cohorts and weighted sum")
+  Component(index, "OfferIndex", "Computed signals", "Unfiltered rankable offers")
+  Component(tables, "qualityPoints", "Lookup tables", "Species and cut points")
+}
+Rel(index, score, "calls")
+Rel(score, tables, "reads")
+Rel(badge, index, "reads score from")
+Rel(exp, index, "reads components from")
+@enduml

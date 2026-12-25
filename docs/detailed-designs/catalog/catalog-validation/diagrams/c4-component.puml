@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Catalog schema, validation and delivery
+System_Ext(host, "Static host", "Serves the catalog file")
+Container_Boundary(box, "filet (build scripts and single-page application)") {
+  Component(repo, "CatalogRepository", "Angular service", "Fetches, versions and exposes the catalog")
+  Component(parse, "parseCatalog", "TypeScript", "Rejects invalid records")
+  Component(build, "catalog build", "Node script", "Source file to hashed catalog")
+  Component(val, "catalog validate", "Node script", "Schema and cross-record checks")
+  Component(notice, "NoticeService", "Angular service", "Reports excluded records")
+}
+Rel(build, val, "output checked by")
+Rel(repo, host, "GET catalog.sha8.json")
+Rel(repo, parse, "passes JSON to")
+Rel(repo, notice, "reports rejects to")
+Rel(val, parse, "shares fixtures with")
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+title Catalog schema, validation and delivery — load the catalog
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "App shell" as app
+  participant "CatalogRepository" as repo
+  participant "NoticeService" as n
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "parseCatalog" as p
+end box
+box "Static host — filet.to files" #D1FADF
+  participant "Static host" as h
+end box
+u -> app : Open the site
+app -> repo : state
+repo -> h : GET data/catalog.sha8.json
+h --> repo : JSON
+repo -> p : parse(json)
+p --> repo : catalog and rejected
+alt different major version or unusable document
+  repo --> app : error (L2-038)
+else usable
+  opt rejected records exist
+    repo -> n : "1 offer could not be shown" (L2-045)
+  end
+  repo --> app : ready
+end
+@enduml

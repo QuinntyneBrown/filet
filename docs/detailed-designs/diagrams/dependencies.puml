@@ -1,0 +1,39 @@
+@startuml
+title Feature dependencies
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+left to right direction
+[Catalog validation] as cat
+[Offer status] as st
+[Units and calculator] as un
+[Il Taglio] as il
+[Catch of the Week] as hero
+[Leaderboard and filters] as lb
+[Radar and dossier] as rad
+[Deal comparator] as cmp
+[Shortlist and deal card] as list
+[Guide and provenance] as guide
+[App shell] as shell
+[Resilience and states] as res
+[Static build] as build
+[Verification] as ver
+st --> cat
+un --> cat
+il --> st
+il --> un
+hero --> st
+hero --> un
+lb --> il
+rad --> lb
+cmp --> il
+cmp --> res
+list --> st
+list --> un
+list --> res
+guide --> st
+shell --> res
+build --> cat
+ver --> build
+ver --> shell
+@enduml

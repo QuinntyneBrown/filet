@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Catalog schema, validation and delivery
+class Catalog { +metadata: Metadata
+ +anchor: Anchor
+ +stores: Store[]
+ +offers: Offer[]
+ +notes: Note[] }
+class Store { +id: string
+ +name: string
+ +inMississauga: boolean
+ +drivingKm: number
+ +hours: string | null }
+class Offer { +id: string
+ +storeId: string
+ +price: number
+ +basis: Basis
+ +packageGrams: Range | null
+ +window: Window | null
+ +verifiedAt: string }
+class CatalogRepository { +state: Signal<CatalogState>
+ +reload(): void }
+class ParseResult { +catalog: Catalog
+ +rejected: RejectedRecord[] }
+Catalog "1" *-- "*" Store
+Catalog "1" *-- "*" Offer
+Offer "*" --> "1" Store : storeId
+CatalogRepository ..> ParseResult : parseCatalog()
+ParseResult --> Catalog
+@enduml
