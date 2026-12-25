@@ -6201,5 +6201,463 @@
         }
       }
     }
-  ]
+  ],
+  "finalRescore": {
+    "date": "2026-12-25",
+    "rule": "Set before judging: the champion stays only if its mean total is higher than each earlier champion on the same sheets; otherwise the best one is restored.",
+    "scoredBy": "Six fresh blind subagents, one sheet each, given only the sheet and the rubric. They run on the same model family that drew the designs.",
+    "championRound": 8,
+    "promotedRounds": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "comparisons": [
+      {
+        "opponentRound": 0,
+        "opponent": "rounds/round-00/placeholder",
+        "judges": [
+          {
+            "sheet": "rounds/final/00-a.png",
+            "championSide": "B",
+            "champion": {
+              "total": 77,
+              "scores": {
+                "distinctiveness": {
+                  "score": 15,
+                  "reason": "A salmon steak cross-section as one bold round shape is memorable and ownable, though it can suggest a face or emblem."
+                },
+                "reads-salmon-filet": {
+                  "score": 8,
+                  "reason": "Reads as a fish steak to someone who knows the cut, but it is not a filet and in one colour may read as a mask or horseshoe."
+                },
+                "small-size-silhouette": {
+                  "score": 12,
+                  "reason": "The round outline with its bottom notch stays recognisable at 16 px, though the top bridge and windows turn blocky."
+                },
+                "geometry": {
+                  "score": 13,
+                  "reason": "Confident symmetrical curves and good optical weight; the narrow top split and pinched tips feel slightly fussy."
+                },
+                "wordmark": {
+                  "score": 12,
+                  "reason": "Flared lettering with its own voice, spaced tightly and evenly; the narrow 'il' and square dot unsettle the rhythm."
+                },
+                "character": {
+                  "score": 7,
+                  "reason": "Flared letters and warm orange evoke an old Italian shop sign without cliche, though nothing is specifically Milanese."
+                },
+                "versions": {
+                  "score": 10,
+                  "reason": "Light, dark and one-colour versions are equally clear."
+                }
+              }
+            },
+            "opponent": {
+              "total": 38,
+              "scores": {
+                "distinctiveness": {
+                  "score": 5,
+                  "reason": "A striped salmon slice on a dark rounded-square tile is a stock sushi or food-app icon."
+                },
+                "reads-salmon-filet": {
+                  "score": 8,
+                  "reason": "Says salmon at once, but the domed slice over a pale curve reads as nigiri or sashimi, not a filet."
+                },
+                "small-size-silhouette": {
+                  "score": 5,
+                  "reason": "At 32 px the slice survives by colour; at 16 px it is a soft orange blob and the outline is only the tile."
+                },
+                "geometry": {
+                  "score": 8,
+                  "reason": "Pleasant slice curves, but the inner frame, uneven stripes and detached blue underline add noise."
+                },
+                "wordmark": {
+                  "score": 7,
+                  "reason": "Ordinary bold serif with a small '.to'; the rule and tiny descriptor run wider than the name."
+                },
+                "character": {
+                  "score": 3,
+                  "reason": "Mild editorial polish, but the glossy app tile carries no Milanese fishmonger character."
+                },
+                "versions": {
+                  "score": 2,
+                  "reason": "Every one-colour mark and icon collapses into a blank solid square."
+                }
+              }
+            }
+          },
+          {
+            "sheet": "rounds/final/00-b.png",
+            "championSide": "A",
+            "champion": {
+              "total": 79,
+              "scores": {
+                "distinctiveness": {
+                  "score": 16,
+                  "reason": "One round silhouette with a keyhole belly notch and two curved cuts is a single drawable, ownable idea."
+                },
+                "reads-salmon-filet": {
+                  "score": 8,
+                  "reason": "Suggests a salmon cut, but it shows a steak rather than a filet and needs the wordmark for certainty."
+                },
+                "small-size-silhouette": {
+                  "score": 12,
+                  "reason": "Identifiable at 16 px, but the upper cuts and central bridge break into a blocky, face-like pattern."
+                },
+                "geometry": {
+                  "score": 13,
+                  "reason": "Confident, well-balanced curves, with slight tension in the narrow top bridge and pinched tail ends."
+                },
+                "wordmark": {
+                  "score": 12,
+                  "reason": "Flared cut-terminal letters with real character; the tight mark-to-f gap and wide dot spacing weaken the rhythm."
+                },
+                "character": {
+                  "score": 8,
+                  "reason": "Chiselled lettering and butcher's-cut emblem evoke an old Italian shop sign without cliche."
+                },
+                "versions": {
+                  "score": 10,
+                  "reason": "All three versions are equally clear because the mark is pure shape."
+                }
+              }
+            },
+            "opponent": {
+              "total": 40,
+              "scores": {
+                "distinctiveness": {
+                  "score": 6,
+                  "reason": "A glossy striped slice inside a dark rounded square is a stock food-app or sushi icon."
+                },
+                "reads-salmon-filet": {
+                  "score": 9,
+                  "reason": "Says salmon instantly, but the domed slice reads as sashimi or nigiri rather than a filet."
+                },
+                "small-size-silhouette": {
+                  "score": 5,
+                  "reason": "At 16 and 32 px the colour blob survives but the stripes turn to mush; in one colour only the container remains."
+                },
+                "geometry": {
+                  "score": 8,
+                  "reason": "Smoothly drawn slice; nested borders, uneven stripes and off-centre feel add clutter."
+                },
+                "wordmark": {
+                  "score": 7,
+                  "reason": "The serif looks off the shelf, '.to' feels appended and the tagline disappears at lockup size."
+                },
+                "character": {
+                  "score": 3,
+                  "reason": "A sushi-app feel with little sense of a Milanese fishmonger."
+                },
+                "versions": {
+                  "score": 2,
+                  "reason": "Every one-colour mark collapses into a blank rounded square."
+                }
+              }
+            }
+          },
+          {
+            "sheet": "rounds/final/00-c.png",
+            "championSide": "A",
+            "champion": {
+              "total": 78,
+              "scores": {
+                "distinctiveness": {
+                  "score": 15,
+                  "reason": "The steak cut built from one silhouette is drawable and ownable, though it can suggest a horseshoe or face."
+                },
+                "reads-salmon-filet": {
+                  "score": 8,
+                  "reason": "Suggests salmon, but it is a steak cut rather than a filet, and in one colour it needs the word."
+                },
+                "small-size-silhouette": {
+                  "score": 13,
+                  "reason": "The notched round outline and central hollow survive at 16 px, although the upper slots turn blocky."
+                },
+                "geometry": {
+                  "score": 12,
+                  "reason": "Symmetrical and smooth; the narrow top stem and bulbous terminals feel a little fussy."
+                },
+                "wordmark": {
+                  "score": 12,
+                  "reason": "Custom-feeling flared letterforms that space cleanly; the square dot and spiky t terminals are mannered."
+                },
+                "character": {
+                  "score": 8,
+                  "reason": "Warm orange and chiselled lettering give an artisanal Italian shopfront feel without cliche."
+                },
+                "versions": {
+                  "score": 10,
+                  "reason": "All three versions are equally clear and keep the same structure."
+                }
+              }
+            },
+            "opponent": {
+              "total": 36,
+              "scores": {
+                "distinctiveness": {
+                  "score": 6,
+                  "reason": "A glossy striped slice inside a dark rounded square is a generic food-app tile."
+                },
+                "reads-salmon-filet": {
+                  "score": 8,
+                  "reason": "Reads instantly as salmon, but as nigiri or sashimi rather than a filet."
+                },
+                "small-size-silhouette": {
+                  "score": 4,
+                  "reason": "At 16 px it is an orange blob in a dark square with stripes and rim blurred."
+                },
+                "geometry": {
+                  "score": 8,
+                  "reason": "Pleasant curves, but the double frame, off-centre blue rim and uneven stripes add noise."
+                },
+                "wordmark": {
+                  "score": 6,
+                  "reason": "Off-the-shelf serif, much smaller '.to' and a rule running past the word make a weak lockup."
+                },
+                "character": {
+                  "score": 3,
+                  "reason": "Reads as a sushi delivery or finance-index app."
+                },
+                "versions": {
+                  "score": 1,
+                  "reason": "Every one-colour mark collapses into a blank rounded square."
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "opponentRound": 1,
+        "opponent": "rounds/round-01/a-effe",
+        "judges": [
+          {
+            "sheet": "rounds/final/01.png",
+            "championSide": "A",
+            "champion": {
+              "total": 69,
+              "scores": {
+                "distinctiveness": {
+                  "score": 14,
+                  "reason": "A single ownable shape that could be drawn from memory, though it also suggests a face or headset."
+                },
+                "reads-salmon-filet": {
+                  "score": 7,
+                  "reason": "Suggests a salmon steak to someone who knows the cut, but not a filet; in one colour barely food."
+                },
+                "small-size-silhouette": {
+                  "score": 9,
+                  "reason": "Recognisable at 32 px; at 16 px the inner slots break into a blocky face-like pattern."
+                },
+                "geometry": {
+                  "score": 12,
+                  "reason": "Symmetrical and well balanced; bulbous leg terminals and pinched slot ends feel fussy."
+                },
+                "wordmark": {
+                  "score": 11,
+                  "reason": "Flared lettering with real character; uneven terminals, an odd dot and a small-looking mark."
+                },
+                "character": {
+                  "score": 7,
+                  "reason": "Restrained Italian shop-sign feel without cliche."
+                },
+                "versions": {
+                  "score": 9,
+                  "reason": "Holds almost identically on light, dark and one colour, losing some salmon association without the orange."
+                }
+              }
+            },
+            "opponent": {
+              "total": 57,
+              "scores": {
+                "distinctiveness": {
+                  "score": 12,
+                  "reason": "Turning an f into a fish body is a clear idea, but it looks close to generic sports or app branding."
+                },
+                "reads-salmon-filet": {
+                  "score": 7,
+                  "reason": "Chevrons hint at flesh and a tail, but the first read is the letter f, a feather or a screw."
+                },
+                "small-size-silhouette": {
+                  "score": 8,
+                  "reason": "The f survives at 16 px but the chevron tail dissolves into speckle."
+                },
+                "geometry": {
+                  "score": 10,
+                  "reason": "Confident top curve; blunt crossbar and thinning tail make it top-heavy."
+                },
+                "wordmark": {
+                  "score": 9,
+                  "reason": "Clean legible sans that looks off the shelf and repeats the f beside the f mark."
+                },
+                "character": {
+                  "score": 3,
+                  "reason": "Feels like a modern tech or sports brand."
+                },
+                "versions": {
+                  "score": 8,
+                  "reason": "Large sizes work on all grounds; thin chevron gaps weaken when small."
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "opponentRound": 2,
+        "opponent": "rounds/round-02/c-darne",
+        "judges": [
+          {
+            "sheet": "rounds/final/02.png",
+            "championSide": "B",
+            "champion": {
+              "total": 70,
+              "scores": {
+                "distinctiveness": {
+                  "score": 14,
+                  "reason": "A salmon cross-section with two curled openings over a belly notch is memorable and ownable."
+                },
+                "reads-salmon-filet": {
+                  "score": 8,
+                  "reason": "Reads fairly well as a salmon steak with the colour, but not as a filet."
+                },
+                "small-size-silhouette": {
+                  "score": 10,
+                  "reason": "Outline and belly gap survive; at 16 px the openings and spine break into a blocky cross."
+                },
+                "geometry": {
+                  "score": 12,
+                  "reason": "Well drawn and balanced; thin bridges and centre spine are weaker than the lower lobes."
+                },
+                "wordmark": {
+                  "score": 11,
+                  "reason": "Flared chiselled letterforms with personality; the 'fil' cluster is uneven and busy."
+                },
+                "character": {
+                  "score": 7,
+                  "reason": "Flared lettering and emblem-like cut evoke an old Italian shop sign."
+                },
+                "versions": {
+                  "score": 8,
+                  "reason": "Consistent at larger sizes; the fine interior weakens in every version at 16 px."
+                }
+              }
+            },
+            "opponent": {
+              "total": 58,
+              "scores": {
+                "distinctiveness": {
+                  "score": 11,
+                  "reason": "Drawable from memory, but looks like a keyhole, horseshoe or headphone cushion."
+                },
+                "reads-salmon-filet": {
+                  "score": 3,
+                  "reason": "Only the coral colour suggests salmon; neither salmon nor filet reads without the name."
+                },
+                "small-size-silhouette": {
+                  "score": 13,
+                  "reason": "The solid disc and open notch stay clear at 16 px."
+                },
+                "geometry": {
+                  "score": 11,
+                  "reason": "Smooth calm curves; the pinched neck and bulbous tips feel fussy."
+                },
+                "wordmark": {
+                  "score": 8,
+                  "reason": "Well-spaced humanist sans that looks largely off the shelf; the mark sits small beside it."
+                },
+                "character": {
+                  "score": 3,
+                  "reason": "Comes across as a generic tech or lifestyle brand."
+                },
+                "versions": {
+                  "score": 9,
+                  "reason": "The single solid shape holds equally well in every version."
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "opponentRound": 4,
+        "opponent": "rounds/round-04/c-taglio",
+        "judges": [
+          {
+            "sheet": "rounds/final/04.png",
+            "championSide": "A",
+            "champion": {
+              "total": 69,
+              "scores": {
+                "distinctiveness": {
+                  "score": 14,
+                  "reason": "An ownable steak cross-section, though the inner detail is harder to draw from memory."
+                },
+                "reads-salmon-filet": {
+                  "score": 7,
+                  "reason": "Reads as a cross-cut steak rather than a filet and is ambiguous without the word."
+                },
+                "small-size-silhouette": {
+                  "score": 9,
+                  "reason": "The notched ring holds at 32 px; at 16 px the windows collapse into a blocky pattern."
+                },
+                "geometry": {
+                  "score": 12,
+                  "reason": "Well-controlled symmetry; the upper windows feel crowded."
+                },
+                "wordmark": {
+                  "score": 12,
+                  "reason": "Flared lettering with real character; the mark looks slightly small and f, i, l spacing is uneven."
+                },
+                "character": {
+                  "score": 7,
+                  "reason": "Flared serif and warm salmon palette give a mid-century Italian shopfront feel."
+                },
+                "versions": {
+                  "score": 8,
+                  "reason": "All hold at large sizes; fine cut-outs weaken at 16 px."
+                }
+              }
+            },
+            "opponent": {
+              "total": 68,
+              "scores": {
+                "distinctiveness": {
+                  "score": 12,
+                  "reason": "A memorable solid disc with a keyhole notch that could belong to a lock, magnet or any brand."
+                },
+                "reads-salmon-filet": {
+                  "score": 4,
+                  "reason": "Only the colour hints at salmon; it reads as a keyhole or horseshoe."
+                },
+                "small-size-silhouette": {
+                  "score": 13,
+                  "reason": "The bold mass and single notch stay identifiable at 32 and 16 px."
+                },
+                "geometry": {
+                  "score": 12,
+                  "reason": "Smooth balanced curves; the large unbroken upper mass feels top-heavy."
+                },
+                "wordmark": {
+                  "score": 12,
+                  "reason": "The same flared lettering with clean spacing; the solid mark is only loosely related."
+                },
+                "character": {
+                  "score": 5,
+                  "reason": "Restrained Italian feel from type and palette; the mark says nothing of a fishmonger."
+                },
+                "versions": {
+                  "score": 10,
+                  "reason": "Equally strong on light, dark and one colour."
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

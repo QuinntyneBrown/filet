@@ -6,9 +6,11 @@ An agentic hill climb for the logo: each round changes one thing, a blind judge 
 
 | Path | Contents |
 | --- | --- |
-| `champion/` | The incumbent. The current champion comes from [round 08](rounds/08.md). It holds the drawn 16, 32 and 180 px icons, `favicon.svg` and `icon-maskable.svg`. It also holds the [stacked and mark-only versions](lockups.md). The round 00 placeholder was an exact copy of [logo-light.svg](../../assets/logo-light.svg) and [logo-dark.svg](../../assets/logo-dark.svg) plus `logo.json`; those two files are unchanged. |
+| `champion/` | The incumbent. The current champion comes from [round 08](rounds/08.md). It holds the drawn 16, 32 and 180 px icons, `favicon.svg` and `icon-maskable.svg`. It also holds the [stacked and mark-only versions](lockups.md). The round 00 placeholder is kept in `rounds/round-00/placeholder/`; |
 | `rounds/NN.md`, `rounds/NN.png` | The round record (critique, hypothesis, challengers, blind scores, verdict, what next) and the winning or best sheet. |
 | `rounds/round-NN/<name>/` | One logo folder per challenger, kept whether it wins or loses. |
+| `rounds/round-00/placeholder/` | The round 00 placeholder, kept so the baseline can still be rendered. |
+| `verdict.md`, `rounds/final/` | The closing audit and blind re-score of the 10-round climb, with its six sheets. |
 | `lockups.md` | Horizontal, stacked and mark-only versions, smallest sizes and clear space. |
 | `scoreboard.json` | Rubric, gates, the current champion and every scored round. Checked by `npm test`. |
 | `.cache/logo-climb/` | Scratch sheets and keys. Never committed. |
