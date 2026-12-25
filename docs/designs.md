@@ -122,6 +122,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 25 | E | The price source dialog becomes a proof ticket with its arithmetic | 32.0 | 42.0 | Keep ([log](design-hill-climb/iterations/round-25.md)) |
 | 26 | F | "No matches" offers each filter back with its real count and lowest price | 22.0 | 42.0 | Keep ([log](design-hill-climb/iterations/round-26.md)) |
 | 27 | F | A failed or offline load still checks a sticker price | 29.5 | 40.5 | Keep ([log](design-hill-climb/iterations/round-27.md)) |
+| 28 | F | The stale home shows the last price as lapsed and leads to that counter | 35.0 | 41.5 | Keep ([log](design-hill-climb/iterations/round-28.md)) |
 
 ## Canonical review shots
 
