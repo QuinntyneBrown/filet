@@ -45,3 +45,7 @@ Judge: a new subagent with no design context, unlabelled X and Y in random order
 **Keep.** 42.0 against 21.0, no dimension down.
 
 Still open: the side card is shorter than the loaded one, and the leaderboard below still shows filter counts and its own "Loading verified prices" line.
+
+## Correction (found in the round 30 sweep)
+
+The skeleton matches the loaded hero only at 360, 768 and 1280px. It is shorter at 320px (517 against 551), 576px (517 against 560), 992px (644 against 656) and 1200px (507 against 523), so content still shifts there.
