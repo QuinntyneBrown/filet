@@ -106,6 +106,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 09 | B | The unit switch joins the thumb dock (candidate) | 39.5 | 39.0 | Revert ([log](design-hill-climb/iterations/round-09.md)) |
 | 10 | B | Heavy grotesque price column (candidate) | 40.5 | 40.5 | Revert ([log](design-hill-climb/iterations/round-10.md)) |
 | 11 | C | Every radar list row gets one-tap directions | 31.0 | 36.0 | Keep ([log](design-hill-climb/iterations/round-11.md)) |
+| 12 | C | Each radar list row states the lowest price at that store | 32.5 | 38.5 | Keep ([log](design-hill-climb/iterations/round-12.md)) |
 
 ## Canonical review shots
 
