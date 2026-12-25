@@ -107,6 +107,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 10 | B | Heavy grotesque price column (candidate) | 40.5 | 40.5 | Revert ([log](design-hill-climb/iterations/round-10.md)) |
 | 11 | C | Every radar list row gets one-tap directions | 31.0 | 36.0 | Keep ([log](design-hill-climb/iterations/round-11.md)) |
 | 12 | C | Each radar list row states the lowest price at that store | 32.5 | 38.5 | Keep ([log](design-hill-climb/iterations/round-12.md)) |
+| 13 | C | Radar pins never overlap and read without colour | 36.5 | 42.0 | Keep ([log](design-hill-climb/iterations/round-13.md)) |
 
 ## Canonical review shots
 
@@ -424,7 +425,7 @@ This is design verification, not the acceptance suite in L2-057. No L2 status ch
 ## Open items for mock review and the hill climb
 
 - **Sticky bars at 360px:** axe can report a control as partly covered by the bottom navigation or header at the first scroll position. It scrolls clear; the app should keep `scroll-padding` and test focus is not obscured.
-- **Radar crowding:** some pins overlap near the centre-west. The list beside it is the equivalent control (L2-019.4).
+- **Radar crowding:** resolved on the canvas in hill-climb round 13; pins are pushed apart with leader lines. The list stays the equivalent control (L2-019.4).
 - **Store counter notes** are R01's wording, including "today" claims. They are shown dated; the catalog should get neutral, original copy.
 - **Proof screenshots** contain retailer artwork, so the design links to them and does not embed them.
 - **Per-state links:** Magic Patterns has none; renders stand in.
