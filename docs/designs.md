@@ -108,6 +108,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 11 | C | Every radar list row gets one-tap directions | 31.0 | 36.0 | Keep ([log](design-hill-climb/iterations/round-11.md)) |
 | 12 | C | Each radar list row states the lowest price at that store | 32.5 | 38.5 | Keep ([log](design-hill-climb/iterations/round-12.md)) |
 | 13 | C | Radar pins never overlap and read without colour | 36.5 | 42.0 | Keep ([log](design-hill-climb/iterations/round-13.md)) |
+| 14 | C | A salmon slab states the lowest fillet, with one-tap directions | 37.0 | 44.0 | Keep ([log](design-hill-climb/iterations/round-14.md)) |
 
 ## Canonical review shots
 
