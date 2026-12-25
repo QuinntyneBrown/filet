@@ -62,6 +62,20 @@ Verified on **2026-12-24** via the authenticated `magic-patterns` MagicOS MCP se
 
 ---
 
+## Brand
+
+Added 2026-12-25 on its own page, to show the champion of the [10-round logo climb](design-hill-climb/logo/verdict.md). It is a record of the logo, not part of the baseline design.
+
+| Frame | Kind | Id |
+| --- | --- | --- |
+| [Brand page](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=jzWvvAQmpuysSTPpVyvBLj) | canvas | `jzWvvAQmpuysSTPpVyvBLj` |
+| [Brand](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=jR7bEWkFEs59HEi3KL1ups) | design | `jR7bEWkFEs59HEi3KL1ups` |
+| [Logo sheet](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=pagE4x56WM9WbRNfBs2LmX) | screen | `pagE4x56WM9WbRNfBs2LmX` |
+
+The sheet shows the light and dark champion with its stacked and mark versions, the round 00 re-score and the champion after each round from 00 to 10. Its pictures load from this repository at commit `2d94127`, so a new champion needs that commit changed. Checked on 2026-12-25: `check` type-checked and built cleanly, and live previews at 1280 and 390px wide showed it rendering. Links need a Magic Patterns sign-in. The repository rules for the logo are in the [brand guide](assets/brand/README.md).
+
+---
+
 ## Baseline design (hill-climb round 0)
 
 Built 2026-12-24 to 25 in the project above from the R01 offers verified on 2026-12-24. It is the starting champion for the 50-round hill climb.

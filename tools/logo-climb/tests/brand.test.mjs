@@ -175,3 +175,9 @@ test('README.md still shows the logo and every relative link in both guides reso
     for (const target of targets.filter((t) => !/^(https?:|mailto:|#)/.test(t))) await access(path.join(dir, target.split('#')[0]));
   }
 });
+
+test('docs/designs.md links the Brand frame in the Magic Patterns project', async () => {
+  const designs = await read(root, 'docs/designs.md');
+  assert.match(designs, /^## Brand$/m);
+  assert.match(designs, /\]\(https:\/\/www\.magicpatterns\.com\/os\/4QKLgrmmqXcN9Q9euLSFvN\?file=jR7bEWkFEs59HEi3KL1ups\)/);
+});
