@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-labelledby="filet-b-tessera-16-dark-title filet-b-tessera-16-dark-desc">
+  <title id="filet-b-tessera-16-dark-title">filet.to</title>
+  <desc id="filet-b-tessera-16-dark-desc">filet.to salmon steak icon, drawn for 16 px.</desc>
+  <rect width="16" height="16" rx="3" fill="#FF8A5C"/>
+  <path fill="#110F0D" fill-rule="evenodd" d="M8 2C11.8 2 14 4.6 14 8C14 11 12.3 13 10 14H9V12L10 10V9C10 7.8 9.2 7 8 7C6.8 7 6 7.8 6 9V10L7 12V14H6C3.7 13 2 11 2 8C2 4.6 4.2 2 8 2Z"/>
+</svg>
