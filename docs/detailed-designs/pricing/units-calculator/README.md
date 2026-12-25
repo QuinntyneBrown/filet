@@ -53,7 +53,7 @@ Calculator input is parsed by a strict pattern and is never evaluated or rendere
 
 ### Dependencies
 
-[Catalog](../../catalog/catalog-validation/README.md) for presets and Catch of the Week (design pending) for the hero comparison.
+[Catalog](../../catalog/catalog-validation/README.md) for presets and [Catch of the Week](../../discovery/catch-of-the-week/README.md) for the hero comparison.
 
 ### Test strategy
 

@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Store radar and store dossier
+class Store { +id: string
+ +coordinates: LatLon
+ +drivingKm: number
+ +hours: string | null
+ +tips: string }
+class Marker { +storeId: string
+ +bearingDeg: number
+ +km: number
+ +x: number
+ +y: number }
+class RadarComponent { +markers: Signal<Marker[]> }
+class DossierComponent { +id: Input<string>
+ +view: Signal<DossierView | null> }
+class DrawerComponent { +open: Input<boolean>
+ +label: Input<string>
+ +closed: Output<void> }
+RadarComponent ..> Marker : project()
+Marker --> Store
+DossierComponent --> Store
+DrawerComponent o-- DossierComponent
+@enduml

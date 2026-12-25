@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Catch of the Week
+Container_Boundary(box, "filet single-page application") {
+  Component(hero, "HeroComponent", "Angular component", "Deal or no-deal panel")
+  Component(count, "CountdownComponent", "Angular component", "Time left")
+  Component(store, "HeroStore", "Computed signals", "Selection for the current boundary")
+  Component(sel, "selectHero", "Pure function", "Ranks the fresh fillet set")
+  Component(index, "OfferIndex", "Computed signals", "Current offers")
+  Component(time, "TimeStore", "Signal service", "Current instant")
+}
+Rel(hero, store, "reads")
+Rel(hero, count, "contains")
+Rel(count, time, "reads")
+Rel(store, sel, "calls")
+Rel(store, index, "reads")
+@enduml

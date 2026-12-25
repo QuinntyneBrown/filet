@@ -1,0 +1,33 @@
+@startuml
+title Side-by-side deal comparator — select, overflow and remove
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "CompareButton" as b
+  participant "ComparePage" as p
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "CompareStore" as s
+end box
+box "Frontend — Browser platform" #FFF4E5
+  participant "DeviceStorage" as st
+end box
+u -> b : Compare
+b -> s : add(id)
+alt room
+  s -> st : save ids
+  s --> b : added
+else three selected (L2-024)
+  s --> b : full
+  b --> u : "Compare up to 3 offers. Remove one first."
+end
+u -> p : Open /compare
+p --> u : Attribute table (L2-025)
+u -> p : Remove one
+p -> s : remove(id)
+p --> u : Focus next remaining control
+@enduml

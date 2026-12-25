@@ -1,0 +1,33 @@
+@startuml
+title La Mia Lista and shareable deal card — share a deal with fallbacks
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "DealPage" as p
+  participant "ShareService" as s
+end box
+box "Frontend — Browser platform" #FFF4E5
+  participant "Web Share" as w
+  participant "Clipboard" as c
+end box
+u -> p : Share
+p -> s : share(data)
+s -> w : share
+alt shared
+  w --> s : resolved
+else cancelled
+  w --> s : AbortError
+  s --> p : no message (L2-027)
+else absent or failed
+  s -> c : writeText
+  alt copied
+    s --> p : "Copied", announced
+  else denied
+    s --> p : selected text for manual copy
+  end
+end
+@enduml

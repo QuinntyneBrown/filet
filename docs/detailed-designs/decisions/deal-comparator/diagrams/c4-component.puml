@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Side-by-side deal comparator
+Container_Boundary(box, "filet single-page application") {
+  Component(btn, "CompareButtonComponent", "Angular component", "Toggle per offer")
+  Component(page, "ComparePageComponent", "Angular component", "Attribute table")
+  Component(store, "CompareStore", "Signal service", "Up to three ids")
+  Component(fn, "buildComparison", "Pure function", "Rows and cheapest")
+  Component(storage, "DeviceStorage", "Angular service", "Safe persistence")
+  Component(index, "OfferIndex", "Computed signals", "Offer views")
+}
+Rel(btn, store, "toggles")
+Rel(page, store, "reads")
+Rel(page, fn, "calls")
+Rel(page, index, "resolves ids")
+Rel(store, storage, "persists through")
+@enduml

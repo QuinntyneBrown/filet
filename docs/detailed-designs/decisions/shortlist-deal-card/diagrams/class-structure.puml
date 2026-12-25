@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — La Mia Lista and shareable deal card
+class Entry { +id: string
+ +addedAt: string }
+class ShortlistStore { +entries: Signal<Entry[]>
+ +add(id): AddResult
+ +remove(id): void
+ +undo(): void }
+class ShareData { +title: string
+ +text: string
+ +url: string }
+class ShareService { +share(d: ShareData): Promise<ShareOutcome> }
+class DealPageComponent { +id: Input<string> }
+ShortlistStore o-- Entry
+DealPageComponent --> ShareService
+ShareService ..> ShareData
+@enduml

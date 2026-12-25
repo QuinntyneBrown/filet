@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Store radar and store dossier
+System_Ext(maps, "Map providers", "Open on request")
+Container_Boundary(box, "filet single-page application") {
+  Component(radar, "RadarComponent", "Angular component", "SVG markers and rings")
+  Component(list, "StoreListComponent", "Angular component", "Accessible equivalent")
+  Component(dos, "DossierComponent", "Angular component", "Store detail")
+  Component(drawer, "DrawerComponent", "Angular component", "Modal drawer or sheet")
+  Component(proj, "project", "Pure function", "Bearing and distance")
+  Component(index, "OfferIndex", "Computed signals", "Stores and offers")
+}
+Rel(radar, proj, "places with")
+Rel(radar, index, "reads stores")
+Rel(list, index, "reads stores")
+Rel(dos, index, "reads")
+Rel(drawer, dos, "contains")
+Rel(radar, drawer, "opens by route")
+Rel(list, drawer, "opens by route")
+Rel(dos, maps, "links to")
+@enduml

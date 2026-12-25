@@ -4,7 +4,7 @@ Detailed software design for **filet** (`filet.to`, edition `filet-v1`), written
 
 ## Coverage
 
-15 of 59 L2 requirements and 72 of 262 acceptance criteria are designed.
+34 of 59 L2 requirements and 166 of 262 acceptance criteria are designed.
 
 ## Feature designs
 
@@ -12,8 +12,13 @@ Detailed software design for **filet** (`filet.to`, edition `filet-v1`), written
 |---|---|---|
 | [Catalog schema, validation and delivery](catalog/catalog-validation/README.md) | L2-031, L2-034, L2-035, L2-038, L2-045 | [21 scenarios](catalog/catalog-validation/acceptance-tests.md) |
 | [Flyer windows, staleness and Toronto time](catalog/offer-status/README.md) | L2-032, L2-033 | [9 scenarios](catalog/offer-status/acceptance-tests.md) |
+| [Side-by-side deal comparator](decisions/deal-comparator/README.md) | L2-024, L2-025 | [11 scenarios](decisions/deal-comparator/acceptance-tests.md) |
+| [La Mia Lista and shareable deal card](decisions/shortlist-deal-card/README.md) | L2-026, L2-027 | [13 scenarios](decisions/shortlist-deal-card/acceptance-tests.md) |
+| [Catch of the Week](discovery/catch-of-the-week/README.md) | L2-001, L2-002, L2-003, L2-004 | [20 scenarios](discovery/catch-of-the-week/acceptance-tests.md) |
+| [Salmon price leaderboard, filters and sorting](discovery/leaderboard-filters/README.md) | L2-005, L2-006, L2-007, L2-016, L2-017, L2-018 | [27 scenarios](discovery/leaderboard-filters/acceptance-tests.md) |
 | [Il Taglio value index](pricing/il-taglio/README.md) | L2-012, L2-013, L2-014, L2-015 | [18 scenarios](pricing/il-taglio/acceptance-tests.md) |
 | [Unit prices and Truth Calculator](pricing/units-calculator/README.md) | L2-008, L2-009, L2-010, L2-011 | [24 scenarios](pricing/units-calculator/acceptance-tests.md) |
+| [Store radar and store dossier](stores/radar-dossier/README.md) | L2-019, L2-020, L2-021, L2-022, L2-023 | [23 scenarios](stores/radar-dossier/acceptance-tests.md) |
 
 ## Architecture
 
@@ -131,13 +136,13 @@ frontend/e2e/
 
 | L2 | L1 | Criteria | Feature design |
 |---|---|---|---|
-| `L2-001` Catch of the Week selection | `L1-001` | 6 | Not yet designed |
-| `L2-002` Catch of the Week content | `L1-001` | 5 | Not yet designed |
-| `L2-003` Savings against the Mississauga median | `L1-001` | 4 | Not yet designed |
-| `L2-004` Flyer countdown | `L1-001` | 5 | Not yet designed |
-| `L2-005` Leaderboard coverage and unpriced stores | `L1-002` | 5 | Not yet designed |
-| `L2-006` Leaderboard rows and ranking | `L1-002` | 6 | Not yet designed |
-| `L2-007` Retailer list integrity | `L1-002` | 2 | Not yet designed |
+| `L2-001` Catch of the Week selection | `L1-001` | 6 | [discovery/catch-of-the-week](discovery/catch-of-the-week/README.md) |
+| `L2-002` Catch of the Week content | `L1-001` | 5 | [discovery/catch-of-the-week](discovery/catch-of-the-week/README.md) |
+| `L2-003` Savings against the Mississauga median | `L1-001` | 4 | [discovery/catch-of-the-week](discovery/catch-of-the-week/README.md) |
+| `L2-004` Flyer countdown | `L1-001` | 5 | [discovery/catch-of-the-week](discovery/catch-of-the-week/README.md) |
+| `L2-005` Leaderboard coverage and unpriced stores | `L1-002` | 5 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
+| `L2-006` Leaderboard rows and ranking | `L1-002` | 6 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
+| `L2-007` Retailer list integrity | `L1-002` | 2 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
 | `L2-008` Instant unit switcher | `L1-003` | 6 | [pricing/units-calculator](pricing/units-calculator/README.md) |
 | `L2-009` Exact conversion and rounding | `L1-003` | 7 | [pricing/units-calculator](pricing/units-calculator/README.md) |
 | `L2-010` Truth Calculator conversions | `L1-003` | 6 | [pricing/units-calculator](pricing/units-calculator/README.md) |
@@ -146,18 +151,18 @@ frontend/e2e/
 | `L2-013` Il Taglio quality component | `L1-004` | 5 | [pricing/il-taglio](pricing/il-taglio/README.md) |
 | `L2-014` Il Taglio score | `L1-004` | 5 | [pricing/il-taglio](pricing/il-taglio/README.md) |
 | `L2-015` Il Taglio explanation and tie-breaks | `L1-004` | 4 | [pricing/il-taglio](pricing/il-taglio/README.md) |
-| `L2-016` Filters | `L1-005` | 6 | Not yet designed |
-| `L2-017` Sorting | `L1-005` | 4 | Not yet designed |
-| `L2-018` Filter ribbon usability | `L1-005` | 4 | Not yet designed |
-| `L2-019` Neighbourhood store radar | `L1-006` | 5 | Not yet designed |
-| `L2-020` Store dossier drawer | `L1-006` | 5 | Not yet designed |
-| `L2-021` Dossier content | `L1-006` | 6 | Not yet designed |
-| `L2-022` Directions | `L1-006` | 4 | Not yet designed |
-| `L2-023` Distance and travel-time labelling | `L1-006` | 3 | Not yet designed |
-| `L2-024` Comparator selection | `L1-007` | 5 | Not yet designed |
-| `L2-025` Comparator content | `L1-007` | 6 | Not yet designed |
-| `L2-026` La Mia Lista shortlist | `L1-007` | 7 | Not yet designed |
-| `L2-027` Shareable deal card | `L1-007` | 6 | Not yet designed |
+| `L2-016` Filters | `L1-005` | 6 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
+| `L2-017` Sorting | `L1-005` | 4 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
+| `L2-018` Filter ribbon usability | `L1-005` | 4 | [discovery/leaderboard-filters](discovery/leaderboard-filters/README.md) |
+| `L2-019` Neighbourhood store radar | `L1-006` | 5 | [stores/radar-dossier](stores/radar-dossier/README.md) |
+| `L2-020` Store dossier drawer | `L1-006` | 5 | [stores/radar-dossier](stores/radar-dossier/README.md) |
+| `L2-021` Dossier content | `L1-006` | 6 | [stores/radar-dossier](stores/radar-dossier/README.md) |
+| `L2-022` Directions | `L1-006` | 4 | [stores/radar-dossier](stores/radar-dossier/README.md) |
+| `L2-023` Distance and travel-time labelling | `L1-006` | 3 | [stores/radar-dossier](stores/radar-dossier/README.md) |
+| `L2-024` Comparator selection | `L1-007` | 5 | [decisions/deal-comparator](decisions/deal-comparator/README.md) |
+| `L2-025` Comparator content | `L1-007` | 6 | [decisions/deal-comparator](decisions/deal-comparator/README.md) |
+| `L2-026` La Mia Lista shortlist | `L1-007` | 7 | [decisions/shortlist-deal-card](decisions/shortlist-deal-card/README.md) |
+| `L2-027` Shareable deal card | `L1-007` | 6 | [decisions/shortlist-deal-card](decisions/shortlist-deal-card/README.md) |
 | `L2-028` Buyer's guide | `L1-008` | 5 | Not yet designed |
 | `L2-029` Verification provenance on every offer | `L1-008` | 4 | Not yet designed |
 | `L2-030` Stale and expired warnings | `L1-008` | 4 | Not yet designed |

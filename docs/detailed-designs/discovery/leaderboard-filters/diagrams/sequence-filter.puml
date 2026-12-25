@@ -1,0 +1,30 @@
+@startuml
+title Salmon price leaderboard, filters and sorting — filter to no matches and recover
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "FilterRibbon" as r
+  participant "Leaderboard" as l
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "LeaderboardStore" as s
+  participant "filter and sort" as f
+end box
+u -> r : Choose filters
+r -> s : update filters
+s -> f : applyFilters, sortOffers, assignRanks
+f --> s : rows
+s --> l : rows and count
+l --> u : Announce count (L2-016)
+opt no rows
+  l --> u : "No matches" and active filters (L2-044)
+  u -> l : Clear filters
+  l -> s : clear()
+  s --> l : all current rows
+  l --> u : Focus results heading
+end
+@enduml

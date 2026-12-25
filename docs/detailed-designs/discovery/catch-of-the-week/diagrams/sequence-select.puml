@@ -1,0 +1,29 @@
+@startuml
+title Catch of the Week — show the hero and recover from no deal
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "HeroComponent" as c
+  participant "Leaderboard" as lb
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "HeroStore" as s
+  participant "selectHero" as f
+end box
+s -> f : current offers
+alt qualifying offer (L2-001)
+  f --> s : hero, alsoAt, median, saving
+  s --> c : selection
+  c --> u : Deal panel (L2-002, L2-003, L2-004)
+else none
+  f --> s : null
+  c --> u : "No verified current fresh fillet deal"
+  u -> c : Show expired and stale offers
+  c -> lb : reveal lapsed
+  lb --> u : Labelled lapsed offers
+end
+@enduml

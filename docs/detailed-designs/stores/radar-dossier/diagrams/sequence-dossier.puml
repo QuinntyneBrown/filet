@@ -1,0 +1,30 @@
+@startuml
+title Store radar and store dossier — open and close a dossier
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "Radar or list" as r
+  participant "Drawer" as dr
+  participant "Dossier" as d
+end box
+box "Frontend — Browser platform" #FFF4E5
+  participant "Router and history" as rt
+end box
+u -> r : Activate a store
+r -> rt : navigate /store/:id
+rt -> d : id
+alt known id (L2-021)
+  d -> dr : open, labelled with store name
+  dr --> u : Focus inside, page inert
+else unknown (L2-020)
+  d --> u : "Store not found" and link
+end
+u -> dr : Escape, close, backdrop or Back
+dr -> rt : back, or navigate /
+rt --> dr : closed
+dr --> u : Focus returns to the opener
+@enduml

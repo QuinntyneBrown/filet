@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Salmon price leaderboard, filters and sorting
+Container_Boundary(box, "filet single-page application") {
+  Component(ribbon, "FilterRibbonComponent", "Angular component", "Filters, sort and chips")
+  Component(list, "LeaderboardComponent", "Angular component", "Ranked and unranked rows")
+  Component(unpriced, "UnpricedStoresComponent", "Angular component", "Stores without a price")
+  Component(store, "LeaderboardStore", "Signal service", "Filter state and derived lists")
+  Component(fn, "filter and sort", "Pure functions", "Filter, sort, rank")
+  Component(index, "OfferIndex", "Computed signals", "Offers with status and score")
+}
+Rel(ribbon, store, "updates")
+Rel(list, store, "reads")
+Rel(unpriced, store, "reads")
+Rel(store, fn, "calls")
+Rel(store, index, "reads")
+@enduml

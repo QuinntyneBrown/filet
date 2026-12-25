@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — La Mia Lista and shareable deal card
+System_Ext(os, "Web Share and clipboard", "Platform sharing")
+Container_Boundary(box, "filet single-page application") {
+  Component(save, "SaveButtonComponent", "Angular component", "Add or remove")
+  Component(page, "ListaPageComponent", "Angular component", "Ticket")
+  Component(card, "DealPageComponent", "Angular component", "Deal card")
+  Component(store, "ShortlistStore", "Signal service", "Entries and undo")
+  Component(share, "ShareService", "Angular service", "Share with fallbacks")
+  Component(storage, "DeviceStorage", "Angular service", "Safe persistence")
+}
+Rel(save, store, "updates")
+Rel(page, store, "reads")
+Rel(card, share, "calls")
+Rel(share, os, "uses")
+Rel(store, storage, "persists through")
+@enduml

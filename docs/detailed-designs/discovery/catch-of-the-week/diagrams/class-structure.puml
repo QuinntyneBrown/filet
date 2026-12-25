@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Catch of the Week
+class HeroSelection { +hero: OfferView
+ +alsoAt: OfferView[]
+ +median: Rational | null
+ +savingPct: string | null
+ +count: number }
+class HeroStore { +selection: Signal<HeroSelection | null> }
+class HeroComponent
+class CountdownComponent { +expiresAt: Input<number> }
+class OfferView { +offer: Offer
+ +store: Store
+ +status: OfferStatus
+ +perKg: Rational | null }
+HeroComponent --> HeroStore
+HeroComponent *-- CountdownComponent
+HeroStore ..> HeroSelection : selectHero()
+HeroSelection o-- OfferView
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Side-by-side deal comparator
+class CompareStore { +ids: Signal<string[]>
+ +add(id): AddResult
+ +remove(id): void
+ +clear(): void }
+class Comparison { +rows: AttributeRow[]
+ +cheapestIds: Set<string> }
+class AttributeRow { +label: string
+ +values: string[] }
+class ComparePageComponent { +comparison: Signal<Comparison> }
+ComparePageComponent --> CompareStore
+ComparePageComponent ..> Comparison : buildComparison()
+Comparison *-- AttributeRow
+@enduml
