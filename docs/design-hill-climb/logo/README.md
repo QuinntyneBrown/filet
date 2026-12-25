@@ -6,9 +6,10 @@ An agentic hill climb for the logo: each round changes one thing, a blind judge 
 
 | Path | Contents |
 | --- | --- |
-| `champion/` | The incumbent. The current champion comes from [round 04](rounds/04.md). The round 00 placeholder was an exact copy of [logo-light.svg](../../assets/logo-light.svg) and [logo-dark.svg](../../assets/logo-dark.svg) plus `logo.json`; those two files are unchanged. |
+| `champion/` | The incumbent. The current champion comes from [round 04](rounds/04.md). It also holds the [stacked and mark-only versions](lockups.md). The round 00 placeholder was an exact copy of [logo-light.svg](../../assets/logo-light.svg) and [logo-dark.svg](../../assets/logo-dark.svg) plus `logo.json`; those two files are unchanged. |
 | `rounds/NN.md`, `rounds/NN.png` | The round record (critique, hypothesis, challengers, blind scores, verdict, what next) and the winning or best sheet. |
 | `rounds/round-NN/<name>/` | One logo folder per challenger, kept whether it wins or loses. |
+| `lockups.md` | Horizontal, stacked and mark-only versions, smallest sizes and clear space. |
 | `scoreboard.json` | Rubric, gates, the current champion and every scored round. Checked by `npm test`. |
 | `.cache/logo-climb/` | Scratch sheets and keys. Never committed. |
 
@@ -19,7 +20,7 @@ An agentic hill climb for the logo: each round changes one thing, a blind judge 
 | `logo-light.svg`, `logo-dark.svg` | yes | Full lockup. Same geometry; colours may differ. |
 | `logo-mono.svg` | yes (except round 00) | Full lockup in one solid ink: every paint is `currentColor` or `none`, no transparency. |
 | `logo.json` | yes | `{ "round": N, "markViewBox": "x y width height" }`. The box crops the mark out of the lockup, including any stroke. |
-| `mark-light.svg`, `mark-dark.svg`, `mark-mono.svg` | optional | A separately drawn small-size mark, instead of the crop. All three together. |
+| `mark-light.svg`, `mark-dark.svg`, `mark-mono.svg` | optional | A separately drawn small-size mark, instead of the crop. All three together. In `champion/` they are derived by `npm run logo:versions`, not drawn separately. |
 
 Every SVG needs a `viewBox`, `<title>` and `<desc>`. Draw light and dark with the same elements in the same order; the geometry check compares them element by element.
 
@@ -42,7 +43,7 @@ It prints only the sheet path and the key path. The sheet shows both sides as **
 4. **Judge blind.** Start a fresh judge. Give it `sheet.png` and the rubric below, nothing else. It must not see the key, the folders, the scoreboard or earlier notes. It scores A and B on every criterion with a reason for each number.
 5. **Open the key,** then check the gates the harness cannot (original, device fonts, contrast, clipping).
 6. **Decide** with the promotion rule.
-7. **Record** the round in `rounds/NN.md` and `scoreboard.json`, run `npm test`, commit and push. On promotion also copy the files into `champion/`.
+7. **Record** the round in `rounds/NN.md` and `scoreboard.json`, run `npm test`, commit and push. On promotion also copy the files into `champion/` and run `npm run logo:versions`.
 
 Blindness has a limit: a judge that has seen the champion before can recognise it. Use a new judge every round, and compare the two scores from the same sheet rather than against older numbers.
 

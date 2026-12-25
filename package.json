@@ -10,6 +10,7 @@
     "test:issues-viewer": "npm run test:issues-viewer:unit && npm run test:issues-viewer:e2e",
     "test:logo-climb": "node --test tools/logo-climb/tests/*.test.mjs",
     "logo:render": "node tools/logo-climb/render.mjs",
+    "logo:versions": "node tools/logo-climb/versions.mjs",
     "test": "npm run test:issues-viewer && npm run test:logo-climb"
   },
   "devDependencies": {
