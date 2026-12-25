@@ -109,6 +109,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 12 | C | Each radar list row states the lowest price at that store | 32.5 | 38.5 | Keep ([log](design-hill-climb/iterations/round-12.md)) |
 | 13 | C | Radar pins never overlap and read without colour | 36.5 | 42.0 | Keep ([log](design-hill-climb/iterations/round-13.md)) |
 | 14 | C | A salmon slab states the lowest fillet, with one-tap directions | 37.0 | 44.0 | Keep ([log](design-hill-climb/iterations/round-14.md)) |
+| 15 | C | The dossier leads with price and pins directions | 40.5 | 45.0 | Keep ([log](design-hill-climb/iterations/round-15.md)) |
 
 ## Canonical review shots
 
@@ -123,7 +124,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 
 ## Visual direction: "al banco" (at the fish counter)
 
-The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh. A drawn fillet on crushed ice sits above it on phones and down its right side from 1200px. The slab carries the verdict, led by the biggest thing on screen, the true `$/kg`, then the saving, the store and the expiry ([hill-climb rounds 01 and 02](design-hill-climb/iterations/round-02.md)). Everything else stays quiet. The leaderboard is a ledger with one price column, its first row a salmon slab under a band of ice, and on phones its filters and sort ride in a thumb dock above the tab bar ([rounds 06 to 08](design-hill-climb/iterations/round-08.md)). The same fat lines rule off sections, the shortlist is a torn butcher ticket, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
+The page is the counter at a good fishmonger: crushed-ice ground, ink type, and one slab of salmon flesh. A drawn fillet on crushed ice sits above it on phones and down its right side from 1200px. The slab carries the verdict, led by the biggest thing on screen, the true `$/kg`, then the saving, the store and the expiry ([hill-climb rounds 01 and 02](design-hill-climb/iterations/round-02.md)). Everything else stays quiet. The leaderboard is a ledger with one price column, its first row a salmon slab under a band of ice, and on phones its filters and sort ride in a thumb dock above the tab bar ([rounds 06 to 08](design-hill-climb/iterations/round-08.md)). The store radar opens with the lowest fillet price on a smaller slab, its pins are told apart by shape, its list states price and directions, and a store's dossier leads with its offers ([rounds 11 to 15](design-hill-climb/iterations/round-15.md)). The same fat lines rule off sections, the shortlist is a torn butcher ticket, and Italian appears sparingly (`Il Taglio`, `La Mia Lista`, *filetto*, *banco del pesce*).
 
 - **Display type:** Bodoni Moda (Parma's Bodoni, OFL) for prices and headings. Lower optical sizes at small sizes so hairlines survive.
 - **Interface type:** Archivo (OFL), tabular figures everywhere.
@@ -240,7 +241,7 @@ Render links: **D** desktop 1280px, **P** phone 360px, light theme. Dark renders
 
 | State | What it shows | Requirements | Renders |
 | --- | --- | --- | --- |
-| `default` | 26 stores by bearing and distance, shapes for unpriced and Oakville, equivalent list | L2-019, 023 | [D](designs/renders/radar--default--1280.jpg) · [P](designs/renders/radar--default--360.jpg) |
+| `default` | Lowest-fillet slab; 26 pins by bearing and distance, never overlapping, distinct by shape; equivalent list with price and one-tap directions | L2-019, 023 | [D](designs/renders/radar--default--1280.jpg) · [P](designs/renders/radar--default--360.jpg) |
 | `loading` | Radar and list skeletons | L2-043 | [D](designs/renders/radar--loading--1280.jpg) · [P](designs/renders/radar--loading--360.jpg) |
 | `section-error` | Radar failed; rest works | L2-046 | [D](designs/renders/radar--section-error--1280.jpg) · [P](designs/renders/radar--section-error--360.jpg) |
 | `focus-rings` | Focused map pin | L2-047 | [D](designs/renders/radar--focus-rings--1280.jpg) · [P](designs/renders/radar--focus-rings--360.jpg) |
@@ -326,7 +327,7 @@ Render links: **D** desktop 1280px, **P** phone 360px, light theme. Dark renders
 
 | State | What it shows | Requirements | Renders |
 | --- | --- | --- | --- |
-| `default` | Loblaws: drawer from 768px, sheet below; directions, hours, counter, cycle, offers | L2-020–023 | [D](designs/renders/dossier--default--1280.jpg) · [P](designs/renders/dossier--default--360.jpg) |
+| `default` | Loblaws: drawer from 768px, sheet below; offers first, then address, travel, hours, counter and cycle; directions pinned at the foot | L2-020–023 | [D](designs/renders/dossier--default--1280.jpg) · [P](designs/renders/dossier--default--360.jpg) |
 | `starting-soon` | Oakville Sobeys with upcoming Boxing Week offer and closure note | L2-021, 032 | [D](designs/renders/dossier--starting-soon--1280.jpg) · [P](designs/renders/dossier--starting-soon--360.jpg) |
 | `no-price` | FreshCo: audit note, no placeholder price | L2-021 | [D](designs/renders/dossier--no-price--1280.jpg) · [P](designs/renders/dossier--no-price--360.jpg) |
 | `expired` | T&T: lapsed offer only | L2-021, 030 | [D](designs/renders/dossier--expired--1280.jpg) · [P](designs/renders/dossier--expired--360.jpg) |
