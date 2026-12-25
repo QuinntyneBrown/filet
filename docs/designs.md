@@ -120,6 +120,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 23 | E | A flyer expiry board for all 55 prices (candidate) | 37.0 | 38.0 | Revert ([log](design-hill-climb/iterations/round-23.md)) |
 | 24 | E | A compact expiry strip above the cut chart (candidate) | 37.0 | 37.5 | Revert ([log](design-hill-climb/iterations/round-24.md)) |
 | 25 | E | The price source dialog becomes a proof ticket with its arithmetic | 32.0 | 42.0 | Keep ([log](design-hill-climb/iterations/round-25.md)) |
+| 26 | F | "No matches" offers each filter back with its real count and lowest price | 22.0 | 42.0 | Keep ([log](design-hill-climb/iterations/round-26.md)) |
 
 ## Canonical review shots
 
