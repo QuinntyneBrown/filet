@@ -98,6 +98,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 01 | A | The slab states the whole verdict at 360px | 34.5 | 42.5 | Keep ([log](design-hill-climb/iterations/round-01.md)) |
 | 02 | A | A drawn fillet on crushed ice replaces the stripes | 37.5 | 41.5 | Keep ([log](design-hill-climb/iterations/round-02.md)) |
 | 03 | A | A paper price tag names the product (candidate) | 38.5 | 40.0 | Revert ([log](design-hill-climb/iterations/round-03.md)) |
+| 04 | A | Claim and product name beside the price (candidate) | 40.0 | 38.5 | Revert ([log](design-hill-climb/iterations/round-04.md)) |
 
 ## Canonical review shots
 
