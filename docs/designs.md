@@ -130,6 +130,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 33 | A, B | One header row on phones holds the wordmark, unit switch and theme | 42.5 | 44.5 | Keep ([log](design-hill-climb/iterations/round-33.md)) |
 | 34 | A | The phone hero ends with directions, verified date and source | 40.5 | 43.5 | Keep ([log](design-hill-climb/iterations/round-34.md)) |
 | 35 | A | The saving drawn as two bars to scale (candidate) | 46.0 | 45.0 | Revert ([log](design-hill-climb/iterations/round-35.md)) |
+| 36 | C | Name the fish counter on the radar and dossier (candidate) | 44.0 | 45.0 | Revert ([log](design-hill-climb/iterations/round-36.md)) |
 
 ## Canonical review shots
 
