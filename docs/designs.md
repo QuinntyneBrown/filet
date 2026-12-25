@@ -102,6 +102,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 05 | A | The saving box leads with "Lowest fillet price" (candidate) | 40.5 | 41.0 | Revert ([log](design-hill-climb/iterations/round-05.md)) |
 | 06 | B | Ledger rows with one fixed price column | 29.5 | 35.0 | Keep ([log](design-hill-climb/iterations/round-06.md)) |
 | 07 | B | Filters and sort move into a thumb dock on phones | 30.5 | 33.0 | Keep ([log](design-hill-climb/iterations/round-07.md)) |
+| 08 | B | The top ledger row becomes a salmon slab on ice | 33.5 | 40.0 | Keep ([log](design-hill-climb/iterations/round-08.md)) |
 
 ## Canonical review shots
 
