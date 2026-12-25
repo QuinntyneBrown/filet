@@ -3176,6 +3176,762 @@
           "evidence": "Harness found light and dark identical in shapes, paths and transforms."
         }
       }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/a-pelle-argento",
+      "verdict": "rejected: total 62 against 62; small size drops 2, versions drop 3; fails contrast between skin and flesh",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 62,
+        "scores": {
+          "distinctiveness": 10,
+          "reads-salmon-filet": 3,
+          "small-size-silhouette": 12,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 5,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "The notched ring with a grey skin band is memorable but reads as horseshoe, omega or neck pillow first."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "Coral inside a slate band hints at a salmon cross-section, closer to a steak than a filet."
+        },
+        "small-size-silhouette": {
+          "score": 10,
+          "reason": "Holds at 32 px; at 16 px the skin band blurs into a muddy fringe."
+        },
+        "geometry": {
+          "score": 12,
+          "reason": "Smooth and symmetrical, but the band tapers to slivers that die awkwardly into the tips."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Characterful flared letters; f and i crowd each other and the mark looks light beside them."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The lettering gives an old Italian shop-sign flavour; the mark says little about a fish counter."
+        },
+        "versions": {
+          "score": 6,
+          "reason": "One colour drops the skin band, losing the only salmon cue."
+        }
+      },
+      "total": 62,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": false,
+          "evidence": "Skin against flesh is 1.89:1 light and 1.36:1 dark, below 3:1 for adjacent shapes."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/b-salmone-vivo",
+      "verdict": "rejected: total 68 against 67 is not a 3-point gain",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 67,
+        "scores": {
+          "distinctiveness": 12,
+          "reads-salmon-filet": 4,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 6,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 12,
+          "reason": "One keyhole-disc idea, memorable but easily taken for a horseshoe, omega or keyhole."
+        },
+        "reads-salmon-filet": {
+          "score": 5,
+          "reason": "The warmer orange suggests salmon flesh a little better; the shape still reads as a steak slice or ring."
+        },
+        "small-size-silhouette": {
+          "score": 13,
+          "reason": "Identical silhouette to the champion: clear at 32 px, softening at the narrow mouth at 16 px."
+        },
+        "geometry": {
+          "score": 12,
+          "reason": "Smooth symmetrical construction with the same fussy tips and top-heavy balance."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Same flared lettering with a tight fi, uneven full-stop spacing and a small-looking mark."
+        },
+        "character": {
+          "score": 6,
+          "reason": "Quiet Italian shop character; the orange is lively but leans towards generic food warmth."
+        },
+        "versions": {
+          "score": 9,
+          "reason": "All three versions are solid and legible on both grounds."
+        }
+      },
+      "total": 68,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light #D9552B 3.72:1 (large text) and dark #FF8A5C 8.24:1 on their grounds; ink 17.02:1 and 16.86:1."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/c-linea-grassa",
+      "verdict": "rejected: total 63 against 68; small size drops 5",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 68,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 5,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 5,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "The nested horseshoe is ownable, but concentric arcs are harder to draw from memory."
+        },
+        "reads-salmon-filet": {
+          "score": 7,
+          "reason": "Coral flesh, silver skin and belly flaps suggest a steak to a trained eye, not a filet."
+        },
+        "small-size-silhouette": {
+          "score": 8,
+          "reason": "At 16 px the thin ring and gap turn into grey mush, especially in one colour."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Smooth and centred, but ring and body taper into needle slivers that collide at the feet."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Flared serif is distinctive; spacing around the dot is uneven and the mark looks small."
+        },
+        "character": {
+          "score": 7,
+          "reason": "Flared lettering and fish-skin banding give an old Italian shop-sign feel."
+        },
+        "versions": {
+          "score": 6,
+          "reason": "One colour loses skin against flesh and the thin rings shimmer at small sizes."
+        }
+      },
+      "total": 63,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Skin and flesh are separated by ground; light 7.43:1 and 3.94:1, dark 10.90:1 and 8.00:1 on their grounds."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/d-corona-argento",
+      "verdict": "rejected: total 67 against 69; small size drops 2, versions drop 4; fails contrast between skin and flesh",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 69,
+        "scores": {
+          "distinctiveness": 12,
+          "reads-salmon-filet": 5,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 6,
+          "versions": 10
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "The skin band makes the form more ownable and food-specific, still a horseshoe-like round shape."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "Grey-blue skin over coral flesh reads much faster as salmon, but as a steak, not a filet."
+        },
+        "small-size-silhouette": {
+          "score": 11,
+          "reason": "The band survives in colour; the one-colour crescent gap breaks into noise at 16 px."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Deliberate nested arcs at large size, but the band and slit taper to needle points."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Same lettering with tight fil and uneven dot spacing; the mark is slightly small."
+        },
+        "character": {
+          "score": 7,
+          "reason": "Silver skin and coral flesh add a fish-counter quality without cliche."
+        },
+        "versions": {
+          "score": 6,
+          "reason": "Colour versions are strong; the one-colour hairline weakens badly when small."
+        }
+      },
+      "total": 67,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": false,
+          "evidence": "Skin against flesh is 1.89:1 light and 1.36:1 dark, below 3:1 for adjacent shapes."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/e-pelle-inchiostro",
+      "verdict": "rejected: total 65 against 61, but small size drops 3 and versions drop 3; fails contrast between skin and flesh on dark",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 61,
+        "scores": {
+          "distinctiveness": 9,
+          "reads-salmon-filet": 3,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 4,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 14,
+          "reason": "Nested skin, flesh and belly cavity make an ownable cut-of-fish idea, though it also suggests an arch."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "Orange and ringed skin suggest a cross-section, a steak rather than a filet."
+        },
+        "small-size-silhouette": {
+          "score": 10,
+          "reason": "Colour keeps ring and notch at 32 px; the one-colour hairline breaks into stripes."
+        },
+        "geometry": {
+          "score": 12,
+          "reason": "Smooth and well centred, but the inner band dies into needle points."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Cohesive flared letters; the mark looks small and light beside the tall ascenders."
+        },
+        "character": {
+          "score": 6,
+          "reason": "A quiet Italian shop-sign flavour with no nets, hooks or cartoon fish."
+        },
+        "versions": {
+          "score": 6,
+          "reason": "One colour turns skin against flesh into a thin line that fades when small."
+        }
+      },
+      "total": 65,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": false,
+          "evidence": "On dark, silver #B7C6CC against flesh #FF8A5C is 1.32:1; light ink against flesh is 4.58:1."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/f-due-toni",
+      "verdict": "rejected: total 61 against 65; versions drop 2; fails contrast between the two tones",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 65,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 3,
+          "small-size-silhouette": 12,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 5,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "The same notched disc; a vertical two-tone split is a common device that adds no idea."
+        },
+        "reads-salmon-filet": {
+          "score": 3,
+          "reason": "Two salmon tones read as light and shade, not flesh or a cut filet."
+        },
+        "small-size-silhouette": {
+          "score": 11,
+          "reason": "At 16 px the split adds a second edge that muddies the shape."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "The hard split stops at the notch and makes the symmetrical form look lopsided."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Same lettering and lockup, with uneven spacing around the i and the full stop."
+        },
+        "character": {
+          "score": 5,
+          "reason": "The two-tone reads as generic shading rather than a fishmonger."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "The two-tone vanishes in one colour, so the set is less consistent."
+        }
+      },
+      "total": 61,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": false,
+          "evidence": "The two tones are 1.68:1 light and 1.75:1 dark against each other, below 3:1."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/g-berretto",
+      "verdict": "rejected: total 66 against 69; small size drops 3, versions drop 3",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 69,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 5,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 5,
+          "versions": 10
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 13,
+          "reason": "A separate skin crescent is more specific than a ring but can read as a hat over a horseshoe."
+        },
+        "reads-salmon-filet": {
+          "score": 8,
+          "reason": "Coral under a silver-blue band reads faster as salmon, but shows a steak rather than a filet."
+        },
+        "small-size-silhouette": {
+          "score": 10,
+          "reason": "At 16 px the gap and pointed crescent blur into grey stripes."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Concentric arcs look deliberate; sharp crescent tips clash with the rounded feet."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Same lettering with a tight fi pairing; the busier mark looks light beside it."
+        },
+        "character": {
+          "score": 6,
+          "reason": "Silver skin and coral suggest a fish counter a little more, without cliche."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "One colour loses skin against flesh and turns into stripes at small sizes."
+        }
+      },
+      "total": 66,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Cap and body are separated by ground; light 7.43:1 and 3.94:1, dark 10.90:1 and 8.00:1 on their grounds."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/h-sbieco",
+      "verdict": "rejected: total 62 against 70; small size drops 3",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 70,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 5,
+          "small-size-silhouette": 13,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 6,
+          "versions": 10
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 11,
+          "reason": "The diagonal slice adds a second idea and suggests a pie chart or an eyepatch."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "Coral with a grey cap hints at fish, still a steak or badge rather than a filet."
+        },
+        "small-size-silhouette": {
+          "score": 10,
+          "reason": "The thin diagonal gap breaks into stair-stepped noise at 16 px."
+        },
+        "geometry": {
+          "score": 10,
+          "reason": "The slash leaves sharp slivers and weights the mark to one side."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Cohesive flared serif; f and i crowd and the small mark looks light."
+        },
+        "character": {
+          "score": 7,
+          "reason": "Slate and coral with chiselled lettering evoke an old Italian shop sign."
+        },
+        "versions": {
+          "score": 7,
+          "reason": "One colour loses the skin distinction and looks like a scratch."
+        }
+      },
+      "total": 62,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Cap and body are separated by ground; light 7.43:1 and 3.94:1, dark 10.90:1 and 8.00:1 on their grounds."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 7,
+      "date": "2026-12-25",
+      "candidate": "rounds/round-07/i-taglio-netto",
+      "verdict": "rejected: total 65 against 68; small size drops 5",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 04 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 68,
+        "scores": {
+          "distinctiveness": 13,
+          "reads-salmon-filet": 4,
+          "small-size-silhouette": 14,
+          "geometry": 12,
+          "wordmark": 11,
+          "character": 5,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 14,
+          "reason": "Two curved cuts make it more ownable but evoke a helmet, hat or face."
+        },
+        "reads-salmon-filet": {
+          "score": 6,
+          "reason": "The bands suggest skin or fat lines; still a steak or emblem, not a filet."
+        },
+        "small-size-silhouette": {
+          "score": 9,
+          "reason": "The thin gap and pointed crescent blur into patchy pixels at 16 px."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Deliberate parallel arcs; needle tips clash with the blunt shoulders and round feet."
+        },
+        "wordmark": {
+          "score": 11,
+          "reason": "Same lettering with uneven fi and dot spacing; the detail is busy at lockup size."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The banding adds a crafted shop-emblem quality, not recognisably a fishmonger."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "The thin cut weakens small renderings in every version."
+        }
+      },
+      "total": 65,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Hand-chosen control points and colours written by a script for this round; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; the harness rendered the folder."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Cap and body are separated by ground; #D4502F 3.94:1 light and #FF8562 8.00:1 dark."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "The blind judge saw nothing clipped at any size on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
     }
   ]
 }
