@@ -6,7 +6,7 @@ An agentic hill climb for the logo: each round changes one thing, a blind judge 
 
 | Path | Contents |
 | --- | --- |
-| `champion/` | The incumbent. The current champion comes from [round 02](rounds/02.md). The round 00 placeholder was an exact copy of [logo-light.svg](../../assets/logo-light.svg) and [logo-dark.svg](../../assets/logo-dark.svg) plus `logo.json`; those two files are unchanged. |
+| `champion/` | The incumbent. The current champion comes from [round 04](rounds/04.md). The round 00 placeholder was an exact copy of [logo-light.svg](../../assets/logo-light.svg) and [logo-dark.svg](../../assets/logo-dark.svg) plus `logo.json`; those two files are unchanged. |
 | `rounds/NN.md`, `rounds/NN.png` | The round record (critique, hypothesis, challengers, blind scores, verdict, what next) and the winning or best sheet. |
 | `rounds/round-NN/<name>/` | One logo folder per challenger, kept whether it wins or loses. |
 | `scoreboard.json` | Rubric, gates, the current champion and every scored round. Checked by `npm test`. |

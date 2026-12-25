@@ -76,7 +76,7 @@
     }
   ],
   "champion": {
-    "round": 2,
+    "round": 4,
     "dir": "champion",
     "total": 64
   },
@@ -698,7 +698,7 @@
         },
         "character": {
           "score": 3,
-          "reason": "It avoids tricolour and cartoon clichés, but the heart, tooth or wrench associations suggest health or repair services rather than a Milanese fishmonger."
+          "reason": "It avoids tricolour and cartoon clich\u00e9s, but the heart, tooth or wrench associations suggest health or repair services rather than a Milanese fishmonger."
         },
         "versions": {
           "score": 8,
@@ -782,7 +782,7 @@
         },
         "character": {
           "score": 6,
-          "reason": "The cut slab on a counter or board has a restrained, crafted shop feel without cliché, though it is more modern-sporty than Milanese."
+          "reason": "The cut slab on a counter or board has a restrained, crafted shop feel without clich\u00e9, though it is more modern-sporty than Milanese."
         },
         "versions": {
           "score": 8,
@@ -866,7 +866,7 @@
         },
         "character": {
           "score": 4,
-          "reason": "It avoids clichés and has some elegant, emblem-like poise, but reads more medical or botanical than like a Milan fish counter."
+          "reason": "It avoids clich\u00e9s and has some elegant, emblem-like poise, but reads more medical or botanical than like a Milan fish counter."
         },
         "versions": {
           "score": 8,
@@ -950,7 +950,7 @@
         },
         "character": {
           "score": 6,
-          "reason": "The italic cut-and-counter shape has some Italian deli-signage energy without cliché, but it is more modernist than fishmonger."
+          "reason": "The italic cut-and-counter shape has some Italian deli-signage energy without clich\u00e9, but it is more modernist than fishmonger."
         },
         "versions": {
           "score": 8,
@@ -1034,7 +1034,7 @@
         },
         "character": {
           "score": 2,
-          "reason": "It avoids every cliché but carries no Milan counter or fishmonger feeling. It reads as a neutral tech symbol."
+          "reason": "It avoids every clich\u00e9 but carries no Milan counter or fishmonger feeling. It reads as a neutral tech symbol."
         },
         "versions": {
           "score": 9,
@@ -1118,7 +1118,7 @@
         },
         "character": {
           "score": 5,
-          "reason": "The arches and plinth have a faint Italian arcade or deco shop-sign quality without clichés, but no clear fishmonger voice."
+          "reason": "The arches and plinth have a faint Italian arcade or deco shop-sign quality without clich\u00e9s, but no clear fishmonger voice."
         },
         "versions": {
           "score": 8,
@@ -1202,7 +1202,7 @@
         },
         "character": {
           "score": 6,
-          "reason": "The crisp cut and marbling stripe evoke a fishmonger's slice with Italian design restraint and no cliché, though the Milan counter feel is faint."
+          "reason": "The crisp cut and marbling stripe evoke a fishmonger's slice with Italian design restraint and no clich\u00e9, though the Milan counter feel is faint."
         },
         "versions": {
           "score": 8,
@@ -1286,7 +1286,7 @@
         },
         "character": {
           "score": 4,
-          "reason": "The sliced slab has a faint deli-counter restraint and avoids clichés, but it reads more corporate than fishmonger."
+          "reason": "The sliced slab has a faint deli-counter restraint and avoids clich\u00e9s, but it reads more corporate than fishmonger."
         },
         "versions": {
           "score": 10,
@@ -1370,7 +1370,7 @@
         },
         "character": {
           "score": 2,
-          "reason": "It avoids clichés, but it feels like a security or software brand, with nothing of a Milan fish counter."
+          "reason": "It avoids clich\u00e9s, but it feels like a security or software brand, with nothing of a Milan fish counter."
         },
         "versions": {
           "score": 9,
@@ -1405,6 +1405,258 @@
         "clipped": {
           "pass": true,
           "evidence": "Painted bounds sit inside the lockup viewBox and the mark inside its crop (measured in Chromium); nothing clipped on the sheet."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 4,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-04/c-taglio",
+      "verdict": "promoted: total 64 against 60 is a 4-point gain and no criterion drops",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 60,
+        "scores": {
+          "distinctiveness": 11,
+          "reads-salmon-filet": 4,
+          "small-size-silhouette": 13,
+          "geometry": 11,
+          "wordmark": 9,
+          "character": 3,
+          "versions": 9
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 12,
+          "reason": "The mark is effectively unchanged and keeps its horseshoe or keyhole ambiguity; the flared wordmark adds a little ownable personality to the lockup."
+        },
+        "reads-salmon-filet": {
+          "score": 4,
+          "reason": "Colour is the only salmon signal and nothing reads as a filet; without the word it is an abstract ring."
+        },
+        "small-size-silhouette": {
+          "score": 13,
+          "reason": "Holds as a bold disc with a notch at 32 and 16 px; the neck and tip detail soften into anti-aliasing at 16 px."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Smooth and symmetrical construction, but top-heavy, and the pinched tips with rounded knobs feel fussy."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "Flared, chiselled letters with real intent, but the i dot crowds the f hook, the f crossbar spur sticks out and terminal logic varies."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The inscriptional, flared lettering evokes an old Italian shopfront or printed masthead; the mark adds nothing fishmonger-like."
+        },
+        "versions": {
+          "score": 9,
+          "reason": "All three treatments are consistent and high-contrast; the fine flares are a bit delicate at lockup size."
+        }
+      },
+      "total": 64,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Letterforms and mark are hand-written vector paths; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light salmon #C8432C 4.58:1 and ink #181512 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink #F5F0E8 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox (measured in Chromium) and the mark inside its crop; blind judge saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 4,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-04/b-bodoni",
+      "verdict": "not promoted: passes the rule with 63 against 60 (+3, no drop) but gains less than c-taglio (+4)",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 60,
+        "scores": {
+          "distinctiveness": 12,
+          "reads-salmon-filet": 5,
+          "small-size-silhouette": 12,
+          "geometry": 11,
+          "wordmark": 9,
+          "character": 3,
+          "versions": 8
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 12,
+          "reason": "The same memorable but ambiguous ring; repeating it as the period is an ownable touch but reads as a blob at lockup size."
+        },
+        "reads-salmon-filet": {
+          "score": 5,
+          "reason": "Coral suggests salmon, but the form reads as horseshoe, keyhole or at best a steak cut, never clearly a filet."
+        },
+        "small-size-silhouette": {
+          "score": 12,
+          "reason": "The outline survives at 32 px and mostly at 16 px, where waist and tips soften into a notched disc."
+        },
+        "geometry": {
+          "score": 11,
+          "reason": "Smooth and symmetrical, with knobbed tips and weak weight distribution; the miniature period does not scale down cleanly."
+        },
+        "wordmark": {
+          "score": 9,
+          "reason": "Elegant high-contrast serif with ball terminals, but looks largely off the shelf; f terminal and i dot crowd each other."
+        },
+        "character": {
+          "score": 6,
+          "reason": "The serif gives an editorial, printed shop-sign tone; the mark contributes nothing of the counter."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "All three treatments are clean; fine serifs and the tiny mark-period weaken slightly reversed and small."
+        }
+      },
+      "total": 63,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Letterforms and mark are hand-written vector paths; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light salmon #C8432C 4.58:1 and ink #181512 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink #F5F0E8 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox (measured in Chromium) and the mark inside its crop; blind judge saw nothing clipped."
+        },
+        "geometry": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Harness found light and dark identical in shapes, paths and transforms."
+        }
+      }
+    },
+    {
+      "round": 4,
+      "date": "2026-12-24",
+      "candidate": "rounds/round-04/a-pinna",
+      "verdict": "rejected: total 53 against 55 is not a 3-point gain; wordmark drops 2",
+      "scoredBy": "Fresh blind subagent given only this sheet and the rubric (one judge per sheet). Scores for the round 02 champion on the same sheet are in championOnSameSheet.",
+      "championOnSameSheet": {
+        "total": 55,
+        "scores": {
+          "distinctiveness": 10,
+          "reads-salmon-filet": 2,
+          "small-size-silhouette": 12,
+          "geometry": 10,
+          "wordmark": 10,
+          "character": 3,
+          "versions": 8
+        }
+      },
+      "scores": {
+        "distinctiveness": {
+          "score": 10,
+          "reason": "The mark is in effect identical to the champion; the ball-terminal wordmark is a familiar friendly-app style."
+        },
+        "reads-salmon-filet": {
+          "score": 2,
+          "reason": "Nothing in the form reads as a fish or a cut of it; it needs both the colour and the word."
+        },
+        "small-size-silhouette": {
+          "score": 12,
+          "reason": "The disc with a notch holds at 16 px; the pinched mouth and tiny tips blur into a notched dot."
+        },
+        "geometry": {
+          "score": 10,
+          "reason": "Clean arcs and symmetry, but bulbous tips and waisted slot read as organic lumps and the mass is top-heavy."
+        },
+        "wordmark": {
+          "score": 8,
+          "reason": "Ball terminals echo the mark, but f ball and i dot read as an umlaut and the l, t and period pile up into a row of blobs."
+        },
+        "character": {
+          "score": 3,
+          "reason": "The bouncy lettering feels like a children's or delivery-app brand, with nothing of a Milan fish counter."
+        },
+        "versions": {
+          "score": 8,
+          "reason": "All solid and legible; in one colour the period merges with the other dots and the salmon cue is lost."
+        }
+      },
+      "total": 53,
+      "gates": {
+        "original": {
+          "pass": true,
+          "evidence": "Letterforms and mark are hand-written vector paths; nothing traced or embedded. No trademark search was done."
+        },
+        "external-reference": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "No file, font, raster or script reference; no font is named anywhere."
+        },
+        "live-text": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "The wordmark is drawn as filled paths; there is no text element."
+        },
+        "title-desc": {
+          "pass": true,
+          "harnessPass": true,
+          "evidence": "Non-empty title and desc with ids unique to the file, referenced by aria-labelledby with role=img."
+        },
+        "contrast": {
+          "pass": true,
+          "evidence": "Light salmon #C8432C 4.58:1 and ink #181512 17.02:1 on #FAF7F2; dark salmon #FF7A5C 7.46:1 and ink #F5F0E8 16.86:1 on #110F0D."
+        },
+        "clipped": {
+          "pass": true,
+          "evidence": "Painted bounds sit inside the lockup viewBox (measured in Chromium) and the mark inside its crop; blind judge saw nothing clipped."
         },
         "geometry": {
           "pass": true,
