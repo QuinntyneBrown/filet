@@ -6,6 +6,7 @@ This directory tracks the 50-round aggressive visual design hill-climb for editi
 
 - `iterations/` — Numbered round logs (`round-01.md` through `round-50.md`) capturing baseline critique, mutation hypothesis, MagicOS references, rubric scores, and keep/revert verdicts.
 - `renders/` — Promoted champion renders across desktop (`1280px`) and phone (`360px`), light and dark themes.
+- [`logo/`](logo/README.md) — Separate hill climb for the logo: rubric, hard gates, champion, rounds and scoreboard.
 
 ## Canonical Review Shots (`filet-v1`)
 

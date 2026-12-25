@@ -139,7 +139,7 @@ cd filet
 
 ### 2. Install test dependencies and run the verified test suite
 
-Install the lockfile dependencies (`@playwright/test`) and run `npm test` (which executes the Node unit tests and Playwright POM E2E tests for [tools/issues-viewer/](tools/issues-viewer/)):
+Install the lockfile dependencies (`@playwright/test`) and run `npm test` (which executes the Node unit tests and Playwright POM E2E tests for [tools/issues-viewer/](tools/issues-viewer/), and the Node tests for [tools/logo-climb/](tools/logo-climb/)):
 
 ```sh
 npm ci
@@ -227,7 +227,7 @@ Once `frontend/` and the static catalog pipeline are implemented, local developm
 
 Run these checks from the repository root to verify the Issues Viewer suite, documentation integrity, brand assets, skill directories, and ignore rules right now:
 
-1. **Repository test suite** (runs 8 Node unit tests and 6 Playwright POM E2E tests for [tools/issues-viewer/](tools/issues-viewer/)):
+1. **Repository test suite** (runs 8 Node unit tests and 6 Playwright POM E2E tests for [tools/issues-viewer/](tools/issues-viewer/), then the [logo hill-climb harness](docs/design-hill-climb/logo/README.md) tests in [tools/logo-climb/](tools/logo-climb/)):
 
    ```sh
    npm test

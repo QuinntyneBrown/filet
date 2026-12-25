@@ -8,7 +8,9 @@
     "test:issues-viewer:unit": "node --test tools/issues-viewer/tests/*.test.mjs",
     "test:issues-viewer:e2e": "playwright test --config tools/issues-viewer/playwright.config.mjs",
     "test:issues-viewer": "npm run test:issues-viewer:unit && npm run test:issues-viewer:e2e",
-    "test": "npm run test:issues-viewer"
+    "test:logo-climb": "node --test tools/logo-climb/tests/*.test.mjs",
+    "logo:render": "node tools/logo-climb/render.mjs",
+    "test": "npm run test:issues-viewer && npm run test:logo-climb"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"

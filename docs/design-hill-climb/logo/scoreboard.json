@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "edition": "filet-v1",
+  "rubric": [
+    { "id": "distinctiveness", "label": "Distinctiveness and memorability", "max": 20 },
+    { "id": "reads-salmon-filet", "label": "Reads as salmon and as filet within one second", "max": 15 },
+    { "id": "small-size-silhouette", "label": "Silhouette at 16 and 32 px", "max": 15 },
+    { "id": "geometry", "label": "Geometry, optical balance and curve quality", "max": 15 },
+    { "id": "wordmark", "label": "Wordmark craft and lockup spacing", "max": 15 },
+    { "id": "character", "label": "Milanese fishmonger character without cliche", "max": 10 },
+    { "id": "versions", "label": "Light, dark and one-colour versions", "max": 10 }
+  ],
+  "gates": [
+    { "id": "original", "label": "Original work", "check": "judged" },
+    { "id": "external-reference", "label": "No external fonts, rasters or scripts in the SVG", "check": "harness, plus judged for device fonts" },
+    { "id": "live-text", "label": "Wordmark drawn as outlines so it renders the same everywhere", "check": "harness" },
+    { "id": "title-desc", "label": "Accessible title and desc", "check": "harness" },
+    { "id": "contrast", "label": "Text and essential shapes meet WCAG 2.2 AA contrast on their background", "check": "measured" },
+    { "id": "clipped", "label": "Nothing clipped", "check": "judged" },
+    { "id": "geometry", "label": "Light and dark share one geometry", "check": "harness" }
+  ],
+  "champion": { "round": 0, "dir": "champion", "total": 40 },
+  "rounds": [
+    {
+      "round": 0,
+      "date": "2026-12-24",
+      "candidate": "champion",
+      "verdict": "baseline (placeholder logo, fails hard gates)",
+      "scoredBy": "Author of the harness, not blind. Rounds 01 onward use a fresh blind judge.",
+      "scores": {
+        "distinctiveness": { "score": 6, "reason": "A salmon slice in a rounded-square app tile beside an off-the-shelf Georgia wordmark is a generic food-app construction. Nothing in it is ownable or would be redrawn from memory; the two nested rounded squares add no idea." },
+        "reads-salmon-filet": { "score": 10, "reason": "Coral flesh with cream marbling says salmon at once. The rounded, striped lozenge reads as a sushi or nigiri slice more than a butcher's filet: there is no taper, belly or cut face. The word filet in the lockup carries the second half." },
+        "small-size-silhouette": { "score": 6, "reason": "At 32 px the slanted slice and three stripes survive. At 16 px the stripes blur into pink bands, the skin edge turns grey and the outline is a soft blob inside a square. The silhouette that identifies it is the generic tile, not the fish." },
+        "geometry": { "score": 7, "reason": "The tile's inner keyline is concentric (rx 18, inset 5, rx 13). The fish sits high: 16.5 units clear above it and about 19.9 below the skin stroke. The skin stroke's round caps overshoot the flesh at both ends, stripes are cut unevenly by the clip and the curves are unrefined single beziers." },
+        "wordmark": { "score": 4, "reason": "Unmodified Georgia Bold as live text: the f terminal crowds the i dot. The right edges of the wordmark (268), strapline (311) and rule (334) do not agree, the cap line and strapline do not align with the tile, and the 9 px strapline shrinks to about 8 px at the README width of 320." },
+        "character": { "score": 3, "reason": "Avoids cliche (no anchor, cartoon fish or tricolour) but shows almost no Milanese or fishmonger character: a serif alone does not suggest an Italian counter, and the tile reads as a sushi app." },
+        "versions": { "score": 4, "reason": "Light and dark versions exist with tuned colours and strong text contrast. There is no one-colour version: forcing one ink turns the mark into a solid square. The dark tile is nearly invisible on its ground (1.32:1) and adds a stroke the light version lacks." }
+      },
+      "total": 40,
+      "gates": {
+        "original": { "pass": true, "evidence": "Hand-written vectors added to this repository in commit e60743e with no traced or embedded asset. No trademark search was done." },
+        "external-reference": { "pass": false, "harnessPass": true, "evidence": "No file is fetched and there is no raster or script (harness passes), but both SVGs name device fonts (Georgia, the system UI stack) that the file does not contain." },
+        "live-text": { "pass": false, "harnessPass": false, "evidence": "Both files draw the wordmark and strapline with <text> and <tspan> elements." },
+        "title-desc": { "pass": true, "harnessPass": true, "evidence": "Both files have non-empty <title> and <desc>, referenced by aria-labelledby with role=img." },
+        "contrast": { "pass": false, "evidence": "Text passes (4.70:1 to 17.78:1). The marbling that makes the shape salmon is below 3:1 on the dark version (2.66:1 on flesh, 2.26:1 on the highlight) and on the light highlight (2.70:1)." },
+        "clipped": { "pass": true, "evidence": "With Georgia installed on Windows, all text stays inside the 356 x 96 viewBox (rightmost 311.4). Not verified with fallback fonts, which can change widths." },
+        "geometry": { "pass": false, "harnessPass": false, "evidence": "The dark tile adds a 1.25-unit stroke that the light tile does not have (harness: differs at the tile <rect>)." }
+      }
+    }
+  ]
+}
