@@ -21,6 +21,7 @@ An agentic hill climb for the logo: each round changes one thing, a blind judge 
 | `logo-mono.svg` | yes (except round 00) | Full lockup in one solid ink: every paint is `currentColor` or `none`, no transparency. |
 | `logo.json` | yes | `{ "round": N, "markViewBox": "x y width height" }`. The box crops the mark out of the lockup, including any stroke. |
 | `mark-light.svg`, `mark-dark.svg`, `mark-mono.svg` | optional | A separately drawn small-size mark, instead of the crop. All three together. In `champion/` they are derived by `npm run logo:versions`, not drawn separately. |
+| `icon-16-*.svg`, `icon-32-*.svg`, `icon-180-*.svg` (`light`, `dark`, `mono`) | optional | Drawn for one pixel size, on a `0 0 size size` viewBox. Replaces the scaled mark at that size on the sheet. All three per size; `mono` follows the one-colour rule. |
 
 Every SVG needs a `viewBox`, `<title>` and `<desc>`. Draw light and dark with the same elements in the same order; the geometry check compares them element by element.
 

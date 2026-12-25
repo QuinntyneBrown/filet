@@ -17,6 +17,10 @@ const THEMES = {
 const LOCKUP_WIDTH = 360;
 const MARK_SIZE = 256;
 const ICONS = [{ size: 180 }, { size: 32, zoom: 6 }, { size: 16, zoom: 12 }];
+// Optional hand-drawn files that replace the scaled mark at one of those sizes.
+const iconSet = (size) => ['light', 'dark', 'mono'].map((theme) => `icon-${size}-${theme}.svg`);
+const PAIRS = [['logo-light.svg', 'logo-dark.svg'], ['mark-light.svg', 'mark-dark.svg'],
+  ...ICONS.map(({ size }) => iconSet(size).slice(0, 2))];
 // A round 00 placeholder may fail these and still be rendered. Missing files and external content never pass.
 const EXEMPTIBLE = new Set(['live-text', 'title-desc', 'geometry', 'mono']);
 
@@ -234,7 +238,7 @@ async function readOptional(file) {
 }
 
 async function loadFolder(dir) {
-  const names = ['logo-light.svg', 'logo-dark.svg', 'mark-light.svg', 'mark-dark.svg', 'logo-mono.svg', 'mark-mono.svg', 'logo.json'];
+  const names = ['logo-light.svg', 'logo-dark.svg', 'mark-light.svg', 'mark-dark.svg', 'logo-mono.svg', 'mark-mono.svg', 'logo.json', ...ICONS.flatMap(({ size }) => iconSet(size))];
   const contents = await Promise.all(names.map((name) => readOptional(path.join(dir, name))));
   const files = Object.fromEntries(names.map((name, i) => [name, contents[i]]).filter(([, content]) => content !== null));
   const failures = [];
@@ -260,6 +264,10 @@ async function loadFolder(dir) {
   for (const name of marks.length ? ['logo-mono.svg', 'mark-mono.svg'] : ['logo-mono.svg']) {
     if (!files[name]) fail('mono', name, 'missing one-colour version');
   }
+  for (const set of ICONS.map(({ size }) => iconSet(size))) {
+    if (!set.some((name) => files[name])) continue;
+    for (const name of set.filter((n) => !files[n])) fail('files', name, 'drawn icons come in light, dark and mono');
+  }
   return { dir: path.resolve(dir), files, manifest, failures };
 }
 
@@ -272,7 +280,7 @@ async function checkWith(page, folder) {
     failures.push(...result.found.map((f) => ({ ...f, file })));
     if (result.safe) safe.add(file);
   }
-  for (const [light, dark] of [['logo-light.svg', 'logo-dark.svg'], ['mark-light.svg', 'mark-dark.svg']]) {
+  for (const [light, dark] of PAIRS) {
     if (!safe.has(light) || !safe.has(dark)) continue;
     const [a, b] = await page.evaluate(([x, y]) => [window.svgTools.geometry(x), window.svgTools.geometry(y)], [folder.files[light], folder.files[dark]]);
     const at = Array.from({ length: Math.max(a.length, b.length) }, (_, i) => i).find((i) => JSON.stringify(a[i]) !== JSON.stringify(b[i]));
@@ -321,7 +329,11 @@ async function tilesFor(page, folder, side) {
       await make('lockup', full.source, { width: LOCKUP_WIDTH, height: Math.round((LOCKUP_WIDTH * boxHeight) / boxWidth), ...full.recolour });
       await make('mark', small.source, { width: MARK_SIZE, height: MARK_SIZE, viewBox: markBox, ...small.recolour });
       for (const { size, zoom } of ICONS) {
-        await make(String(size), small.source, { width: size, height: size, viewBox: markBox, ...small.recolour }, { zoom });
+        const drawn = files[`icon-${size}-${mono ? 'mono' : theme}.svg`];
+        const [source, options] = drawn
+          ? [drawn, mono ? { ink } : {}]
+          : [small.source, { viewBox: markBox, ...small.recolour }];
+        await make(String(size), source, { width: size, height: size, ...options }, { zoom });
       }
     }
   }
