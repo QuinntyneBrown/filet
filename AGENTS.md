@@ -138,6 +138,8 @@ Before starting any task, inspect `.agents/skills/` and `.claude/skills/` and re
 | --- | --- |
 | `AGENTS.md` | Shared authoritative instructions (imported by `CLAUDE.md` and `GEMINI.md`) |
 | `docs/project-brief.md` | Resolved project brief, metadata, features, and canonical review shots A–F |
+| `docs/definition-of-done.md` | The eight ordered steps every numbered issue clears before it is Completed |
+| `docs/foundation-check.md` | Verified state of the foundation and known gaps later jobs must handle |
 | `docs/research/filet-v1/` | Verified local Mississauga (`L5A 4E6`) grocer/fishmonger & salmon price research |
 | `docs/design-hill-climb/iterations/` | 50-round Magic Patterns hill-climb logs and keep/revert verdicts |
 | `docs/design-hill-climb/renders/` | Promoted champion renders for canonical shots A–F |

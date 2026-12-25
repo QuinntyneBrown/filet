@@ -343,6 +343,8 @@ GitHub automatically switches between the two SVGs at the top of this README via
 | [.gitignore](.gitignore) | Present | Excludes `node_modules/`, `dist/`, `.cache/`, temporary captures, test artifacts, and `.env` files |
 | [.agents/skills/](.agents/skills/) & [.claude/skills/](.claude/skills/) | Present | 18 agent skill directories and verification scripts from `QuinntyneBrown/bozza` / Tutti |
 | [docs/project-brief.md](docs/project-brief.md) | Present | Resolved `filet-v1` project brief, features, constraints, and canonical review shots A–F |
+| [docs/definition-of-done.md](docs/definition-of-done.md) | Present | The eight ordered steps every issue clears before it is Completed |
+| [docs/foundation-check.md](docs/foundation-check.md) | Present | Verified state of the foundation and known data gaps |
 | [docs/designs.md](docs/designs.md) | Present | Registered Magic Patterns MagicOS project (`4QKLgrmmqXcN9Q9euLSFvN`), frames, and shot coverage tracker |
 | [docs/assets/](docs/assets/) | Present | Clean light and dark placeholder SVG brand logos (`logo-light.svg`, `logo-dark.svg`) |
 | [docs/design-hill-climb/README.md](docs/design-hill-climb/README.md) | Present | 50-round Magic Patterns hill-climb protocol and styling boundary |

@@ -17,9 +17,9 @@ The issue is done only when every applicable step of `docs/definition-of-done.md
 
 1. **Requirements** — use the `engineering-requirements` skill to add or update L1/L2 in `docs/specs/`. Every L2 needs acceptance criteria and a status. Link them in the issue.
 2. **Journeys** — update `docs/journeys.md` at the start: the journey, its effort and completion %.
-3. **Magic Patterns (UI only)** — every affected screen, dialog and state must exist in the "Tutti Peer Network Branding" file. Specs decide behaviour, Magic Patterns decides look. If a screen is missing, build it there yourself and link it.
+3. **Magic Patterns (UI only)** — every affected screen, dialog and state must exist in the `filet` MagicOS project registered in `docs/designs.md`. Specs decide behaviour, Magic Patterns decides look. If a screen is missing, build it there yourself and link it.
 4. **HTML mocks (UI only)** — `writing-html-mocks` skill: every state, both themes, phone and desktop, matching the design.
-5. **Design system (UI only)** — `extracting-design-systems` skill for any new or changed component/token. Every component in `docs/design-system/components` must exist in `frontend/projects/components`. No unit tests here.
+5. **Design system (UI only)** — `extracting-design-systems` skill for any new or changed component/token. Every component in `docs/design-system/components` must have a matching Angular component in `frontend/`.
 6. **Detailed design** — `writing-software-design-documents` skill, in `docs/detailed-designs/<subsystem>/<feature>/`, before code.
 7. **ATDD** — `implementing-incrementally` skill. Per slice: write an acceptance test from an L2 criterion, run it and watch it fail for the expected reason, write the least code to pass, refactor. Angular: one folder per component with separate `.ts/.html/.scss`; BEM classes with design tokens; no utility frameworks. Run `npm test` and get it green.
 8. **Close the loop** — set each L2 status to Implemented or Partial (say what is missing); bring journeys to final effort/%; set the issue's `**Status:** Completed` and tick its checklist; tick it in its epic and update `docs/issues/README.md` if it shows status.
@@ -29,7 +29,7 @@ Mark steps that don't apply `N/A — <reason>` in the issue (e.g. steps 3–5 fo
 ## Commit and push
 
 - `npm test` must pass before the push. If it fails, fix it; don't push red, and report failures honestly.
-- Commit with the issue number first: `NNN: <issue title>`. Don't edit `VERSION` — the pre-commit hook bumps it.
-- Push straight to `main`. No branches, no pull requests. The post-commit hook redeploys locally in the background.
+- Commit with the issue number first: `NNN: <issue title>`.
+- Fetch and rebase, re-run the checks, push straight to `main` without force, and verify `origin/main` contains the commit. No branches, no pull requests. Do not deploy.
 
 Finish by telling the user what changed, which steps were N/A and why, and the test result.

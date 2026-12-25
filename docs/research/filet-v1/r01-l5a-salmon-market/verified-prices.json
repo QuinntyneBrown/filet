@@ -2498,7 +2498,7 @@
       "format": "smoked_cold",
       "freshness_state": "smoked_frozen",
       "origin": "Norway (Norwegian Fjord)",
-      "origin_note": "Visually verified on Oceans Mississauga flyer Page 2 — beats Highland Farms Vaughan ($22.99) by $3.00!",
+      "origin_note": "Visually verified on Oceans Mississauga flyer Page 2 — beats Highland Farms Vaughan ($22.99) by $3.00! Caveat: flyer text reads 'DOM Smoked Salmon' and the package art shows 'DOM Norwegian Fjord'; the Steelhead species is not legible in the proof, so confirm it on the package.",
       "advertised_price_cad": 19.99,
       "advertised_unit": "400g pack",
       "package_weight_g": 400,
@@ -2577,7 +2577,7 @@
       "normalized_cad": {
         "per_lb": 24.92,
         "per_kg": 54.95,
-        "per_100g": 5.49,
+        "per_100g": 5.5,
         "per_170g_serving": 9.34
       },
       "retailer_printed_metric": null,
