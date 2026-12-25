@@ -27,7 +27,7 @@ Built from the `QuinntyneBrown/bozza` agent-ready repository template, `filet` c
 - **100% Pure Static Website (`filet.to`)** — Zero runtime backend server, zero database, and zero server-side secrets. All catalog data ships as versioned static JSON with deterministic client-side normalization (`$/lb`, `$/kg`, `$/100g`) and `localStorage` persistence for the shopper's shortlist and preferences.
 - **Editorial Craft & Accessibility** — Light and dark themes, responsive layouts across `360px` grocery-aisle mobile, `768px` tablet, and `1280px+` / `1440px+` desktop, `tabular-nums` alignment for every price, and WCAG 2.2 AA compliance.
 
-> **Current Project Stage (Bootstrap / Pre-Frontend Implementation):** This repository currently contains the resolved project brief, engineering charter (`AGENTS.md`), registered Magic Patterns MagicOS design workspace (`docs/designs.md`), 50-round hill-climb scaffolding, file-based issue tracking and local Issues Viewer (`docs/issues/`, `tools/issues-viewer/`), clean light/dark placeholder brand logos, and 18 bundled agent skills from `QuinntyneBrown/bozza`. The `filet.to` Angular static application (`frontend/`), verified local catalog dataset, L1/L2 specs, HTML mocks, design system, and `CNAME` deployment files are **planned** and not yet implemented. See [Working Today vs. Planned (`filet-v1`)](#working-today-vs-planned-filet-v1) below.
+> **Current Project Stage (Bootstrap / Pre-Frontend Implementation):** This repository currently contains the resolved project brief, engineering charter (`AGENTS.md`), registered Magic Patterns MagicOS design workspace (`docs/designs.md`), 50-round hill-climb scaffolding, file-based issue tracking and local Issues Viewer (`docs/issues/`, `tools/issues-viewer/`), the brand logo and icons (`docs/assets/`), and 18 bundled agent skills from `QuinntyneBrown/bozza`. The `filet.to` Angular static application (`frontend/`), verified local catalog dataset, L1/L2 specs, HTML mocks, design system, and `CNAME` deployment files are **planned** and not yet implemented. See [Working Today vs. Planned (`filet-v1`)](#working-today-vs-planned-filet-v1) below.
 
 ## Table of Contents
 
@@ -39,7 +39,7 @@ Built from the `QuinntyneBrown/bozza` agent-ready repository template, `filet` c
 - [Setup and Quick Start](#setup-and-quick-start)
 - [Local Development](#local-development)
 - [Testing and Verification](#testing-and-verification)
-- [Brand Placeholder Logos (`docs/assets/`)](#brand-placeholder-logos-docsassets)
+- [Brand Logo (`docs/assets/`)](#brand-logo-docsassets)
 - [Repository Layout](#repository-layout)
 - [Documentation and Bundled Skills](#documentation-and-bundled-skills)
 - [Contribution Workflow](#contribution-workflow)
@@ -56,7 +56,7 @@ Built from the `QuinntyneBrown/bozza` agent-ready repository template, `filet` c
 - **50-Round Design Hill-Climb Scaffolding:** [docs/design-hill-climb/README.md](docs/design-hill-climb/README.md), [docs/design-hill-climb/iterations/](docs/design-hill-climb/iterations/), and [docs/design-hill-climb/renders/](docs/design-hill-climb/renders/) define the directory contract and rubric for visual iteration.
 - **File-Based Issue Tracking & Local Issues Viewer:** [docs/issues/README.md](docs/issues/README.md), [docs/issues/TEMPLATE.md](docs/issues/TEMPLATE.md), and [tools/issues-viewer/](tools/issues-viewer/) provide a zero-dependency local web viewer (`npm run issues` → `http://127.0.0.1:4321/`) with unit and Playwright Page Object Model (POM) E2E tests (`npm test`).
 - **Local Research Workspace:** [docs/research/filet-v1/](docs/research/filet-v1/) is provisioned for verified Mississauga (`L5A 4E6`) grocer/fishmonger and salmon pricing research.
-- **Light & Dark Brand Placeholder Logos:** [docs/assets/logo-light.svg](docs/assets/logo-light.svg) and [docs/assets/logo-dark.svg](docs/assets/logo-dark.svg) provide original `filet` (`filet.to`) vector marks for light and dark themes.
+- **Brand Logo and Icons:** [docs/assets/logo-light.svg](docs/assets/logo-light.svg), [docs/assets/logo-dark.svg](docs/assets/logo-dark.svg) and [docs/assets/brand/](docs/assets/brand/README.md) hold the champion of the 10-round logo climb in horizontal, stacked, mark and one-colour versions, with favicons and app icons.
 - **Bundled Agent Skills & Verification Scripts:** 18 skill directories present in both [.agents/skills/](.agents/skills/) and [.claude/skills/](.claude/skills/) (originating from `QuinntyneBrown/bozza` / Tutti), including Python verification scripts for upcoming mocks, design system checks, contrast validation, and PlantUML rendering.
 - **Repository Hygiene & Licensing:** [.gitignore](.gitignore) excludes build outputs, caches, test reports, temporary captures, and local secrets; [LICENSE](LICENSE) provides MIT licensing.
 
@@ -162,9 +162,9 @@ print(f"OK {len(a)} skill directories present in .agents/skills and .claude/skil
 ls -1 .agents/skills
 ```
 
-### 4. Verify the light and dark brand placeholder SVGs
+### 4. Verify the light and dark brand logo SVGs
 
-Confirm both placeholder logos under [docs/assets/](docs/assets/) parse as valid SVG XML with expected viewBoxes:
+Confirm both logos under [docs/assets/](docs/assets/) parse as valid SVG XML with expected viewBoxes:
 
 ```sh
 python3 -c '
@@ -178,8 +178,8 @@ for path in ("docs/assets/logo-light.svg", "docs/assets/logo-dark.svg"):
 Expected output:
 
 ```text
-OK docs/assets/logo-light.svg 0 0 356 96
-OK docs/assets/logo-dark.svg 0 0 356 96
+OK docs/assets/logo-light.svg -8 -63 309.3528 72
+OK docs/assets/logo-dark.svg -8 -63 309.3528 72
 ```
 
 ### 5. Inspect the project brief and engineering charter
@@ -320,16 +320,16 @@ Run these checks from the repository root to verify the Issues Viewer suite, doc
 - **Static Catalog Verification:** Deterministic unit tests verifying schema conformance, `$/lb` ↔ `$/kg` ↔ `$/100g` math, `'Il Taglio'` scoring, `Verified on <date>` provenance, and honest stale-flyer states.
 - **WCAG 2.2 AA & Responsive Checks:** Verified contrast, keyboard navigation, visible focus rings, `prefers-reduced-motion`, and zero horizontal overflow at `360px`, `768px`, and `1280px+`.
 
-## Brand Placeholder Logos (`docs/assets/`)
+## Brand Logo (`docs/assets/`)
 
-Clean, original light and dark placeholder brand logos for **`filet` (`filet.to`)** replace the starter `QuinntyneBrown/bozza` marks under [docs/assets/](docs/assets/):
+The logo is a salmon steak with two short marbling lines beside the drawn wordmark `filet.to`. It is the champion of the [10-round logo climb](docs/design-hill-climb/logo/verdict.md).
 
 | Asset | Intended Background | Description |
 | --- | --- | --- |
-| [docs/assets/logo-light.svg](docs/assets/logo-light.svg) | Light (`#ffffff`) | Deep coastal-ink fishmonger seal with marbled sockeye fillet mark, `#13232C` editorial serif `filet` wordmark, `#C83E2B` `.to` accent, and `L5A 4E6 · MISSISSAUGA SALMON INDEX` subtitle. |
-| [docs/assets/logo-dark.svg](docs/assets/logo-dark.svg) | Dark (`#0d1117`) | Marine-slate seal with warm ivory hairline, `#FBF6EE` wordmark, `#FF7A63` `.to` accent, and `#B8C7D1` subtitle for high contrast on dark surfaces. |
+| [docs/assets/logo-light.svg](docs/assets/logo-light.svg) | Light | Salmon `#D9552B` mark and `.to`, ink `#181512` wordmark |
+| [docs/assets/logo-dark.svg](docs/assets/logo-dark.svg) | Dark | Salmon `#FF8A5C` mark and `.to`, ivory `#F5F0E8` wordmark |
 
-GitHub automatically switches between the two SVGs at the top of this README via `<picture>` and `prefers-color-scheme`. These marks serve as clean brand placeholders until final brand artwork is locked through the [50-round Magic Patterns hill-climb](docs/design-hill-climb/README.md) and extracted into the design system.
+GitHub automatically switches between the two SVGs at the top of this README via `<picture>` and `prefers-color-scheme`. Stacked, mark and one-colour versions, favicons, app icons, clear space, minimum sizes and misuse rules are in the [brand guide](docs/assets/brand/README.md).
 
 ## Repository Layout
 
@@ -346,7 +346,7 @@ GitHub automatically switches between the two SVGs at the top of this README via
 | [docs/definition-of-done.md](docs/definition-of-done.md) | Present | The eight ordered steps every issue clears before it is Completed |
 | [docs/foundation-check.md](docs/foundation-check.md) | Present | Verified state of the foundation and known data gaps |
 | [docs/designs.md](docs/designs.md) | Present | Registered Magic Patterns MagicOS project (`4QKLgrmmqXcN9Q9euLSFvN`), frames, and shot coverage tracker |
-| [docs/assets/](docs/assets/) | Present | Clean light and dark placeholder SVG brand logos (`logo-light.svg`, `logo-dark.svg`) |
+| [docs/assets/](docs/assets/) | Present | Brand logo (`logo-light.svg`, `logo-dark.svg`) and the [brand guide and icons](docs/assets/brand/README.md) |
 | [docs/design-hill-climb/README.md](docs/design-hill-climb/README.md) | Present | 50-round Magic Patterns hill-climb protocol and styling boundary |
 | [docs/design-hill-climb/iterations/](docs/design-hill-climb/iterations/) | Present (`.gitkeep`) | Planned round-by-round hill-climb logs (`round-01.md` … `round-50.md`) |
 | [docs/design-hill-climb/renders/](docs/design-hill-climb/renders/) | Present (`.gitkeep`) | Planned champion renders for canonical shots A–F (light & dark, `1280px` & `360px`) |
@@ -369,7 +369,7 @@ GitHub automatically switches between the two SVGs at the top of this README via
 - [docs/design-hill-climb/README.md](docs/design-hill-climb/README.md) — 50-round Magic Patterns hill-climb structure and review criteria.
 - [docs/issues/README.md](docs/issues/README.md) & [docs/issues/TEMPLATE.md](docs/issues/TEMPLATE.md) — File-based issue tracking index, conventions, and issue template (browsable via `npm run issues`).
 - [docs/research/filet-v1/](docs/research/filet-v1/) — Destination for verified `L5A 4E6` store and pricing research.
-- [docs/assets/](docs/assets/) — Light and dark placeholder brand logos.
+- [docs/assets/](docs/assets/) — Brand logo; [docs/assets/brand/](docs/assets/brand/README.md) has its versions, icons and rules.
 
 ### Bundled Agent Skills (`.agents/skills/` and `.claude/skills/`)
 

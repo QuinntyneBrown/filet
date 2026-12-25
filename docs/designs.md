@@ -95,7 +95,7 @@ The page is the counter at a good fishmonger: crushed-ice ground, ink type, and 
 - **Shape:** the hero slab has one deep corner, like the tail of a fillet; pills for controls; 6px and 14px radii for notices and cards.
 - **Motion:** sheets and dialogs rise 200ms; skeletons pulse. Both stop under reduced motion.
 - **Art:** the fillet marbling, rules, radar and not-found fish are original inline SVG. There is no photography and no retailer artwork.
-- **Logo:** [assets/logo-light.svg](assets/logo-light.svg) and [assets/logo-dark.svg](assets/logo-dark.svg), used unchanged.
+- **Logo:** the baseline design draws the round 00 placeholder, kept in [design-hill-climb/logo/rounds/round-00/placeholder/](design-hill-climb/logo/rounds/round-00/placeholder/). The published logo at [assets/logo-light.svg](assets/logo-light.svg) and [assets/logo-dark.svg](assets/logo-dark.svg) is now the climb champion ([brand guide](assets/brand/README.md)); the design has not been updated to it yet.
 
 The canvas loads both fonts from Google Fonts. The static app must self-host them (L2-036, L2-052).
 

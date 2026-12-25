@@ -1,31 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="356" height="96" viewBox="0 0 356 96" role="img" aria-labelledby="filet-logo-light-title filet-logo-light-desc">
-  <title id="filet-logo-light-title">filet (filet.to)</title>
-  <desc id="filet-logo-light-desc">filet.to placeholder brand mark featuring a stylized marbled salmon fillet seal and editorial wordmark for light backgrounds.</desc>
-  <defs>
-    <clipPath id="fillet-clip-light">
-      <path d="M 21 57 C 23 36, 42 24, 65 27 C 72 28, 76 34, 73 41 C 68 54, 48 66, 27 65 C 22 64.5, 20.5 61, 21 57 Z"/>
-    </clipPath>
-  </defs>
-
-  <!-- Artisanal fishmonger seal -->
-  <rect x="10" y="10" width="76" height="76" rx="18" fill="#13232C"/>
-  <rect x="15" y="15" width="66" height="66" rx="13" fill="none" stroke="#F7C59F" stroke-opacity="0.32" stroke-width="1.25"/>
-
-  <!-- Stylized marbled salmon fillet -->
-  <path d="M 21 57 C 23 36, 42 24, 65 27 C 72 28, 76 34, 73 41 C 68 54, 48 66, 27 65 C 22 64.5, 20.5 61, 21 57 Z" fill="#E1523D"/>
-  <g clip-path="url(#fillet-clip-light)">
-    <!-- Upper belly highlight -->
-    <path d="M 21 44 C 35 30, 55 26, 74 32 L 74 22 L 18 22 Z" fill="#F2745B" fill-opacity="0.55"/>
-    <!-- Classic salmon marbling striations -->
-    <path d="M 33 34 C 36 44, 38 53, 35 65" fill="none" stroke="#FFF4E8" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.9"/>
-    <path d="M 46 27 C 50 38, 52 49, 48 63" fill="none" stroke="#FFF4E8" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.9"/>
-    <path d="M 59 26 C 62 35, 63 44, 59 56" fill="none" stroke="#FFF4E8" stroke-width="2.4" stroke-linecap="round" stroke-opacity="0.88"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="309.3528" height="72" viewBox="-8 -63 309.3528 72" role="img" aria-labelledby="filet-logo-light-title filet-logo-light-desc">
+  <title id="filet-logo-light-title">filet.to</title>
+  <desc id="filet-logo-light-desc">filet.to logo: a salmon steak with two short broad marbling lines, beside the drawn wordmark filet.to.</desc>
+  <path transform="translate(-1.8951 -58.7902) scale(0.9475)" fill="#D9552B" fill-rule="evenodd" d="M32 4C49 4 62 16 62 33C62 46 55 57 44 62C40 64 36 62 37 58C38 54 43 50 43 43C43 36 38 32 32 32C26 32 21 36 21 43C21 50 26 54 27 58C28 62 24 64 20 62C9 57 2 46 2 33C2 16 15 4 32 4ZM37 13C46 14 52 21 53 30C53.3 34.5 46.5 35 45.5 31C44 26.5 41 24 36.5 22.5C32 21 32.5 12.5 37 13ZM27 13C18 14 12 21 11 30C10.7 34.5 17.5 35 18.5 31C20 26.5 23 24 27.5 22.5C32 21 31.5 12.5 27 13Z"/>
+  <g transform="translate(65.8528 0)">
+    <path transform="translate(0 0)" d="M5 0C8-9 8-24 7.5-32.5H3V-36H7.5V-40C7.5-49 14-55 24-55C27.5-55 30-54.2 32.5-52.5L28.8-45C26.8-46.8 25-47.5 23-47.5C19-47.5 17-45 17-40V-36H28V-32.5H16.5C16-24 16-9 19 0C15-2.5 9-2.5 5 0Z" fill="#181512" fill-rule="evenodd"/>
+    <path transform="translate(36 0)" d="M0 0C3-9 3-27 0-36C4-33.5 9-33.5 13-36C10-27 10-9 13 0C9-2.5 4-2.5 0 0ZM6.5 -52C9.8138 -52 12.5 -49.3138 12.5 -46C12.5 -42.6862 9.8138 -40 6.5 -40C3.1862 -40 0.5 -42.6862 0.5 -46C0.5 -49.3138 3.1862 -52 6.5 -52Z" fill="#181512" fill-rule="evenodd"/>
+    <path transform="translate(54 0)" d="M0 0C3-10 3-44 0-54C4-51.5 9-51.5 13-54C10-44 10-10 13 0C9-2.5 4-2.5 0 0Z" fill="#181512" fill-rule="evenodd"/>
+    <path transform="translate(72 0)" d="M18.5-36.5C29-36.5 36-29 36-18V-16.5H10C10.5-10 14-7 19.5-7C25-7 29-10 35.5-13.5C32.5-4.5 26.5 .5 18.5 .5C7.5 .5 0-7 0-18C0-29 7.5-36.5 18.5-36.5ZM10.3-21.5H26C25.5-26.5 22.8-29.5 18.6-29.5C14.4-29.5 11-26.5 10.3-21.5Z" fill="#181512" fill-rule="evenodd"/>
+    <path transform="translate(111.5 0)" d="M5-36C9-39 12-43 14-48C15-43 15-39 14.8-36H26V-31H14.8C14-23 14-13 15.5-10C17.5-6.5 22-7 27-10.5C25-3 21 .5 15.5 .5C8 .5 5-4 5-12C5.6-18 5.6-25 5-31H0C2-33 3.5-34.5 5-36Z" fill="#181512" fill-rule="evenodd"/>
+    <path transform="translate(143 0)" d="M0-11.5C4-10 8.5-10 12.5-11.5C11-8 11-3.5 12.5 0C8.5-1.5 4-1.5 0 0C1.5-3.5 1.5-8 0-11.5Z" fill="#D9552B" fill-rule="evenodd"/>
+    <path transform="translate(160 0)" d="M5-36C9-39 12-43 14-48C15-43 15-39 14.8-36H26V-31H14.8C14-23 14-13 15.5-10C17.5-6.5 22-7 27-10.5C25-3 21 .5 15.5 .5C8 .5 5-4 5-12C5.6-18 5.6-25 5-31H0C2-33 3.5-34.5 5-36Z" fill="#D9552B" fill-rule="evenodd"/>
+    <path transform="translate(190.5 0)" d="M18.5-36.5C29.5-36.5 37-29 37-18C37-7 29.5 .5 18.5 .5C7.5 .5 0-7 0-18C0-29 7.5-36.5 18.5-36.5ZM18.5-30C13.5-30 10.5-25 10.5-18C10.5-11 13.5-6 18.5-6C23.5-6 26.5-11 26.5-18C26.5-25 23.5-30 18.5-30Z" fill="#D9552B" fill-rule="evenodd"/>
   </g>
-  <!-- Silver-slate salmon skin edge -->
-  <path d="M 25 64 C 46 67.5, 66 56, 73 41.5" fill="none" stroke="#9AC6D3" stroke-width="3" stroke-linecap="round"/>
-
-  <!-- Editorial wordmark -->
-  <text x="104" y="57" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="0" fill="#13232C">filet<tspan font-size="40" letter-spacing="-0.5" fill="#C83E2B">.to</tspan></text>
-  <line x1="106" y1="68" x2="334" y2="68" stroke="#13232C" stroke-opacity="0.18" stroke-width="1"/>
-  <text x="106" y="83" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="1.15" fill="#425561">L5A 4E6 · MISSISSAUGA SALMON INDEX</text>
 </svg>

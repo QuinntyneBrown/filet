@@ -11,6 +11,7 @@
     "test:logo-climb": "node --test tools/logo-climb/tests/*.test.mjs",
     "logo:render": "node tools/logo-climb/render.mjs",
     "logo:versions": "node tools/logo-climb/versions.mjs",
+    "logo:brand": "node tools/logo-climb/brand.mjs",
     "test": "npm run test:issues-viewer && npm run test:logo-climb"
   },
   "devDependencies": {
