@@ -70,7 +70,7 @@ The build machine turns a human-verified source file into the hashed catalog and
 
 ## Dependencies
 
-Features depend downward only. An arrow points from a feature to what it needs.
+An arrow points from a feature to what it needs for delivery. Two calls run the other way in code and are resolved by layering: the catalog validator imports the domain functions for units, status and scores, and the calculator reads the current hero through `HeroStore`.
 
 ![Dependency graph of the feature designs](diagrams/dependencies.png)
 
@@ -82,6 +82,8 @@ Features depend downward only. An arrow points from a feature to what it needs.
 4. Radar and dossier, comparator, shortlist and deal card, guide and provenance.
 5. Canonical-shot verification.
 
+The validator's conversion and score checks are completed in steps 2 and 3, when those domain functions exist.
+
 ### External dependencies and open items
 
 | Item | State on 2026-12-24 | Effect |
@@ -91,6 +93,8 @@ Features depend downward only. An arrow points from a feature to what it needs.
 | Angular, Vitest, Playwright and axe versions | `<TO SUPPLY>` at scaffold, pinned in the lockfile | None on design. |
 | Self-hosted fonts and licences | `<TO SUPPLY>` | Counts against the 100 KB font budget. |
 | Price data refresh | Most dated offers end on 2026-12-24 or 2026-12-25 | No current fresh fillet from 2027-01-01 without it. |
+| Proof images against `L2-029` and `L2-050` | Open product-owner decision; default is unbranded crops | Fewer offers show a proof image. |
+| Source for the 62% whole-salmon yield | Research estimate only; no external URL states it | Shown as "about 62% (estimate)". |
 | Guide copy and food-safety sources | `<TO SUPPLY>`, written from named sources | Blocks `L2-028`. |
 
 The [foundation check](../foundation-check.md) lists the data gaps the designs display rather than fill.

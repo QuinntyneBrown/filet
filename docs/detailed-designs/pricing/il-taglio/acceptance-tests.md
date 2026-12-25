@@ -46,7 +46,7 @@ Test file: `frontend/src/app/domain/il-taglio.spec.ts`, `frontend/e2e/specs/il-t
 | `L2-014.1` | E2E | Fixture on 2026-12-24. | Loblaws 88, No Frills 88, Superstore 87, Adonis 69, Angelo's sushi-grade 47. |
 | `L2-014.2` | E2E | Fixture on 2026-12-25. | Food Basics `$8.98/lb` fillet shows 90. |
 | `L2-014.3` | Unit | Store at 20 km and offer aged 7 days. | `D` 0 and `F` 0. |
-| `L2-014.4` | E2E | Reveal expired, stale, upcoming, unweighed and anomaly offers. | Each reads "Not rated" with its reason. |
+| `L2-014.4` | E2E | Test-only variant on 2026-12-24 holding one expired, stale (old `verifiedAt`, no window), upcoming, unweighed and anomaly offer; reveal them. | Each reads "Not rated" with its reason. |
 | `L2-014.5` | Unit | Score shuffled records under three `TZ` values. | Identical maps. |
 
 ### L2-015 — Il Taglio explanation and tie-breaks

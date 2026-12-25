@@ -20,7 +20,7 @@ These rules apply to every other feature, so each feature builds on the shell in
 - **`theme-init.js`** — small same-origin script loaded synchronously in `head`; sets `data-theme` before first paint.
 - **`ThemeStore`** and **`ThemeToggleComponent`** — follow the system until the shopper chooses.
 - **`Announcer`** — one polite and one assertive live region.
-- **`RouteFocusService`** — on navigation sets the title and focuses the view's `h1`.
+- **`RouteFocusService`** — on navigation sets the title and focuses the view's `h1`. Navigation to or from the drawer route `/store/:id` sets the title only: `DrawerComponent` focuses the dossier heading on open and returns focus to the opener on close.
 - **`DrawerComponent`** — shared modal, designed in [radar and dossier](../../stores/radar-dossier/README.md).
 - **`BuildFooterComponent`** — edition, build revision, schema version and catalog verification date.
 - **`tokens.css`** — the only place for colour, spacing, type and motion values; taken from `docs/design-system/`.

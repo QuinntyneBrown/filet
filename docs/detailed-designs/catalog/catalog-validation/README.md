@@ -41,7 +41,7 @@ This feature covers the catalog's shape, the commands that build and check it, t
 | `metadata` | `edition`, `schemaVersion` (`major.minor`), `verifiedDate`, `verifiedAt`, `currency` (`CAD`), `constants` |
 | `anchor` | `postalCode`, `lat`, `lon` |
 | `stores[]` | `id`, `name`, `chain`, `status`, `city`, `inMississauga`, `address`, `phone`, `hours` or null, `holidayNote`, `flyerCycle`, `counterType`, `tips`, `coordinates`, `drivingKm`, `driveMin`, `transitMin`, `transitRoute`, `auditNote`, `sourceUrls[]`, `verifiedDate` |
-| `offers[]` | `id`, `storeId`, `productName`, `species`, `speciesConfirmed`, `harvest`, `format`, `freshness`, `origin` or null, `price`, `basis` (`lb`, `kg`, `100g`, `pack`, `unweighed`), `advertisedUnit`, `packageGrams` `{min,max}` or null, `window` `{from,to}` or null, `verification`, `verifiedAt`, `sourceUrl`, and the optional `loyaltyPrice`, `memberCondition`, `printedMetric`, `proofImage`, `yield` `{percent, sourceUrl}`, `caveat`, `recordedNormalized` |
+| `offers[]` | `id`, `storeId`, `productName`, `species`, `speciesConfirmed`, `harvest`, `format`, `freshness`, `origin` or null, `price`, `basis` (`lb`, `kg`, `100g`, `pack`, `unweighed`), `advertisedUnit`, `packageGrams` `{min,max}` or null, `window` `{from,to}` or null, `verification`, `verifiedAt`, `sourceUrl`, and the optional `loyaltyPrice`, `memberCondition`, `printedMetric`, `proofImage`, `yield` `{percent, sourceNote, sourceUrl?}`, `caveat`, `recordedNormalized` |
 | `notes[]` | `id`, `storeName`, `storeId` or null, `text` |
 
 `species` is one of `atlantic`, `coho`, `chinook`, `sockeye`, `pink`, `pinkPacific`, `pacificUnnamed`, `steelhead`. `format` is one of the 13 values in the research data, from `fresh_fillet_skin_on` to `whole_dressed`. `verifiedDate` on a store is the date of its audit. No field stores a status that depends on the current date.
@@ -59,7 +59,7 @@ A minor version adds optional fields only. The browser guard ignores fields it d
 
 ### Security
 
-Catalog text is untrusted. Templates bind it with interpolation only, and no component uses `innerHTML` or bypasses Angular sanitisation. `parseCatalog` drops any URL whose scheme is not `https` (`L2-056`). The browser requests only the same-origin catalog file.
+Catalog text is untrusted. Templates bind it with interpolation only, and no component uses `innerHTML` or bypasses Angular sanitisation. The build schema rejects a non-`https` URL. In the browser, `parseCatalog` keeps the record but nulls that URL, so no link is rendered and the view reads "Source link unavailable" (`L2-056`). The browser requests only the same-origin catalog file.
 
 ### Dependencies
 
@@ -70,7 +70,7 @@ Catalog text is untrusted. Templates bind it with interpolation only, and no com
 
 ### Test strategy
 
-Script tests run the real commands against temporary copies of the source file. Unit tests cover `parseCatalog`. A parity test feeds each invalid fixture to both the schema and `parseCatalog` and asserts that both reject it, except unknown fields. Browser tests serve altered catalogs through request interception against the running build.
+Script tests run the real commands against temporary copies of the source file. Unit tests cover `parseCatalog`. A parity test feeds each invalid fixture to both the schema and `parseCatalog` and asserts that both reject it, except unknown fields and non-`https` URLs, which the browser handles by dropping the link. Browser tests serve altered catalogs through request interception against the running build.
 
 The [acceptance test design](acceptance-tests.md) holds one scenario for each acceptance criterion of this feature.
 

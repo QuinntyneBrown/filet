@@ -21,7 +21,7 @@ The list shows honest gaps: unpriced stores appear with their audit note, and cl
 - **`LeaderboardComponent`** — renders one semantic table from 768px and one card list below it, from the same row view model.
 - **`OfferRowComponent`** — one offer with every field of `L2-006`, plus "Compare" and "Add to La Mia Lista" actions.
 - **`FilterRibbonComponent`** — checkboxes, radio groups and selects, with counts and removable chips.
-- **`FilterSheetComponent`** — below 768px, hosts the same ribbon inside the shared `DrawerComponent`.
+- **`FilterSheetComponent`** — opens below 768px and hosts the same ribbon inside the shared `DrawerComponent`. A sheet that is already open stays mounted when the width crosses 768px, with its content and focus, until it is closed (`L2-051`).
 - **`UnpricedStoresComponent`** — lists stores without a current price and the reason.
 
 ### Interfaces
@@ -37,6 +37,22 @@ The list shows honest gaps: unpriced stores appear with their audit note, and cl
 Under value and drive sort, the rank column shows the position in the active order; equal positions are shared only when every sort key before offer id is equal.
 
 ### Data
+
+| Filter choice | Catalog values |
+|---|---|
+| Species: Atlantic, Coho, Chinook/King, Sockeye, Steelhead | `atlantic`, `coho`, `chinook`, `sockeye`, `steelhead` |
+| Species: Pink and Pacific | `pink`, `pinkPacific`, `pacificUnnamed` |
+| Cut: Fillet or side | `fresh_fillet_skin_on`, `fresh_fillet_skinless`, `fresh_fillet_unspecified`, `fresh_side`, `sashimi_grade_fillet` |
+| Cut: Steak or tail | `fresh_steak`, `fresh_tail` |
+| Cut: Portion; Whole | `fresh_portion`; `whole_dressed` |
+| Cut: Smoked | `smoked_cold`, `smoked_chunks` |
+| Cut: Frozen pack or prepared | `frozen_value_pack`, `frozen_marinated_or_tataki` |
+| State: Fresh | freshness `fresh` |
+| State: Sashimi-grade | format `sashimi_grade_fillet` |
+| State: Frozen | freshness `frozen`, `frozen_or_previously_frozen` |
+| State: Smoked | freshness `smoked_frozen`, `smoked_chilled` |
+
+A sashimi-grade fillet with freshness `fresh` matches both Fresh and Sashimi-grade. `smoked_frozen` counts as Smoked only; the specification does not settle this, so it is a design decision. A unit test maps every catalog enum value to its groups.
 
 Filter and sort state lives in memory only (`L2-039`). Counts are computed from the current offers, never written into templates.
 

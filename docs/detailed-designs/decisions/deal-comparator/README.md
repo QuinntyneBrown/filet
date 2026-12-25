@@ -32,7 +32,7 @@ Below 768px each attribute is a row heading followed by the offers' values stack
 
 ### Data
 
-Stored value: `filet.v1.compare` holding offer ids and a schema version. Edible cost is `serving cost ÷ (yield ÷ 100)` and is computed only when the offer has a sourced yield.
+Stored value: `filet.v1.compare` holding offer ids and a schema version. Edible cost is `serving cost ÷ (yield ÷ 100)` and is computed only when the offer has a sourced yield. The only figure, about 62% for the Nations whole salmon, is a research estimate; `sourceNote` says so, and no flyer is credited with it.
 
 ### Failure handling
 

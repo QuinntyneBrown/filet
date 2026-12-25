@@ -35,7 +35,7 @@ Test file: `frontend/src/app/domain/offer-status.spec.ts`, `frontend/e2e/specs/s
 |---|---|---|---|
 | `L2-033.1` | Unit | Windowless offer verified 2026-12-24 at `2026-12-31T23:59:59-05:00`. | Current. |
 | `L2-033.2` | E2E | Fix `2027-01-01T00:00:00-05:00` and reveal lapsed offers. | Badge "Stale — verified Dec 24, 2026"; no rank or score; not in hero or median. |
-| `L2-033.3` | Unit | Offer with a window through 2027-01-10 at age 9 days. | Current, with `ageDays` 9 shown. |
+| `L2-033.3` | E2E | Clock 2027-01-01 noon; read the Farm Boy smoked offer, verified 2026-12-24 with a window to 2027-01-01. | Current, and its row and provenance read "Verified 8 days ago". |
 
 ## Expected RED
 

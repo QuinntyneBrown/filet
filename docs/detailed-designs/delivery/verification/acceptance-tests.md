@@ -32,7 +32,7 @@ Test file: `tools/build/tests/structure.test.ts`, `tools/build/tests/traceabilit
 |---|---|---|---|
 | `L2-058.1` | Script | Inspect the Angular source. | Standalone, signals, separate files; no `NgModule` or inline template or style. |
 | `L2-058.2` | Script | Map criteria of every Implemented L2. | Each has a tagged test or a recorded manual reason. |
-| `L2-058.3` | Script | Clean clone, `npm test`. | All suites run and pass. |
+| `L2-058.3` | Manual | Separate step outside the test suites, to avoid recursion: clean clone, install, `npm test`; record the run. | Unit, catalog, budget and Playwright suites all run and pass. |
 | `L2-058.4` | Manual | Read each slice report. | Failing run before code, passing and regression runs after. |
 
 ## Expected RED

@@ -36,7 +36,7 @@ Test file: `tools/catalog/tests/commands.test.ts`
 | `L2-034.2` | Script | Run validate on the valid fixture with a date. | Exit 0; each listed check reports as run. |
 | `L2-034.3` | Script | Introduce two bad records and run validate. | Exit 1; both record ids appear. |
 | `L2-034.4` | Script | Run validate with `--date 2026-12-24`. | 50 current, 2 expired, 3 upcoming. |
-| `L2-034.5` | Script | Inspect `package.json` `test` script and run it with a broken catalog. | `npm test` includes validation and fails. |
+| `L2-034.5` | Script | Assert the `test` script chain names `catalog:validate`; run that command alone against a temporary broken copy (never `npm test` from inside itself). | Chain includes validation; the command exits 1. |
 | `L2-034.6` | Script | Run build and validate with network access blocked by a test preload that throws on any socket. | Both exit 0; link-check output never states a price was verified. |
 
 ### L2-035 — No invented or unsupported facts
@@ -48,7 +48,7 @@ Test file: `frontend/e2e/specs/unsupported-facts.spec.ts`, `tools/catalog/tests/
 | `L2-035.1` | E2E | Open a dossier and rows with unknown origin, harvest and hours. | Text reads "Not stated", "Unspecified" or "Not published"; no zero or guess. |
 | `L2-035.2` | E2E | Serve a variant with changed address, hours, price and distance. | Every changed value appears; the old values appear nowhere on the page. |
 | `L2-035.3` | E2E | Serve a variant with one offer removed. | Counts, median and saving change to the recomputed values. |
-| `L2-035.4` | E2E | View the Sobeys loyalty offer. | The loyalty condition is stated beside the price. |
+| `L2-035.4` | E2E | Clock 2026-12-25 noon; view the Sobeys loyalty offer. | The loyalty condition is stated beside the price. |
 
 ### L2-038 — Catalog delivery and versioning
 

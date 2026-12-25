@@ -22,7 +22,7 @@ Nothing is deployed and no DNS record is changed by this work.
 - **`tools/build/serve.ts`** — test server with compression, `404.html` for unknown paths and no rewrite rule.
 - **`tools/build/budgets.ts`** — sums compressed transfers by type and fails naming the budget.
 - **`tools/build/secrets.ts`** — scans repository and output for keys, tokens, passwords and private email addresses.
-- Lazy routes for comparator, shortlist, deal card and guide; `@defer` on viewport for the radar.
+- Lazy routes for comparator, shortlist, deal card and guide; `@defer (on viewport; prefetch on idle)` for the radar. After the first render the router preloads every lazy chunk, so loaded content stays reachable offline (`L2-046`). Preloading is excluded from the initial-load budget and does not block the hero.
 
 ### Interfaces
 

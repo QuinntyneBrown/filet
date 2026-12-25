@@ -46,7 +46,7 @@ Test file: `frontend/e2e/specs/stale-warnings.spec.ts`
 | `L2-030.1` | E2E | Load on 2026-12-24. | Lapsed excluded; control states the count. |
 | `L2-030.2` | E2E | Turn the control on, then off. | Badges with text and icon; no rank or score; hidden again when off. |
 | `L2-030.3` | E2E | Show the T&T steak on 2026-12-24. | Reads expired. |
-| `L2-030.4` | E2E | Clock 2027-01-01; visit each route. | Persistent banner with the last verified date. |
+| `L2-030.4` | E2E | Clock 2027-01-02, past the age trigger; visit each route. Then a test-only variant verified today with every offer expired. | Each trigger alone shows the persistent banner with the last verified date. |
 
 ## Expected RED
 

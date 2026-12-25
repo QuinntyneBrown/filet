@@ -81,7 +81,7 @@ Test file: `frontend/e2e/specs/responsive.spec.ts`
 | `L2-051.2` | E2E | Below 768px. | Single column; bottom sheets; navigation reachable. |
 | `L2-051.3` | E2E | 768px to 1199px. | Lists and comparator use two columns or a table. |
 | `L2-051.4` | E2E | 1200px and wider. | Multi-column hero; readable measure. |
-| `L2-051.5` | E2E | Resize across 768px with a drawer open. | Stays open with content and focus. |
+| `L2-051.5` | E2E | Resize across 768px both ways with the dossier open, and widen with the filter sheet open. | Each stays open with content and focus. |
 
 ### L2-059 — Build and data diagnostics
 

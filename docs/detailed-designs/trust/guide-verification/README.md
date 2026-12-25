@@ -16,7 +16,7 @@ The guide is original copy. It states nothing about food safety without a named 
 
 ### Components
 
-- **`ProvenanceComponent`** — "Verified on <date>", source link and a disclosure with proof image and catalog notes. Every view that shows an offer embeds it.
+- **`ProvenanceComponent`** — "Verified on <date>", the age ("Verified N days ago") when a windowed offer is current past 7 days (`L2-033`), source link and a disclosure with proof image and catalog notes. Every view that shows an offer embeds it.
 - **`StaleBadgeComponent`** — icon plus "Expired <date>" or "Stale — verified <date>".
 - **`LapsedToggleComponent`** — states how many lapsed offers exist and reveals them.
 - **`StaleBannerComponent`** — in the app shell, shown when no offer is current or the catalog is more than 7 days old.
@@ -32,11 +32,11 @@ The guide is original copy. It states nothing about food safety without a named 
 
 ### Data
 
-Provenance fields come from the offer. Proof images are copied from the research screenshots into `public/proof/` and loaded only when the disclosure opens. Guide content is compiled into the lazy chunk. The guide copy and its safety sources are `<TO SUPPLY>`.
+Provenance fields come from the offer. Proof images are crops of the research screenshots that show the price text without retailer logos or artwork, because `L2-050` forbids those. They are kept in `public/proof/` and load only when the disclosure opens. An offer whose screenshot cannot be cropped that way has no `proofImage`. Whether unbranded crops satisfy `L2-029`, or full screenshots get a recorded exception, is an open product-owner decision. Guide content is compiled into the lazy chunk. The guide copy and its safety sources are `<TO SUPPLY>`.
 
 ### Failure handling
 
-A missing proof image path shows "No proof image". An image that fails to load shows the same text and keeps the source link. A login-gated or in-store source shows the catalog note.
+A missing proof image path shows "No proof image". Offline, an unloaded image shows "Proof image unavailable offline". An image that fails to load shows the same text and keeps the source link. A login-gated or in-store source shows the catalog note.
 
 ### Security
 

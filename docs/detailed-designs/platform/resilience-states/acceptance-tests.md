@@ -73,7 +73,7 @@ Test file: `frontend/e2e/specs/load-failure.spec.ts`
 | `L2-046.1` | E2E | 404, 500, abort, invalid JSON and over 10 s. | Error text, "Retry", no price. |
 | `L2-046.2` | E2E | Then serve the catalog and Retry, with a window marker set. | Content appears; marker survives, so no reload. |
 | `L2-046.3` | E2E | Fail the catalog while offline, then go online. | Says offline; exactly one automatic retry. |
-| `L2-046.4` | E2E | Load, then go offline. | Content usable; offline indicator. |
+| `L2-046.4` | E2E | Load, wait for the preloaded chunks, go offline, then open the comparator, list, guide, deal card and radar. | Each view works; offline indicator shown; an unopened proof image reads "Proof image unavailable offline". |
 | `L2-046.5` | E2E | Fault one section in the `e2e` build. | That section shows a recoverable message; others work. |
 
 ## Expected RED

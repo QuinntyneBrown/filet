@@ -45,7 +45,7 @@ Test file: `frontend/e2e/specs/dossier-content.spec.ts`
 | Criterion | Level | Arrange and act | Expected visible or observable outcome |
 |---|---|---|---|
 | `L2-021.1` | E2E | Open every store in a loop. | Address, phone, hours, holiday note, counter, tips, drive, transit and route, cycle, date and sources. |
-| `L2-021.2` | E2E | Store with current, upcoming and lapsed offers. | Each in its group with price, validity, date and source. |
+| `L2-021.2` | E2E | Test-only variant giving one store a current, an upcoming, an expired and a stale offer. | Each in its group with price, validity, date and source. |
 | `L2-021.3` | E2E | Open FreshCo. | Audit note and "No verified price"; no price. |
 | `L2-021.4` | E2E | Open Montanha. | "Not published — call the store". |
 | `L2-021.5` | E2E | Open Angelo's. | Catalog cycle text; no Thursday window. |

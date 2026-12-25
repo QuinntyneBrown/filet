@@ -32,7 +32,7 @@ The radar uses no map service. A list with the same stores and actions is its ac
 | Apple | `https://maps.apple.com/?saddr=L5A+4E6,+Mississauga,+ON&daddr=<encoded address>` |
 | `DrawerComponent` | `open` input, `closed` output, `label` input |
 
-Closing calls `Location.back()` when the drawer was opened inside the app, and navigates to `/` when the URL was opened directly.
+On open, focus goes to the dossier heading; [route focus handling](../../platform/app-shell-theming/README.md) does not override it, or the return to the opener. Closing calls `Location.back()` when the drawer was opened inside the app, and navigates to `/` when the URL was opened directly.
 
 ### Data
 

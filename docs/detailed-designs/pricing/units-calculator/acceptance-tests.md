@@ -39,7 +39,7 @@ Test file: `frontend/src/app/domain/conversion.spec.ts`, `frontend/e2e/specs/pri
 | `L2-009.4` | Script | Validate zero price, negative price, pack without positive grams. | Each record rejected. |
 | `L2-009.5` | Unit | Convert every weighed fixture offer. | Equal to the recorded normalized values to the cent. |
 | `L2-009.6` | E2E | Open the Metro `$9.99/lb` offer in `$/100g`. | `$2.20` shown; "Printed on flyer" `$2.21` shown. |
-| `L2-009.7` | E2E | View the Sobeys offer and its rank. | Ranked at `$38.55/kg`; `$27.53/kg` only as a labelled extra line. |
+| `L2-009.7` | E2E | Clock 2026-12-25 noon, when the Sobeys window has opened; view the offer and its rank. | Ranked at `$38.55/kg`; `$27.53/kg` only as a labelled extra line. |
 
 ### L2-010 — Truth Calculator conversions
 

@@ -59,7 +59,7 @@ The [acceptance test design](acceptance-tests.md) holds one scenario for each ac
 |-------|--------------|-------------|
 | `L2-012` | `L1-004` | Offers are compared within one format class: **fillet** (fresh fillets, sides, sashimi-grade), **steak** (steaks, tails), **portion**, **frozen** (frozen value packs, marinated or tataki), **smoked**, **whole**. The cohort is every rankable offer of that class on the evaluation date, in all cities. With `n` offers, `h` having a higher rounded `$/kg` and `e` others having the same: `P = 100 × (h + e ÷ 2) ÷ (n − 1)`; if `n = 1`, `P = 50`. |
 | `L2-013` | `L1-004` | `Q = (species points + cut points) ÷ 2`. Cut points drop by 15 when the fish is labelled frozen or previously frozen in a fresh format. (The accompanying table is in `L2.md`.) |
-| `L2-014` | `L1-004` | `score = round-half-up(0.45·P + 0.25·Q + 0.15·D + 0.15·F)`, an integer 0–100, with components unrounded (A-10). - `D = max(0, 100 × (1 − driving km ÷ 20))` - `F = max(0, 100 × (1 − age ÷ 7))`, where `age` is whole Toronto calendar days from the verification date to today, never below 0 Only rankable offers have a score. |
+| `L2-014` | `L1-004` | `score = round-half-up(0.45·P + 0.25·Q + 0.15·D + 0.15·F)`, an integer 0–100, with components unrounded (A-10). <br>• `D = max(0, 100 × (1 − driving km ÷ 20))` <br>• `F = max(0, 100 × (1 − age ÷ 7))`, where `age` is whole Toronto calendar days from the verification date to today, never below 0 Only rankable offers have a score. |
 | `L2-015` | `L1-004` | Sorting by value orders by score descending, then lower unrounded `$/kg`, then shorter driving km, then later verification time, then offer id ascending by code point. |
 
 Specification: [L2 requirements](../../../specs/L2.md).

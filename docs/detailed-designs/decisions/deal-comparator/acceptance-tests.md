@@ -34,9 +34,9 @@ Test file: `frontend/e2e/specs/compare-content.spec.ts`
 |---|---|---|---|
 | `L2-025.1` | E2E | Compare three offers. | Every listed attribute has a value or a stated unknown. |
 | `L2-025.2` | E2E | Different and equal serving costs. | Lowest marked by text and icon; equal lowest all marked. |
-| `L2-025.3` | E2E | Include the whole dressed salmon. | "about 62% (estimate)" and edible cost per 170 g. |
+| `L2-025.3` | E2E | Reveal lapsed offers (the whole salmon expired 2026-12-20) and include it. | "about 62% (estimate)" and edible cost per 170 g. |
 | `L2-025.4` | E2E | Offer without yield. | "Not published"; no edible cost. |
-| `L2-025.5` | E2E | Include expired, stale and upcoming offers. | Each column labelled. |
+| `L2-025.5` | E2E | Test-only variant with one expired, one stale and one upcoming offer; select the three. | Each column labelled. |
 | `L2-025.6` | E2E | 360px with three offers. | Values align by attribute; `scrollWidth` not above `clientWidth`. |
 
 ## Expected RED
