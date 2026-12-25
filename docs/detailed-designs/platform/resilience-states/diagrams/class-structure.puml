@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Device state, loading, empty and failure states
+class DeviceStorage { +read(key, codec): T
+ +write(key, value): boolean }
+class Codec { +fallback: T
+ +decode(raw: unknown): T | null }
+class NoticeService { +notices: Signal<Notice[]>
+ +add(cause, text): void
+ +dismiss(cause): void }
+class ConnectivityStore { +online: Signal<boolean> }
+class LoadErrorComponent { +reason: Input<LoadFailure> }
+DeviceStorage ..> Codec
+DeviceStorage --> NoticeService
+LoadErrorComponent --> ConnectivityStore
+@enduml

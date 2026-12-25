@@ -54,7 +54,7 @@ A minor version adds optional fields only. The browser guard ignores fields it d
 |---|---|
 | Schema or cross-record failure at build | `validate` exits 1 and names record and field; the build stops. |
 | One invalid offer at run time, including a missing store | The offer is excluded before any calculation, and `NoticeService` reports "1 offer could not be shown". |
-| Invalid metadata, anchor or major version | `state` becomes `error`; the load-error view of resilience and states (design pending) appears. |
+| Invalid metadata, anchor or major version | `state` becomes `error`; the load-error view of [resilience and states](../../platform/resilience-states/README.md) appears. |
 | Invalid store | The store and its offers are excluded and counted. |
 
 ### Security

@@ -42,7 +42,7 @@ Filter and sort state lives in memory only (`L2-039`). Counts are computed from 
 
 ### Failure handling
 
-Filters that match nothing show the "No matches" state from resilience and states (design pending). A catalog with no current offers shows the distinct state of `L2-044`.
+Filters that match nothing show the "No matches" state from [resilience and states](../../platform/resilience-states/README.md). A catalog with no current offers shows the distinct state of `L2-044`.
 
 ### Security
 

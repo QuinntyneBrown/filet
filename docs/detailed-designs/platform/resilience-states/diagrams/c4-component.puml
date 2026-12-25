@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Device state, loading, empty and failure states
+System_Ext(ls, "localStorage", "Device storage")
+Container_Boundary(box, "filet single-page application") {
+  Component(ds, "DeviceStorage", "Angular service", "Guarded persistence")
+  Component(notice, "NoticeService", "Angular service", "One notice per cause")
+  Component(states, "State views", "Angular components", "Skeleton, error, empty, offline")
+  Component(conn, "ConnectivityStore", "Signal service", "Online status")
+  Component(repo, "CatalogRepository", "Angular service", "Load state")
+}
+Rel(ds, ls, "reads and writes")
+Rel(ds, notice, "reports failures to")
+Rel(states, repo, "reads state")
+Rel(states, conn, "reads")
+Rel(repo, conn, "retries on online")
+@enduml

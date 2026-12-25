@@ -1,0 +1,33 @@
+@startuml
+title Device state, loading, empty and failure states — fail to load and recover
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "State views" as v
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "CatalogRepository" as r
+  participant "ConnectivityStore" as c
+end box
+box "Static host — filet.to files" #D1FADF
+  participant "Static host" as h
+end box
+r -> h : GET catalog
+v --> u : Skeletons, "Loading verified prices" (L2-043)
+h --> r : error, bad JSON or 10 s timeout
+r --> v : error
+v --> u : Message and Retry (L2-046)
+alt shopper retries
+  u -> v : Retry
+  v -> r : reload()
+else was offline
+  c -> r : online, retry once
+end
+r -> h : GET catalog
+h --> r : JSON
+v --> u : Content
+@enduml

@@ -54,7 +54,7 @@ The route parameter is only compared with known ids and is never rendered as mar
 
 ### Dependencies
 
-[Leaderboard](../../discovery/leaderboard-filters/README.md) row components, [offer status](../../catalog/offer-status/README.md), static route copies from static build (design pending).
+[Leaderboard](../../discovery/leaderboard-filters/README.md) row components, [offer status](../../catalog/offer-status/README.md), static route copies from [static build](../../delivery/static-build-hosting/README.md).
 
 ### Test strategy
 

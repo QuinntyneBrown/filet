@@ -51,7 +51,7 @@ Share data holds product, store, price with unit, validity, verification date an
 
 ### Dependencies
 
-[Offer status](../../catalog/offer-status/README.md), [units](../../pricing/units-calculator/README.md), device state (design pending).
+[Offer status](../../catalog/offer-status/README.md), [units](../../pricing/units-calculator/README.md), [device state](../../platform/resilience-states/README.md).
 
 ### Test strategy
 

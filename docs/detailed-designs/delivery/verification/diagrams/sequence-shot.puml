@@ -1,0 +1,23 @@
+@startuml
+title Canonical shot verification and ATDD traceability — verify a shot
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Test runner — Playwright" #E0F2FE
+  participant "Shot spec" as s
+  participant "Page objects" as p
+end box
+box "Static host — filet.to files" #D1FADF
+  participant "Served application" as a
+end box
+s -> p : goto with clock, width, theme
+p -> a : navigate and act
+a --> p : rendered state
+s -> p : read visible outcomes
+p --> s : values
+s -> s : assert (L2-057)
+s -> p : axe and scroll checks
+p --> s : violations and widths
+@enduml

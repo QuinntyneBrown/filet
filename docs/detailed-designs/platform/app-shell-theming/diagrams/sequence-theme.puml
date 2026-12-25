@@ -1,0 +1,29 @@
+@startuml
+title App shell, theming, accessibility and responsive layout — apply and change the theme
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "theme-init.js" as i
+  participant "ThemeToggle" as t
+  participant "ThemeStore" as s
+end box
+box "Frontend — Browser platform" #FFF4E5
+  participant "localStorage" as st
+  participant "matchMedia" as m
+end box
+i -> st : read filet.v1.theme (guarded)
+alt stored
+  st --> i : theme
+else none or unreadable
+  i -> m : prefers-color-scheme
+  m --> i : theme
+end
+i --> u : first paint in that theme (L2-042)
+u -> t : Choose theme
+t -> s : choose
+s -> st : store
+@enduml

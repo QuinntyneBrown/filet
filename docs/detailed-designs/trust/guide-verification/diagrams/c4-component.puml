@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Buyer's guide, provenance and stale warnings
+System_Ext(src, "Retailer sources", "Open on request")
+Container_Boundary(box, "filet single-page application") {
+  Component(prov, "ProvenanceComponent", "Angular component", "Date, source, proof")
+  Component(toggle, "LapsedToggleComponent", "Angular component", "Count and reveal")
+  Component(badge, "StaleBadgeComponent", "Angular component", "Text and icon")
+  Component(banner, "StaleBannerComponent", "Angular component", "Global warning")
+  Component(guide, "GuidePageComponent", "Angular component", "Editorial guide")
+  Component(index, "OfferIndex", "Computed signals", "Lapsed offers")
+}
+Rel(toggle, index, "counts")
+Rel(badge, index, "reads status")
+Rel(banner, index, "reads")
+Rel(prov, src, "links to")
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+title App shell, theming, accessibility and responsive layout — change route
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Shopper" as u
+box "Frontend — filet UI" #E0F2FE
+  participant "View" as v
+  participant "RouteFocusService" as f
+  participant "Announcer" as a
+end box
+box "Frontend — Browser platform" #FFF4E5
+  participant "Router" as r
+end box
+u -> r : Follow a link
+r -> v : activate
+r -> f : NavigationEnd
+f -> f : set document title
+f -> v : focus h1 (L2-047)
+f -> a : polite view name
+@enduml

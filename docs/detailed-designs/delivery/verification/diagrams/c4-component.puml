@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Canonical shot verification and ATDD traceability
+System_Ext(app, "Served application", "Production build")
+Container_Boundary(box, "filet test suite") {
+  Component(specs, "Shot specs", "Playwright", "Visible assertions")
+  Component(pom, "Page and component objects", "TypeScript", "Locators and actions")
+  Component(fx, "Test fixtures", "Playwright", "Clock, data, guards")
+  Component(trace, "traceability", "Node script", "Criteria to tests")
+  Component(struct, "structure", "Node script", "Code rules")
+}
+Rel(specs, pom, "uses")
+Rel(specs, fx, "extends")
+Rel(pom, app, "drives")
+Rel(trace, specs, "scans")
+Rel(struct, specs, "checks")
+@enduml

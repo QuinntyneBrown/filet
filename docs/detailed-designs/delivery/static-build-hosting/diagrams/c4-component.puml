@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Static build, hosting, performance and security
+System_Ext(pw, "Playwright", "Drives the served output")
+Container_Boundary(box, "filet build and browser") {
+  Component(ng, "Angular build", "Builder", "Application files")
+  Component(post, "postbuild", "Node script", "Route copies and 404")
+  Component(budget, "budgets", "Node script", "Size limits")
+  Component(sec, "secrets", "Node script", "Secret scan")
+  Component(serve, "serve", "Node script", "Test static server")
+  Component(spa, "Built application", "Static files", "Runs under the policy")
+}
+Rel(ng, spa, "produces")
+Rel(post, spa, "adds route copies to")
+Rel(budget, spa, "measures")
+Rel(sec, spa, "scans")
+Rel(serve, spa, "serves")
+Rel(pw, serve, "requests from")
+@enduml

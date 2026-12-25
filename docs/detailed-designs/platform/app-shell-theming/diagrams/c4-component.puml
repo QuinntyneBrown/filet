@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — App shell, theming, accessibility and responsive layout
+Container_Boundary(box, "filet single-page application") {
+  Component(shell, "AppShellComponent", "Angular component", "Landmarks, header, footer")
+  Component(theme, "ThemeStore", "Signal service", "Theme choice")
+  Component(init, "theme-init.js", "Script", "Theme before first paint")
+  Component(ann, "Announcer", "Angular service", "Live regions")
+  Component(focus, "RouteFocusService", "Angular service", "Title and focus")
+  Component(foot, "BuildFooterComponent", "Angular component", "Build and data facts")
+  Component(storage, "DeviceStorage", "Angular service", "Safe persistence")
+  Component(repo, "CatalogRepository", "Angular service", "Catalog metadata")
+}
+Rel(shell, theme, "uses")
+Rel(shell, foot, "contains")
+Rel(theme, storage, "persists through")
+Rel(init, storage, "reads the same key as")
+Rel(focus, ann, "announces through")
+Rel(foot, repo, "reads")
+@enduml

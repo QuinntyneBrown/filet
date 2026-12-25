@@ -49,7 +49,7 @@ Stored ids are compared with catalog ids and are otherwise discarded.
 
 ### Dependencies
 
-[Il Taglio](../../pricing/il-taglio/README.md) and device state (design pending).
+[Il Taglio](../../pricing/il-taglio/README.md) and [device state](../../platform/resilience-states/README.md).
 
 ### Test strategy
 

@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Static build, hosting, performance and security
+class RouteCopy { +path: string }
+class Postbuild { +routes(catalog): RouteCopy[]
+ +write(outDir): void }
+class Budget { +name: string
+ +limitBytes: number }
+class BudgetCheck { +measure(outDir): Transfer[]
+ +check(budgets): Failure[] }
+Postbuild ..> RouteCopy
+BudgetCheck o-- Budget
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+title Static build, hosting, performance and security — build and serve a direct path
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+actor "Maintainer" as u
+box "Build machine — Node tooling" #FFF4E5
+  participant "Angular build" as ng
+  participant "postbuild" as p
+  participant "budgets" as c
+end box
+box "Static host — filet.to files" #D1FADF
+  participant "serve" as s
+end box
+u -> ng : npm run build
+ng --> p : output
+p -> p : route copies, 404.html (L2-037)
+p --> c : output
+alt budget exceeded (L2-052)
+  c --> u : non-zero, names the budget
+else
+  c --> u : success
+end
+u -> s : GET /store/angelos-waterfront
+s --> u : route copy
+u -> s : GET /nowhere
+s --> u : 404.html
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — App shell, theming, accessibility and responsive layout
+enum Theme { light
+ dark }
+class ThemeStore { +theme: Signal<Theme>
+ +choose(t: Theme): void }
+class Announcer { +polite(text): void
+ +assertive(text): void }
+class RouteFocusService { +onNavigationEnd(): void }
+class BuildInfo { +edition: string
+ +revision: string }
+class BuildFooterComponent
+ThemeStore --> Theme
+BuildFooterComponent --> BuildInfo
+RouteFocusService ..> Announcer
+@enduml

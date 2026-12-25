@@ -20,7 +20,7 @@ The conversion functions are shared by every view, the calculator and the catalo
 - **`pricePerKg(price, basis, grams)`** — applies the basis table of `L2-009` and returns a `Rational` or `null`.
 - **`convert(perKg)`** — returns `perKg`, `perLb`, `per100g` and `perServing`, unrounded.
 - **`formatCad(value)`** — the only rounding and formatting step.
-- **`UnitStore`** — signal holding `'lb' | 'kg' | '100g'`, default `'kg'`, persisted through device state (design pending).
+- **`UnitStore`** — signal holding `'lb' | 'kg' | '100g'`, default `'kg'`, persisted through [device state](../../platform/resilience-states/README.md).
 - **`UnitSwitcherComponent`** — native radio group in the header, so arrow keys work without custom handling.
 - **`PriceComponent`** — renders one price with its unit, using `tabular-nums`.
 - **`TruthCalculatorComponent`** — reactive form in the `#calculator` section, with a result that updates on each change.

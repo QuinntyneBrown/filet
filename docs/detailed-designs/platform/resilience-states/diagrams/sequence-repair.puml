@@ -1,0 +1,30 @@
+@startuml
+title Device state, loading, empty and failure states — repair stored state
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+box "Frontend — filet UI" #E0F2FE
+  participant "Feature store" as s
+  participant "NoticeService" as n
+end box
+box "Frontend — filet domain (pure TypeScript)" #ECFDF3
+  participant "DeviceStorage" as d
+end box
+box "Frontend — Browser platform" #FFF4E5
+  participant "localStorage" as l
+end box
+s -> d : read(key, codec)
+d -> l : getItem
+alt throws
+  d -> n : choices will not be saved (L2-040)
+  d --> s : default
+else invalid
+  d -> l : setItem default or valid subset (L2-041)
+  d -> n : name what was reset
+  d --> s : repaired value
+else valid
+  d --> s : value
+end
+@enduml

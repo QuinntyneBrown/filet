@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Canonical shot verification and ATDD traceability
+class BasePage { +goto(): Promise<void> }
+class HomePage
+class Hero
+class Leaderboard
+class Dossier
+class TraceabilityCheck { +run(specDir, testDirs): Gap[] }
+class Gap { +criterion: string }
+BasePage <|-- HomePage
+HomePage o-- Hero
+HomePage o-- Leaderboard
+HomePage o-- Dossier
+TraceabilityCheck ..> Gap
+@enduml
