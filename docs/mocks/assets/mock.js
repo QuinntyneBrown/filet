@@ -1,0 +1,141 @@
+/* mock.js — tiny runtime for HTML mocks. No framework, no build step.
+   - theme: ?theme=light|dark, localStorage, the mock bar toggle, or the `t` key
+   - chrome: ?chrome=0 hides the mock bar and notes (used for screenshots)
+   - data-state links: elements with [data-set-state] swap data-state on a target
+   Everything degrades gracefully when JavaScript is off. */
+(function () {
+  var root = document.documentElement;
+  var params = new URLSearchParams(location.search);
+
+  function readStored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* private mode */ } }
+
+  function currentTheme() {
+    if (root.dataset.theme === 'dark' || root.dataset.theme === 'light') return root.dataset.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function applyTheme(theme, persist) {
+    root.dataset.theme = theme;
+    if (persist) store('mock-theme', theme);
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+      button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      button.textContent = theme === 'dark' ? '☀ Light' : '☾ Dark';
+      button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    });
+  }
+
+  var requested = params.get('theme');
+  if (requested === 'light' || requested === 'dark') applyTheme(requested, false);
+  else if (readStored('mock-theme')) applyTheme(readStored('mock-theme'), false);
+  else applyTheme(currentTheme(), false);
+
+  if (params.get('chrome') === '0') root.dataset.chrome = 'off';
+
+  document.addEventListener('click', function (event) {
+    var toggle = event.target.closest('[data-theme-toggle]');
+    if (toggle) { applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true); return; }
+    var chrome = event.target.closest('[data-chrome-toggle]');
+    if (chrome) { root.dataset.chrome = root.dataset.chrome === 'off' ? 'on' : 'off'; return; }
+    var setter = event.target.closest('[data-set-state]');
+    if (setter) {
+      var target = document.querySelector(setter.getAttribute('data-target') || 'body');
+      if (target) target.dataset.state = setter.getAttribute('data-set-state');
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.target.matches('input, textarea, select, [contenteditable]')) return;
+    if (event.key === 't' && !event.metaKey && !event.ctrlKey && !event.altKey) applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    if (event.key === 'Escape') {
+      var open = document.querySelector('[data-dismiss-on-escape]');
+      if (open) open.hidden = true;
+    }
+  });
+
+  // Carry the current theme across sibling-state links so a review stays consistent.
+  document.querySelectorAll('.mock-bar a[href]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      try {
+        var url = new URL(link.href);
+        url.searchParams.set('theme', currentTheme());
+        if (root.dataset.chrome === 'off') url.searchParams.set('chrome', '0');
+        link.href = url.toString();
+      } catch (e) { /* relative file URLs in some viewers */ }
+    });
+  });
+})();
+
+/* filet product behaviour the static files cannot show: the theme control, the unit radio
+   group, dialogs (Escape, focus trap, return focus) and focus carried between state files. */
+(function () {
+  var root = document.documentElement;
+  var params = new URLSearchParams(location.search);
+
+  function carried(href, extra) {
+    var url = new URL(href, location.href);
+    ['theme', 'chrome'].forEach(function (key) { if (params.get(key) && !url.searchParams.has(key)) url.searchParams.set(key, params.get(key)); });
+    if (root.dataset.themeChosen) url.searchParams.set('theme', root.dataset.theme);
+    Object.keys(extra || {}).forEach(function (key) { url.searchParams.set(key, extra[key]); });
+    return url.href;
+  }
+
+  var themeControl = document.querySelector('[data-app-theme]');
+  function nameTheme() {
+    if (!themeControl) return;
+    var now = root.dataset.theme;
+    themeControl.setAttribute('aria-label', 'Theme: ' + now + '. Switch to ' + (now === 'dark' ? 'light' : 'dark'));
+  }
+  nameTheme();
+  new MutationObserver(nameTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  if (themeControl) themeControl.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.themeChosen = 'true';
+    try { localStorage.setItem('mock-theme', root.dataset.theme); } catch (e) { /* private mode */ }
+  });
+
+  var dialog = document.querySelector('[data-dialog]');
+  var from = params.get('from');
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href]');
+    if (!link || link.closest('.mock-bar')) return;
+    var href = link.getAttribute('href');
+    if (/^(https?:|#)/.test(href)) return;
+    var extra = {};
+    if (link.hasAttribute('data-opens')) extra.from = link.id;
+    if (link.hasAttribute('data-dialog-close') && from) extra.focus = from;
+    link.href = carried(href, extra);
+  });
+
+  document.addEventListener('keydown', function (event) {
+    var radio = event.target.closest('[role="radio"]');
+    if (radio) {
+      var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (step) {
+        event.preventDefault();
+        var all = Array.prototype.slice.call(radio.parentElement.querySelectorAll('[role="radio"]'));
+        location.href = carried(all[(all.indexOf(radio) + step + all.length) % all.length].getAttribute('href'));
+      } else if (event.key === ' ') { event.preventDefault(); radio.click(); }
+      return;
+    }
+    if (!dialog) return;
+    if (event.key === 'Escape') {
+      var close = dialog.querySelector('[data-dialog-close]');
+      if (close) location.href = carried(close.getAttribute('href'), from ? { focus: from } : {});
+    }
+    if (event.key === 'Tab') {
+      var items = Array.prototype.filter.call(dialog.querySelectorAll('a[href], button:not([disabled]), input, select, textarea'),
+        function (el) { return el.getClientRects().length > 0; });
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    }
+  });
+
+  var wanted = params.get('focus');
+  var target = wanted && document.getElementById(wanted);
+  if (!target && dialog) target = dialog.querySelector('[autofocus]');
+  // A control hidden at this width (the sheet's opener on a wide screen) cannot take focus.
+  if (target) target.focus({ preventScroll: !!dialog });
+})();

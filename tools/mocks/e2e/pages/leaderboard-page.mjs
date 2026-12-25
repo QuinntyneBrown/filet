@@ -1,0 +1,27 @@
+import { MockPage } from './mock-page.mjs';
+import { Dialog } from '../components/dialog.mjs';
+
+export class LeaderboardPage extends MockPage {
+  constructor(page) {
+    super(page);
+    this.rows = page.getByRole('list', { name: 'Offers' }).getByRole('listitem');
+    this.filterSheet = new Dialog(page, 'Filters');
+    this.scoring = new Dialog(page, 'How this is scored');
+    this.filtersButton = page.getByRole('link', { name: 'Filters', exact: true });
+    this.firstScore = page.getByRole('link', { name: /Il Taglio score out of 100/ }).first();
+    this.firstMore = page.getByRole('link', { name: /^More about/ }).first();
+    this.firstLess = page.getByRole('link', { name: /^Less about/ }).first();
+    this.clearFilters = page.getByRole('link', { name: 'Clear filters' });
+    this.removeCoho = page.getByRole('link', { name: 'Remove filter: Coho' });
+    this.retry = page.getByRole('link', { name: 'Try again' });
+    this.showExpired = page.getByRole('link', { name: /Show expired and stale offers/ });
+    this.busy = page.locator('[aria-busy="true"]');
+    this.status = page.getByRole('status');
+    this.harvest = this.main.getByLabel('Harvest');
+    this.distance = this.main.getByLabel('Max driving distance');
+    this.cohoChip = this.main.getByRole('group', { name: 'Species' }).getByText(/^Coho/);
+  }
+  goto(state = 'default', query) {
+    return this.open(`pages/leaderboard/${state}.html`, query);
+  }
+}

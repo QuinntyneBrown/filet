@@ -1,0 +1,273 @@
+/* filet design tokens: the only place colours, sizes and durations live.
+   Values are the locked champion's (docs/designs.md, "Colour tokens"). Light is the default;
+   dark applies with [data-theme="dark"] or when the system prefers it and no theme is forced. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 800;
+  font-stretch: 87.5% 100%;
+  font-display: swap;
+  src: url(fonts/archivo-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url(fonts/bodoni-moda-normal-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+  --color-ground: #edf3f4;
+  --color-surface: #fff;
+  --color-raised: #f7fafb;
+  --color-ink: #13232c;
+  --color-muted: #425561;
+  --color-line: #c3d3da;
+  --color-line-strong: #647a86;
+  --color-salmon: #e1523d;
+  --color-salmon-text: #ad321f;
+  --color-flesh: #f57a62;
+  --color-flesh-deep: #ea6a53;
+  --color-on-flesh: #13232c;
+  --color-marble: #fff4e8;
+  --color-peach: #f7c59f;
+  --color-skin: #9ac6d3;
+  --color-action: #13232c;
+  --color-on-action: #fff;
+  --color-focus: #0b63b6;
+  --color-good: #14644a;
+  --color-good-bg: #dcf1e8;
+  --color-warn: #640;
+  --color-warn-bg: #ffedb8;
+  --color-danger: #9b1c16;
+  --color-danger-bg: #fde4e1;
+  --color-scrim: #0b1a2299;
+  --color-ice: #dcedf2;
+  --color-ice-facet: #fff;
+  --color-counter: #1f5a6e;
+  --color-counter-deep: #09293a;
+  /* Fixed in both themes: cream plates and the original artwork. */
+  --color-art-13232c: #13232c;
+  --color-art-a9c9d5: #a9c9d5;
+  --color-art-dcecf1: #dcecf1;
+  --color-art-white: #ffffff;
+  --color-ink-fixed: #13232c;
+  --color-line-fixed: #c3d3da;
+  --color-marble-fixed: #fff4e8;
+  --color-shadow-2885: rgb(234, 223, 206);
+  --color-shadow-569c: rgb(255, 255, 255);
+  --color-shadow-6349: rgb(247, 197, 159);
+  --color-shadow-74cc: rgb(66, 85, 97);
+  --color-shadow-96dc: rgba(11, 26, 34, 0.14);
+  --color-shadow-c1ee: rgb(173, 50, 31);
+  --color-shadow-cc96: rgb(11, 99, 182);
+  --color-shadow-dad2: rgb(100, 122, 134);
+
+  --font-display: "Bodoni Moda", Georgia, serif;
+  --font-ui: "Archivo", system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-full: 999px;
+  --border-1: 1px;
+  --border-1_5: 1.5px;
+  --border-2: 2px;
+  --border-3: 3px;
+  --border-4: 4px;
+  --border-6: 6px;
+  --border-8: 8px;
+  --border-10: 10px;
+  --font-size-12: 12px;
+  --font-size-12_5: 12.5px;
+  --font-size-13: 13px;
+  --font-size-13_5: 13.5px;
+  --font-size-14: 14px;
+  --font-size-15: 15px;
+  --font-size-16: 16px;
+  --font-size-17: 17px;
+  --font-size-18: 18px;
+  --font-size-20: 20px;
+  --font-size-21: 21px;
+  --font-size-22: 22px;
+  --font-size-24: 24px;
+  --font-size-26: 26px;
+  --font-size-27: 27px;
+  --font-size-28: 28px;
+  --font-size-30: 30px;
+  --font-size-34: 34px;
+  --font-size-36: 36px;
+  --font-size-38: 38px;
+  --font-size-40: 40px;
+  --font-size-42: 42px;
+  --font-size-52: 52px;
+  --font-size-68: 68px;
+  --font-size-72: 72px;
+  --font-size-122: 122px;
+  --font-size-156: 156px;
+  --radius-22: 22px;
+  --radius-28: 28px;
+  --radius-40: 40px;
+  --radius-110: 110px;
+  --size-1: 1px;
+  --size-2: 2px;
+  --size-3: 3px;
+  --size-5: 5px;
+  --size-6: 6px;
+  --size-9: 9px;
+  --size-18: 18px;
+  --size-20: 20px;
+  --size-26: 26px;
+  --size-28: 28px;
+  --size-34: 34px;
+  --size-36: 36px;
+  --size-38: 38px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-52: 52px;
+  --size-56: 56px;
+  --size-64: 64px;
+  --size-68: 68px;
+  --size-76: 76px;
+  --size-80: 80px;
+  --size-84: 84px;
+  --size-88: 88px;
+  --size-96: 96px;
+  --size-104: 104px;
+  --size-112: 112px;
+  --size-132: 132px;
+  --size-140: 140px;
+  --size-158: 158px;
+  --size-180: 180px;
+  --size-184: 184px;
+  --size-210: 210px;
+  --size-212: 212px;
+  --size-400: 400px;
+  --size-420: 420px;
+  --size-462: 462px;
+  --size-507: 507px;
+  --size-517: 517px;
+  --size-560: 560px;
+  --size-620: 620px;
+  --size-644: 644px;
+  --size-1240: 1240px;
+
+  --shadow-1: none;
+  --shadow-2: 0 18px 48px #13232c38;
+  --shadow-3: 0 18px 48px #13232c38;
+  --shadow-4: 0 18px 48px #13232c38;
+
+  --duration-fast: 120ms;
+  --duration-reveal: 200ms;
+  --duration-pulse: 1.4s;
+  --ease-standard: ease;
+  --z-tooltip: 80;
+  --target-min: 24px;
+  --target-comfortable: 44px;
+
+  /* Names the shared mock chrome (mock.css) expects. */
+  --color-bg-inverse: var(--color-ink);
+  --color-fg-inverse: var(--color-ground);
+  --color-accent: var(--color-action);
+  --color-fg-on-accent: var(--color-on-action);
+  --color-warning-bg: var(--color-warn-bg);
+  --color-warning-fg: var(--color-warn);
+  --color-warning-border: var(--color-warn);
+  --font-weight-semibold: 650;
+  --letter-spacing-wide: 0.04em;
+  --space-0-5: 2px;
+  --space-6: 32px;
+  --text-caption: 400 12.5px/1.35 var(--font-ui);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ground: #0b1a22;
+  --color-surface: #13262f;
+  --color-raised: #182f3a;
+  --color-ink: #fbf6ee;
+  --color-muted: #b8c7d1;
+  --color-line: #2c4654;
+  --color-line-strong: #7f98a6;
+  --color-salmon: #ff7a63;
+  --color-salmon-text: #ff9681;
+  --color-flesh: #f26852;
+  --color-flesh-deep: #e2604a;
+  --color-on-flesh: #0b1a22;
+  --color-peach: #f7c59f;
+  --color-skin: #b4dce8;
+  --color-action: #f7c59f;
+  --color-on-action: #0b1a22;
+  --color-focus: #ffd166;
+  --color-good: #86dcbc;
+  --color-good-bg: #103a2f;
+  --color-warn: #ffd66b;
+  --color-warn-bg: #3b2f09;
+  --color-danger: #ffa79e;
+  --color-danger-bg: #44191a;
+  --color-scrim: #000000a8;
+  --color-ice: #1b3946;
+  --color-ice-facet: #4d7786;
+  --color-counter: #17475a;
+  --color-counter-deep: #051720;
+  --shadow-2: 0 18px 48px #0000008c;
+  --shadow-3: 0 18px 48px #0000008c;
+  --shadow-4: 0 18px 48px #0000008c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  --color-ground: #0b1a22;
+  --color-surface: #13262f;
+  --color-raised: #182f3a;
+  --color-ink: #fbf6ee;
+  --color-muted: #b8c7d1;
+  --color-line: #2c4654;
+  --color-line-strong: #7f98a6;
+  --color-salmon: #ff7a63;
+  --color-salmon-text: #ff9681;
+  --color-flesh: #f26852;
+  --color-flesh-deep: #e2604a;
+  --color-on-flesh: #0b1a22;
+  --color-peach: #f7c59f;
+  --color-skin: #b4dce8;
+  --color-action: #f7c59f;
+  --color-on-action: #0b1a22;
+  --color-focus: #ffd166;
+  --color-good: #86dcbc;
+  --color-good-bg: #103a2f;
+  --color-warn: #ffd66b;
+  --color-warn-bg: #3b2f09;
+  --color-danger: #ffa79e;
+  --color-danger-bg: #44191a;
+  --color-scrim: #000000a8;
+  --color-ice: #1b3946;
+  --color-ice-facet: #4d7786;
+  --color-counter: #17475a;
+  --color-counter-deep: #051720;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 1ms; --duration-reveal: 1ms; }
+}

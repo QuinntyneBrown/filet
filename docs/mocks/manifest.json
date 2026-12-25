@@ -1,0 +1,108 @@
+{
+  "project": "filet",
+  "screens": [
+    {
+      "id": "home",
+      "kind": "page",
+      "title": "Home: Catch of the Week",
+      "route": "/",
+      "requirements": [
+        "L2-001",
+        "L2-002",
+        "L2-003",
+        "L2-004",
+        "L2-008",
+        "L2-030",
+        "L2-043",
+        "L2-046",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "unit-lb",
+        "unit-100g",
+        "christmas-day",
+        "boxing-day",
+        "empty",
+        "lapsed-shown",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "leaderboard",
+      "kind": "page",
+      "title": "Salmon price leaderboard",
+      "route": "/ (section)",
+      "requirements": [
+        "L2-005",
+        "L2-006",
+        "L2-008",
+        "L2-009",
+        "L2-016",
+        "L2-017",
+        "L2-018",
+        "L2-030",
+        "L2-043",
+        "L2-044",
+        "L2-046",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "unit-lb",
+        "unit-100g",
+        "filtered",
+        "row-open",
+        "expired-shown",
+        "focus-rings",
+        "loading",
+        "empty",
+        "no-results",
+        "error"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "filter-sheet",
+      "kind": "dialog",
+      "title": "Filters",
+      "opens_from": "leaderboard",
+      "requirements": [
+        "L2-016",
+        "L2-018",
+        "L2-044"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "no-matches"
+      ],
+      "not_applicable": {
+        "busy": "Filters apply as they change, on data already in the page; no action waits on a server.",
+        "invalid": "Every control is a fixed list of choices, and empty choices are disabled, so nothing invalid can be entered."
+      }
+    },
+    {
+      "id": "score",
+      "kind": "dialog",
+      "title": "How this is scored",
+      "opens_from": "leaderboard",
+      "requirements": [
+        "L2-012",
+        "L2-013",
+        "L2-014",
+        "L2-015"
+      ],
+      "states": [
+        "default",
+        "not-rated"
+      ],
+      "not_applicable": {
+        "busy": "The explanation is read-only and calculated from data already in the page.",
+        "invalid": "The dialog has no inputs."
+      }
+    }
+  ]
+}

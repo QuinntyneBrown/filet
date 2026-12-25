@@ -12,7 +12,10 @@
     "logo:render": "node tools/logo-climb/render.mjs",
     "logo:versions": "node tools/logo-climb/versions.mjs",
     "logo:brand": "node tools/logo-climb/brand.mjs",
-    "test": "npm run test:issues-viewer && npm run test:logo-climb"
+    "test": "npm run test:issues-viewer && npm run test:logo-climb && npm run test:mocks",
+    "test:mocks:unit": "node --test tools/mocks/tests/*.test.mjs",
+    "test:mocks:e2e": "playwright test --config tools/mocks/playwright.config.mjs",
+    "test:mocks": "npm run test:mocks:unit && npm run test:mocks:e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"
