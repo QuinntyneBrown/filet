@@ -126,6 +126,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 29 | F | Loading keeps the catch on ice and offers the sticker check | 21.0 | 42.0 | Keep ([log](design-hill-climb/iterations/round-29.md)) |
 | 30 | F | A two-tone focus ring and a marked ledger row (candidate) | 41.5 | 43.0 | Revert ([log](design-hill-climb/iterations/round-30.md)) |
 | 31 | A, B | A thick side of salmon on a petrol-dark ice counter | 41.5 | 44.0 | Keep ([log](design-hill-climb/iterations/round-31.md)) |
+| 32 | B | The winning price, poster size, on the ice (candidate) | 42.0 | 41.0 | Revert ([log](design-hill-climb/iterations/round-32.md)) |
 
 ## Canonical review shots
 
