@@ -118,6 +118,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 21 | E | A drawn cut chart with a real price per cut opens the guide | 33.0 | 39.0 | Keep ([log](design-hill-climb/iterations/round-21.md)) |
 | 22 | E | Species become illustrated cards with a price tag each (candidate) | 36.0 | 36.5 | Revert ([log](design-hill-climb/iterations/round-22.md)) |
 | 23 | E | A flyer expiry board for all 55 prices (candidate) | 37.0 | 38.0 | Revert ([log](design-hill-climb/iterations/round-23.md)) |
+| 24 | E | A compact expiry strip above the cut chart (candidate) | 37.0 | 37.5 | Revert ([log](design-hill-climb/iterations/round-24.md)) |
 
 ## Canonical review shots
 

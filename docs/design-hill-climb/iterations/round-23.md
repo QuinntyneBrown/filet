@@ -37,4 +37,4 @@ No overflow, clipping, console errors or axe violations (320 to 1440px, both the
 
 ## Verdict
 
-**Revert.** One point, with phone density down a full point, is not a clear gain without regression. The champion was restored: its captures at 1280 and 360px, both themes, match the captures taken before the candidate, and the same checks are clean. Renders are unchanged. Round 24 tries a compact form of the idea.
+**Revert.** One point, with phone density down a full point, is not a clear gain without regression. The champion was restored: the 1280px captures and the 360px dark captures are identical to those taken before the candidate; the 360px light captures differ only along anti-aliased glyph edges (239 pixels on the first screen, nothing visible side by side). The same checks are clean. Renders are unchanged. Round 24 tries a compact form of the idea.
