@@ -89,6 +89,13 @@ Built 2026-12-24 to 25 in the project above from the R01 offers verified on 2026
 
 Renders are baseline review images, fixed at the revision that added them. Long pages are cut at 1500px (desktop) or 1600px (phone). Dialog, sheet and notification renders are one window tall. In long phone renders the fixed bottom navigation shows where the first screen ends, not at the foot of the image.
 
+## Hill-climb tracker
+
+One row per round that was run. Scores are out of 60, six dimensions of 10, from the judge named in the round log. Logs are in [design-hill-climb/iterations/](design-hill-climb/iterations/).
+
+| Round | Shot | Change | Champion | Candidate | Verdict |
+| --- | --- | --- | ---: | ---: | --- |
+
 ## Canonical review shots
 
 | Shot | Scope | Screen frames | Renders (1280 and 360, light and dark) |
@@ -109,7 +116,7 @@ The page is the counter at a good fishmonger: crushed-ice ground, ink type, and 
 - **Shape:** the hero slab has one deep corner, like the tail of a fillet; pills for controls; 6px and 14px radii for notices and cards.
 - **Motion:** sheets and dialogs rise 200ms; skeletons pulse. Both stop under reduced motion.
 - **Art:** the fillet marbling, rules, radar and not-found fish are original inline SVG. There is no photography and no retailer artwork.
-- **Logo:** the baseline design draws the round 00 placeholder, kept in [design-hill-climb/logo/rounds/round-00/placeholder/](design-hill-climb/logo/rounds/round-00/placeholder/). The published logo at [assets/logo-light.svg](assets/logo-light.svg) and [assets/logo-dark.svg](assets/logo-dark.svg) is now the climb champion ([brand guide](assets/brand/README.md)); the design has not been updated to it yet.
+- **Logo:** the design draws the published champion, [assets/logo-light.svg](assets/logo-light.svg) and [assets/logo-dark.svg](assets/logo-dark.svg) ([brand guide](assets/brand/README.md)). It replaced the round 00 placeholder before hill-climb round 01. Only the shot A renders have been retaken since: the other renders still show the placeholder.
 
 The canvas loads both fonts from Google Fonts. The static app must self-host them (L2-036, L2-052).
 
