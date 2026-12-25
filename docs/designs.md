@@ -134,6 +134,7 @@ One row per round that was run. Scores are out of 60, six dimensions of 10, from
 | 37 | D | Phone calculator: the sticker row first, its true price right under it | 40.0 | 42.0 | Keep ([log](design-hill-climb/iterations/round-37.md)) |
 | 38 | D | The comparator opens with the fishmonger's call | 35.5 | 41.0 | Keep ([log](design-hill-climb/iterations/round-38.md)) |
 | 39 | C | Counter, distance and hours in the drawer head (candidate) | 42.5 | 43.5 | Revert ([log](design-hill-climb/iterations/round-39.md)) |
+| 40 | D | La Mia Lista opens with what it adds up to (candidate) | 44.5 | 42.5 | Revert ([log](design-hill-climb/iterations/round-40.md)) |
 
 ## Canonical review shots
 
