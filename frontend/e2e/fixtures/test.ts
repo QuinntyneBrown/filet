@@ -11,6 +11,8 @@ interface Guards {
   foreignRequests: string[];
   /** Status codes a journey expects, such as the 404 page itself. */
   allowStatus: number[];
+  /** Set by a journey that drops a connection on purpose. */
+  allowNetworkFailure?: boolean;
 }
 
 export const test = base.extend<{ guards: Guards }>({
@@ -19,7 +21,7 @@ export const test = base.extend<{ guards: Guards }>({
       const guards: Guards = { problems: [], foreignRequests: [], allowStatus: [] };
       page.on('console', (message) => {
         if (message.type() !== 'error' && message.type() !== 'warning') return;
-        const expected = guards.allowStatus.some((status) => message.text().includes(`status of ${status}`));
+        const expected = guards.allowStatus.some((status) => message.text().includes(`status of ${status}`)) || (guards.allowNetworkFailure && message.text().includes('net::ERR_FAILED'));
         if (!expected) guards.problems.push(message.text());
       });
       page.on('pageerror', (error) => guards.problems.push(error.message));

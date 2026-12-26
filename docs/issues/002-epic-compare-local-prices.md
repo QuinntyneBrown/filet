@@ -10,7 +10,8 @@ Value rank 2 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#023 — Load the catalog safely and show a loading state](023-load-catalog-safely.md) (B03, 2 days)
+- [x] [#050 — Load the catalog with loading, error and retry states](050-load-catalog-states.md) (B02, 1 day)
+- [ ] [#023 — Load the catalog safely and show a loading state](023-load-catalog-safely.md) (B03, 1 day)
 - [ ] [#024 — Show ranked leaderboard rows](024-ranked-leaderboard-rows.md) (B03, 3 days)
 - [ ] [#025 — Show full coverage and unpriced stores](025-coverage-and-unpriced.md) (B03, 2 days)
 - [ ] [#046 — Recover from load failures and going offline](046-load-failure-and-offline.md) (B12, 2 days)

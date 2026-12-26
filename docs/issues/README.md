@@ -61,7 +61,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [020](020-catalog-build-command.md) | Build the catalog reproducibly | Slice | Completed | J03 | 1 day | #019 |
 | [021](021-toronto-offer-status.md) | Compute offer status and staleness in Toronto time | Slice | Completed | J04 | 1 day | #019 |
 | [022](022-exact-price-conversion.md) | Convert advertised prices exactly | Slice | Completed | J05 | 1 day | #019 |
-| [023](023-load-catalog-safely.md) | Load the catalog safely and show a loading state | Slice | Open | J02 | 2 days | #017, #018, #020 |
+| [023](023-load-catalog-safely.md) | Load the catalog safely and show a loading state | Slice | Open | J02 | 1 day | #050 |
 | [024](024-ranked-leaderboard-rows.md) | Show ranked leaderboard rows | Slice | Open | J02 | 3 days | #022, #023, #021 |
 | [025](025-coverage-and-unpriced.md) | Show full coverage and unpriced stores | Slice | Open | J02 | 2 days | #024 |
 | [026](026-expired-and-missing-facts.md) | Label expired offers and unknown facts honestly | Slice | Open | J04 | 1 day | #024 |
@@ -88,3 +88,4 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [047](047-storage-resilience.md) | Work when device storage is blocked or full | Slice | Open | J02 | 2 days | #042 |
 | [048](048-keyboard-and-visual-access.md) | Pass the keyboard, contrast and layout sweep | Slice | Open | J01 | 3 days | #045, #046, #047 |
 | [049](049-canonical-shots-release-gate.md) | Verify shots A to F and the release gate | Slice | Open | J01 | 3 days | #048 |
+| [050](050-load-catalog-states.md) | Load the catalog with loading, error and retry states | Slice | Completed | J02 | 1 day | #017, #018, #020 |

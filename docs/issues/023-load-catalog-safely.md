@@ -1,6 +1,6 @@
 # 023 — Load the catalog safely and show a loading state
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days · **Depends on:** #017, #018, #020
+**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day · **Depends on:** #050
 
 **Build step:** B03 Live price leaderboard. **Epic:** [002 — Compare local prices](002-epic-compare-local-prices.md)
 
@@ -10,16 +10,14 @@ The site fetches its own current catalog, shows honest skeletons while waiting a
 
 ## Dependencies
 
-- [#017 — Switch between light and dark themes](017-light-dark-theme.md)
-- [#018 — Add routes, the not-found page and release guards](018-routes-guards-budgets.md)
-- [#020 — Build the catalog reproducibly](020-catalog-build-command.md)
+- [#050 — Load the catalog with loading, error and retry states](050-load-catalog-states.md)
 
 ## Requirements
 
-- [L2-036](../specs/L2.md#l2-036-static-production-build) — Static production build (criteria 3, 4)
-- [L2-038](../specs/L2.md#l2-038-catalog-delivery-and-versioning) — Catalog delivery and versioning (criteria 2)
-- [L2-043](../specs/L2.md#l2-043-loading-state) — Loading state (all criteria)
-- [L2-045](../specs/L2.md#l2-045-invalid-records) — Invalid records (all criteria)
+- [L2-043](../specs/L2.md#l2-043-loading-state) — Loading state (criteria 2)
+- [L2-045](../specs/L2.md#l2-045-invalid-records) — Invalid records (criteria 3)
+
+The loader, its loading and error states and the invalid-record notice were built by [#050](050-load-catalog-states.md).
 
 ## ATDD cases
 
@@ -27,15 +25,8 @@ Write each case first, annotated `// Traces to: L2-xxx` with the criterion id in
 
 | Criterion | Level | Test path | Arrange and act | Expected outcome |
 |---|---|---|---|---|
-| `L2-038.2` | E2E | `frontend/e2e/specs/catalog-version.spec.ts` | Serve `schemaVersion` 1.9 with an extra optional field. | Offers render. |
-| `L2-045.1` | E2E | `frontend/e2e/specs/invalid-records.spec.ts` | Serve the fixture with one offer missing its price. | Notice "1 offer could not be shown"; other rows present. |
-| `L2-045.2` | Unit | `frontend/src/app/catalog/parse-catalog.spec.ts` | Parse an offer whose `storeId` does not exist. | Offer is in `rejected`. |
 | `L2-045.3` | E2E | `frontend/e2e/specs/invalid-records.spec.ts` | Corrupt the cheapest fillet and load on 2026-12-24. | Hero, median, scores and counts equal those of a catalog without that offer. |
-| `L2-043.1` | E2E | `frontend/e2e/specs/loading.spec.ts` | Hold the catalog response. | Hero and list skeletons; region busy; "Loading verified prices" announced. |
 | `L2-043.2` | E2E | `frontend/e2e/specs/loading.spec.ts` | Release it with layout-shift and text observers. | CLS within 0.1; no placeholder price digits at any time. |
-| `L2-043.3` | E2E | `frontend/e2e/specs/loading.spec.ts` | Reduced motion while held. | No animation running. |
-| `L2-036.3` | E2E | `frontend/e2e/specs/static.spec.ts` | Record requests across a session. | All `GET`, own files only. |
-| `L2-036.4` | Script | `tools/build/tests/output.test.ts` | Inspect output and referenced URLs. | Catalog, fonts and images present. |
 
 ### Initial failure (RED)
 

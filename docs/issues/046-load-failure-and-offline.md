@@ -16,8 +16,7 @@ When prices cannot load the shopper sees why and can retry; loaded prices stay u
 
 ## Requirements
 
-- [L2-038](../specs/L2.md#l2-038-catalog-delivery-and-versioning) — Catalog delivery and versioning (criteria 3)
-- [L2-046](../specs/L2.md#l2-046-load-failure-offline-and-retry) — Load failure, offline and retry (all criteria)
+- [L2-046](../specs/L2.md#l2-046-load-failure-offline-and-retry) — Load failure, offline and retry (criteria 3, 4, 5; #050 built the error view and Retry)
 - [L2-059](../specs/L2.md#l2-059-build-and-data-diagnostics) — Build and data diagnostics (criteria 3)
 
 ## ATDD cases
@@ -26,12 +25,9 @@ Write each case first, annotated `// Traces to: L2-xxx` with the criterion id in
 
 | Criterion | Level | Test path | Arrange and act | Expected outcome |
 |---|---|---|---|---|
-| `L2-046.1` | E2E | `frontend/e2e/specs/load-failure.spec.ts` | 404, 500, abort, invalid JSON and over 10 s. | Error text, "Retry", no price. |
-| `L2-046.2` | E2E | `frontend/e2e/specs/load-failure.spec.ts` | Then serve the catalog and Retry, with a window marker set. | Content appears; marker survives, so no reload. |
 | `L2-046.3` | E2E | `frontend/e2e/specs/load-failure.spec.ts` | Fail the catalog while offline, then go online. | Says offline; exactly one automatic retry. |
 | `L2-046.4` | E2E | `frontend/e2e/specs/load-failure.spec.ts` | Load, wait for the preloaded chunks, go offline, then open the comparator, list, guide, deal card and radar. | Each view works; offline indicator shown; an unopened proof image reads "Proof image unavailable offline". |
 | `L2-046.5` | E2E | `frontend/e2e/specs/load-failure.spec.ts` | Fault one section in the `e2e` build. | That section shows a recoverable message; others work. |
-| `L2-038.3` | E2E | `frontend/e2e/specs/catalog-version.spec.ts` | Serve `schemaVersion` 2.0, then restore 1.0 and retry. | Load-error view and no offer; after retry, offers render. |
 | `L2-059.3` | E2E | `frontend/e2e/specs/diagnostics.spec.ts` | Force a load failure and a storage failure. | One console message each, naming the failure, without stored content. |
 
 ### Initial failure (RED)

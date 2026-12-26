@@ -34,3 +34,16 @@ test('L2-037.4 delivery adds no deploy step, workflow or DNS change', () => {
   assert.deepEqual(Object.entries(scripts).filter(([name, command]) => /deploy|publish|gh-pages|dns/i.test(`${name} ${command}`)), []);
   assert.deepEqual(files(path.join(root, '.github/workflows')), []);
 });
+
+// Traces to: L2-036
+test('L2-036.4 the output holds the catalog the application names, and every font and image it uses', () => {
+  const output = files(dist);
+  const bundles = output.filter((f) => f.endsWith('.js')).map((f) => read(inDist(f))).join('');
+  const catalog = bundles.match(/data\/catalog\.[0-9a-f]{8}\.json/)?.[0];
+  assert.ok(catalog, 'the application names no catalog');
+  assert.ok(existsSync(inDist(catalog)), `${catalog} is missing`);
+  const styles = output.filter((f) => f.endsWith('.css')).map((f) => read(inDist(f))).join('');
+  const used = [...`${styles}${bundles}`.matchAll(/["'(]((?:\.\/|\/)?(?:media|fonts|art|brand)\/[^"')]+\.(?:woff2|svg|png))["')]/g)].map((m) => m[1].replace(/^\.?\//, ''));
+  assert.ok(used.some((f) => f.endsWith('.woff2')) && used.some((f) => f.startsWith('art/')), `fonts and art are not referenced: ${used}`);
+  assert.deepEqual(used.filter((f) => !existsSync(inDist(f))), []);
+});

@@ -28,7 +28,10 @@ const refs = (pattern: RegExp, text: string) => [...text.matchAll(pattern)].map(
 const scripts = [...refs(/<script[^>]+src="([^"]+)"/g, html), ...refs(/<link[^>]+rel="modulepreload"[^>]+href="([^"]+)"/g, html)];
 const styles = refs(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g, html);
 const fonts = styles.flatMap((sheet) => refs(/url\(["']?([^"')]+\.woff2)["']?\)/g, read(sheet).toString()));
-const images = ['brand/logo-light.svg', 'brand/logo-dark.svg', 'brand/favicon.svg'];
+const images = [
+  'brand/logo-light.svg', 'brand/logo-dark.svg', 'brand/favicon.svg',
+  'art/slab-ice-bed-1-light.svg', 'art/slab-ice-bed-1-dark.svg', 'art/slab-fish-1-light.svg', 'art/slab-fish-1-dark.svg',
+];
 const data = path.join(dist, 'data');
 const catalog = existsSync(data) ? readdirSync(data).filter((f) => /^catalog\..+\.json$/.test(f)).map((f) => `data/${f}`) : [];
 

@@ -1,0 +1,13 @@
+<div class="closed">
+  <div class="closed__head" role="alert">
+    <img class="closed__art closed__art--light" alt="" src="art/closed-art-1-light.svg" />
+    <img class="closed__art closed__art--dark" alt="" src="art/closed-art-1-dark.svg" />
+    <div>
+      <h1 id="view-title" tabindex="-1">{{ copy().title }}</h1>
+      <p>{{ copy().body }}</p>
+    </div>
+  </div>
+  <div class="closed__body">
+    <button class="btn btn--primary closed__retry" type="button" (click)="retry.emit()">{{ copy().action }}</button>
+  </div>
+</div>
