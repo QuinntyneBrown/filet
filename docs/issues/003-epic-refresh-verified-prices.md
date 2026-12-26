@@ -10,7 +10,7 @@ Value rank 3 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#019 — Define the catalog schema, source data and validator](019-catalog-schema-validator.md) (B02, 2 days)
+- [x] [#019 — Define the catalog schema, source data and validator](019-catalog-schema-validator.md) (B02, 2 days)
 - [ ] [#020 — Build the catalog reproducibly](020-catalog-build-command.md) (B02, 1 day)
 
 ## Requirements

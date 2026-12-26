@@ -1,6 +1,6 @@
 # 019 — Define the catalog schema, source data and validator
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 2 days · **Depends on:** #015
+**Status:** Completed · **Type:** Slice · **Journey:** J03 · **Effort:** 2 days · **Depends on:** #015
 
 **Build step:** B02 Price catalog, schema and validator. **Epic:** [003 — Refresh verified prices](003-epic-refresh-verified-prices.md)
 
@@ -65,14 +65,14 @@ A setup, import, selector-typo or build error does not count. Add only the scaff
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) N/A — no visible surface
-- [ ] 4. HTML mocks match the design (UI) N/A — no visible surface
-- [ ] 5. Design system updated (UI) N/A — no visible surface
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) N/A — no visible surface
+- [x] 4. HTML mocks match the design (UI) N/A — no visible surface
+- [x] 5. Design system updated (UI) N/A — no visible surface
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -81,3 +81,13 @@ See [the definition of done](../definition-of-done.md).
 - The validator's conversion and score checks are completed by #022 and #030.
 - Skills: `implementing-issues`, `implementing-incrementally`.
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- Source: `data/catalog.source.json` transcribes R01 (26 stores, 55 offers, 4 regional notes); unknown values are `null` or absent. Schema: `data/catalog.schema.json` 1.0.
+- The store field `status` (open, or outside Mississauga) does not depend on the date; offers have no status field.
+- Node 22 strips TypeScript types itself, so `tsx` was not added. `npm run catalog:validate` was wired into `npm test` here.
+- RED: `node --test tools/catalog/tests/*.test.ts` against a stub that exits 0: 15 of 15 failed (exit 0 where 1 was expected, no "schema: ok"). `npm run test:unit` against stubs: `L2-009.4` and `L2-013.5` failed on the missing rejection.
+- GREEN: the same commands, 15 of 15 and all unit tests pass.
+- Regression: full `npm test` on the pushed revision.
+- Browser exemption: command-line tooling with no browser surface.

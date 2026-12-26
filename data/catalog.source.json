@@ -1,0 +1,2590 @@
+{
+  "metadata": {
+    "edition": "filet-v1",
+    "schemaVersion": "1.0",
+    "verifiedDate": "2026-12-24",
+    "verifiedAt": "2026-12-24T04:10:00-05:00",
+    "currency": "CAD",
+    "constants": {
+      "lbToKg": 0.45359237,
+      "servingGrams": 170
+    }
+  },
+  "anchor": {
+    "postalCode": "L5A 4E6",
+    "lat": 43.571173,
+    "lon": -79.602794
+  },
+  "stores": [
+    {
+      "id": "freshco-hurontario",
+      "name": "FreshCo (Hurontario & Dundas)",
+      "chain": "FreshCo",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "2500 Hurontario St, Mississauga, ON L5B 1N4",
+      "phone": "(905) 279-1441",
+      "hours": "Mon-Sun 7:00 AM - 10:00 PM",
+      "holidayNote": "Closed Christmas Day (Dec 25); verify reduced Christmas Eve hours in-store.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas cycle: Dec 17-24; Boxing Week: Dec 25-31)",
+      "counterType": "Pre-packaged chilled meat/seafood case + frozen seafood bunker (no full-service ice counter)",
+      "tips": "Closest major grocer to L5A 4E6 (3-5 min up Hurontario). Does not run weekly salmon promos every cycle; verify frozen wild Compliments packs in bunkers.",
+      "coordinates": {
+        "lat": 43.577456,
+        "lon": -79.613893
+      },
+      "drivingKm": 1.5,
+      "driveMin": {
+        "min": 3,
+        "max": 5
+      },
+      "transitMin": {
+        "min": 7,
+        "max": 10
+      },
+      "transitRoute": "MiWay Route 2 Hurontario Northbound",
+      "auditNote": "Audited both active Dec 17-24 (Flipp #8269142, 214 items) and upcoming Dec 25-31 (Flipp #8285209, 144 items) Ontario flyers: zero advertised salmon items. Direct freshco.com product search returned HTTP 403 anti-bot block; unverified regular shelf price not fabricated.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/flyer/8269142-freshco-weekly-eflyer-1217-1224",
+        "https://flipp.com/en-ca/mississauga-on/flyer/8285209-freshco-weekly-eflyer-1225-1231"
+      ],
+      "verifiedDate": "2026-12-24",
+      "walkNote": "15-18 min walk"
+    },
+    {
+      "id": "foodbasics-hurontario",
+      "name": "Food Basics & Pharmacy (Hurontario & Dundas)",
+      "chain": "Food Basics",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "2550 Hurontario St, Mississauga, ON L5B 1N5",
+      "phone": "(905) 275-1848",
+      "hours": "Mon-Fri 8:00 AM - 9:00 PM; Sat-Sun 8:00 AM - 8:00 PM",
+      "holidayNote": "Verified on Dec 17-25 flyer banner: Open Dec 24 (Christmas Eve) 7:00 AM - 6:00 PM; closed Dec 25.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas cycle: Dec 17-25)",
+      "counterType": "Pre-packaged chilled meat/seafood bunker + strong budget frozen salmon range (Selection, Chelsea, High Liner)",
+      "tips": "Second-closest major grocer to L5A 4E6 (right beside FreshCo). Best everyday frozen value packs (Selection 700g at $21.41/kg) and active $8.98/lb fresh Atlantic value packs.",
+      "coordinates": {
+        "lat": 43.578859,
+        "lon": -79.615272
+      },
+      "drivingKm": 1.77,
+      "driveMin": {
+        "min": 4,
+        "max": 6
+      },
+      "transitMin": {
+        "min": 8,
+        "max": 11
+      },
+      "transitRoute": "MiWay Route 2 Hurontario Northbound",
+      "auditNote": "Verified live via both Flipp (#8264209) and foodbasics.ca localized to 'Food Basics & Pharmacy - Mississauga'. Note one online listing anomaly (p/237812 at $5.99/lb) explicitly flagged.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1059700311-food-basics-weekly-ad",
+        "https://www.foodbasics.ca/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/fresh-atlantic-salmon-fillets/p/237234"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "farmboy-port-credit",
+      "name": "Farm Boy (Port Credit)",
+      "chain": "Farm Boy",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "175 Lakeshore Rd W, Mississauga, ON L5H 0A6",
+      "phone": "(905) 271-5055",
+      "hours": "Mon-Sun 8:00 AM - 9:00 PM",
+      "holidayNote": "Reduced Christmas Eve hours; closed Dec 25. Boxing Week flyer runs Dec 26 - Jan 1.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas: Dec 17-24; Boxing Week: Dec 26-Jan 1)",
+      "counterType": "Full-service Butcher & Sustainable Seafood counter ('Good Catch' program) + private-label smoked salmon",
+      "tips": "Quick 6-minute run south down Hurontario to Lakeshore. Explicitly labels origin (Chile Coho vs Product of Canada smoked) and previously-frozen status.",
+      "coordinates": {
+        "lat": 43.55637,
+        "lon": -79.580164
+      },
+      "drivingKm": 2.89,
+      "driveMin": {
+        "min": 6,
+        "max": 9
+      },
+      "transitMin": {
+        "min": 14,
+        "max": 18
+      },
+      "transitRoute": "MiWay Route 2 Hurontario Southbound -> Route 23 Lakeshore West",
+      "auditNote": "Verified live via Flipp (#8281204) and Farm Boy official digital flyer (Dec 17-24 PDF + Dec 26-Jan 1 Simple Flyer).",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1061438591-farm-boy-weekly",
+        "https://www.farmboy.ca/weekly-flyer-specials/"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "montanha-cawthra",
+      "name": "Montanha Fish Store",
+      "chain": "Independent Fishmonger",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "2480 Cawthra Rd, Mississauga, ON L5A 2X2",
+      "phone": "(905) 275-0151",
+      "hours": "In-store hours not publicly indexed; call (905) 275-0151 before visiting",
+      "holidayNote": "Call ahead for holiday fishmonger hours and fresh catch arrival.",
+      "flyerCycle": "Daily counter market board (no weekly digital flyer)",
+      "counterType": "Traditional European/Portuguese-style neighborhood fishmonger",
+      "tips": "Right inside postal FSA L5A (5-7 min drive). Call ahead to check daily whole-fish and salmon arrivals.",
+      "coordinates": {
+        "lat": 43.591701,
+        "lon": -79.597089
+      },
+      "drivingKm": 3.19,
+      "driveMin": {
+        "min": 5,
+        "max": 8
+      },
+      "transitMin": {
+        "min": 16,
+        "max": 22
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 1 Dundas East -> Route 8 Cawthra",
+      "auditNote": "No active website or online flyer catalog; counter pricing is in-store only. Recorded transparently without fabricated numbers.",
+      "sourceUrls": [
+        "https://www.yellowpages.ca/bus/Ontario/Mississauga/Montanha-Fish-Store/100668452.html"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "metro-iona",
+      "name": "Metro (Iona Plaza / Mississauga Valley)",
+      "chain": "Metro",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "1585 Mississauga Valley Blvd, Mississauga, ON L5A 3W9",
+      "phone": "(905) 279-8872",
+      "hours": "Mon-Fri 7:00 AM - 10:00 PM (seasonal up to 11 PM); Sat-Sun 8:00 AM - 9:00 PM",
+      "holidayNote": "Closed Christmas Day (Dec 25); online promo notes 'On sale until December 24, 2026'.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas cycle: Dec 17-25)",
+      "counterType": "Full-service seafood counter + pre-packed value trays + wide frozen wild & smoked selection",
+      "tips": "Watch flyer unit math: Metro's Dec 17-25 flyer prints $9.99/lb as '$2.21/100g' (true value is $2.202/100g). Also carries Boneless Coho Value Pack on sale at $9.99/lb online!",
+      "coordinates": {
+        "lat": 43.592264,
+        "lon": -79.625769
+      },
+      "drivingKm": 3.51,
+      "driveMin": {
+        "min": 6,
+        "max": 9
+      },
+      "transitMin": {
+        "min": 16,
+        "max": 22
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North -> Route 3 Bloor / Route 61",
+      "auditNote": "Verified live on metro.ca localized to 'Metro Mississauga Valley Blvd.' AND Flipp (#8279519).",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1061283024-metro-ontario",
+        "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/fresh-canadian-salmon-fillet/p/223342",
+        "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/boneless-coho-salmon-fillet/p/239135"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "longos-applewood",
+      "name": "Longo's (Applewood)",
+      "chain": "Longo's",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "1125 North Service Rd, Mississauga, ON L4Y 1A5",
+      "phone": "(905) 277-8585",
+      "hours": "Mon-Fri 7:00 AM - 9:00 PM; Sat-Sun 7:00 AM - 8:00 PM",
+      "holidayNote": "Flyer banner confirms: Closed Christmas Day (Dec 25); open Boxing Day (Dec 26).",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas cycle: Dec 17-24)",
+      "counterType": "Full-service seafood counter featuring True North Canadian Atlantic, Organic Atlantic, steaks & smoked lines",
+      "tips": "Fast straight run east along North Service Rd (6-8 min). Check Thank You Rewards member pricing on True North 900g sides ($30 member vs $35 non-member).",
+      "coordinates": {
+        "lat": 43.592505,
+        "lon": -79.57445
+      },
+      "drivingKm": 3.85,
+      "driveMin": {
+        "min": 6,
+        "max": 9
+      },
+      "transitMin": {
+        "min": 15,
+        "max": 20
+      },
+      "transitRoute": "MiWay Route 4 North Service Rd Eastbound",
+      "auditNote": "Verified live via Flipp (#8267787); direct longos.com search returned HTTP 403 anti-bot gate.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1060396934-longos-weekly-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1060398214-longos-weekly-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1061408153-longos-weekly-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "loblaws-port-credit",
+      "name": "Loblaws (Port Credit)",
+      "chain": "Loblaws",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "250 Lakeshore Rd W, Mississauga, ON L5H 1G6",
+      "phone": "(905) 271-1474",
+      "hours": "Mon-Sun 7:00 AM - 9:00 PM",
+      "holidayNote": "Dec 17-24 flyer expires tonight; Boxing Week flyer (Dec 26-29) pivots to 113-122g portions at $5.00.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas: Dec 17-24; Boxing Week: Dec 26-29)",
+      "counterType": "Full-service seafood counter + PC / Blue Menu chilled & frozen lines + tataki/smoked",
+      "tips": "Tied for #1 fresh Atlantic fillet price today ($8.88/lb / $19.58/kg, Save up to 43%) in Family Size trays — right down the road from Farm Boy Port Credit.",
+      "coordinates": {
+        "lat": 43.546864,
+        "lon": -79.592291
+      },
+      "drivingKm": 4.0,
+      "driveMin": {
+        "min": 8,
+        "max": 11
+      },
+      "transitMin": {
+        "min": 16,
+        "max": 22
+      },
+      "transitRoute": "MiWay Route 2 Hurontario South -> Route 23 Lakeshore West",
+      "auditNote": "Verified live via Flipp (#8278252 Dec 17-24 and #8288787 Dec 26-29); direct loblaws.ca search returned HTTP 403.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1060988550-loblaws-weekly-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1062493892-loblaws-weekly-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "nofrills-vitos",
+      "name": "Vito's No Frills (Silver Creek)",
+      "chain": "No Frills",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "680 Silver Creek Blvd, Mississauga, ON L5A 3Z1",
+      "phone": "(905) 279-1449",
+      "hours": "Mon-Sat 7:00 AM - 9:00 PM; Sun 8:00 AM - 9:00 PM",
+      "holidayNote": "Dec 17-24 flyer ends tonight; Dec 25-31 flyer (#8288516) has zero fresh salmon features.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas: Dec 17-24; Boxing Week: Dec 25-31)",
+      "counterType": "Pre-packed fresh fillets & smoked steelhead packs in chilled meat bunker (no service counter)",
+      "tips": "Inside L5A! Today's #1 dual steal: Fresh Atlantic Salmon Fillet at $8.88/lb ($19.58/kg) AND DOM Smoked Steelhead 250g at $8.88 ($35.52/kg — lowest smoked price in Mississauga!). Buy before close Dec 24; next week's flyer drops salmon.",
+      "coordinates": {
+        "lat": 43.595339,
+        "lon": -79.603942
+      },
+      "drivingKm": 4.17,
+      "driveMin": {
+        "min": 7,
+        "max": 10
+      },
+      "transitMin": {
+        "min": 18,
+        "max": 24
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North -> Route 1 Dundas East / Route 8 Cawthra",
+      "auditNote": "Verified via Flipp live API (#8277991 item 1061043030, valid Dec 17-24); note Flipp web UI began redirecting canonical No Frills links to Dec 25-31 flyer (#8288516) on Christmas Eve.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1061043030-no-frills-weekly-flyer",
+        "https://flipp.com/en-ca/mississauga-on/flyer/8288516-no-frills-weekly-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "rcss-mavis",
+      "name": "Real Canadian Superstore (Mavis & Dundas)",
+      "chain": "Real Canadian Superstore",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "3045 Mavis Rd, Mississauga, ON L5C 1T7",
+      "phone": "(905) 273-4900",
+      "hours": "Mon-Sun 7:00 AM - 11:00 PM",
+      "holidayNote": "Flyer banner confirms: Most stores open 7:00 AM - 7:00 PM Dec 24; closed Dec 25.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas: Dec 17-24; Boxing Week: Dec 26-29)",
+      "counterType": "High-volume full seafood counter + Club/Family Size skin-on trays + PC frozen/smoked",
+      "tips": "Co-Champion Catch of the Week: Skin-On Family Size Fresh Atlantic Salmon Fillets at $8.88/lb ($19.58/kg, Save 47%!) — verified SKU 20720065_KG, 7-10 min from L5A 4E6.",
+      "coordinates": {
+        "lat": 43.572236,
+        "lon": -79.640936
+      },
+      "drivingKm": 4.66,
+      "driveMin": {
+        "min": 7,
+        "max": 11
+      },
+      "transitMin": {
+        "min": 16,
+        "max": 22
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North -> Route 1 Dundas West to Mavis",
+      "auditNote": "Verified live via Flipp (#8277845 Dec 17-24 and #8288941 Dec 26-29) with unobstructed Playwright proof capture.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1062417691-real-canadian-superstore-weekly-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1062470266-real-canadian-superstore-weekly-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "tnt-central-pkwy",
+      "name": "T&T Supermarket (Central Parkway)",
+      "chain": "T&T Supermarket",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "715 Central Parkway West, Mississauga, ON L5B 4L1",
+      "phone": "(905) 306-8398",
+      "hours": "Mon-Sun 9:00 AM - 11:00 PM",
+      "holidayNote": "Open late (11 PM) daily; check holiday adjustments on Dec 24/25.",
+      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24; seafood flash specials frequently Fri-Mon 4-day windows!)",
+      "counterType": "High-turnover Asian live-tank & ice seafood counter + T&T Kitchen sashimi bar",
+      "tips": "CRITICAL FLYER TRAP: T&T's $8.98/lb Fresh Atlantic Salmon Steak was a 4-day special (Dec 18-21) that EXPIRED 3 days ago even though the main flyer runs Dec 18-24! Always verify the red '4 DAYS' badge. Go here for T&T Kitchen sashimi trays ($15.99/160g ref) and fresh salmon heads/collars.",
+      "coordinates": {
+        "lat": 43.577137,
+        "lon": -79.644425
+      },
+      "drivingKm": 4.66,
+      "driveMin": {
+        "min": 8,
+        "max": 12
+      },
+      "transitMin": {
+        "min": 18,
+        "max": 25
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North -> Route 1 Dundas West -> Route 6/38",
+      "auditNote": "Flipp (#8285606 item 1062011339) verified $8.98/lb Atlantic Salmon Steak expired Dec 21, 2026. Direct tntsupermarket.com returned Akamai HTTP 403 to headless browser; T&T Kitchen Atlantic Salmon Sashimi 160g ($15.99) noted as search-indexed online reference.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1062011339-tt-supermarket-weekly-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "wholefoods-sq1",
+      "name": "Whole Foods Market (Square One)",
+      "chain": "Whole Foods Market",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "155 Square One Dr, Mississauga, ON L5B 0E2",
+      "phone": "(905) 275-9393",
+      "hours": "Mon-Sun 8:00 AM - 9:00 PM",
+      "holidayNote": "Verify Christmas Eve early close; closed Christmas Day.",
+      "flyerCycle": "Wednesday-Tuesday weekly sales (Prime Member exclusive discounts)",
+      "counterType": "Full-service sustainably sourced seafood counter (Responsibly Farmed Atlantic, Wild Alaskan Sockeye, Wild Coho, seasonal Wild King/Chinook)",
+      "tips": "Best Mississauga grocery counter for wild Pacific varieties (Sockeye, Coho, seasonal King) and strict aquaculture standards, but expect premium pricing (~$14.99-$31.99/lb typical). Bring Amazon Prime barcode for 10% extra off weekly sales.",
+      "coordinates": {
+        "lat": 43.595772,
+        "lon": -79.644734
+      },
+      "drivingKm": 4.86,
+      "driveMin": {
+        "min": 8,
+        "max": 12
+      },
+      "transitMin": {
+        "min": 14,
+        "max": 18
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North direct to City Centre Terminal",
+      "auditNote": "Whole Foods Canada does not publish static unauthenticated Square One counter prices on wholefoodsmarket.com (store URL /sales-flyer requires region/Amazon sign-in). Marked unverified_online; call (905) 275-9393 for exact daily wild salmon counter rates.",
+      "sourceUrls": [
+        "https://www.wholefoodsmarket.com/sales-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "walmart-sq1",
+      "name": "Walmart Supercentre (Square One)",
+      "chain": "Walmart",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "100 City Centre Dr, Mississauga, ON L5B 2C9",
+      "phone": "(905) 270-7151",
+      "hours": "Mon-Sun 7:00 AM - 11:00 PM",
+      "holidayNote": "Closes early Christmas Eve; closed Dec 25. Boxing Week flyer runs Dec 25-30.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas: Dec 17-24; Boxing Week: Dec 25-30)",
+      "counterType": "Pre-packaged chilled seafood bunker (Your Fresh Market) + frozen value packs",
+      "tips": "Surprise #1 Coho deal in Mississauga today: Coho Salmon Side at $8.97/lb ($19.78/kg) through Dec 24 — beats Sobeys ($8.99/lb) and Farm Boy ($11.99/lb)!",
+      "coordinates": {
+        "lat": 43.592464,
+        "lon": -79.642981
+      },
+      "drivingKm": 4.94,
+      "driveMin": {
+        "min": 8,
+        "max": 12
+      },
+      "transitMin": {
+        "min": 13,
+        "max": 17
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North direct to Square One",
+      "auditNote": "Verified live via Flipp (#8268347 Dec 17-24 and #8275392 Dec 25-30).",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1060322689-walmart-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1061536897-walmart-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "oceans-hurontario",
+      "name": "Oceans Fresh Food Market (Hurontario)",
+      "chain": "Oceans / Nations Group",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "4557 Hurontario St, Mississauga, ON L4Z 3M1",
+      "phone": "(905) 568-8988",
+      "hours": "Mon-Thu 9:30 AM - 9:00 PM; Fri-Sun 9:00 AM - 9:00 PM",
+      "holidayNote": "Flyer banner confirms: Closed Christmas Day, Friday Dec 25.",
+      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24)",
+      "counterType": "Massive multicultural live-tank & ice seafood market with free whole-fish cleaning/filleting + frozen seafood + sushi bar",
+      "tips": "Straight shot north up Hurontario (9-13 min). Beat Highland Farms by $3 on identical 400g DOM Norwegian Fjord Smoked Steelhead ($19.99 vs $22.99) in Dec 18-24 flyer! Raw fresh salmon counter priced daily in-store.",
+      "coordinates": {
+        "lat": 43.605522,
+        "lon": -79.64962
+      },
+      "drivingKm": 5.51,
+      "driveMin": {
+        "min": 9,
+        "max": 13
+      },
+      "transitMin": {
+        "min": 18,
+        "max": 24
+      },
+      "transitRoute": "MiWay Route 2 Hurontario Northbound direct",
+      "auditNote": "Visually verified all 4 pages of official Dec 18-24 Mississauga flyer hosted at nationsfreshfoods.ca/flyer?store=oceans-mississauga (oceansfood.ca redirects to nationsfreshfoods.ca). Found DOM Smoked Salmon 400g $19.99 (Page 2) and Sake Salmon Sushi $7.29/order (Page 4); no raw salmon cut advertised this week.",
+      "sourceUrls": [
+        "https://www.nationsfreshfoods.ca/flyer?store=oceans-mississauga",
+        "https://www.nationsfreshfoods.ca/stores/oceans-mississauga"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "costco-dundas-e",
+      "name": "Costco Wholesale (Central Mississauga — Dundas E)",
+      "chain": "Costco",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "1570 Dundas St E, Mississauga, ON L4X 1L4",
+      "phone": "(905) 624-8886",
+      "hours": "Mon-Fri 9:00 AM - 8:30 PM; Sat 9:00 AM - 6:00 PM; Sun 10:00 AM - 6:00 PM",
+      "holidayNote": "Reduced Christmas Eve warehouse hours; closed Dec 25.",
+      "flyerCycle": "Weekly/bi-weekly member savings coupons (Dec 21-27 grocery flyer #8291420 audited)",
+      "counterType": "High-turnover bulk chilled whole sides (farmed Atlantic, seasonal wild Sockeye) + Kirkland Signature frozen wild sockeye & farmed Atlantic portions (membership required)",
+      "tips": "Requires paid Costco membership ($65-$130/yr). Bulk fresh Atlantic sides (typically 1.3-1.8 kg trays) are famously thick center-cut quality; frozen Kirkland Wild Sockeye 1.36 kg bags are year-round staples.",
+      "coordinates": {
+        "lat": 43.6111,
+        "lon": -79.580729
+      },
+      "drivingKm": 6.11,
+      "driveMin": {
+        "min": 9,
+        "max": 14
+      },
+      "transitMin": {
+        "min": 22,
+        "max": 30
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 1 Dundas Eastbound",
+      "auditNote": "Audited Costco Grocery flyer Dec 21-27 (#8291420, 106 items): zero salmon deals. Live Mississauga warehouse fresh counter and sameday.costco.ca pricing is membership/postal-login gated and not publicly accessible without auth; typical warehouse rates (~$32-$35/kg) are NOT entered as verified prices.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/flyer/8291420-costco-grocery"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "btrust-central-pkwy",
+      "name": "BTrust Supermarket (Mississauga)",
+      "chain": "BTrust Supermarket",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "1177 Central Parkway W, Unit 30, Mississauga, ON L5C 4P3",
+      "phone": "(905) 270-8838",
+      "hours": "Mon-Sun 9:00 AM - 9:00 PM (verified directly on Dec 18-24 flyer header)",
+      "holidayNote": "Verify holiday schedule by phone (905) 270-8838.",
+      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24)",
+      "counterType": "Large Asian live-tank & ice seafood counter with custom cutting + sushi counter",
+      "tips": "Strong whole-fish seafood counter (affiliated with Terra Foodmart). Check Friday-Sunday weekend fish specials.",
+      "coordinates": {
+        "lat": 43.567609,
+        "lon": -79.661005
+      },
+      "drivingKm": 6.7,
+      "driveMin": {
+        "min": 10,
+        "max": 14
+      },
+      "transitMin": {
+        "min": 24,
+        "max": 32
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 26 Burnhamthorpe West / Route 6",
+      "auditNote": "Visually inspected all 4 official flyer pages (Dec 18-24, 2026) at btrustsupermarket.com AND audited Flipp (#8287310, 134 items): zero raw or smoked salmon promos this week (seafood section featured Live Lobster $9.99/lb, King Fish Steak $12.99/lb, Tuna $10.99/lb).",
+      "sourceUrls": [
+        "https://www.btrustsupermarket.com/products/btrust-mississauga-weekly-flyer-may-03-may-09"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "yuanming-burnhamthorpe",
+      "name": "Yuan Ming Supermarket",
+      "chain": "Yuan Ming Supermarket",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "1000 Burnhamthorpe Rd W, Mississauga, ON L5C 2S4",
+      "phone": "(905) 949-1921",
+      "hours": "Mon-Sun 8:30 AM - 9:00 PM (verified directly on yuanming.ca)",
+      "holidayNote": "Typically open holidays; call (905) 949-1921 to confirm Christmas Day.",
+      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24)",
+      "counterType": "55,000 sq ft Asian supermarket with large live/fresh seafood counter",
+      "tips": "Across the plaza corridor from BTrust. Check in-store daily salmon steak/belly board when flyer focuses on lobster/shrimp.",
+      "coordinates": {
+        "lat": 43.5717,
+        "lon": -79.658606
+      },
+      "drivingKm": 6.7,
+      "driveMin": {
+        "min": 10,
+        "max": 14
+      },
+      "transitMin": {
+        "min": 23,
+        "max": 30
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 26 Burnhamthorpe West",
+      "auditNote": "Audited Dec 18-24 Flipp flyer (#8287309, 93 items) and yuanming.ca homepage: zero salmon items advertised this week (seafood specials were Live Lobster $10.99/lb and Black Tiger Shrimp $9.99).",
+      "sourceUrls": [
+        "https://yuanming.ca/",
+        "https://flipp.com/en-ca/mississauga-on/flyer/8287309-yuan-ming-supermarket-indexed-weekly"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "angelos-waterfront",
+      "name": "Angelo's Waterfront Seafood Market",
+      "chain": "Independent Fishmonger",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "3631 Dixie Rd, Unit 5, Mississauga, ON L4Y 4H2",
+      "phone": "(905) 624-3477",
+      "hours": "Mon Closed; Tue 10:00 AM - 6:00 PM; Wed-Fri 9:00 AM - 6:00 PM; Sat 9:00 AM - 5:00 PM; Sun 10:00 AM - 3:00 PM",
+      "holidayNote": "Closed Mondays year-round; call (905) 624-3477 for Dec 24 holiday cutoff.",
+      "flyerCycle": "Ongoing fishmonger counter price board published live at angeloswaterfront.ca",
+      "counterType": "Mississauga's premier dedicated traditional fishmonger (sushi-grade New Brunswick Atlantic, Irish Organic Atlantic, house-cut steaks/tails, house-smoked pieces/slices, BC wild smoked sockeye)",
+      "tips": "THE destination for raw sushi/sashimi preparation at home: their $27.99/lb New Brunswick Atlantic fillet is explicitly sold as sushi-grade usable raw within 48 hours of purchase. Note: Online prices may differ slightly from daily in-store board.",
+      "coordinates": {
+        "lat": 43.622098,
+        "lon": -79.600836
+      },
+      "drivingKm": 7.81,
+      "driveMin": {
+        "min": 11,
+        "max": 15
+      },
+      "transitMin": {
+        "min": 26,
+        "max": 34
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 26 Burnhamthorpe East to Dixie",
+      "auditNote": "Verified live directly on angeloswaterfront.ca (/fillets/, /smoked-seafood/, /frozen/, /collections/all) with Playwright proof screenshots.",
+      "sourceUrls": [
+        "https://angeloswaterfront.ca/fillets/",
+        "https://angeloswaterfront.ca/smoked-seafood/",
+        "https://angeloswaterfront.ca/frozen/",
+        "https://angeloswaterfront.ca/fresh-atlantic-salmon-fillet/"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "starsky-dundas-e",
+      "name": "Starsky Fine Foods (Mississauga East)",
+      "chain": "Starsky Fine Foods",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "2040 Dundas St E, Mississauga, ON L4X 2X8",
+      "phone": "(905) 282-1515",
+      "hours": "Mon-Fri 8:00 AM - 9:00 PM; Sat 8:00 AM - 8:00 PM; Sun 9:00 AM - 6:00 PM",
+      "holidayNote": "Verified live on starskycanada.com: Open Dec 24 (Christmas Eve) 8:00 AM - 5:00 PM at both Mississauga East and West.",
+      "flyerCycle": "Bi-weekly holiday circular (Dec 17 - Dec 30, 2026)",
+      "counterType": "European-style fresh seafood & massive smoked-fish deli counter",
+      "tips": "Best European deli smoked-fish counter in Mississauga. Active through Dec 30 (rare post-Christmas continuity!): Fresh Atlantic Fillet $12.99/lb + smoked salmon chunks $5.99/100g & sliced $6.79/100g.",
+      "coordinates": {
+        "lat": 43.622543,
+        "lon": -79.568459
+      },
+      "drivingKm": 7.74,
+      "driveMin": {
+        "min": 11,
+        "max": 15
+      },
+      "transitMin": {
+        "min": 25,
+        "max": 32
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 1 Dundas Eastbound",
+      "auditNote": "Verified live via Flipp (#8283014) and starskycanada.com/newest-flyers/ with Playwright proof screenshot.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1061704141-starsky-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1061704147-starsky-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1061704138-starsky-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "freshpalace-creditview",
+      "name": "Fresh Palace Supermarket",
+      "chain": "Fresh Palace",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "4040 Creditview Rd, Mississauga, ON L5C 3Y8",
+      "phone": "(905) 272-8886",
+      "hours": "Mon-Sun 9:00 AM - 9:00 PM",
+      "holidayNote": "Verify holiday schedule by phone.",
+      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24)",
+      "counterType": "Full Asian live & fresh ice seafood market",
+      "tips": "Today's #1 active fresh raw salmon steak steal in Mississauga: $7.98/lb ($17.59/kg, Reg $9.99) plus Fresh Salmon Fillet at $9.99/lb ($22.02/kg, Reg $12.99) through Dec 24!",
+      "coordinates": {
+        "lat": 43.56845,
+        "lon": -79.665747
+      },
+      "drivingKm": 7.33,
+      "driveMin": {
+        "min": 12,
+        "max": 16
+      },
+      "transitMin": {
+        "min": 28,
+        "max": 35
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 26 Burnhamthorpe West to Creditview",
+      "auditNote": "Verified live via Flipp (#8287898) and visible in Flipp search proof screenshot.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1062295502-fresh-palace-indexed-weekly",
+        "https://flipp.com/en-ca/mississauga-on/item/1062295519-fresh-palace-indexed-weekly"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "foodworldplus-matheson",
+      "name": "Food World Plus (Former Highland Farms Matheson Site)",
+      "chain": "Food World Plus (JDass Corp)",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "50 Matheson Blvd E, Mississauga, ON L4Z 1N5",
+      "phone": "(905) 502-8880",
+      "hours": "Mon-Sat 7:00 AM - 9:00 PM (website header lists Thu 9:00 AM - 9:00 PM); Sun 8:00 AM - 8:00 PM",
+      "holidayNote": "Website header live on Dec 24 shows 'THU - 9:00 AM - 9:00 PM'.",
+      "flyerCycle": "Ontario Thursday weekly release (Dec 10-24 flyer ending; next flyer 'Coming Soon' on site)",
+      "counterType": "Large 176,000 sq ft international mega-market seafood counter with free scaling/gutting/filleting/steaking",
+      "tips": "IMPORTANT 2026 UPDATE: Highland Farms at 50 Matheson Blvd E permanently closed Nov 23, 2025 after 27 years. Food World Plus opened here late Oct 2026 with a full fresh fish market!",
+      "coordinates": {
+        "lat": 43.621275,
+        "lon": -79.670311
+      },
+      "drivingKm": 7.93,
+      "driveMin": {
+        "min": 12,
+        "max": 16
+      },
+      "transitMin": {
+        "min": 22,
+        "max": 28
+      },
+      "transitRoute": "MiWay Route 2 / Route 103 Hurontario Northbound",
+      "auditNote": "Audited Flipp flyer (#8267786 Dec 10-24, 134 items): zero salmon deals. Official page foodworldplus.ca/pages/weekly-flyer-and-deals shows 'Weekly Flyer And Deals Coming Soon' on Dec 24. (Highland Farms' remaining Vaughan/Scarborough stores advertise $13.99/lb fresh Atlantic Dec 10-24 and $22.99 400g smoked steelhead Dec 24-31, noted separately as non-Mississauga.)",
+      "sourceUrls": [
+        "https://foodworldplus.ca/pages/weekly-flyer-and-deals",
+        "https://flipp.com/en-ca/mississauga-on/flyer/8267786-food-world-plus-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "terra-dundas-w",
+      "name": "Terra Foodmart (Mississauga)",
+      "chain": "Terra Foodmart (BTrust Group)",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "2458 Dundas St W, Mississauga, ON L5K 1R8",
+      "phone": "(905) 823-9888",
+      "hours": "Mon-Sun 8:30 AM - 9:00 PM",
+      "holidayNote": "Verify Christmas Day hours in-store.",
+      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24)",
+      "counterType": "Large Asian fresh ice seafood counter",
+      "tips": "Fresh Salmon Steak at $8.88/lb (flyer prints $19.56/kg vs exact $19.58/kg — tiny rounding quirk!) valid through Dec 24.",
+      "coordinates": {
+        "lat": 43.527246,
+        "lon": -79.675187
+      },
+      "drivingKm": 10.23,
+      "driveMin": {
+        "min": 12,
+        "max": 16
+      },
+      "transitMin": {
+        "min": 28,
+        "max": 36
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 1 Dundas Westbound",
+      "auditNote": "Verified live via Flipp (#8287316) and visible in Flipp search screenshot.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1062205402-terra-foodmart-indexed-weekly"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "adonis-eglinton",
+      "name": "Marché Adonis (Mississauga — Eglinton W)",
+      "chain": "Marché Adonis (Metro Inc.)",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "1240 Eglinton Ave W, Mississauga, ON L5V 1N3",
+      "phone": "(905) 363-0707",
+      "hours": "Mon-Sun 8:00 AM - 9:00 PM (Sun occasionally 8:00 PM)",
+      "holidayNote": "NEW weekly flyer starts TODAY (Thursday Dec 24) and runs through Wednesday Dec 30!",
+      "flyerCycle": "Ontario Thursday-Wednesday (NEW active cycle: Dec 24 - Dec 30, 2026)",
+      "counterType": "High-volume Mediterranean full-service fish counter with complimentary cleaning/portioning & house-marinated salmon",
+      "tips": "BEST POST-CHRISTMAS FRESH SALMON RUN: While Loblaws/Superstore/No Frills $8.88/lb deals expire tonight (Dec 24), Adonis JUST STARTED a full 7-day cycle (Dec 24-30) with Fresh Atlantic Salmon Fillet at $9.99/lb ($22.02/kg, 35% savings) and marinated fillets at $10.99/lb!",
+      "coordinates": {
+        "lat": 43.579033,
+        "lon": -79.681665
+      },
+      "drivingKm": 9.2,
+      "driveMin": {
+        "min": 14,
+        "max": 19
+      },
+      "transitMin": {
+        "min": 32,
+        "max": 40
+      },
+      "transitRoute": "MiWay Route 2 Hurontario North -> Route 35 Eglinton Westbound",
+      "auditNote": "Verified live via Flipp (#8289052 Dec 24-30) and groupeadonis.ca/en/flyer with unobstructed Playwright proof screenshot.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1062446234-adonis-weekly",
+        "https://flipp.com/en-ca/mississauga-on/item/1062446587-adonis-weekly",
+        "https://flipp.com/en-ca/mississauga-on/item/1062446509-adonis-weekly"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "nations-eglinton",
+      "name": "Nations Fresh Foods (Mississauga)",
+      "chain": "Oceans / Nations Group",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "2933-B Eglinton Ave W, Mississauga, ON L5M 6J3",
+      "phone": "(905) 828-8688",
+      "hours": "Mon-Sun 9:00 AM - 8:45 PM (verified live on nationsfreshfoods.ca store dropdown)",
+      "holidayNote": "Verify Dec 25 closure.",
+      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24, with Fri-Sun flash fish deals)",
+      "counterType": "Massive multicultural live-tank & whole-fish market",
+      "tips": "Sister banner to Oceans Hurontario. Featured a jaw-dropping $4.79/lb ($10.56/kg) Fresh Whole Salmon in its Dec 18-24 flyer — BUT restricted to 'Fri-Sun Only' (Dec 18-20, now expired!). Watch every Friday morning for weekend whole-fish steals.",
+      "coordinates": {
+        "lat": 43.550882,
+        "lon": -79.715811
+      },
+      "drivingKm": 13.85,
+      "driveMin": {
+        "min": 16,
+        "max": 21
+      },
+      "transitMin": {
+        "min": 38,
+        "max": 48
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 35 Eglinton West",
+      "auditNote": "Visually verified on official Mississauga flyer Page 1 (nationsfreshfoods.ca/flyer?store=nations-mississauga) with Playwright proof screenshot. Fri-Sun Only window (Dec 18-20) clearly flagged as expired as of Dec 24.",
+      "sourceUrls": [
+        "https://www.nationsfreshfoods.ca/flyer?store=nations-mississauga"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "a1-kennedy",
+      "name": "A1 Cash + Carry (Mississauga Kennedy)",
+      "chain": "A1 Cash + Carry",
+      "status": "open",
+      "city": "Mississauga",
+      "inMississauga": true,
+      "address": "6400 Kennedy Rd, Mississauga, ON L5T 2Z5",
+      "phone": "(905) 696-7722",
+      "hours": "Mon-Fri 8:00 AM - 6:00 PM; Sat 8:00 AM - 5:00 PM; Sun 9:00 AM - 4:00 PM",
+      "holidayNote": "Free registration available online or at service desk (primarily foodservice wholesale, open to registered shoppers).",
+      "flyerCycle": "Monthly wholesale circular (Dec 1 - Dec 31, 2026)",
+      "counterType": "Commercial freezer wholesale cases (5 lb skinless boneless portion boxes)",
+      "tips": "Lowest verified skinless/boneless frozen portion price in Mississauga all month: 5 lb case of 5 oz portions for $39.98 ($8.00/lb / $17.63/kg) through Dec 31!",
+      "coordinates": {
+        "lat": 43.642731,
+        "lon": -79.679656
+      },
+      "drivingKm": 14.0,
+      "driveMin": {
+        "min": 16,
+        "max": 22
+      },
+      "transitMin": {
+        "min": 40,
+        "max": 50
+      },
+      "transitRoute": "MiWay Route 2 Hurontario -> Route 53 Kennedy",
+      "auditNote": "Verified live via Flipp (#8293737 Dec 1-31).",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1063120865-a1-cash-carry-monthly-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "sobeys-maplegrove",
+      "name": "Sobeys (Maple Grove — Oakville; Closest Open Sobeys)",
+      "chain": "Sobeys",
+      "status": "regional_outside_mississauga",
+      "city": "Oakville",
+      "inMississauga": false,
+      "address": "511 Maple Grove Dr, Oakville, ON L6J 4W3",
+      "phone": "(905) 849-0691",
+      "hours": "Mon-Sun 7:00 AM - 10:00 PM",
+      "holidayNote": "IMPORTANT 2026 UPDATE: Last Mississauga Sobeys (5602 Tenth Line W) closed Aug 28, 2024 (now Chalo FreshCo); Etobicoke Sobeys (125 The Queensway) closed Oct 24, 2025. Nearest physical store is Maple Grove Oakville (~16 min via QEW) or order via Voilà by Sobeys.",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas: Dec 17-24; Boxing Week: Dec 25-31)",
+      "counterType": "Full-service seafood counter + True North Canadian Atlantic + Compliments smoked",
+      "tips": "Watch the Boxing Week (Dec 25-31) Scene+ math: 908g skinless Atlantic fillet is $35.00 cash ($38.55/kg) — only drops to $27.53/kg effective if you value the 1,000 Scene+ points at $10!",
+      "coordinates": {
+        "lat": 43.479957,
+        "lon": -79.655435
+      },
+      "drivingKm": 13.93,
+      "driveMin": {
+        "min": 15,
+        "max": 20
+      },
+      "transitMin": {
+        "min": 42,
+        "max": 55
+      },
+      "transitRoute": "GO Train Lakeshore West (Port Credit -> Clarkson) + Oakville Transit",
+      "auditNote": "Verified live via Flipp (#8269212/#8268545 Dec 17-24 and #8291352 Dec 25-31) with Playwright proof screenshot.",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1060432128-sobeys-weekly-eflyer-1217-1224",
+        "https://flipp.com/en-ca/mississauga-on/item/1062774508-sobeys-weekly-eflyer-1225-1231"
+      ],
+      "verifiedDate": "2026-12-24"
+    },
+    {
+      "id": "fortinos-oakville",
+      "name": "Fortinos (Oakville Lakeshore; Closest Open Fortinos)",
+      "chain": "Fortinos",
+      "status": "regional_outside_mississauga",
+      "city": "Oakville",
+      "inMississauga": false,
+      "address": "173 Lakeshore Rd W, Oakville, ON L6K 1E7",
+      "phone": "(905) 845-1900",
+      "hours": "Mon-Fri 7:00 AM - 9:00 PM; Sat-Sun 7:00 AM - 8:00 PM",
+      "holidayNote": "No Mississauga corporate branch; Oakville Lakeshore is closest via QEW West (~18 min).",
+      "flyerCycle": "Ontario Thursday-Wednesday (Christmas cycle: Dec 17-24)",
+      "counterType": "Italian-Canadian Pane Fresco & premium fish counter (carries Scottish Wester Ross Atlantic Salmon!)",
+      "tips": "Worth the Oakville run for artisanal Scottish Wester Ross Atlantic Salmon Fillet ($21.99/lb / $48.48/kg) and best PC 150g Smoked Atlantic price ($7.99 vs $9.00 at Loblaws).",
+      "coordinates": {
+        "lat": 43.438128,
+        "lon": -79.676737
+      },
+      "drivingKm": 18.35,
+      "driveMin": {
+        "min": 18,
+        "max": 24
+      },
+      "transitMin": {
+        "min": 45,
+        "max": 60
+      },
+      "transitRoute": "GO Train Lakeshore West to Oakville GO + Oakville Transit",
+      "auditNote": "Verified live via Flipp (#8278453 Dec 17-24).",
+      "sourceUrls": [
+        "https://flipp.com/en-ca/mississauga-on/item/1061088972-fortinos-weekly-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1061088937-fortinos-weekly-flyer",
+        "https://flipp.com/en-ca/mississauga-on/item/1061088503-fortinos-weekly-flyer"
+      ],
+      "verifiedDate": "2026-12-24"
+    }
+  ],
+  "offers": [
+    {
+      "id": "rcss-fresh-atlantic-fillet-888",
+      "storeId": "rcss-mavis",
+      "productName": "Fresh Atlantic Salmon Fillets (Skin-On, Family Size)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_skin_on",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 8.88,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062417691-real-canadian-superstore-weekly-flyer",
+      "printedMetric": "$19.58/kg",
+      "proofImage": "screenshots/02-flipp-superstore-atlantic-888.png",
+      "recordedNormalized": {
+        "perLb": 8.88,
+        "perKg": 19.58,
+        "per100g": 1.96,
+        "perServing": 3.33
+      }
+    },
+    {
+      "id": "nofrills-fresh-atlantic-fillet-888",
+      "storeId": "nofrills-vitos",
+      "productName": "Fresh Atlantic Salmon Fillet",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 8.88,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061043030-no-frills-weekly-flyer",
+      "printedMetric": "$19.58/kg",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "recordedNormalized": {
+        "perLb": 8.88,
+        "perKg": 19.58,
+        "per100g": 1.96,
+        "perServing": 3.33
+      }
+    },
+    {
+      "id": "loblaws-fresh-atlantic-fillet-888",
+      "storeId": "loblaws-port-credit",
+      "productName": "Fresh Atlantic Salmon Fillets (Family Size)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 8.88,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060988550-loblaws-weekly-flyer",
+      "printedMetric": "$19.58/kg",
+      "proofImage": "screenshots/03-flipp-loblaws-atlantic-888.png",
+      "recordedNormalized": {
+        "perLb": 8.88,
+        "perKg": 19.58,
+        "per100g": 1.96,
+        "perServing": 3.33
+      }
+    },
+    {
+      "id": "walmart-coho-side-897",
+      "storeId": "walmart-sq1",
+      "productName": "Coho Salmon Side (#51217212)",
+      "species": "coho",
+      "speciesConfirmed": true,
+      "harvest": "unspecified",
+      "format": "fresh_side",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 8.97,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060322689-walmart-flyer",
+      "printedMetric": "$19.78/kg",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "recordedNormalized": {
+        "perLb": 8.97,
+        "perKg": 19.78,
+        "per100g": 1.98,
+        "perServing": 3.36
+      }
+    },
+    {
+      "id": "foodbasics-fresh-atlantic-fillet-898",
+      "storeId": "foodbasics-hurontario",
+      "productName": "Fresh Atlantic Salmon Fillets (Family / Value Pack)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 8.98,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-25"
+      },
+      "verification": "verified_flyer_and_online",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1059700311-food-basics-weekly-ad",
+      "printedMetric": "$19.80/kg",
+      "proofImage": "screenshots/04-flipp-foodbasics-atlantic-898.png",
+      "recordedNormalized": {
+        "perLb": 8.98,
+        "perKg": 19.8,
+        "per100g": 1.98,
+        "perServing": 3.37
+      }
+    },
+    {
+      "id": "foodbasics-online-skinless-fillet-599-anomaly",
+      "storeId": "foodbasics-hurontario",
+      "productName": "Fresh Skinless Atlantic Salmon Fillet (500g avg., Online Listing #237812 — Verify In-Store)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_skinless",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 5.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": {
+        "min": 500,
+        "max": 500
+      },
+      "window": null,
+      "verification": "verified_with_anomaly_caveat",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.foodbasics.ca/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/fresh-skinless-atlantic-salmon-fillet/p/237812",
+      "printedMetric": "$13.21/kg",
+      "caveat": "$5.99/lb ($13.21/kg) is anomalously below Food Basics' own $8.98/lb value-pack sale and $14.99/lb regular rate — excluded from Catch of the Week champion until counter-verified",
+      "recordedNormalized": {
+        "perLb": 5.99,
+        "perKg": 13.21,
+        "per100g": 1.32,
+        "perServing": 2.24
+      }
+    },
+    {
+      "id": "sobeys-coho-fillet-899",
+      "storeId": "sobeys-maplegrove",
+      "productName": "Coho Salmon Fillets (Frozen or Previously Frozen)",
+      "species": "coho",
+      "speciesConfirmed": true,
+      "harvest": "unspecified",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "frozen_or_previously_frozen",
+      "origin": null,
+      "price": 8.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060432128-sobeys-weekly-eflyer-1217-1224",
+      "printedMetric": "$19.82/kg",
+      "proofImage": "screenshots/14-flipp-sobeys-coho-899.png",
+      "recordedNormalized": {
+        "perLb": 8.99,
+        "perKg": 19.82,
+        "per100g": 1.98,
+        "perServing": 3.37
+      }
+    },
+    {
+      "id": "metro-fresh-atlantic-valuepack-999",
+      "storeId": "metro-iona",
+      "productName": "Fresh Canadian Atlantic Salmon Fillets (Value Pack)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": "Canada",
+      "price": 9.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": {
+        "min": 900,
+        "max": 900
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-25"
+      },
+      "verification": "verified_flyer_and_online",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061283024-metro-ontario",
+      "printedMetric": "$2.21/100g (flyer) / $22.02/kg (metro.ca)",
+      "proofImage": "screenshots/05-flipp-metro-atlantic-999.png",
+      "recordedNormalized": {
+        "perLb": 9.99,
+        "perKg": 22.02,
+        "per100g": 2.2,
+        "perServing": 3.74
+      }
+    },
+    {
+      "id": "metro-boneless-coho-valuepack-999",
+      "storeId": "metro-iona",
+      "productName": "Boneless Coho Salmon Fillet (Value Pack, ~900g avg.)",
+      "species": "coho",
+      "speciesConfirmed": true,
+      "harvest": "unspecified",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 9.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": {
+        "min": 900,
+        "max": 900
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/boneless-coho-salmon-fillet/p/239135",
+      "printedMetric": "$22.02/kg",
+      "recordedNormalized": {
+        "perLb": 9.99,
+        "perKg": 22.02,
+        "per100g": 2.2,
+        "perServing": 3.74
+      }
+    },
+    {
+      "id": "metro-atlantic-fillet-std-1099",
+      "storeId": "metro-iona",
+      "productName": "Fresh Atlantic Salmon Fillet (Standard Tray)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 10.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": {
+        "min": 400,
+        "max": 400
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/atlantic-salmon-fillet/p/216846",
+      "printedMetric": "$24.23/kg",
+      "recordedNormalized": {
+        "perLb": 10.99,
+        "perKg": 24.23,
+        "per100g": 2.42,
+        "perServing": 4.12
+      }
+    },
+    {
+      "id": "adonis-fresh-atlantic-fillet-999",
+      "storeId": "adonis-eglinton",
+      "productName": "Fresh Atlantic Salmon Fillet",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 9.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062446234-adonis-weekly",
+      "printedMetric": "$22.02/kg",
+      "proofImage": "screenshots/06-flipp-adonis-atlantic-999.png",
+      "recordedNormalized": {
+        "perLb": 9.99,
+        "perKg": 22.02,
+        "per100g": 2.2,
+        "perServing": 3.74
+      }
+    },
+    {
+      "id": "adonis-marinated-salmon-fillet-1099",
+      "storeId": "adonis-eglinton",
+      "productName": "Fresh Salmon Fillets Marinated",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 10.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062446587-adonis-weekly",
+      "printedMetric": "$24.23/kg",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "recordedNormalized": {
+        "perLb": 10.99,
+        "perKg": 24.23,
+        "per100g": 2.42,
+        "perServing": 4.12
+      }
+    },
+    {
+      "id": "freshpalace-fresh-fillet-999",
+      "storeId": "freshpalace-creditview",
+      "productName": "Fresh Salmon Fillet",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 9.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-18",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062295519-fresh-palace-indexed-weekly",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "recordedNormalized": {
+        "perLb": 9.99,
+        "perKg": 22.02,
+        "per100g": 2.2,
+        "perServing": 3.74
+      }
+    },
+    {
+      "id": "farmboy-coho-fillet-1199",
+      "storeId": "farmboy-port-credit",
+      "productName": "Coho Salmon Fillets (Frozen or Previously Frozen, Product of Chile)",
+      "species": "coho",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "frozen_or_previously_frozen",
+      "origin": "Chile",
+      "price": 11.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061438591-farm-boy-weekly",
+      "printedMetric": "$26.43/kg",
+      "proofImage": "screenshots/07-flipp-farmboy-coho-1199.png",
+      "recordedNormalized": {
+        "perLb": 11.99,
+        "perKg": 26.43,
+        "per100g": 2.64,
+        "perServing": 4.49
+      }
+    },
+    {
+      "id": "longos-canadian-atlantic-side-1299",
+      "storeId": "longos-applewood",
+      "productName": "Fresh Canadian Atlantic Salmon Side (True North)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_side",
+      "freshness": "fresh",
+      "origin": "Canada",
+      "price": 12.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060396934-longos-weekly-flyer",
+      "printedMetric": "$28.64/kg",
+      "proofImage": "screenshots/15-flipp-longos-atlantic-side-1299.png",
+      "recordedNormalized": {
+        "perLb": 12.99,
+        "perKg": 28.64,
+        "per100g": 2.86,
+        "perServing": 4.87
+      }
+    },
+    {
+      "id": "starsky-fresh-atlantic-fillet-1299",
+      "storeId": "starsky-dundas-e",
+      "productName": "Fresh Atlantic Salmon Fillet",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 12.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-30"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061704141-starsky-flyer",
+      "printedMetric": "$28.64/kg",
+      "proofImage": "screenshots/08-flipp-starsky-atlantic-1299.png",
+      "recordedNormalized": {
+        "perLb": 12.99,
+        "perKg": 28.64,
+        "per100g": 2.86,
+        "perServing": 4.87
+      }
+    },
+    {
+      "id": "sobeys-fresh-atlantic-family-1499",
+      "storeId": "sobeys-maplegrove",
+      "productName": "Fresh Atlantic Salmon Fillets (Family Size, Product of Canada)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": "Canada",
+      "price": 14.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060432434-sobeys-weekly-eflyer-1217-1224",
+      "printedMetric": "$33.05/kg",
+      "recordedNormalized": {
+        "perLb": 14.99,
+        "perKg": 33.05,
+        "per100g": 3.3,
+        "perServing": 5.62
+      }
+    },
+    {
+      "id": "longos-truenorth-skinless-side-900g-30",
+      "storeId": "longos-applewood",
+      "productName": "True North Fresh Atlantic Salmon Side (Skinless, 900g Tray)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_skinless",
+      "freshness": "fresh",
+      "origin": "Canada",
+      "price": 30.0,
+      "basis": "pack",
+      "advertisedUnit": "900g tray",
+      "packageGrams": {
+        "min": 900,
+        "max": 900
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061408153-longos-weekly-flyer",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "memberCondition": "Thank You Rewards member price; non-members pay $35.00",
+      "recordedNormalized": {
+        "perLb": 15.12,
+        "perKg": 33.33,
+        "per100g": 3.33,
+        "perServing": 5.67
+      }
+    },
+    {
+      "id": "fortinos-wester-ross-scottish-2199",
+      "storeId": "fortinos-oakville",
+      "productName": "Wester Ross Scottish Atlantic Salmon Fillet",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": "Scotland (Wester Ross)",
+      "price": 21.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061088972-fortinos-weekly-flyer",
+      "printedMetric": "$48.48/kg",
+      "recordedNormalized": {
+        "perLb": 21.99,
+        "perKg": 48.48,
+        "per100g": 4.85,
+        "perServing": 8.24
+      }
+    },
+    {
+      "id": "longos-organic-atlantic-fillet-2299",
+      "storeId": "longos-applewood",
+      "productName": "Fresh Organic Atlantic Salmon Fillet",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 22.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060398218-longos-weekly-flyer",
+      "printedMetric": "$50.68/kg",
+      "recordedNormalized": {
+        "perLb": 22.99,
+        "perKg": 50.68,
+        "per100g": 5.07,
+        "perServing": 8.62
+      }
+    },
+    {
+      "id": "angelos-sushi-grade-atlantic-2799",
+      "storeId": "angelos-waterfront",
+      "productName": "Fresh Sushi-Grade Atlantic Salmon Fillet (New Brunswick)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "sashimi_grade_fillet",
+      "freshness": "fresh",
+      "origin": "New Brunswick, Canada",
+      "price": 27.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://angeloswaterfront.ca/fillets/",
+      "proofImage": "screenshots/10-angelos-waterfront-fillets.png",
+      "recordedNormalized": {
+        "perLb": 27.99,
+        "perKg": 61.71,
+        "per100g": 6.17,
+        "perServing": 10.49
+      }
+    },
+    {
+      "id": "angelos-organic-irish-atlantic-3299",
+      "storeId": "angelos-waterfront",
+      "productName": "Fresh Organic Atlantic Salmon Fillet (Ireland)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_unspecified",
+      "freshness": "fresh",
+      "origin": "Ireland (Atlantic Ocean)",
+      "price": 32.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://angeloswaterfront.ca/fillets/",
+      "proofImage": "screenshots/10-angelos-waterfront-fillets.png",
+      "recordedNormalized": {
+        "perLb": 32.99,
+        "perKg": 72.73,
+        "per100g": 7.27,
+        "perServing": 12.36
+      }
+    },
+    {
+      "id": "angelos-atlantic-tails-2199",
+      "storeId": "angelos-waterfront",
+      "productName": "Fresh Atlantic Salmon Tails (Cut from Sushi-Grade Canadian)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_tail",
+      "freshness": "fresh",
+      "origin": "New Brunswick, Canada",
+      "price": 21.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://angeloswaterfront.ca/collections/all",
+      "proofImage": "screenshots/10-angelos-waterfront-fillets.png",
+      "recordedNormalized": {
+        "perLb": 21.99,
+        "perKg": 48.48,
+        "per100g": 4.85,
+        "perServing": 8.24
+      }
+    },
+    {
+      "id": "freshpalace-salmon-steak-798",
+      "storeId": "freshpalace-creditview",
+      "productName": "Fresh Salmon Steak",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_steak",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 7.98,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-18",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062295502-fresh-palace-indexed-weekly",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "recordedNormalized": {
+        "perLb": 7.98,
+        "perKg": 17.59,
+        "per100g": 1.76,
+        "perServing": 2.99
+      }
+    },
+    {
+      "id": "terra-salmon-steak-888",
+      "storeId": "terra-dundas-w",
+      "productName": "Fresh Salmon Steak",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_steak",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 8.88,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-18",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062205402-terra-foodmart-indexed-weekly",
+      "printedMetric": "$19.56/kg",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "recordedNormalized": {
+        "perLb": 8.88,
+        "perKg": 19.58,
+        "per100g": 1.96,
+        "perServing": 3.33
+      }
+    },
+    {
+      "id": "longos-atlantic-steak-999",
+      "storeId": "longos-applewood",
+      "productName": "Fresh Atlantic Salmon Steak",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_steak",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 9.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060398214-longos-weekly-flyer",
+      "printedMetric": "$22.02/kg",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "recordedNormalized": {
+        "perLb": 9.99,
+        "perKg": 22.02,
+        "per100g": 2.2,
+        "perServing": 3.74
+      }
+    },
+    {
+      "id": "fortinos-atlantic-steak-1299",
+      "storeId": "fortinos-oakville",
+      "productName": "Fresh Atlantic Salmon Steak",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_steak",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 12.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061088937-fortinos-weekly-flyer",
+      "printedMetric": "$28.64/kg",
+      "recordedNormalized": {
+        "perLb": 12.99,
+        "perKg": 28.64,
+        "per100g": 2.86,
+        "perServing": 4.87
+      }
+    },
+    {
+      "id": "angelos-atlantic-steaks-1799",
+      "storeId": "angelos-waterfront",
+      "productName": "Fresh Atlantic Salmon Steaks (Cut from Sushi-Grade Canadian)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_steak",
+      "freshness": "fresh",
+      "origin": "New Brunswick, Canada",
+      "price": 17.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://angeloswaterfront.ca/fillets/",
+      "proofImage": "screenshots/10-angelos-waterfront-fillets.png",
+      "recordedNormalized": {
+        "perLb": 17.99,
+        "perKg": 39.66,
+        "per100g": 3.97,
+        "perServing": 6.74
+      }
+    },
+    {
+      "id": "walmart-yfm-atlantic-portion-1813",
+      "storeId": "walmart-sq1",
+      "productName": "Your Fresh Market Atlantic Salmon Portion",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_portion",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 18.13,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061536897-walmart-flyer",
+      "printedMetric": "$39.98/kg",
+      "recordedNormalized": {
+        "perLb": 18.13,
+        "perKg": 39.97,
+        "per100g": 4.0,
+        "perServing": 6.79
+      }
+    },
+    {
+      "id": "metro-fresh-atlantic-portion-113g-499",
+      "storeId": "metro-iona",
+      "productName": "Fresh Atlantic Salmon Portion (113g)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_portion",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 4.99,
+      "basis": "pack",
+      "advertisedUnit": "113g tray",
+      "packageGrams": {
+        "min": 113,
+        "max": 113
+      },
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/fresh-atlantic-salmon-portion/p/223459",
+      "printedMetric": "$4.42/100g",
+      "recordedNormalized": {
+        "perLb": 20.03,
+        "perKg": 44.16,
+        "per100g": 4.42,
+        "perServing": 7.51
+      }
+    },
+    {
+      "id": "sobeys-boxing-skinless-908g-35",
+      "storeId": "sobeys-maplegrove",
+      "productName": "True North Fresh Atlantic Salmon Fillets (Skinless, 908g / 2 lb — Boxing Week)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_fillet_skinless",
+      "freshness": "fresh",
+      "origin": "Canada",
+      "price": 35.0,
+      "basis": "pack",
+      "advertisedUnit": "908g pack",
+      "packageGrams": {
+        "min": 908,
+        "max": 908
+      },
+      "window": {
+        "from": "2026-12-25",
+        "to": "2026-12-31"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062774508-sobeys-weekly-eflyer-1225-1231",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "loyaltyPrice": 25.0,
+      "memberCondition": "1,000 Scene+ points ($10 grocery value) on the $35.00 cash price",
+      "recordedNormalized": {
+        "perLb": 17.48,
+        "perKg": 38.55,
+        "per100g": 3.85,
+        "perServing": 6.55
+      }
+    },
+    {
+      "id": "rcss-boxing-portions-113g-450",
+      "storeId": "rcss-mavis",
+      "productName": "Fresh Atlantic Salmon Portions (113g — Boxing Week)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_portion",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 4.5,
+      "basis": "pack",
+      "advertisedUnit": "113g pack",
+      "packageGrams": {
+        "min": 113,
+        "max": 113
+      },
+      "window": {
+        "from": "2026-12-26",
+        "to": "2026-12-29"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062470266-real-canadian-superstore-weekly-flyer",
+      "recordedNormalized": {
+        "perLb": 18.06,
+        "perKg": 39.82,
+        "per100g": 3.98,
+        "perServing": 6.77
+      }
+    },
+    {
+      "id": "loblaws-boxing-portions-113g-500",
+      "storeId": "loblaws-port-credit",
+      "productName": "Fresh Atlantic Salmon Portions (113-122g — Boxing Week)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_portion",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 5.0,
+      "basis": "pack",
+      "advertisedUnit": "113-122g pack",
+      "packageGrams": {
+        "min": 113,
+        "max": 122
+      },
+      "window": {
+        "from": "2026-12-26",
+        "to": "2026-12-29"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062493892-loblaws-weekly-flyer",
+      "proofImage": "screenshots/01-flipp-l5a4e6-salmon-search.png",
+      "recordedNormalized": {
+        "perLb": 20.07,
+        "perKg": 44.25,
+        "per100g": 4.42,
+        "perServing": 7.52
+      }
+    },
+    {
+      "id": "a1-frozen-portions-5lb-3998",
+      "storeId": "a1-kennedy",
+      "productName": "Skinless Boneless Salmon Portions (5 lb Case, 5 oz Portions)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "unspecified",
+      "format": "frozen_value_pack",
+      "freshness": "frozen",
+      "origin": null,
+      "price": 39.98,
+      "basis": "pack",
+      "advertisedUnit": "5 lb case",
+      "packageGrams": {
+        "min": 2268,
+        "max": 2268
+      },
+      "window": {
+        "from": "2026-12-01",
+        "to": "2026-12-31"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1063120865-a1-cash-carry-monthly-flyer",
+      "recordedNormalized": {
+        "perLb": 8.0,
+        "perKg": 17.63,
+        "per100g": 1.76,
+        "perServing": 3.0
+      }
+    },
+    {
+      "id": "foodbasics-selection-frozen-700g-1499",
+      "storeId": "foodbasics-hurontario",
+      "productName": "Selection Frozen Boneless Skin-On Salmon Fillets (Value Pack, 700g)",
+      "species": "pinkPacific",
+      "speciesConfirmed": true,
+      "harvest": "unspecified",
+      "format": "frozen_value_pack",
+      "freshness": "frozen",
+      "origin": null,
+      "price": 14.99,
+      "basis": "pack",
+      "advertisedUnit": "700g bag",
+      "packageGrams": {
+        "min": 700,
+        "max": 700
+      },
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.foodbasics.ca/aisles/frozen/fish-seafood/fish-filets-steaks/frozen-boneless-skin-on-salmon-fillets/p/059749991476",
+      "printedMetric": "$2.14/100g",
+      "recordedNormalized": {
+        "perLb": 9.71,
+        "perKg": 21.41,
+        "per100g": 2.14,
+        "perServing": 3.64
+      }
+    },
+    {
+      "id": "foodbasics-chelsea-pink-400g-899",
+      "storeId": "foodbasics-hurontario",
+      "productName": "Chelsea Frozen Pink Salmon Fillets (400g)",
+      "species": "pink",
+      "speciesConfirmed": true,
+      "harvest": "wild",
+      "format": "frozen_value_pack",
+      "freshness": "frozen",
+      "origin": "Pacific",
+      "price": 8.99,
+      "basis": "pack",
+      "advertisedUnit": "400g bag",
+      "packageGrams": {
+        "min": 400,
+        "max": 400
+      },
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.foodbasics.ca/aisles/frozen/fish-seafood/fish-filets-steaks/frozen-pink-salmon/p/773365312315",
+      "printedMetric": "$2.25/100g",
+      "recordedNormalized": {
+        "perLb": 10.19,
+        "perKg": 22.48,
+        "per100g": 2.25,
+        "perServing": 3.82
+      }
+    },
+    {
+      "id": "foodbasics-highliner-wild-pacific-400g-1399",
+      "storeId": "foodbasics-hurontario",
+      "productName": "High Liner Signature Cuts Frozen Wild Pacific Salmon Fillets (400g)",
+      "species": "pacificUnnamed",
+      "speciesConfirmed": true,
+      "harvest": "wild",
+      "format": "frozen_value_pack",
+      "freshness": "frozen",
+      "origin": "Pacific",
+      "price": 13.99,
+      "basis": "pack",
+      "advertisedUnit": "400g box",
+      "packageGrams": {
+        "min": 400,
+        "max": 400
+      },
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.foodbasics.ca/aisles/frozen/fish-seafood/fish-filets-steaks/frozen-wild-pacific-salmon-fillets/p/061763085468",
+      "printedMetric": "$3.50/100g",
+      "recordedNormalized": {
+        "perLb": 15.86,
+        "perKg": 34.98,
+        "per100g": 3.5,
+        "perServing": 5.95
+      }
+    },
+    {
+      "id": "metro-catchoftheday-wild-pacific-680g-2399",
+      "storeId": "metro-iona",
+      "productName": "Catch of the Day Frozen Pacific Wild Salmon Fillets (Value Pack, 680g)",
+      "species": "pacificUnnamed",
+      "speciesConfirmed": true,
+      "harvest": "wild",
+      "format": "frozen_value_pack",
+      "freshness": "frozen",
+      "origin": "Pacific",
+      "price": 23.99,
+      "basis": "pack",
+      "advertisedUnit": "680g bag",
+      "packageGrams": {
+        "min": 680,
+        "max": 680
+      },
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/frozen-fish-seafood/packages-bulk/frozen-pacific-wild-salmon-fillets/p/061763061141",
+      "printedMetric": "$3.53/100g",
+      "recordedNormalized": {
+        "perLb": 16.0,
+        "perKg": 35.28,
+        "per100g": 3.53,
+        "perServing": 6.0
+      }
+    },
+    {
+      "id": "nofrills-dom-smoked-steelhead-250g-888",
+      "storeId": "nofrills-vitos",
+      "productName": "DOM Smoked Steelhead Salmon (250g)",
+      "species": "steelhead",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": null,
+      "price": 8.88,
+      "basis": "pack",
+      "advertisedUnit": "250g pack",
+      "packageGrams": {
+        "min": 250,
+        "max": 250
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061043030-no-frills-weekly-flyer",
+      "recordedNormalized": {
+        "perLb": 16.11,
+        "perKg": 35.52,
+        "per100g": 3.55,
+        "perServing": 6.04
+      }
+    },
+    {
+      "id": "metro-dom-smoked-steelhead-250g-999",
+      "storeId": "metro-iona",
+      "productName": "Smoked Steelhead Salmon (250g, Frozen)",
+      "species": "steelhead",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": null,
+      "price": 9.99,
+      "basis": "pack",
+      "advertisedUnit": "250g pack",
+      "packageGrams": {
+        "min": 250,
+        "max": 250
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-25"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061283024-metro-ontario",
+      "proofImage": "screenshots/05-flipp-metro-atlantic-999.png",
+      "recordedNormalized": {
+        "perLb": 18.13,
+        "perKg": 39.96,
+        "per100g": 4.0,
+        "perServing": 6.79
+      }
+    },
+    {
+      "id": "metro-vasco-smoked-atlantic-300g-1299",
+      "storeId": "metro-iona",
+      "productName": "Vasco & Co. Smoked Atlantic Salmon (300g)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": null,
+      "price": 12.99,
+      "basis": "pack",
+      "advertisedUnit": "300g pack",
+      "packageGrams": {
+        "min": 300,
+        "max": 300
+      },
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.metro.ca/en/online-grocery/aisles/frozen/fish-seafood/fish-filets-steaks/smoked-atlantic-salmon/p/8436544902395",
+      "printedMetric": "$4.33/100g",
+      "recordedNormalized": {
+        "perLb": 19.64,
+        "perKg": 43.3,
+        "per100g": 4.33,
+        "perServing": 7.36
+      }
+    },
+    {
+      "id": "oceans-dom-smoked-400g-1999",
+      "storeId": "oceans-hurontario",
+      "productName": "DOM Norwegian Fjord Smoked Steelhead Salmon (400g, Frozen)",
+      "species": "steelhead",
+      "speciesConfirmed": false,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": "Norway (Norwegian Fjord)",
+      "price": 19.99,
+      "basis": "pack",
+      "advertisedUnit": "400g pack",
+      "packageGrams": {
+        "min": 400,
+        "max": 400
+      },
+      "window": {
+        "from": "2026-12-18",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.nationsfreshfoods.ca/flyer?store=oceans-mississauga",
+      "proofImage": "screenshots/12-oceans-mississauga-flyer-smoked.png",
+      "caveat": "flyer text reads 'DOM Smoked Salmon' and the package art shows 'DOM Norwegian Fjord'; the Steelhead species is not legible in the proof, so confirm it on the package.",
+      "recordedNormalized": {
+        "perLb": 22.67,
+        "perKg": 49.98,
+        "per100g": 5.0,
+        "perServing": 8.5
+      }
+    },
+    {
+      "id": "fortinos-pc-smoked-atlantic-150g-799",
+      "storeId": "fortinos-oakville",
+      "productName": "PC Smoked Atlantic Salmon (150g, Frozen)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": null,
+      "price": 7.99,
+      "basis": "pack",
+      "advertisedUnit": "150g pack",
+      "packageGrams": {
+        "min": 150,
+        "max": 150
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061088503-fortinos-weekly-flyer",
+      "recordedNormalized": {
+        "perLb": 24.16,
+        "perKg": 53.27,
+        "per100g": 5.33,
+        "perServing": 9.06
+      }
+    },
+    {
+      "id": "adonis-royal-harbour-smoked-200g-1099",
+      "storeId": "adonis-eglinton",
+      "productName": "Royal Harbour Smoked Salmon (200g)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_chilled",
+      "origin": null,
+      "price": 10.99,
+      "basis": "pack",
+      "advertisedUnit": "200g pack",
+      "packageGrams": {
+        "min": 200,
+        "max": 200
+      },
+      "window": {
+        "from": "2026-12-24",
+        "to": "2026-12-30"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062446509-adonis-weekly",
+      "recordedNormalized": {
+        "perLb": 24.92,
+        "perKg": 54.95,
+        "per100g": 5.5,
+        "perServing": 9.34
+      }
+    },
+    {
+      "id": "angelos-smoked-atlantic-pieces-2699",
+      "storeId": "angelos-waterfront",
+      "productName": "Smoked Canadian Atlantic Salmon Pieces (Plain or Maple)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_chunks",
+      "freshness": "smoked_chilled",
+      "origin": "New Brunswick, Canada",
+      "price": 26.99,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://angeloswaterfront.ca/smoked-seafood/",
+      "proofImage": "screenshots/11-angelos-waterfront-smoked.png",
+      "recordedNormalized": {
+        "perLb": 26.99,
+        "perKg": 59.5,
+        "per100g": 5.95,
+        "perServing": 10.12
+      }
+    },
+    {
+      "id": "starsky-smoked-chunks-599-100g",
+      "storeId": "starsky-dundas-e",
+      "productName": "Deli Smoked Salmon Chunks",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_chunks",
+      "freshness": "smoked_chilled",
+      "origin": null,
+      "price": 5.99,
+      "basis": "100g",
+      "advertisedUnit": "100g",
+      "packageGrams": {
+        "min": 100,
+        "max": 100
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-30"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061704147-starsky-flyer",
+      "printedMetric": "$27.17/lb",
+      "proofImage": "screenshots/08-flipp-starsky-atlantic-1299.png",
+      "recordedNormalized": {
+        "perLb": 27.17,
+        "perKg": 59.9,
+        "per100g": 5.99,
+        "perServing": 10.18
+      }
+    },
+    {
+      "id": "farmboy-cold-smoked-150g-899",
+      "storeId": "farmboy-port-credit",
+      "productName": "Farm Boy Cold Smoked Atlantic Salmon (150g, Product of Canada)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": "Canada",
+      "price": 8.99,
+      "basis": "pack",
+      "advertisedUnit": "150g pkg",
+      "packageGrams": {
+        "min": 150,
+        "max": 150
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2027-01-01"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061438590-farm-boy-weekly",
+      "recordedNormalized": {
+        "perLb": 27.19,
+        "perKg": 59.93,
+        "per100g": 5.99,
+        "perServing": 10.19
+      }
+    },
+    {
+      "id": "loblaws-pc-smoked-atlantic-150g-900",
+      "storeId": "loblaws-port-credit",
+      "productName": "PC Atlantic Smoked Salmon (150g, Frozen)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": null,
+      "price": 9.0,
+      "basis": "pack",
+      "advertisedUnit": "150g pack",
+      "packageGrams": {
+        "min": 150,
+        "max": 150
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060988245-loblaws-weekly-flyer",
+      "recordedNormalized": {
+        "perLb": 27.22,
+        "perKg": 60.0,
+        "per100g": 6.0,
+        "perServing": 10.2
+      }
+    },
+    {
+      "id": "longos-smoked-coho-200g-1299",
+      "storeId": "longos-applewood",
+      "productName": "Longo's Frozen Smoked Coho Salmon (200g)",
+      "species": "coho",
+      "speciesConfirmed": true,
+      "harvest": "wild",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": null,
+      "price": 12.99,
+      "basis": "pack",
+      "advertisedUnit": "200g pkg",
+      "packageGrams": {
+        "min": 200,
+        "max": 200
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060398184-longos-weekly-flyer",
+      "recordedNormalized": {
+        "perLb": 29.46,
+        "perKg": 64.95,
+        "per100g": 6.5,
+        "perServing": 11.04
+      }
+    },
+    {
+      "id": "starsky-smoked-sliced-679-100g",
+      "storeId": "starsky-dundas-e",
+      "productName": "Deli Smoked Salmon Sliced",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_chilled",
+      "origin": null,
+      "price": 6.79,
+      "basis": "100g",
+      "advertisedUnit": "100g",
+      "packageGrams": {
+        "min": 100,
+        "max": 100
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-30"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061704138-starsky-flyer",
+      "printedMetric": "$30.80/lb",
+      "proofImage": "screenshots/08-flipp-starsky-atlantic-1299.png",
+      "recordedNormalized": {
+        "perLb": 30.8,
+        "perKg": 67.9,
+        "per100g": 6.79,
+        "perServing": 11.54
+      }
+    },
+    {
+      "id": "loblaws-pc-tataki-130g-1300",
+      "storeId": "loblaws-port-credit",
+      "productName": "PC Torch-Seared Atlantic Salmon Tataki (130g, Frozen)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "frozen_marinated_or_tataki",
+      "freshness": "frozen",
+      "origin": null,
+      "price": 13.0,
+      "basis": "pack",
+      "advertisedUnit": "130g pack",
+      "packageGrams": {
+        "min": 130,
+        "max": 130
+      },
+      "window": {
+        "from": "2026-12-17",
+        "to": "2026-12-24"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060989327-loblaws-weekly-flyer",
+      "recordedNormalized": {
+        "perLb": 45.36,
+        "perKg": 100.0,
+        "per100g": 10.0,
+        "perServing": 17.0
+      }
+    },
+    {
+      "id": "angelos-wild-smoked-sockeye-1899",
+      "storeId": "angelos-waterfront",
+      "productName": "Frozen Wild Smoked Sockeye Salmon Slices (BC Wild Sockeye — Maximum Seafood)",
+      "species": "sockeye",
+      "speciesConfirmed": true,
+      "harvest": "wild",
+      "format": "smoked_cold",
+      "freshness": "smoked_frozen",
+      "origin": "British Columbia, Canada",
+      "price": 18.99,
+      "basis": "unweighed",
+      "advertisedUnit": "pkg (weight not published online)",
+      "packageGrams": null,
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://angeloswaterfront.ca/frozen/",
+      "caveat": "Net package weight not listed on angeloswaterfront.ca/frozen/; requires in-store label check before per-kg comparison."
+    },
+    {
+      "id": "angelos-smoked-atlantic-slices-13",
+      "storeId": "angelos-waterfront",
+      "productName": "Smoked Canadian Atlantic Salmon Slices (Per Sheet)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "smoked_cold",
+      "freshness": "smoked_chilled",
+      "origin": "New Brunswick, Canada",
+      "price": 13.0,
+      "basis": "unweighed",
+      "advertisedUnit": "sheet (weight not published online)",
+      "packageGrams": null,
+      "window": null,
+      "verification": "verified_retailer_direct",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://angeloswaterfront.ca/smoked-seafood/",
+      "proofImage": "screenshots/11-angelos-waterfront-smoked.png",
+      "caveat": "Sheet weight varies / not published online; Angelo's site explicitly advises comparing sheet weight vs $26.99/lb pieces."
+    },
+    {
+      "id": "nations-whole-salmon-479-expired-dec20",
+      "storeId": "nations-eglinton",
+      "productName": "Fresh Whole Salmon (Dressed — Fri-Sun Flash Deal, EXPIRED Dec 20)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "unspecified",
+      "format": "whole_dressed",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 4.79,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-18",
+        "to": "2026-12-20"
+      },
+      "verification": "verified_expired_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://www.nationsfreshfoods.ca/flyer?store=nations-mississauga",
+      "proofImage": "screenshots/13-nations-mississauga-whole-salmon.png",
+      "recordedNormalized": {
+        "perLb": 4.79,
+        "perKg": 10.56,
+        "per100g": 1.06,
+        "perServing": 1.8
+      }
+    },
+    {
+      "id": "tnt-atlantic-steak-898-expired-dec21",
+      "storeId": "tnt-central-pkwy",
+      "productName": "Fresh Atlantic Salmon Steak (4-Day Flash Deal, EXPIRED Dec 21)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "format": "fresh_steak",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 8.98,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-18",
+        "to": "2026-12-21"
+      },
+      "verification": "verified_expired_flyer",
+      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062011339-tt-supermarket-weekly-flyer",
+      "proofImage": "screenshots/09-flipp-tnt-steak-expired-dec21.png",
+      "recordedNormalized": {
+        "perLb": 8.98,
+        "perKg": 19.8,
+        "per100g": 1.98,
+        "perServing": 3.37
+      }
+    }
+  ],
+  "notes": [
+    {
+      "id": "highland-farms",
+      "storeName": "Highland Farms (Matheson Blvd E, Mississauga)",
+      "storeId": null,
+      "text": "Highland Farms' remaining Vaughan (9940 Dufferin St) and Scarborough (850 Ellesmere Rd) stores still publish flyers via Flipp ($13.99/lb Fresh Atlantic Fillets Dec 10-24; $22.99 400g Norwegian Fjord Smoked Steelhead Dec 24-31), excluded from Mississauga local leaderboard."
+    },
+    {
+      "id": "sobeys",
+      "storeName": "Sobeys (5602 Tenth Line W, Mississauga & 125 The Queensway, Etobicoke)",
+      "storeId": null,
+      "text": "Zero standalone Sobeys stores remain inside Mississauga limits as of Dec 2026."
+    },
+    {
+      "id": "fortinos",
+      "storeName": "Fortinos (No Mississauga Locations)",
+      "storeId": null,
+      "text": "Fortinos does not operate inside Mississauga; Oakville Lakeshore (18.35 km, ~18 min via QEW West) is closest for Wester Ross Scottish Atlantic Salmon ($21.99/lb)."
+    },
+    {
+      "id": "fu-yao-supermarket",
+      "storeName": "Fu Yao Supermarket (Flipp GTA Feed Exclusion)",
+      "storeId": null,
+      "text": "Appeared in Flipp's wider GTA search at $6.59/lb Fresh Salmon Steak (Dec 17-24), but verified to have zero Mississauga locations — excluded from L5A 4E6 leaderboard to preserve strict local accuracy."
+    }
+  ]
+}
