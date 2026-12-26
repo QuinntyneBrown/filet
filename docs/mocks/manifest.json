@@ -136,6 +136,249 @@
         "busy": "The explanation is read-only and calculated from data already in the page.",
         "invalid": "The dialog has no inputs."
       }
+    },
+    {
+      "id": "radar",
+      "kind": "page",
+      "title": "Store radar",
+      "route": "/ (section)",
+      "requirements": [
+        "L2-007",
+        "L2-009",
+        "L2-019",
+        "L2-022",
+        "L2-023",
+        "L2-043",
+        "L2-046",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "unit-lb",
+        "unit-100g",
+        "focus-rings",
+        "loading",
+        "error"
+      ],
+      "not_applicable": {
+        "empty": "The radar always plots the 26 audited stores; a store without a current price says so on its pin and row.",
+        "no-results": "The radar has no search or filter.",
+        "partial": "The radar reads one price catalogue, so it draws or fails as a whole.",
+        "invalid": "Nothing is typed on the radar.",
+        "submitting": "Nothing is submitted.",
+        "success": "Opening a dossier or directions is the whole flow.",
+        "offline": "The offline banner is a shot F state of the home page.",
+        "forbidden": "There are no accounts or permissions.",
+        "long": "The default state already lists all 26 stores.",
+        "edge": "The default state holds the longest store names and the most crowded pins.",
+        "selected": "A chosen store opens its dossier rather than staying selected.",
+        "read-only": "Nothing on the radar is editable."
+      }
+    },
+    {
+      "id": "dossier",
+      "kind": "dialog",
+      "title": "Store dossier",
+      "opens_from": "radar",
+      "requirements": [
+        "L2-007",
+        "L2-020",
+        "L2-021",
+        "L2-022",
+        "L2-023",
+        "L2-030",
+        "L2-032",
+        "L2-043"
+      ],
+      "states": [
+        "default",
+        "starting-soon",
+        "no-price",
+        "expired",
+        "hours-not-published",
+        "closure-note",
+        "no-weekly-flyer",
+        "loading"
+      ],
+      "not_applicable": {
+        "busy": "The only wait is loading, mocked as the loading state.",
+        "invalid": "The dossier has no inputs.",
+        "error": "A failed catalogue is the radar error state or the shot F counter-closed page; the drawer cannot open without it.",
+        "empty": "A store with nothing current is the no-price and expired states.",
+        "not-found": "An unknown store id shows the Not found page, a shot F screen."
+      }
+    },
+    {
+      "id": "calculator",
+      "kind": "page",
+      "title": "Truth Calculator",
+      "route": "/ (section)",
+      "requirements": [
+        "L2-008",
+        "L2-009",
+        "L2-010",
+        "L2-011",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "result-pack",
+        "result-yield",
+        "result-fillets",
+        "invalid",
+        "no-current-deal",
+        "focus-rings",
+        "unit-lb",
+        "unit-100g"
+      ],
+      "not_applicable": {
+        "empty": "The arrival state is the empty calculator, mocked as default.",
+        "loading": "The sum works on typed input; the locked design draws no loading state for it.",
+        "error": "A wrong entry is the invalid state; a failed catalogue is the shot F counter-closed sticker sum.",
+        "no-results": "There is nothing to search.",
+        "partial": "One result or none.",
+        "submitting": "The result is worked out as you type.",
+        "success": "The result states are the success states.",
+        "offline": "The sum needs no connection.",
+        "forbidden": "There are no accounts or permissions.",
+        "long": "There is no list.",
+        "edge": "The largest figures are the pack example at the widest price.",
+        "selected": "The pressed example chip is shown by the result states.",
+        "read-only": "Every field is editable."
+      }
+    },
+    {
+      "id": "compare",
+      "kind": "page",
+      "title": "Compare deals",
+      "route": "/compare",
+      "requirements": [
+        "L2-009",
+        "L2-024",
+        "L2-025",
+        "L2-041",
+        "L2-043",
+        "L2-047",
+        "L2-051"
+      ],
+      "states": [
+        "default",
+        "two",
+        "one",
+        "empty",
+        "full-refused",
+        "dropped-ids",
+        "expired-offer",
+        "unit-lb",
+        "unit-100g"
+      ],
+      "not_applicable": {
+        "loading": "The locked design draws none; the page reads the catalogue the app has already loaded, whose loading and failure states are shot F.",
+        "error": "As for loading: a failed catalogue is shot F. A dropped id is the dropped-ids state.",
+        "no-results": "There is nothing to search.",
+        "partial": "One offer is the one state.",
+        "invalid": "Offers are chosen from the catalogue, never typed.",
+        "submitting": "Adding and removing apply at once.",
+        "success": "The comparison itself is the result.",
+        "offline": "Loaded prices stay usable offline; the banner is shot F.",
+        "forbidden": "There are no accounts or permissions.",
+        "long": "Three offers is the limit.",
+        "edge": "The expired-offer state holds the longest product names.",
+        "selected": "Every offer shown is selected.",
+        "read-only": "Offers can always be removed."
+      }
+    },
+    {
+      "id": "lista",
+      "kind": "page",
+      "title": "La Mia Lista",
+      "route": "/lista",
+      "requirements": [
+        "L2-009",
+        "L2-026",
+        "L2-030",
+        "L2-040",
+        "L2-041",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "empty",
+        "removed-undo",
+        "expired-and-unlisted",
+        "full",
+        "storage-unavailable",
+        "unit-lb",
+        "unit-100g"
+      ],
+      "not_applicable": {
+        "loading": "The locked design draws none; the ticket reads the device and the already loaded catalogue, whose loading state is shot F.",
+        "error": "Blocked or full storage is the storage-unavailable state; a failed catalogue is shot F.",
+        "no-results": "There is nothing to search.",
+        "partial": "An unlisted line is the expired-and-unlisted state.",
+        "invalid": "Nothing is typed.",
+        "submitting": "Changes apply at once.",
+        "success": "Adding is announced by a shot F toast; the ticket itself is the result.",
+        "offline": "The list is stored on the device; the banner is shot F.",
+        "forbidden": "There are no accounts or permissions.",
+        "selected": "Nothing is selected on the ticket.",
+        "read-only": "Every line can be removed.",
+        "long": "The full state holds 30 lines.",
+        "edge": "The full state holds the longest product names."
+      }
+    },
+    {
+      "id": "deal",
+      "kind": "page",
+      "title": "Deal card",
+      "route": "/deal/<offer id>",
+      "requirements": [
+        "L2-009",
+        "L2-027",
+        "L2-030",
+        "L2-043",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "copied",
+        "expired",
+        "loading",
+        "unit-lb",
+        "unit-100g"
+      ],
+      "not_applicable": {
+        "empty": "A card always has one offer; an unknown id is the shot F Not found page.",
+        "error": "A failed catalogue is shot F; failed sharing is the copied state and the manual-copy dialog.",
+        "no-results": "There is nothing to search.",
+        "partial": "The card reads one offer.",
+        "invalid": "Nothing is typed.",
+        "submitting": "Sharing hands over to the platform.",
+        "success": "The copied state.",
+        "offline": "The banner is shot F.",
+        "forbidden": "There are no accounts or permissions.",
+        "long": "One offer.",
+        "edge": "The expired card holds the longest labels.",
+        "selected": "Nothing is selected.",
+        "read-only": "The whole card is read-only."
+      }
+    },
+    {
+      "id": "manual-copy",
+      "kind": "dialog",
+      "title": "Copy this deal",
+      "opens_from": "deal",
+      "requirements": [
+        "L2-027",
+        "L2-047"
+      ],
+      "states": [
+        "default"
+      ],
+      "not_applicable": {
+        "busy": "The text is already in the page.",
+        "invalid": "The field is read-only."
+      }
     }
   ]
 }

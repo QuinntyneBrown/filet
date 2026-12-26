@@ -5,6 +5,9 @@ export class UnitSwitch {
   option(name) {
     return this.group.getByRole('radio', { name, exact: true });
   }
+  choose(name) {
+    return this.option(name).click();
+  }
   async focusChecked() {
     await this.group.locator('[aria-checked="true"]').focus();
   }

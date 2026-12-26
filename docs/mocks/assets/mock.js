@@ -104,7 +104,8 @@
     var extra = {};
     if (link.hasAttribute('data-opens')) extra.from = link.id;
     if (link.hasAttribute('data-dialog-close') && from) extra.focus = from;
-    link.href = carried(href, extra);
+    // An SVG link's href is read-only as a property, so set the attribute.
+    link.setAttribute('href', carried(href, extra));
   });
 
   document.addEventListener('keydown', function (event) {
@@ -142,7 +143,7 @@
   // Links that act as buttons (the phone sort dock) also answer to Space.
   document.addEventListener('keydown', function (event) {
     var button = event.target.closest('a[role="button"]');
-    if (button && event.key === ' ') { event.preventDefault(); button.click(); }
+    if (button && event.key === ' ') { event.preventDefault(); button.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }
   });
 
   // The sticker sum on the failed load. Only the worked example has a result file.
@@ -156,9 +157,69 @@
     else if (price === '8.88' && sum.querySelector('select').value === 'lb') location.href = carried('success.html?focus=sticker');
   });
 
+  // Notices and toasts that can be dismissed; Escape clears the toasts (L2-047).
+  function dismiss(notice) {
+    notice.remove();
+    var heading = document.querySelector('h1');
+    if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('[data-dismiss]');
+    if (button) dismiss(button.closest(button.getAttribute('data-dismiss') || '.notice'));
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !dialog) document.querySelectorAll('.toasts .notice').forEach(function (n) { n.remove(); });
+  });
+
+  // The backdrop closes a dialog (L2-020.2).
+  document.addEventListener('click', function (event) {
+    if (!dialog || !event.target.classList || !event.target.classList.contains('scrim')) return;
+    var close = dialog.querySelector('[data-dialog-close]');
+    if (close) location.href = carried(close.getAttribute('href'), from ? { focus: from } : {});
+  });
+
+  document.querySelectorAll('[data-select]').forEach(function (field) {
+    field.addEventListener('focus', function () { field.select(); });
+  });
+
+  // The calculator: the basis shows its own fields, and Enter opens the worked example that matches.
+  var calc = document.querySelector('[data-calc]');
+  if (calc) {
+    var basis = calc.querySelector('[data-calc-basis]');
+    var field = function (name) { return calc.querySelector('[data-calc-field="' + name + '"]'); };
+    var read = function (name) { return field(name).hidden ? '' : field(name).querySelector('input').value.trim().replace(/^\$/, ''); };
+    basis.addEventListener('change', function () {
+      field('grams').hidden = basis.value !== 'pack' && basis.value !== 'fillets';
+      field('count').hidden = basis.value !== 'fillets';
+      field('grams').firstChild.textContent = basis.value === 'fillets' ? 'Weight of each fillet (g)' : 'Pack weight (g)';
+    });
+    calc.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var typed = [basis.value, read('price'), read('count'), read('grams'), read('yld')].join('|');
+      var example = { 'pack|4.99||113|': 'result-pack', 'lb|4.79|||62': 'result-yield', 'fillets|12.00|2|170|': 'result-fillets', 'pack|9,99||0|': 'invalid' }[typed];
+      if (example) location.href = carried(example + '.html?focus=price');
+    });
+  }
+
+  // Share: the platform sheet, else the clipboard, else the text selected to copy by hand (L2-027).
+  var share = document.querySelector('[data-share]');
+  if (share) share.addEventListener('click', function () {
+    var card = share.closest('section').querySelector('.dealcard');
+    var text = card.getAttribute('data-share-text');
+    var byHand = function () { location.href = carried('../../dialogs/manual-copy/default.html', { from: 'share' }); };
+    var copy = function () {
+      if (!navigator.clipboard) return byHand();
+      navigator.clipboard.writeText(text).then(function () { location.href = carried('copied.html?focus=share'); }, byHand);
+    };
+    if (!navigator.share) return copy();
+    navigator.share({ text: text }).catch(function (error) { if (error.name !== 'AbortError') copy(); });
+  });
+
   var wanted = params.get('focus');
   var target = wanted && document.getElementById(wanted);
   if (!target && dialog) target = dialog.querySelector('[autofocus]');
   // A control hidden at this width (the sheet's opener on a wide screen) cannot take focus.
   if (target) target.focus({ preventScroll: !!dialog });
+  // Autofocus lands before this script listens, so select what it already holds.
+  if (document.activeElement && document.activeElement.hasAttribute('data-select')) document.activeElement.select();
 })();
