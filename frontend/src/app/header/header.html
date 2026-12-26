@@ -6,7 +6,7 @@
     </a>
     <nav class="header__nav" aria-label="Main">
       @for (item of items; track item.path) {
-        <a class="header__link" [routerLink]="item.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" [attr.lang]="item.lang">{{ item.label }}</a>
+        <a class="header__link" [routerLink]="item.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" [attr.lang]="item.lang">{{ item.label }}@if (item.path === '/compare' && compared()) { ({{ compared() }})}</a>
       }
     </nav>
     <div class="header__tools">

@@ -27,6 +27,7 @@
   } @else {
     <span class="badge">Not rated: {{ offer().notRated }}</span>
   }
+  <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
   <span class="deal__note">
     {{ offer().verifiedOn }} ·
     @if (offer().sourceUrl; as url) {

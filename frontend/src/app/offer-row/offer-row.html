@@ -86,6 +86,9 @@
     @if (offer().caveat) {
       <p>{{ offer().caveat }}</p>
     }
+    <div class="deal__acts">
+      <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
+    </div>
     <p class="ticketfacts__source">
       {{ offer().verifiedOn }} ·
       @if (offer().sourceUrl; as url) {

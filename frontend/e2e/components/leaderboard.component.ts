@@ -240,4 +240,16 @@ export class Leaderboard {
     await this.drawn();
     return this.page.locator('.ledger__what').allInnerTexts();
   }
+
+  compareButton(row: Locator) {
+    return row.getByRole('button', { name: /^Compare/ });
+  }
+
+  /** Marks a row for comparison, opening its detail first if it is shut. */
+  async compare(id: string) {
+    await this.drawn();
+    const row = this.offer(id);
+    if (!(await this.detail(row).count())) await this.more(row).click();
+    await this.compareButton(row).click();
+  }
 }

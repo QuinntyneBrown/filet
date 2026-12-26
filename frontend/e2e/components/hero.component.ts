@@ -123,4 +123,9 @@ export class Hero {
       .locator('p')
       .evaluateAll((all) => Math.max(...all.map((p) => p.getBoundingClientRect().width / (parseFloat(getComputedStyle(p).fontSize) * 0.5))));
   }
+
+  compareButton() {
+    return this.root().getByRole('button', { name: /^Compare/ });
+  }
+
 }

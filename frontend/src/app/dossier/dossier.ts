@@ -11,6 +11,7 @@ import { DossierOffer } from '../dossier-offer/dossier-offer';
 import { kilometres, longDate, offerView, shortDate, storeName } from '../offer-row/offer-view';
 import { RouteFocus } from '../route-focus';
 import { ScoreDialog } from '../score-dialog/score-dialog';
+import { Toasts } from '../toasts/toasts';
 import { TimeStore } from '../time/time-store';
 import { UnitStore } from '../units/unit-store';
 
@@ -28,7 +29,7 @@ const TABBABLE = 'a[href], button:not([disabled]), summary, [tabindex="0"]';
 /** One store, as a drawer from 768px and a bottom sheet below it (L2-020, L2-021). */
 @Component({
   selector: 'app-dossier',
-  imports: [Directions, DossierOffer, ScoreDialog],
+  imports: [Directions, DossierOffer, ScoreDialog, Toasts],
   templateUrl: './dossier.html',
   styleUrl: './dossier.scss',
 })

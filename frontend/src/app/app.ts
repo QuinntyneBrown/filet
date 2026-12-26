@@ -5,10 +5,11 @@ import { Header } from './header/header';
 import { NoticeArea } from './notice-area/notice-area';
 import { SkipLink } from './skip-link/skip-link';
 import { TabBar } from './tab-bar/tab-bar';
+import { Toasts } from './toasts/toasts';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SkipLink, Header, NoticeArea, Footer, TabBar],
+  imports: [RouterOutlet, SkipLink, Header, NoticeArea, Footer, TabBar, Toasts],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -78,7 +78,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [037](037-store-dossier.md) | Open a store dossier by link or click | Slice | Completed | J06 | 3 days | #033, #035 |
 | [038](038-store-directions.md) | Label travel times and link directions | Slice | Completed | J06 | 2 days | #035, #037 |
 | [039](039-neighbourhood-radar.md) | Plot stores on the neighbourhood radar | Slice | Completed | J12 | 3 days | #037 |
-| [040](040-compare-selection.md) | Select up to three offers to compare | Slice | Open | J10 | 2 days | #031, #037 |
+| [040](040-compare-selection.md) | Select up to three offers to compare | Slice | Completed | J10 | 2 days | #031, #037 |
 | [041](041-compare-content.md) | Compare offers on true cost and quality | Slice | Open | J10 | 2 days | #040 |
 | [042](042-la-mia-lista.md) | Keep a shopping ticket in La Mia Lista | Slice | Open | J11 | 3 days | #027, #037 |
 | [043](043-price-share-card.md) | Share a deal card | Slice | Open | J13 | 2 days | #042 |

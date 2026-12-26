@@ -47,8 +47,11 @@ export function savingPercent(price: Rational, middle: Rational): string {
   return `${tenths / 10n}.${tenths % 10n}`;
 }
 
+/** Today's fresh fillets that could lead, the catch first. */
+export const freshFillets = (listed: Listed[]): Listed[] => listed.filter((entry) => isCurrent(entry.status) && isFillet(entry)).sort(order);
+
 export function selectHero(listed: Listed[]): HeroSelection | null {
-  const set = listed.filter((entry) => isCurrent(entry.status) && isFillet(entry)).sort(order);
+  const set = freshFillets(listed);
   const hero = set[0];
   if (!hero) return null;
   const cents = wholeCents(pricePerKg(hero.offer)!);

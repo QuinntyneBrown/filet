@@ -1,6 +1,6 @@
 # 040 — Select up to three offers to compare
 
-**Status:** Open · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days · **Depends on:** #031, #037
+**Status:** Completed · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days · **Depends on:** #031, #037
 
 **Build step:** B09 Deal comparator. **Epic:** [010 — Compare deals side-by-side](010-epic-compare-deals-side-by-side.md)
 
@@ -59,18 +59,32 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 - Issue blockers: #031, #037.
 - No external blocker known.
 
+## Evidence
+
+- **RED:** `npm run build`, then `npx playwright test specs/compare-selection` in `frontend/`, before any production code: 16 of 16 failed, each on a missing Compare control, comparator message, column or alert.
+- **GREEN:** the same command: 16 of 16 passed (`frontend/e2e/specs/compare-selection.spec.ts`, L2-024.1 to .5 and L2-041.3 for the comparison list).
+- **Test corrected after RED:** the suggestion expected after adding Walmart was taken from the mock (Marché Adonis). The catalog's next lowest fillet price is $19.80/kg at Food Basics, so the expectation now says that.
+- **Regression:** `npm test` run in parts (the whole run exceeds the tool time limit): catalog, unit, script, 260 app browser tests, issues viewer, logo and mock suites. `npm run test:perf`, `test:budgets` (JavaScript 102.3 KB of 150 KB) and `test:secrets` pass.
+
+## Built differently from the mocks and design
+
+- "Add an offer" suggests the nearest fresh fillet at each of the three lowest prices, from the catalog. Three stores tie at $19.58/kg, so "three cheapest" would offer no choice; the mock's three picks are sample content.
+- The count beside "Compare" in the header and tab bar is the compare bar; there is no separate bar.
+- A dossier holds its own toast outlet, because a modal dialog hides everything outside it.
+- The "Proof" control belongs to #044.
+
 ## Definition of done
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) — Compare `bP7CXDbUx3ti29dHufCKu4` and Notifications `vcSfXNnjJyiyLsxDFdsuDe` listed in the MagicOS project
+- [x] 4. HTML mocks match the design (UI) — `pages/compare` and `notifications` already cover every state; unchanged
+- [x] 5. Design system updated (UI) — N/A — the comparison table, toast, empty state, chip and banner are already specified there; no new component or token
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 

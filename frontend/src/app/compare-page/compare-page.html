@@ -1,0 +1,44 @@
+<section class="container region" id="prices" tabindex="-1" aria-labelledby="view-title">
+  <h1 class="cmp__kicker" id="view-title" tabindex="-1" #heading>Compare deals</h1>
+  <p class="visually-hidden" role="status" data-testid="compare-announcement">{{ announcement() }}</p>
+  @switch (state().kind) {
+    @case ('loading') {
+      <div aria-busy="true"><app-loading-skeleton /></div>
+    }
+    @case ('error') {
+      <app-load-error [reason]="errorReason()" (retry)="retry()" />
+    }
+    @case ('ready') {
+      @if (!columns().length) {
+        <div class="compare__empty">
+          <div class="empty">
+            <h2 class="empty__title">Nothing to compare yet</h2>
+            <p>Pick two or three offers to see them side by side.</p>
+            <a class="btn btn--primary" routerLink="/" data-leaderboard>Go to the leaderboard</a>
+          </div>
+        </div>
+      } @else {
+        @if (columns().length === 1) {
+          <div class="compare__prompt">
+            <div class="notice notice--info" role="status">
+              <div class="notice__body"><strong>Add at least one more. </strong>A comparison needs two offers.</div>
+              <a class="btn btn--sm" routerLink="/">Choose an offer</a>
+            </div>
+          </div>
+        }
+        <app-comparison-table [columns]="columns()" (removed)="remove($event)" />
+        <button class="btn cmp__clear" type="button" (click)="clear()">Clear comparison</button>
+      }
+      @if (suggestions().length) {
+        <div class="compare__more">
+          <h2 class="compare__subtitle">Add an offer</h2>
+          <div class="compare__suggestions">
+            @for (suggestion of suggestions(); track suggestion.id) {
+              <button class="chip" type="button" data-suggestion (click)="add(suggestion.id, $index)">{{ suggestion.text }}</button>
+            }
+          </div>
+        </div>
+      }
+    }
+  }
+</section>

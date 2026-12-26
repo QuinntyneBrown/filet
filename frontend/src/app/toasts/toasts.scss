@@ -1,0 +1,4 @@
+/* The stack sticks to the window, not to its host element. */
+:host {
+  display: contents;
+}

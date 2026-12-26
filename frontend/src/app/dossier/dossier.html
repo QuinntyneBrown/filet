@@ -103,6 +103,7 @@
       <app-directions [name]="view().name" [address]="view().store.address" />
     </div>
   </div>
+  <app-toasts />
 </dialog>
 @if (subject(); as subject) {
   <app-score-dialog [subject]="subject" (closed)="closeExplanation()" />

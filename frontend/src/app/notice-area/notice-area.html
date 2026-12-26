@@ -6,3 +6,14 @@
     </button>
   </div>
 }
+@if (dropped() && !droppedDismissed()) {
+  <div class="notice notice--info banner" role="status">
+    <div class="notice__body">
+      <strong>{{ dropped() }} saved {{ dropped() === 1 ? 'offer is' : 'offers are' }} gone. </strong>
+      {{ dropped() === 1 ? 'It is' : 'They are' }} no longer in the price list and {{ dropped() === 1 ? 'was' : 'were' }} removed from your comparison.
+    </div>
+    <button class="btn btn--sm btn--icon" type="button" aria-label="Dismiss notice" (click)="droppedDismissed.set(true)">
+      <svg aria-hidden="true" class="icon" width="16" height="16" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+}

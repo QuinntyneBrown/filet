@@ -92,6 +92,11 @@ export class Dossier {
   async box() {
     return this.root().locator('.dialog').boundingBox();
   }
+
+  compareButton(id: string) {
+    return this.root().locator(`[data-offer="${id}"]`).getByRole('button', { name: /^Compare/ });
+  }
+
 }
 
 /** The view for a store id that is not in the catalog. */

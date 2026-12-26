@@ -6,6 +6,7 @@ import { lastCatch, selectHero } from '../domain/hero';
 import { listOffers, type Listed } from '../domain/leaderboard';
 import { longDate, shortDate, SPECIES_NAMES, storeName } from '../offer-row/offer-view';
 import { torontoDate } from '../domain/offer-status';
+import { CompareButton } from '../compare-button/compare-button';
 import { Countdown } from '../countdown/countdown';
 import { TimeStore } from '../time/time-store';
 import { UNIT_NAMES } from '../units/unit-names';
@@ -44,7 +45,7 @@ const together = new Intl.ListFormat('en-CA', { style: 'long', type: 'conjunctio
 /** The Catch of the Week: the best fresh fillet deal today, or plainly that there is none (L2-001). */
 @Component({
   selector: 'app-hero',
-  imports: [Countdown],
+  imports: [CompareButton, Countdown],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
@@ -74,6 +75,7 @@ export class Hero {
     const unit = this.units.unit();
     const others = [...new Set(alsoAt.filter((e) => e.store.id !== hero.store.id).map((e) => chainOf(e.store)))];
     return {
+      id: offer.id,
       price: this.price(hero),
       per: UNIT_NAMES[unit].per,
       unit,

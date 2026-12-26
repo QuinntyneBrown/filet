@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { CompareStore } from '../compare/compare-store';
 import { NAVIGATION } from '../navigation';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 import { UnitSwitcher } from '../unit-switcher/unit-switcher';
@@ -12,4 +13,5 @@ import { UnitSwitcher } from '../unit-switcher/unit-switcher';
 })
 export class Header {
   protected readonly items = NAVIGATION;
+  protected readonly compared = inject(CompareStore).count;
 }

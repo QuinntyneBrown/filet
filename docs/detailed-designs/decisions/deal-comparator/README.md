@@ -14,9 +14,10 @@ A shopper selects offers from any list. The selection is remembered on the devic
 
 ### Components
 
-- **`CompareStore`** — ordered list of at most three offer ids, persisted through `DeviceStorage`.
+- **`CompareStore`** — ordered list of at most three offer ids, persisted through `DeviceStorage`. Once the catalog has loaded it drops ids no longer listed; a failed load keeps them.
+- **`ToastStore`, `ToastsComponent`, `ToastComponent`** — confirmation (leaves after 8 s) and refusal (assertive, stays). A modal dialog holds its own outlet.
 - **`CompareButtonComponent`** — toggle on each offer, with `aria-pressed`.
-- **`CompareBarComponent`** — shows the count and a link to `/compare`.
+- The count beside **Compare** in the header and tab bar serves as the compare bar.
 - **`ComparePageComponent`** — table with one column per offer and one row per attribute.
 - **`buildComparison(views)`** — pure function returning attribute rows and the set of cheapest ids.
 
