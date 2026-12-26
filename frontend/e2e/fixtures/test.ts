@@ -51,6 +51,12 @@ export async function axeViolations(page: Page): Promise<string[]> {
   if (await page.locator('app-hero').count()) {
     await expect(page.locator('app-leaderboard > [data-drawn]')).toBeAttached();
     await expect(page.locator('app-truth-calculator')).toBeAttached();
+    // The radar is built when it comes near the screen: it is brought there, so the scan covers it too.
+    if ((await page.locator('dialog[open]').count()) === 0) {
+      await page.locator('#radar').scrollIntoViewIfNeeded();
+      await expect(page.locator('app-radar')).toBeAttached();
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
   }
   await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, await page.evaluate(() => document.documentElement.scrollHeight)) });
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();

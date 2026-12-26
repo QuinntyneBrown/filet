@@ -1,6 +1,6 @@
 # 039 — Plot stores on the neighbourhood radar
 
-**Status:** Open · **Type:** Slice · **Journey:** J12 · **Effort:** 3 days · **Depends on:** #037
+**Status:** Completed · **Type:** Slice · **Journey:** J12 · **Effort:** 3 days · **Depends on:** #037
 
 **Build step:** B08 Store radar and dossier drawer. **Epic:** [012 — Explore store radar](012-epic-explore-store-radar.md)
 
@@ -63,17 +63,30 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Defer the radar chunk so it does not block the hero; re-run the budgets.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Result
+
+Verified on 2026-12-26 against the production build.
+
+- **Tests:** `store-radar.spec.ts`, `distance-labels.spec.ts` (`L2-023.3`), `domain/geo.spec.ts` (`L2-019.2`).
+- **RED:** 11 browser cases failed before the radar existed. The 3 unit cases failed on their assertions against empty stubs (0 where a distance or a gap was expected).
+- **GREEN:** all pass. The radar is its own deferred chunk, built when it comes near the screen; initial transfer stays within budget.
+- **Scale:** rings grow with the square root of distance, as the mocks draw them. Crowded markers are pushed apart, with a line back to the true position.
+- **Notes:** regional notes show in the dossier of the store they belong to; a note on no audited store (Fu Yao) is listed under "Left off the radar".
+- **Also:** "See all stores" on the store-not-found view now lands on this list (`/#radar`). The accessibility fixture now builds the radar before scanning the home page.
+- Steps 3–5: the MagicOS frame, mocks and design system already cover the radar and were not changed.
+- **Skills:** implementing-issues, implementing-incrementally, angular-developer.

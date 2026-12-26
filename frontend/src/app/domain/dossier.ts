@@ -18,7 +18,7 @@ export interface Dossier {
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** A regional or closure note belongs to its chain's stores, or to whatever now stands at the address it names. */
-function notesFor(store: Store, notes: Catalog['notes']): StoreNote[] {
+export function notesFor(store: Store, notes: Catalog['notes']): StoreNote[] {
   return notes
     .filter((note) => {
       const street = /\(([^,&)]+)/.exec(note.storeName)?.[1];

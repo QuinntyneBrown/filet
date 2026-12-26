@@ -1,6 +1,6 @@
 # 012 — Explore store radar
 
-**Status:** Open · **Type:** Epic · **Journey:** J12 · **Effort:** 3 days
+**Status:** Completed · **Type:** Epic · **Journey:** J12 · **Effort:** 3 days
 
 ## Goal
 
@@ -10,7 +10,7 @@ Value rank 12 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#039 — Plot stores on the neighbourhood radar](039-neighbourhood-radar.md) (B08, 3 days)
+- [x] [#039 — Plot stores on the neighbourhood radar](039-neighbourhood-radar.md) (B08, 3 days)
 
 ## Requirements
 

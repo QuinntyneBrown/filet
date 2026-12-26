@@ -37,7 +37,7 @@ On open, focus goes to the dossier heading; [route focus handling](../../platfor
 
 ### Data
 
-Fields come from `Store`. The dossier groups that store's offers into current, "Starting soon" and "Expired or stale". Scale: the outer ring covers the farthest audited store; marker positions are linear in straight-line km.
+Fields come from `Store`. The dossier groups that store's offers into current, "Starting soon" and "Expired or stale". Scale: the outer ring covers the farthest audited store; a ring or marker sits at a radius proportional to the square root of its straight-line km, which gives the crowded middle room; markers closer than one marker width are pushed apart and keep a line back to their true position.
 
 ### Failure handling
 

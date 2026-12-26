@@ -1,9 +1,10 @@
 import { Component, ElementRef, Injector, afterNextRender, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { Dossier } from '../dossier/dossier';
+import { Radar } from '../radar/radar';
 import { StoreNotFound } from '../store-not-found/store-not-found';
 import { Hero } from '../hero/hero';
 import { Leaderboard } from '../leaderboard/leaderboard';
@@ -18,7 +19,7 @@ import { TimeStore } from '../time/time-store';
 
 @Component({
   selector: 'app-home',
-  imports: [Dossier, StoreNotFound, Hero, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator],
+  imports: [Radar, Dossier, StoreNotFound, Hero, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -31,6 +32,10 @@ export class Home {
   // By reference name, not class: naming the classes here would put them back in the first download.
   private readonly leaderboard = viewChild<Leaderboard>('board');
   private readonly calculator = viewChild<TruthCalculator>('calculator');
+  private readonly radar = viewChild<Radar>('radarView');
+
+  /** An address ending in #radar asks for the store list before it has been scrolled to. */
+  protected readonly radarWanted = signal(false);
 
   private readonly route = inject(ActivatedRoute);
 
@@ -101,6 +106,21 @@ export class Home {
   }
 
   constructor() {
+    const router = inject(Router);
+    const wantsRadar = (url: string) => {
+      if (url.endsWith('#radar')) this.radarWanted.set(true);
+    };
+    wantsRadar(router.url);
+    router.events
+      .pipe(filter((event) => event instanceof NavigationEnd), takeUntilDestroyed())
+      .subscribe((event) => wantsRadar(event.urlAfterRedirects));
+    // The list above is still arriving, so the radar is scrolled to once it has its final place.
+    afterRenderEffect(() => {
+      const radar = this.radar();
+      if (!radar || !this.radarWanted() || !this.leaderboard()?.complete()) return;
+      this.radarWanted.set(false);
+      radar.focusHeading();
+    });
     afterRenderEffect(() => {
       const leaderboard = this.leaderboard();
       if (!leaderboard || !this.lapsedWanted()) return;

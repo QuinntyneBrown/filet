@@ -2,6 +2,7 @@
 import { Dossier } from '../components/dossier.component';
 import { Hero } from '../components/hero.component';
 import { Leaderboard } from '../components/leaderboard.component';
+import { Radar } from '../components/radar.component';
 import { catalog } from '../fixtures/catalog';
 import { expect, test } from '../fixtures/test';
 import { HomePage } from '../pages/home.page';
@@ -30,4 +31,16 @@ test('L2-023.2 distances in rows and dossiers are driving kilometres to two deci
   await board.more(loblaws).click();
   await expect(board.detail(loblaws)).toContainText('4.00 km drive');
   await expect(board.root()).not.toContainText(/straight.line/i);
+});
+
+test('L2-023.3 the radar says its own distances are straight-line, and its list gives road distance and estimates', async ({ page }) => {
+  const radar = new Radar(page);
+  await new HomePage(page).open();
+  await radar.show();
+  await expect(radar.root()).toContainText('Rings are straight-line distance; list distances are by road.');
+  const freshco = radar.rows().filter({ hasText: 'FreshCo' });
+  await expect(freshco).toContainText('1.50 km');
+  await expect(freshco).toContainText('3–5 min drive (estimate)');
+  await expect(freshco).not.toContainText(/straight-line/);
+  await expect(radar.marker('FreshCo')).toHaveAccessibleName(/km straight-line/);
 });

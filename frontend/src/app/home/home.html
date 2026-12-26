@@ -42,6 +42,26 @@
   }
 </div>
 @if (summary(); as summary) {
+  @defer (on viewport; when radarWanted()) {
+    <app-radar #radarView [catalog]="summary.catalog" />
+  } @placeholder {
+    <section class="container region home__radar" id="radar" aria-labelledby="radar-h">
+      <h2 class="radar__title" id="radar-h">Store radar</h2>
+      <div class="skel radar__disc" aria-hidden="true"></div>
+    </section>
+  } @error {
+    <section class="container region" id="radar" aria-labelledby="radar-h">
+      <h2 class="radar__title" id="radar-h">Store radar</h2>
+      <div class="radar__failed">
+        <div class="notice notice--danger" role="alert">
+          <div class="notice__body"><strong>The radar could not be drawn. </strong>Prices above are unaffected.</div>
+          <a class="btn btn--sm" href="/#radar">Try again</a>
+        </div>
+      </div>
+    </section>
+  }
+}
+@if (summary(); as summary) {
   @defer (on idle; when calculatorWanted()) {
     <app-truth-calculator #calculator [catalog]="summary.catalog" />
   }

@@ -126,7 +126,7 @@ export class Leaderboard {
   private workedOut = false;
   private readonly drawn = signal(0);
   private readonly total = computed(() => this.rows().ranked.length + this.rows().unranked.length);
-  protected readonly complete = computed(() => this.furnished() && this.drawn() >= this.total());
+  readonly complete = computed(() => this.furnished() && this.drawn() >= this.total());
   protected readonly rankedDrawn = computed(() => this.rows().ranked.slice(0, this.drawn()));
   protected readonly unrankedDrawn = computed(() => this.rows().unranked.slice(0, Math.max(0, this.drawn() - this.rows().ranked.length)));
 

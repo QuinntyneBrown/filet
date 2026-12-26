@@ -1,0 +1,8 @@
+/* The radar's styles come from the design system. */
+:host {
+  display: block;
+}
+
+.radar > div {
+  min-width: 0;
+}

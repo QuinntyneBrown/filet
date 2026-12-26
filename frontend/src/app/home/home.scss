@@ -9,3 +9,8 @@
 .home__hold {
   min-height: 100vh;
 }
+
+/* The radar keeps a screen's height until it is built, so it is not built before it is near. */
+.home__radar {
+  min-height: 100vh;
+}

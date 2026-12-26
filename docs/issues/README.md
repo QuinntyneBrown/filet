@@ -50,7 +50,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [009](009-epic-judge-overall-value.md) | Judge overall value | Epic | Completed | J09 | 4 days | — |
 | [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Open | J10 | 4 days | — |
 | [011](011-epic-keep-a-shopping-list.md) | Keep a shopping list | Epic | Open | J11 | 3 days | — |
-| [012](012-epic-explore-store-radar.md) | Explore store radar | Epic | Open | J12 | 3 days | — |
+| [012](012-epic-explore-store-radar.md) | Explore store radar | Epic | Completed | J12 | 3 days | — |
 | [013](013-epic-share-a-deal.md) | Share a deal | Epic | Open | J13 | 2 days | — |
 | [014](014-epic-learn-to-buy-salmon.md) | Learn to buy salmon | Epic | Open | J14 | 2 days | — |
 | [015](015-static-angular-app.md) | Scaffold the static Angular app and production build | Slice | Completed | J01 | 2 days | None |
@@ -77,7 +77,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [036](036-countdown-and-live-recalculation.md) | Count down and recalculate when a flyer lapses | Slice | Completed | J01 | 2 days | #029, #035 |
 | [037](037-store-dossier.md) | Open a store dossier by link or click | Slice | Completed | J06 | 3 days | #033, #035 |
 | [038](038-store-directions.md) | Label travel times and link directions | Slice | Completed | J06 | 2 days | #035, #037 |
-| [039](039-neighbourhood-radar.md) | Plot stores on the neighbourhood radar | Slice | Open | J12 | 3 days | #037 |
+| [039](039-neighbourhood-radar.md) | Plot stores on the neighbourhood radar | Slice | Completed | J12 | 3 days | #037 |
 | [040](040-compare-selection.md) | Select up to three offers to compare | Slice | Open | J10 | 2 days | #031, #037 |
 | [041](041-compare-content.md) | Compare offers on true cost and quality | Slice | Open | J10 | 2 days | #040 |
 | [042](042-la-mia-lista.md) | Keep a shopping ticket in La Mia Lista | Slice | Open | J11 | 3 days | #027, #037 |

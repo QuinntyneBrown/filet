@@ -1,0 +1,115 @@
+<section class="container region" id="radar" aria-labelledby="radar-h">
+  <h2 #heading class="radar__title" id="radar-h" tabindex="-1">Store radar</h2>
+  <p class="container__intro">{{ counts() }} Rings are straight-line distance; list distances are by road.</p>
+  @if (banco(); as banco) {
+    <div class="banco">
+      <div class="banco__head">
+        <span class="banco__amount">{{ banco.amount }}</span>
+        <span class="banco__what"><strong>{{ banco.per }}, lowest fresh fillet</strong>Mississauga, verified {{ verified() }}</span>
+      </div>
+      <ul class="banco__stores" aria-label="Stores at the lowest fresh fillet price, closest first">
+        @for (store of banco.stores; track store.id) {
+          <li class="banco__row">
+            <button class="banco__store" type="button" (click)="openDossier(store.id, $event)">
+              <strong>{{ store.number }}. {{ store.name }}</strong>
+              <span>{{ store.distance }} · {{ store.ends }}</span>
+            </button>
+            <a class="banco__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ', lowest fillet, in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+  <div class="radar">
+    <div>
+      <svg class="radar__map" viewBox="-300 -300 600 600" role="group" aria-label="Map of audited stores around L5A 4E6. North is up." focusable="false">
+        <g fill="none" stroke="var(--color-line-strong)">
+          @for (ring of rings(); track ring.km) {
+            <circle [attr.r]="ring.r" stroke-width="1" />
+          }
+          <path d="M-290 0H290M0 -290V290" stroke-dasharray="2 6" />
+        </g>
+        @for (ring of rings(); track ring.km) {
+          <text text-anchor="end" [attr.x]="ring.r - 3" [attr.y]="$even ? -6 : 19">{{ ring.km }} km</text>
+        }
+        <text x="-7" y="-288">N</text>
+        <circle r="9" fill="var(--color-ink)" />
+        <text class="radar__anchor" x="13" y="16">L5A 4E6</text>
+        @for (store of stores(); track store.id) {
+          @if (store.leader; as truth) {
+            <g aria-hidden="true">
+              <path [attr.d]="'M' + truth.x + ' ' + truth.y + 'L' + store.x + ' ' + store.y" stroke="var(--color-ink)" stroke-width="1.5" />
+              <circle [attr.cx]="truth.x" [attr.cy]="truth.y" r="3.5" fill="var(--color-ink)" />
+            </g>
+          }
+        }
+        @for (store of stores(); track store.id) {
+          <g class="radar__pin" role="button" tabindex="0" [attr.aria-label]="store.label" [attr.transform]="'translate(' + store.x + ' ' + store.y + ')'"
+            (click)="openDossier(store.id, $event)" (keydown.enter)="openDossier(store.id, $event)" (keydown.space)="openDossier(store.id, $event)">
+            @if (store.outside) {
+              <rect x="-21" y="-21" width="42" height="42" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-width="2.5" [attr.stroke-dasharray]="store.priced ? null : '5 3'" />
+            } @else if (!store.priced) {
+              <path d="M0 -22L22 0L0 22L-22 0Z" fill="var(--color-surface)" stroke="var(--color-ink)" stroke-dasharray="5 3" stroke-width="2.5" />
+            } @else if (store.best) {
+              <circle r="21" fill="var(--color-flesh)" stroke="var(--color-ink)" stroke-width="3" />
+              <circle r="16" fill="none" stroke="var(--color-on-flesh)" stroke-width="2" />
+            } @else {
+              <circle r="21" fill="var(--color-ink)" />
+            }
+            <text class="radar__digit" [class]="!store.priced || store.outside ? 'radar__digit--ink' : store.best ? 'radar__digit--flesh' : 'radar__digit--ground'" y="6" text-anchor="middle">{{ store.number }}</text>
+          </g>
+        }
+      </svg>
+      <ul class="radar__key" aria-label="Map key">
+        <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><circle r="10" fill="var(--color-ink)" /></svg>Current price</li>
+        <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><circle r="10" fill="var(--color-flesh)" stroke="var(--color-ink)" stroke-width="2" /><circle r="6" fill="none" stroke="var(--color-on-flesh)" stroke-width="1.5" /></svg>Lowest fillet, two rings</li>
+        <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><path d="M0-11L11 0L0 11L-11 0Z" fill="none" stroke="var(--color-ink)" stroke-dasharray="4 2" stroke-width="2" /></svg>No current price</li>
+        <li><svg aria-hidden="true" viewBox="-12 -12 24 24"><rect x="-9" y="-9" width="18" height="18" fill="none" stroke="var(--color-ink)" stroke-width="2.5" /></svg>Outside Mississauga</li>
+      </ul>
+      <p class="radar__note">A pin moved off a crowded spot has a line back to its true position.</p>
+      @if (excluded().length) {
+        <div class="radar__excluded" data-testid="radar-excluded">
+          <h3 class="radar__subtitle">Left off the radar</h3>
+          @for (note of excluded(); track note.id) {
+            <p class="radar__fine"><strong>{{ note.storeName }}. </strong>{{ note.text }}</p>
+          }
+          <p class="radar__checked">Checked {{ verified() }}.</p>
+        </div>
+      }
+    </div>
+    <div>
+      <ul class="radar__list" aria-label="Stores, closest by road first">
+        @for (store of stores(); track store.id) {
+          <li class="radar__row">
+            <button class="radar__item" type="button" (click)="openDossier(store.id, $event)">
+              <span class="radar__name">
+                <strong>{{ store.number }}. {{ store.name }}</strong>&ngsp;
+                <span class="radar__note">{{ store.branch }}</span>
+              </span>
+              <span class="radar__price">
+                @if (store.priced) {
+                  <span class="radar__amount">{{ store.amount }}</span>
+                  <span class="radar__per">{{ store.per }}</span>
+                } @else {
+                  <span class="radar__per radar__per--none">No current price</span>
+                }
+              </span>
+              <span class="radar__meta"><strong class="radar__km">{{ store.distance }}</strong> · {{ store.drive }}</span>
+              @if (store.flag || store.outside) {
+                <span class="radar__flags">
+                  @if (store.flag) {
+                    <span class="radar__note">{{ store.flag }}</span>
+                  }
+                  @if (store.outside) {
+                    <span class="badge">Outside Mississauga</span>
+                  }
+                </span>
+              }
+            </button>
+            <a class="radar__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ' in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
