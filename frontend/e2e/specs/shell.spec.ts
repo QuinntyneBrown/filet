@@ -5,6 +5,8 @@ import { ShellPage } from '../pages/shell.page';
 for (const width of [360, 768, 1280]) {
   for (const scheme of ['light', 'dark'] as const) {
     test(`L2-047.3 the branded shell is accessible at ${width}px in the ${scheme} theme`, async ({ page }) => {
+      // Axe reads four whole views, the price board with every row among them.
+      test.slow();
       await page.setViewportSize({ width, height: 800 });
       await page.emulateMedia({ colorScheme: scheme });
       const shell = new ShellPage(page);
