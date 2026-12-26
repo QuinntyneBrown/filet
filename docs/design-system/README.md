@@ -108,6 +108,7 @@ Catalog entries not extracted, because no mock uses them and they are not in the
 
 - 2026-12-26, v1.0. `docs/mocks/assets/ui.css` moved to `assets/components.css`; token values moved to `tokens/tokens.css`; fonts moved to `assets/fonts/`. `docs/mocks/assets/tokens.css` now only imports the system tokens, for the generated mock gallery.
 - Renamed: `--space-5/6/7/8` to `--space-6/8/12/18` (number = multiples of 4; same pixels); `--radius-22/28/40/110` to `--radius-lg/xl/tail-card/tail-hero`. Values unchanged.
+- 2026-12-26, v1.0.1. Expired and stale ledger badges gained the badge component's warning icon; the stale label reads "Stale — verified <date>" (L2-030.2). The content page's expiry example follows L2-004. No token or CSS change.
 
 ## Drift found in the mocks
 
@@ -128,7 +129,7 @@ Catalog entries not extracted, because no mock uses them and they are not in the
 
 ## Open items
 
-- The questions in the [mocks README](../mocks/README.md#open-questions) stay open (current nav item, “0 days”, per-row score).
+- The questions in the [mocks README](../mocks/README.md#open-questions) stay open (current nav item, per-row score).
 - At 360 and 768px the sticky bars cover part of a row until scrolled (axe `target-size`, recorded with the designs).
 - No manual screen reader pass has been done on these pages.
 - Anatomy markers on component pages are numbered in a row above the example, not placed on each part.

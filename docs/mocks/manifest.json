@@ -19,14 +19,22 @@
         "L2-019",
         "L2-022",
         "L2-023",
+        "L2-029",
         "L2-030",
+        "L2-032",
+        "L2-033",
         "L2-038",
         "L2-040",
         "L2-041",
+        "L2-042",
         "L2-043",
         "L2-045",
         "L2-046",
-        "L2-047"
+        "L2-047",
+        "L2-048",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -77,11 +85,19 @@
         "L2-016",
         "L2-017",
         "L2-018",
+        "L2-029",
         "L2-030",
+        "L2-032",
+        "L2-033",
+        "L2-042",
         "L2-043",
         "L2-044",
         "L2-046",
-        "L2-047"
+        "L2-047",
+        "L2-048",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -162,9 +178,14 @@
         "L2-019",
         "L2-022",
         "L2-023",
+        "L2-042",
         "L2-043",
         "L2-046",
-        "L2-047"
+        "L2-047",
+        "L2-048",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -200,6 +221,7 @@
         "L2-021",
         "L2-022",
         "L2-023",
+        "L2-029",
         "L2-030",
         "L2-032",
         "L2-043"
@@ -232,7 +254,12 @@
         "L2-009",
         "L2-010",
         "L2-011",
-        "L2-047"
+        "L2-042",
+        "L2-047",
+        "L2-048",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -270,10 +297,15 @@
         "L2-009",
         "L2-024",
         "L2-025",
+        "L2-029",
         "L2-041",
+        "L2-042",
         "L2-043",
         "L2-047",
-        "L2-051"
+        "L2-048",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -310,10 +342,17 @@
       "requirements": [
         "L2-009",
         "L2-026",
+        "L2-029",
         "L2-030",
+        "L2-039",
         "L2-040",
         "L2-041",
-        "L2-047"
+        "L2-042",
+        "L2-047",
+        "L2-048",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -349,9 +388,15 @@
       "requirements": [
         "L2-009",
         "L2-027",
+        "L2-029",
         "L2-030",
+        "L2-042",
         "L2-043",
-        "L2-047"
+        "L2-047",
+        "L2-048",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -404,8 +449,13 @@
         "L2-009",
         "L2-028",
         "L2-030",
+        "L2-042",
         "L2-047",
-        "L2-049"
+        "L2-048",
+        "L2-049",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -463,7 +513,12 @@
         "L2-020",
         "L2-027",
         "L2-037",
-        "L2-047"
+        "L2-042",
+        "L2-047",
+        "L2-048",
+        "L2-050",
+        "L2-051",
+        "L2-059"
       ],
       "states": [
         "default",
@@ -531,5 +586,17 @@
         "danger": "A failure that stops prices replaces the page content (Home load-error), not a banner."
       }
     }
-  ]
+  ],
+  "no_mock": {
+    "L2-031": "Catalog schema: build-time data contract with no interface.",
+    "L2-034": "Refresh and validation script: command line only.",
+    "L2-036": "Static production build: verified on the build output.",
+    "L2-052": "Load performance budgets: measured, not drawn; the loading states show the skeletons.",
+    "L2-053": "Interaction performance: measured on the running app.",
+    "L2-054": "No accounts, secrets or privileged surface: absence, verified by scans.",
+    "L2-055": "Privacy and third parties: verified from requests and links.",
+    "L2-056": "Untrusted input and content security: verified with hostile fixtures and the built CSP.",
+    "L2-057": "Canonical shot verification: test coverage of the screens above.",
+    "L2-058": "Code structure and ATDD traceability: repository rule."
+  }
 }
