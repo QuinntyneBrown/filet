@@ -1,6 +1,6 @@
 # 015 — Scaffold the static Angular app and production build
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** None
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** None
 
 **Build step:** B01 Static app shell, tokens, themes and brand. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -62,14 +62,14 @@ A setup, import, selector-typo or build error does not count. Add only the scaff
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -77,3 +77,16 @@ See [the definition of done](../definition-of-done.md).
 - Extend `.gitignore` for `dist/` and Angular caches.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Verification
+
+Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (Angular CLI 22.3.2, zoneless standalone defaults; its Tailwind reference not used). Steps 3–5: N/A — no screen is designed by this issue; the branded UI is #016.
+
+| Criterion | Test | RED before the code | GREEN |
+|---|---|---|---|
+| L2-036.1 | `tools/build/tests/output.test.ts`, `frontend/e2e/specs/static.spec.ts` | `dist/index.html is missing`; no heading in the served page | pass |
+| L2-037.1 | `tools/build/tests/output.test.ts` | `CNAME is missing`, `guide/index.html is missing` | pass |
+| L2-037.4 | `tools/build/tests/output.test.ts` | `there is no build command to review` | pass |
+| L2-058.1 | `tools/build/tests/structure.test.ts`, `traceability.test.ts` | `no Angular components found`, `no signals in use`, `no application tests found` | pass |
+
+Commands: `npm run build`, `npm run test:unit`, `npm run test:scripts`, `npm run test:e2e:app`; regression: `npm test`. The RED run was made with `frontend/` absent apart from the test harness.

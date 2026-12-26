@@ -12,12 +12,24 @@
     "logo:render": "node tools/logo-climb/render.mjs",
     "logo:versions": "node tools/logo-climb/versions.mjs",
     "logo:brand": "node tools/logo-climb/brand.mjs",
-    "test": "npm run test:issues-viewer && npm run test:logo-climb && npm run test:mocks",
+    "test": "npm run test:app && npm run test:issues-viewer && npm run test:logo-climb && npm run test:mocks",
     "test:mocks:unit": "node --test tools/mocks/tests/*.test.mjs",
     "test:mocks:e2e": "playwright test --config tools/mocks/playwright.config.mjs",
-    "test:mocks": "npm run test:mocks:unit && npm run test:mocks:e2e"
+    "test:mocks": "npm run test:mocks:unit && npm run test:mocks:e2e",
+    "build": "npm run build --workspace frontend && node tools/build/postbuild.ts",
+    "serve": "node tools/build/serve.ts",
+    "test:unit": "npm run test --workspace frontend -- --watch=false",
+    "test:scripts": "node --test tools/build/tests/*.test.ts",
+    "test:e2e:app": "playwright test --config frontend/playwright.config.ts",
+    "test:e2e": "npm run build && npm run test:e2e:app",
+    "test:app": "npm run build && npm run test:unit && npm run test:scripts && npm run test:e2e:app"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1"
-  }
+  },
+  "workspaces": [
+    "frontend"
+  ],
+  "type": "module"
 }

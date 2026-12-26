@@ -1,0 +1,36 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { dist, existsSync, files, path, read, root } from './lib.ts';
+
+const inDist = (file: string) => path.join(dist, file);
+
+// Traces to: L2-036
+test('L2-036.1 the build produces static files and no server bundle', () => {
+  assert.ok(existsSync(inDist('index.html')), 'dist/index.html is missing');
+  const output = files(dist);
+  assert.deepEqual(output.filter((f) => /(^|\/)server\/|\.server\.m?js$|(^|\/)package\.json$/.test(f)), [], 'server bundle');
+  for (const [, ref] of read(inDist('index.html')).matchAll(/<(?:script|link)[^>]+(?:src|href)="\/?([^"#]+\.(?:js|css))"/g)) {
+    assert.ok(existsSync(inDist(ref)), `${ref} is referenced but missing`);
+  }
+});
+
+// Traces to: L2-037
+test('L2-037.1 the output root holds CNAME, .nojekyll and 404.html', () => {
+  for (const file of ['CNAME', '.nojekyll', '404.html']) assert.ok(existsSync(inDist(file)), `${file} is missing`);
+  assert.equal(read(inDist('CNAME')), 'filet.to');
+});
+
+// Traces to: L2-037
+test('L2-037.1 known routes have a copy of the application page', () => {
+  for (const route of ['guide', 'lista', 'compare']) {
+    assert.ok(existsSync(inDist(`${route}/index.html`)), `${route}/index.html is missing`);
+  }
+});
+
+// Traces to: L2-037
+test('L2-037.4 delivery adds no deploy step, workflow or DNS change', () => {
+  const { scripts } = JSON.parse(read(path.join(root, 'package.json')));
+  assert.ok(scripts.build, 'there is no build command to review');
+  assert.deepEqual(Object.entries(scripts).filter(([name, command]) => /deploy|publish|gh-pages|dns/i.test(`${name} ${command}`)), []);
+  assert.deepEqual(files(path.join(root, '.github/workflows')), []);
+});
