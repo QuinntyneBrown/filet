@@ -1,8 +1,10 @@
 import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
+import { Hero } from '../hero/hero';
 import { Leaderboard } from '../leaderboard/leaderboard';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
+import { Marble } from '../marble/marble';
 import { TruthCalculator } from '../truth-calculator/truth-calculator';
 import { storeCounts } from '../domain/leaderboard';
 import { statusCounts } from '../domain/offer-status';
@@ -11,7 +13,7 @@ import { CLOCK } from '../time/clock';
 
 @Component({
   selector: 'app-home',
-  imports: [LoadingSkeleton, LoadError, Leaderboard, TruthCalculator],
+  imports: [Hero, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -20,6 +22,9 @@ export class Home {
   private readonly clock = inject(CLOCK);
   private readonly injector = inject(Injector);
   private readonly region = viewChild.required<ElementRef<HTMLElement>>('region');
+
+  private readonly leaderboard = viewChild(Leaderboard);
+  private readonly calculator = viewChild(TruthCalculator);
 
   protected readonly state = this.repository.state;
   protected readonly dismissed = signal(false);
@@ -49,6 +54,22 @@ export class Home {
       rejected: rejected.length,
     };
   });
+
+  /** What the list covers, said with it (L2-007). */
+  protected readonly coverage = computed(() => {
+    const summary = this.summary();
+    if (!summary) return '';
+    const stale = summary.stale ? `, ${summary.stale} stale` : '';
+    return `Verified on ${summary.verified}: ${summary.current} offers current, ${summary.upcoming} starting soon, ${summary.expired} lapsed${stale}. ${summary.stores}.`;
+  });
+
+  protected revealLapsed(): void {
+    this.leaderboard()?.revealLapsed();
+  }
+
+  protected checkSticker(): void {
+    this.calculator()?.focusPrice();
+  }
 
   constructor() {
     afterNextRender(() => this.rendered.set(true));

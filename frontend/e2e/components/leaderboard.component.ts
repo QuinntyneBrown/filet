@@ -121,16 +121,20 @@ export class Leaderboard {
     return this.rows().getByTestId('store');
   }
 
+  lapsedList() {
+    return this.page.getByRole('list', { name: 'Expired and stale offers' });
+  }
+
   lapsed() {
-    return this.page.getByRole('list', { name: 'Expired and stale offers' }).getByRole('listitem');
+    return this.lapsedList().getByRole('listitem');
   }
 
   showLapsedControl() {
-    return this.page.getByRole('button', { name: /^Show expired and stale offers/ });
+    return this.root().getByRole('button', { name: /^Show expired and stale offers/ });
   }
 
   hideLapsedControl() {
-    return this.page.getByRole('button', { name: /^Hide expired and stale offers/ });
+    return this.root().getByRole('button', { name: /^Hide expired and stale offers/ });
   }
 
   async showLapsed() {

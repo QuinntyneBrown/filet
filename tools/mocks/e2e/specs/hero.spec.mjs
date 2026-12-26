@@ -5,7 +5,7 @@ import { HomePage } from '../pages/home-page.mjs';
 test('the hero states the deal, its saving, its countdown and directions', async ({ page }) => {
   const home = new HomePage(page);
   await home.goto();
-  for (const text of ['$19.58', 'per kg', 'Loblaws, Port Credit', 'Same price at No Frills and Real Canadian Superstore',
+  for (const text of ['$19.58', 'per kg', 'Loblaws, Port Credit', 'Also at this price: No Frills and Real Canadian Superstore',
     '15.3% less', '$23.13/kg median of 18 fresh fillet offers', 'Ends tonight · 12 h 0 min left', '$3.33', 'origin not stated']) {
     await expect(home.hero).toContainText(text);
   }

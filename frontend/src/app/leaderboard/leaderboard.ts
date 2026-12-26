@@ -27,6 +27,7 @@ import { UnitStore } from '../units/unit-store';
 })
 export class Leaderboard {
   readonly catalog = input.required<Catalog>();
+  readonly coverage = input('');
 
   private readonly clock = inject(CLOCK);
   private readonly injector = inject(Injector);
@@ -169,6 +170,12 @@ export class Leaderboard {
   protected reset(filters: Filters = NO_FILTERS): void {
     this.filters.set(filters);
     this.focusHeading();
+  }
+
+  /** Asked for from the hero when it has no deal to show (L2-001.6). */
+  revealLapsed(): void {
+    this.showLapsed.set(true);
+    afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>('.board__lapsed')?.focus(), { injector: this.injector });
   }
 
   protected focusHeading(): void {

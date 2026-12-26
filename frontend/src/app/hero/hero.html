@@ -1,0 +1,56 @@
+<section class="hero container" data-testid="hero" aria-labelledby="view-title">
+  @if (deal(); as deal) {
+    <div class="hero__grid" data-testid="hero-grid">
+      <div class="slab slab--fish">
+        <div class="slab__ice" aria-hidden="true">
+          <img class="slab__ice-bed slab__ice-bed--light" alt="" src="art/slab-ice-bed-1-light.svg" />
+          <img class="slab__ice-bed slab__ice-bed--dark" alt="" src="art/slab-ice-bed-1-dark.svg" />
+          <img class="slab__fish slab__fish--light" alt="" src="art/slab-fish-1-light.svg" />
+          <img class="slab__fish slab__fish--dark" alt="" src="art/slab-fish-1-dark.svg" />
+        </div>
+        <h1 class="slab__title" id="view-title" tabindex="-1">Catch of the Week</h1>
+        <p class="slab__price">
+          <span data-testid="hero-price" [attr.data-per]="deal.unit">{{ deal.price }}</span>
+          <span class="slab__unit">{{ deal.per }}</span>
+        </p>
+        @if (deal.perKg) {
+          <p class="slab__true"><span data-testid="hero-per-kg">{{ deal.perKg }}</span> per kg</p>
+        }
+        <p class="slab__store" data-testid="hero-store">{{ deal.store }}</p>
+        @if (deal.alsoAt) {
+          <p class="slab__ties" data-testid="hero-also-at">Also at this price: {{ deal.alsoAt }}</p>
+        }
+      </div>
+    </div>
+  } @else if (lapsed(); as lapsed) {
+    <div class="lapsed">
+      <div class="lapsed__head">
+        <h1 id="view-title" tabindex="-1">No verified current fresh fillet deal</h1>
+        <p>No fresh fillet price we hold applies today. Last verified {{ lapsed.verified }}.</p>
+      </div>
+      @if (lapsed.last; as last) {
+        <div class="lapsed__last" data-testid="hero-lapsed">
+          <p class="lapsed__tag">{{ last.day }}'s lowest. Not today's price.</p>
+          <p class="lapsed__price"><s class="lapsed__figure">{{ last.price }}</s><span>{{ last.per }}</span></p>
+          <p class="lapsed__what">
+            <strong>{{ last.store }}</strong>{{ last.lapse }} · {{ last.what }} ·
+            @if (last.sourceUrl; as url) {
+              <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source for the lapsed price at ' + last.name">Source</a>
+            } @else {
+              No source link
+            }
+          </p>
+        </div>
+      }
+      <div class="lapsed__acts">
+        @if (lapsed.last; as last) {
+          <a class="btn btn--primary" [href]="last.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Ask at the counter: ' + last.name + ', directions in Google Maps'">Ask at the counter: {{ last.name }}</a>
+        }
+        <div class="lapsed__more">
+          <button class="btn" type="button" (click)="checkSticker.emit()">Check a sticker price</button>
+          <button class="btn" type="button" (click)="revealLapsed.emit()">Show expired and stale offers</button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

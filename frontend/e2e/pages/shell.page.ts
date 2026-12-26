@@ -34,7 +34,7 @@ export class ShellPage {
   }
 
   prices() {
-    return this.page.getByRole('region', { name: 'Catch of the Week' });
+    return this.page.getByRole('region', { name: 'Salmon price leaderboard' });
   }
 
   async tab() {

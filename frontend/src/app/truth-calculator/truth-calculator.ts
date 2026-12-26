@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { parseCalculatorField, type FieldKind } from '../domain/calculator-input';
 import { calculate, type CalcBasis } from '../domain/calculator';
@@ -32,6 +32,8 @@ function working(basis: CalcBasis, price: string, grams: string, count: string):
 })
 export class TruthCalculator {
   readonly catalog = input.required<Catalog>();
+
+  private readonly price = viewChild.required<ElementRef<HTMLInputElement>>('price');
 
   private readonly clock = inject(CLOCK);
   private readonly model = signal({ ...EMPTY });
@@ -93,6 +95,11 @@ export class TruthCalculator {
     const { price, basis, grams } = this.model();
     return this.presets().find((p) => p.price === price && p.basis === basis && (basis !== 'pack' || p.grams === grams)) ?? null;
   });
+
+  /** Brought here from the hero to check a price off a counter label. */
+  focusPrice(): void {
+    this.price().nativeElement.focus();
+  }
 
   protected use(preset: Preset): void {
     this.fields().reset();

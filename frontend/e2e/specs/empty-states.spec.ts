@@ -1,5 +1,6 @@
 // Traces to: L2-044
 import { FilterRibbon } from '../components/filter-ribbon.component';
+import { Hero } from '../components/hero.component';
 import { Leaderboard } from '../components/leaderboard.component';
 import { NoMatches } from '../components/no-matches.component';
 import { axeViolations, expect, test } from '../fixtures/test';
@@ -62,3 +63,20 @@ for (const theme of ['light', 'dark'] as const) {
     expect(await home.overflowsSideways()).toBe(false);
   });
 }
+
+test('L2-044.3 a catalog with no current offers says so, with the date and a way to the lapsed ones', async ({ page }) => {
+  const home = new HomePage(page);
+  const hero = new Hero(page);
+  const board = new Leaderboard(page);
+  await home.serveCatalog((catalog) => {
+    for (const offer of catalog.offers) offer.window = { from: '2026-12-01', to: '2026-12-20' };
+  });
+  await home.open();
+  await expect(hero.noDealMessage()).toBeVisible();
+  await expect(hero.root()).toContainText('Last verified Dec 24, 2026');
+  await expect(board.count()).toContainText('0 offers');
+  await expect(board.ranked()).toHaveCount(0);
+  await expect(new NoMatches(page).root()).toHaveCount(0);
+  await hero.showLapsed();
+  await expect(board.lapsed().first()).toContainText('Expired Dec 20');
+});

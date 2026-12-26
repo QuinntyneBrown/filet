@@ -8,7 +8,7 @@
       </div>
       <div class="field field--price">
         <label for="calc-price">Price ($)</label>
-        <input class="field__input" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
+        <input #price class="field__input" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
           [attr.aria-invalid]="!!errors().price" [attr.aria-describedby]="errors().price ? 'calc-price-error' : null" />
         @if (errors().price) {
           <span class="field__error" id="calc-price-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().price }}</span>

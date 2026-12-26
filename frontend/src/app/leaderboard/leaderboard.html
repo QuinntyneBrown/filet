@@ -1,4 +1,4 @@
-<section aria-labelledby="board-title">
+<section id="prices" tabindex="-1" aria-labelledby="board-title">
   <div class="board__head">
     <h2 id="board-title" tabindex="-1" #heading>Salmon price leaderboard</h2>
     <p class="board__count" data-testid="board-count" aria-live="polite">
@@ -9,6 +9,7 @@
       }
     </p>
   </div>
+  <p class="board__count" data-testid="catalog-summary">{{ coverage() }}</p>
   <div class="ribbon">
     <label class="ribbon__label">
       Sort by
@@ -54,7 +55,7 @@
         {{ showLapsed() ? 'Hide' : 'Show' }} expired and stale offers ({{ rows().lapsed.length }})
       </button>
       @if (showLapsed()) {
-        <ul class="ledger" aria-label="Expired and stale offers">
+        <ul class="ledger board__lapsed" tabindex="-1" aria-label="Expired and stale offers">
           @for (row of rows().lapsed; track row.id) {
             <li app-offer-row [offer]="row" [lapsed]="true" (explain)="explain(row.id, $event)"><div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div></li>
           }
