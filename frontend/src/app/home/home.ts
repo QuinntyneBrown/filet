@@ -1,5 +1,6 @@
 import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
+import { Leaderboard } from '../leaderboard/leaderboard';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
 import { statusCounts } from '../domain/offer-status';
@@ -9,7 +10,7 @@ const longDate = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeri
 
 @Component({
   selector: 'app-home',
-  imports: [LoadingSkeleton, LoadError],
+  imports: [LoadingSkeleton, LoadError, Leaderboard],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -40,6 +41,7 @@ export class Home {
     if (state.kind !== 'ready') return null;
     const { catalog, rejected } = state;
     return {
+      catalog,
       ...statusCounts(catalog.offers, this.clock.now()),
       stores: catalog.stores.length,
       verified: longDate.format(Date.parse(catalog.metadata.verifiedDate)),

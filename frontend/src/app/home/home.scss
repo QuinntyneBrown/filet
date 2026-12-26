@@ -1,3 +1,10 @@
 .home__summary {
   font-variant-numeric: tabular-nums;
 }
+
+/* The view holds a screen's height from the moment it is created, so the footer is not painted
+   on screen and then pushed away as the skeletons and the list arrive (L2-043.2). */
+:host {
+  display: block;
+  min-height: 100vh;
+}

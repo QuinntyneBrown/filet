@@ -7,6 +7,8 @@ export default defineConfig({
   testDir: './e2e',
   testMatch: /.*\.(spec|perf)\.ts$/,
   fullyParallel: true,
+  // Uncapped, the browsers starve each other and a held catalog response outlasts the app's own 10 s limit.
+  workers: 4,
   forbidOnly: !!process.env['CI'],
   retries: 0,
   reporter: [['list']],

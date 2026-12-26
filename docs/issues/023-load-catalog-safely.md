@@ -1,6 +1,6 @@
 # 023 — Load the catalog safely and show a loading state
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day · **Depends on:** #050
+**Status:** Completed · **Type:** Slice · **Journey:** J02 · **Effort:** 1 day · **Depends on:** #050
 
 **Build step:** B03 Live price leaderboard. **Epic:** [002 — Compare local prices](002-epic-compare-local-prices.md)
 
@@ -65,14 +65,14 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI) N/A — existing ledger, badge, unpriced and footer styles are used
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -80,3 +80,13 @@ See [the definition of done](../definition-of-done.md).
 - At this step `L2-045.3` is asserted on the parsed offer set and counts; #031 and #034 extend it to scores, hero and median. #034 adds the hero skeleton to `L2-043`.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- New `Leaderboard` component (heading and count of current offers) replaces the "not on this page yet" placeholder. The home view now holds at least a screen's height, so the footer is not painted and then pushed away.
+- `L2-043.2`, `frontend/e2e/specs/loading.spec.ts`; `L2-045.3`, `frontend/e2e/specs/invalid-records.spec.ts`. `L2-045.3` is asserted on counts and board text here; #024 adds rows and ranks, #031 scores, #034 hero and median.
+- RED: `npm run build && npx playwright test --config frontend/playwright.config.ts loading.spec invalid-records`: both failed, no `board-count` element. With the count added, `L2-043.2` still failed on layout shift 0.25, then 0.125 (the footer moving).
+- GREEN: same command; `L2-043.2` passed 8 of 8 repeats. Regression: the app browser suite 46 of 46.
+- Test correction: the first digit check also matched the skeleton's "170g serving" label. It now looks for price figures (a `$` or a figure with cents).
+- The initial failure described above was already covered by #050, which built the loader.
+- Magic Patterns: the Leaderboard frame is in project `4QKLgrmmqXcN9Q9euLSFvN`; no design change. Mock comparison for the board is recorded under #024.

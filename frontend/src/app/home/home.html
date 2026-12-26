@@ -27,14 +27,13 @@
             <button class="btn btn--sm" type="button" (click)="dismissed.set(true)">Dismiss</button>
           </div>
         }
-        <div class="empty">
-          <svg aria-hidden="true" class="empty__fish" height="90" viewBox="0 0 180 90" width="180"><path d="M20 45C45 8 110 8 140 45C110 82 45 82 20 45Z M140 45L170 20V70Z" fill="none" stroke="currentColor" stroke-dasharray="7 6" stroke-linejoin="round" stroke-width="3" /><circle class="empty__eye" cx="50" cy="38" r="4" /></svg>
-          <h1 class="empty__title" id="view-title" tabindex="-1">Catch of the Week</h1>
-          <p class="home__summary" data-testid="catalog-summary">
-            Verified on {{ summary.verified }}: {{ summary.current }} offers current, {{ summary.upcoming }} starting soon, {{ summary.expired }} lapsed@if (summary.stale) {, {{ summary.stale }} stale}. {{ summary.stores }} audited stores in all.
-          </p>
-          <p>The ranked list is not on this page yet, so no price is shown. A price appears here only with its source and the date it was checked.</p>
+        <div class="board__head">
+          <h1 id="view-title" tabindex="-1">Catch of the Week</h1>
         </div>
+        <p class="home__summary" data-testid="catalog-summary">
+          Verified on {{ summary.verified }}: {{ summary.current }} offers current, {{ summary.upcoming }} starting soon, {{ summary.expired }} lapsed@if (summary.stale) {, {{ summary.stale }} stale}. {{ summary.stores }} audited stores in all.
+        </p>
+        <app-leaderboard [catalog]="summary.catalog" />
       }
     }
   }

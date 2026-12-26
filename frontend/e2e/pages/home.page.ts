@@ -133,4 +133,28 @@ export class HomePage {
   async resize(width: number) {
     await this.page.setViewportSize({ width, height: 800 });
   }
+
+  /** Records layout shift, and any price figure shown while skeletons are up, from the first frame. */
+  async watchLoading() {
+    await this.page.addInitScript(() => {
+      const record = { layoutShift: 0, digitsWhileLoading: [] as string[] };
+      (window as unknown as { loading: typeof record }).loading = record;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) {
+          if (!entry.hadRecentInput) record.layoutShift += entry.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+      new MutationObserver(() => {
+        const main = document.querySelector('main');
+        if (!main?.querySelector('[data-testid="skeleton"]')) return;
+        // A placeholder price is a dollar sign or a figure with cents; labels such as "170g serving" are neither.
+        const text = main.textContent ?? '';
+        if (/\$|\d\.\d\d/.test(text)) record.digitsWhileLoading.push(text);
+      }).observe(document, { childList: true, subtree: true, characterData: true });
+    });
+  }
+
+  async loadingRecord() {
+    return this.page.evaluate(() => (window as unknown as { loading: { layoutShift: number; digitsWhileLoading: string[] } }).loading);
+  }
 }
