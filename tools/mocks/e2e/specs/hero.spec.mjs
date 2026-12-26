@@ -9,8 +9,8 @@ test('the hero states the deal, its saving, its countdown and directions', async
     '15.3% less', '$23.13/kg median of 18 fresh fillet offers', 'Ends tonight · 12 h 0 min left', '$3.33', 'origin not stated']) {
     await expect(home.hero).toContainText(text);
   }
-  await expect(home.googleMaps).toHaveAttribute('href', /origin=L5A\+4E6.*destination=250%20Lakeshore/);
-  await expect(home.googleMaps).toHaveAttribute('target', '_blank');
+  await expect(home.googleMaps()).toHaveAttribute('href', /origin=L5A\+4E6.*destination=250%20Lakeshore/);
+  await expect(home.googleMaps()).toHaveAttribute('target', '_blank');
 });
 
 // Traces to: L2-001
@@ -90,4 +90,29 @@ test('a failed load checks a sticker price, rejects a comma and recovers', async
   await expect(home.sum).toContainText('$3.33 for 170 g');
   await expect(home.stickerPrice).toHaveAttribute('aria-invalid', 'false');
   await expect(home.stickerPrice).toBeFocused();
+});
+
+// Traces to: L2-004
+test('in the last hour the countdown reads in minutes', async ({ page }) => {
+  const home = new HomePage(page);
+  await home.goto('last-hour');
+  await expect(home.hero).toContainText('Loblaws, Port Credit');
+  await expect(home.hero).toContainText('Ends tonight · 42 min left');
+  await expect(home.hero).not.toContainText('12 h 0 min');
+});
+
+// Traces to: L2-001, L2-003, L2-004
+test('a counter price hero shows its check date, no countdown and no saving claim', async ({ page }) => {
+  const home = new HomePage(page);
+  await home.goto('counter-price');
+  for (const text of ["Angelo's Waterfront Seafood Market", '$61.71', 'Counter price · verified Dec 24', 'New Brunswick, Canada', '$10.49']) {
+    await expect(home.hero).toContainText(text);
+  }
+  await expect(home.hero).not.toContainText('left');
+  await expect(home.hero).not.toContainText('% less');
+  await expect(home.hero).not.toContainText('median');
+  await expect(home.googleMaps('Angelo\'s Waterfront Seafood Market')).toHaveAttribute('href', /origin=L5A\+4E6.*destination=3631%20Dixie/);
+  await expect(home.main).toContainText('17 offers: 14 ranked, 3 unranked');
+  await expect(home.offers.first().getByRole('listitem').first()).toContainText('A1 Cash + Carry');
+  await expect(home.offers.filter({ hasText: 'Fresh Palace' })).toHaveCount(0);
 });

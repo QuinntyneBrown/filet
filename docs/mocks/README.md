@@ -28,6 +28,11 @@ Every price, store, distance, date and score is copied from the locked designs, 
 with "today" fixed at Thursday 2026-12-24, noon (Toronto). `christmas-day` and `boxing-day` move that
 date. Refresh the values with each data release; do not edit a single mock by hand.
 
+`counter-price` moves the date to 2026-12-31, when no flyer window in R01 is current. The designs draw
+no frame for that day, so its values come from R01
+([verified-prices.json](../research/filet-v1/r01-l5a-salmon-market/verified-prices.json)) ranked with
+the designs' own rules.
+
 ## State names
 
 | Mock state | Locked frame state or argument |
@@ -36,6 +41,8 @@ date. Refresh the values with each data release; do not edit a single mock by ha
 | `error` | Home `load-error`; leaderboard `section-error` |
 | `no-results` | Leaderboard `no-matches` |
 | `unit-lb`, `unit-100g` | The unit argument |
+| `last-hour` | Home `default` with the clock at 23:18 on 2026-12-24 (L2-004.3); no frame of its own |
+| `counter-price` | Home on 2026-12-31, hero with no flyer window (L2-004.5); no frame of its own |
 | `lapsed-shown` | Home with the lapsed offers revealed |
 | `row-open`, `expired-shown`, `filtered`, `focus-rings` | The same-named interaction of the leaderboard frame |
 | `sort-value`, `sort-drive` | Leaderboard frame sorted by "Highest Il Taglio" or "Closest drive"; order taken from the frame's own `board()` |
@@ -79,10 +86,10 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 
 ### Pages
 
-| Screen | default | loading | empty | error | unit-lb | unit-100g | christmas-day | boxing-day | lapsed-shown | invalid | success | no-results | partial | submitting | offline | forbidden | long | edge | selected | read-only | sort-value | sort-drive | filtered | row-open | expired-shown | focus-rings | Requirements |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Home: Catch of the Week (`home`) | [✅](pages/home/default.html) | [✅](pages/home/loading.html) | [✅](pages/home/empty.html) | [✅](pages/home/error.html) | [✅](pages/home/unit-lb.html) | [✅](pages/home/unit-100g.html) | [✅](pages/home/christmas-day.html) | [✅](pages/home/boxing-day.html) | [✅](pages/home/lapsed-shown.html) | [✅](pages/home/invalid.html) | [✅](pages/home/success.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  | `L2-001`, `L2-002`, `L2-003`, `L2-004`, `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-030`, `L2-043`, `L2-046`, `L2-047` |
-| Salmon price leaderboard (`leaderboard`) | [✅](pages/leaderboard/default.html) | [✅](pages/leaderboard/loading.html) | [✅](pages/leaderboard/empty.html) | [✅](pages/leaderboard/error.html) | [✅](pages/leaderboard/unit-lb.html) | [✅](pages/leaderboard/unit-100g.html) |  |  |  | ➖ | ➖ | [✅](pages/leaderboard/no-results.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | [✅](pages/leaderboard/sort-value.html) | [✅](pages/leaderboard/sort-drive.html) | [✅](pages/leaderboard/filtered.html) | [✅](pages/leaderboard/row-open.html) | [✅](pages/leaderboard/expired-shown.html) | [✅](pages/leaderboard/focus-rings.html) | `L2-005`, `L2-006`, `L2-008`, `L2-009`, `L2-012`, `L2-014`, `L2-015`, `L2-016`, `L2-017`, `L2-018`, `L2-030`, `L2-043`, `L2-044`, `L2-046`, `L2-047` |
+| Screen | default | loading | empty | error | unit-lb | unit-100g | christmas-day | boxing-day | last-hour | counter-price | lapsed-shown | invalid | success | no-results | partial | submitting | offline | forbidden | long | edge | selected | read-only | sort-value | sort-drive | filtered | row-open | expired-shown | focus-rings | Requirements |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Home: Catch of the Week (`home`) | [✅](pages/home/default.html) | [✅](pages/home/loading.html) | [✅](pages/home/empty.html) | [✅](pages/home/error.html) | [✅](pages/home/unit-lb.html) | [✅](pages/home/unit-100g.html) | [✅](pages/home/christmas-day.html) | [✅](pages/home/boxing-day.html) | [✅](pages/home/last-hour.html) | [✅](pages/home/counter-price.html) | [✅](pages/home/lapsed-shown.html) | [✅](pages/home/invalid.html) | [✅](pages/home/success.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  | `L2-001`, `L2-002`, `L2-003`, `L2-004`, `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-030`, `L2-043`, `L2-046`, `L2-047` |
+| Salmon price leaderboard (`leaderboard`) | [✅](pages/leaderboard/default.html) | [✅](pages/leaderboard/loading.html) | [✅](pages/leaderboard/empty.html) | [✅](pages/leaderboard/error.html) | [✅](pages/leaderboard/unit-lb.html) | [✅](pages/leaderboard/unit-100g.html) |  |  |  |  |  | ➖ | ➖ | [✅](pages/leaderboard/no-results.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | [✅](pages/leaderboard/sort-value.html) | [✅](pages/leaderboard/sort-drive.html) | [✅](pages/leaderboard/filtered.html) | [✅](pages/leaderboard/row-open.html) | [✅](pages/leaderboard/expired-shown.html) | [✅](pages/leaderboard/focus-rings.html) | `L2-005`, `L2-006`, `L2-008`, `L2-009`, `L2-012`, `L2-014`, `L2-015`, `L2-016`, `L2-017`, `L2-018`, `L2-030`, `L2-043`, `L2-044`, `L2-046`, `L2-047` |
 
 ### Dialogs
 
@@ -105,8 +112,9 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
   (press Enter). The filter chips, the "Let go of" offers and the sort controls on other states do not
   recalculate.
 - A score opened from a sorted board closes back to the default order.
-- **Not drawn by the locked designs:** the countdown under one hour (L2-004.3) and a hero with no flyer
-  window (L2-004.5) have no frame state, so no mock shows them.
+- **Not drawn by the locked designs:** `last-hour` and `counter-price` apply the L2 wording to the
+  locked hero layout and need a design decision if the product should look different. `counter-price`
+  has fewer than three comparable offers in its group, so it shows no saving and no median (L2-003.3).
 - **Controls that show but do nothing:** Compare, La Mia Lista and Guide navigation, Add to La Mia Lista,
   Compare, Deal card, Proof, store dossier and store names. Their screens belong to other shots.
 - A static file cannot recalculate. The unit switch opens the matching unit mock of the default data,
@@ -118,7 +126,7 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
   in [assets/fonts](assets/fonts/).
 - The sticky dock and tab bar cover part of a row until the page is scrolled at 360 and 768 px. axe
   reports this as `target-size` "partially obscured", the open item already recorded in designs.md.
-- The mock pages were generated from the design DOM by one-off scripts that are not in the repository.
+- The mock pages were generated by one-off scripts that are not in the repository.
   Edit the HTML and CSS here directly from now on.
 
 ## Open questions
@@ -129,7 +137,8 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 ## Review
 
 The skill's checklist, applied to every screen here on 2026-12-25. Each state was rendered in both themes
-at 360, 768 and 1280 px and compared with its locked frame or design render.
+at 360, 768 and 1280 px and compared with its locked frame or design render. `last-hour` and
+`counter-price` have none, so they were checked against the hero layout and L2-004.
 
 | Item | Result |
 |---|---|
@@ -143,10 +152,10 @@ at 360, 768 and 1280 px and compared with its locked frame or design render.
 | Toasts | None on shots A and B. |
 | No horizontal scroll at 360, 768, 1280 | Yes, checked by the layout tests. |
 | Light and dark, tokens only | Yes. Cream sticker card and coral slabs stay bright in dark, as locked. |
-| Keyboard | A Tab walk of every state at all three widths found a visible focus ring on every stop, none covered by the sticky bars when focused, and none leaving an open dialog. |
+| Keyboard | The automated Tab walk of every state at all three widths finds a visible focus ring on every stop, none covered by the sticky bars when focused, and none leaving an open dialog. |
 | Target sizes, hover-free touch, reduced motion | As locked; see the `target-size` note above. Motion is off under reduced motion. |
 
-Keyboard, focus, dialog, sorting, sticker and failure-recovery behaviour is covered by the browser tests
+Keyboard, focus, dialog, sorting, sticker, countdown and failure-recovery behaviour is covered by the browser tests
 in [tools/mocks](../../tools/mocks/).
 
 ## Re-check and re-screenshot

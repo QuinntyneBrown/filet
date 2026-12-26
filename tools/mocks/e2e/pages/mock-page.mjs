@@ -40,6 +40,35 @@ export class MockPage {
   theme() {
     return this.page.evaluate(() => document.documentElement.dataset.theme);
   }
+  /**
+   * Tabs through the whole page once and reports each stop: whether it draws a focus
+   * indicator, whether sticky chrome covers it, and whether it sits inside a dialog.
+   */
+  async tabWalk(limit = 600) {
+    const stops = [];
+    for (let i = 0; i < limit; i += 1) {
+      await this.page.keyboard.press('Tab');
+      const stop = await this.page.evaluate(() => {
+        const el = document.activeElement;
+        if (!el || el === document.body) return null;
+        if (el.dataset.walked) return null;
+        el.dataset.walked = 'true';
+        const style = getComputedStyle(el);
+        const box = el.getBoundingClientRect();
+        const rect = el.getClientRects()[0] || box;
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return {
+          name: (el.getAttribute('aria-label') || el.textContent || el.tagName).trim().slice(0, 60),
+          ring: (style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) >= 2) || style.boxShadow !== 'none',
+          covered: !hit || !(el === hit || el.contains(hit) || hit.contains(el)),
+          inDialog: !!el.closest('[role="dialog"]'),
+        };
+      });
+      if (!stop) break;
+      stops.push(stop);
+    }
+    return stops;
+  }
   behindIsInert() {
     return this.page.evaluate(() => !!document.querySelector('main')?.closest('[inert]'));
   }

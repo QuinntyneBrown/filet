@@ -4,11 +4,14 @@ export class HomePage extends MockPage {
   constructor(page) {
     super(page);
     this.hero = page.getByRole('region', { name: /Catch of the Week|No verified current|arriving/ });
-    this.googleMaps = this.hero.getByRole('link', { name: 'Directions to Loblaws in Google Maps', exact: true });
+    this.offers = page.getByRole('list', { name: 'Offers' });
     this.retry = page.getByRole('link', { name: 'Retry' });
     this.showLapsed = page.getByRole('link', { name: /Show expired and stale offers/ }).first();
     this.sum = page.getByRole('form', { name: 'Show me the sticker.' });
     this.stickerPrice = this.sum.getByRole('textbox', { name: 'Sticker price $' });
+  }
+  googleMaps(store = 'Loblaws') {
+    return this.hero.getByRole('link', { name: `Directions to ${store} in Google Maps`, exact: true });
   }
   async checkSticker(price) {
     await this.stickerPrice.fill(price);
