@@ -1,6 +1,6 @@
 # 003 — Refresh verified prices
 
-**Status:** Open · **Type:** Epic · **Journey:** J03 · **Effort:** 3 days
+**Status:** Completed · **Type:** Epic · **Journey:** J03 · **Effort:** 3 days
 
 ## Goal
 
@@ -11,7 +11,7 @@ Value rank 3 of 14 in [journeys](../journeys.md).
 ## Issues
 
 - [x] [#019 — Define the catalog schema, source data and validator](019-catalog-schema-validator.md) (B02, 2 days)
-- [ ] [#020 — Build the catalog reproducibly](020-catalog-build-command.md) (B02, 1 day)
+- [x] [#020 — Build the catalog reproducibly](020-catalog-build-command.md) (B02, 1 day)
 
 ## Requirements
 

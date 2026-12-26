@@ -66,7 +66,7 @@ Catalog text is untrusted. Templates bind it with interpolation only, and no com
 - The research data set of 2026-12-24.
 - Time status from [offer status](../offer-status/README.md) for `validate --date`.
 - Conversions from [units and calculator](../../pricing/units-calculator/README.md) and scores from [Il Taglio](../../pricing/il-taglio/README.md), which the validator imports rather than reimplements.
-- Development packages `ajv` and `tsx`, pinned in the lockfile.
+- Development packages `ajv` and `ajv-formats`, pinned in the lockfile. The commands are TypeScript run directly by Node 22, which strips the types.
 
 ### Test strategy
 

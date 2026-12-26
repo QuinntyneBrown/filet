@@ -53,3 +53,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# Written by npm run catalog:build
+frontend/public/data/
+frontend/src/app/catalog/catalog-manifest.ts

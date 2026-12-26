@@ -1,6 +1,6 @@
 # 020 — Build the catalog reproducibly
 
-**Status:** Open · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day · **Depends on:** #019
+**Status:** Completed · **Type:** Slice · **Journey:** J03 · **Effort:** 1 day · **Depends on:** #019
 
 **Build step:** B02 Price catalog, schema and validator. **Epic:** [003 — Refresh verified prices](003-epic-refresh-verified-prices.md)
 
@@ -15,6 +15,7 @@ One command turns the source file into a byte-identical, content-hashed catalog 
 ## Requirements
 
 - [L2-034](../specs/L2.md#l2-034-reproducible-refresh-and-validation-script) — Reproducible refresh and validation script (criteria 1, 5, 6)
+- [L2-038](../specs/L2.md#l2-038-catalog-delivery-and-versioning) — Catalog delivery and versioning (criteria 1)
 
 ## ATDD cases
 
@@ -25,6 +26,7 @@ Write each case first, annotated `// Traces to: L2-xxx` with the criterion id in
 | `L2-034.1` | Script | `tools/catalog/tests/commands.test.ts` | Run build twice into two directories from one source. | Byte-identical files and identical names. |
 | `L2-034.5` | Script | `tools/catalog/tests/commands.test.ts` | Assert the `test` script chain names `catalog:validate`; run that command alone against a temporary broken copy (never `npm test` from inside itself). | Chain includes validation; the command exits 1. |
 | `L2-034.6` | Script | `tools/catalog/tests/commands.test.ts` | Run build and validate with network access blocked by a test preload that throws on any socket. | Both exit 0; link-check output never states a price was verified. |
+| `L2-038.1` | Script | `tools/catalog/tests/commands.test.ts` | Build, change one price, build again. | File name and manifest differ; the old name is not referenced. |
 
 ### Initial failure (RED)
 
@@ -55,16 +57,26 @@ A setup, import, selector-typo or build error does not count. Add only the scaff
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) N/A — no visible surface
-- [ ] 4. HTML mocks match the design (UI) N/A — no visible surface
-- [ ] 5. Design system updated (UI) N/A — no visible surface
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) N/A — no visible surface
+- [x] 4. HTML mocks match the design (UI) N/A — no visible surface
+- [x] 5. Design system updated (UI) N/A — no visible surface
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`.
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- `npm run catalog:build` writes `frontend/public/data/catalog.<sha8>.json` and `frontend/src/app/catalog/catalog-manifest.ts`. Both are ignored by Git; `npm run build` and `npm run test:unit` run it first.
+- `npm run catalog:links` is the optional link check. The size-budget check now measures the hashed catalog (15.0 KB of 40 KB).
+- RED: `node --test tools/catalog/tests/commands.test.ts` against stub `build.ts` and `check-links.ts`: `L2-034.1` (both cases), `L2-034.6` and `L2-038.1` failed on missing output.
+- Passed before the build existed: `L2-034.2` and `L2-034.3` (#019's validator already met them) and `L2-034.5`'s wiring (added in #019). `L2-034.5` first failed only because of a recursion bug in the test's own script expansion, which was fixed.
+- GREEN: `node --test tools/catalog/tests/*.test.ts`, 21 of 21.
+- Also delivers `L2-038.1` (moved here from #023: it is build behaviour).
+- Browser exemption: command-line tooling with no browser surface.

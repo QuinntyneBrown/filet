@@ -17,7 +17,7 @@ The site fetches its own current catalog, shows honest skeletons while waiting a
 ## Requirements
 
 - [L2-036](../specs/L2.md#l2-036-static-production-build) — Static production build (criteria 3, 4)
-- [L2-038](../specs/L2.md#l2-038-catalog-delivery-and-versioning) — Catalog delivery and versioning (criteria 1, 2)
+- [L2-038](../specs/L2.md#l2-038-catalog-delivery-and-versioning) — Catalog delivery and versioning (criteria 2)
 - [L2-043](../specs/L2.md#l2-043-loading-state) — Loading state (all criteria)
 - [L2-045](../specs/L2.md#l2-045-invalid-records) — Invalid records (all criteria)
 
@@ -27,7 +27,6 @@ Write each case first, annotated `// Traces to: L2-xxx` with the criterion id in
 
 | Criterion | Level | Test path | Arrange and act | Expected outcome |
 |---|---|---|---|---|
-| `L2-038.1` | Script | `tools/catalog/tests/commands.test.ts` | Build, change one price, build again. | File name and manifest differ; the old name is not referenced. |
 | `L2-038.2` | E2E | `frontend/e2e/specs/catalog-version.spec.ts` | Serve `schemaVersion` 1.9 with an extra optional field. | Offers render. |
 | `L2-045.1` | E2E | `frontend/e2e/specs/invalid-records.spec.ts` | Serve the fixture with one offer missing its price. | Notice "1 offer could not be shown"; other rows present. |
 | `L2-045.2` | Unit | `frontend/src/app/catalog/parse-catalog.spec.ts` | Parse an offer whose `storeId` does not exist. | Offer is in `rejected`. |

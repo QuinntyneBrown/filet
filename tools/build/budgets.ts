@@ -1,6 +1,6 @@
 // Sums the compressed transfers of the home route's initial load and fails naming any budget exceeded.
 // `--budgets <file.json>` replaces individual limits.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -29,7 +29,8 @@ const scripts = [...refs(/<script[^>]+src="([^"]+)"/g, html), ...refs(/<link[^>]
 const styles = refs(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g, html);
 const fonts = styles.flatMap((sheet) => refs(/url\(["']?([^"')]+\.woff2)["']?\)/g, read(sheet).toString()));
 const images = ['brand/logo-light.svg', 'brand/logo-dark.svg', 'brand/favicon.svg'];
-const catalog = existsSync(path.join(dist, 'catalog.json')) ? ['catalog.json'] : [];
+const data = path.join(dist, 'data');
+const catalog = existsSync(data) ? readdirSync(data).filter((f) => /^catalog\..+\.json$/.test(f)).map((f) => `data/${f}`) : [];
 
 const used: Record<string, number> = { JavaScript: sum(scripts), CSS: sum(styles), catalog: sum(catalog), fonts: sum(fonts) };
 const total = sum(['index.html', ...scripts, ...styles, ...fonts, ...catalog, ...images]);
