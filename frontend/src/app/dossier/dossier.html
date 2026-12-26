@@ -1,0 +1,106 @@
+<dialog #dialog class="scrim scrim--drawer" aria-labelledby="dossier-title" (close)="leave()" (click)="closeOnBackdrop($event)" (keydown.tab)="trap($event)" (keydown.shift.tab)="trap($event)">
+  <div class="dialog">
+    <div class="dialog__head">
+      <div>
+        <h2 #heading class="dialog__title" id="dossier-title" tabindex="-1">{{ view().name }}</h2>
+        @if (view().branch) {
+          <p class="dialog__sub">{{ view().branch }}</p>
+        }
+      </div>
+      <button class="btn btn--icon btn--quiet" type="button" aria-label="Close" (click)="close()">
+        <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      </button>
+    </div>
+    <div class="dialog__body" tabindex="0">
+      @if (!view().store.inMississauga) {
+        <div class="notice notice--info">
+          <div class="notice__body"><strong>Outside Mississauga. </strong>Listed for completeness; never the Catch of the Week.</div>
+        </div>
+      }
+      @for (note of view().notes; track note.id) {
+        <div class="notice notice--info" data-testid="store-note">
+          <div class="notice__body"><strong>{{ note.title }}. </strong>{{ note.text }}</div>
+        </div>
+      }
+      <section class="dossier__offers" aria-labelledby="dossier-offers">
+        <h3 id="dossier-offers">Salmon offers here</h3>
+        @if (view().current.length) {
+          <ul class="board board--drawer">
+            @for (offer of view().current; track offer.id) {
+              <li app-dossier-offer [offer]="offer" (explain)="explain(offer.id, $event)"></li>
+            }
+          </ul>
+        } @else {
+          <div class="notice notice--warn">
+            <div class="notice__body"><strong>No verified price. </strong>{{ view().noPrice }}</div>
+          </div>
+        }
+      </section>
+      <section aria-label="Address">
+        <p class="dossier__address">{{ view().store.address }}</p>
+        <p><a [href]="view().tel">{{ view().store.phone }}</a></p>
+      </section>
+      <dl class="facts dossier__facts">
+        <div data-testid="fact-drive">
+          <dt>Drive</dt>
+          <dd>{{ view().drive }}</dd>
+        </div>
+        <div data-testid="fact-transit">
+          <dt>Transit</dt>
+          <dd>{{ view().transit }}</dd>
+        </div>
+        <div data-testid="fact-road-distance">
+          <dt>Road distance</dt>
+          <dd>{{ view().distance }}</dd>
+        </div>
+        <div data-testid="fact-route">
+          <dt>Route</dt>
+          <dd class="dossier__route">{{ view().store.transitRoute }}</dd>
+        </div>
+      </dl>
+      <section aria-labelledby="dossier-hours">
+        <h3 id="dossier-hours">Regular hours</h3>
+        <p>{{ view().store.hours ?? 'Not published — call the store' }}</p>
+        <p class="dialog__note">As verified on {{ view().verified }}. {{ view().store.holidayNote }}</p>
+      </section>
+      <section aria-labelledby="dossier-counter">
+        <h3 id="dossier-counter">At the fish counter</h3>
+        <p>{{ view().store.counterType }}</p>
+        <p class="dialog__note dossier__tip">Note from {{ view().verified }}: {{ view().store.tips }}</p>
+      </section>
+      <section aria-labelledby="dossier-cycle">
+        <h3 id="dossier-cycle">Flyer cycle</h3>
+        <p>{{ view().store.flyerCycle }}</p>
+      </section>
+      @if (view().upcoming.length) {
+        <section class="dossier__offers" aria-labelledby="dossier-soon">
+          <h3 id="dossier-soon">Starting soon</h3>
+          <ul class="board board--drawer">
+            @for (offer of view().upcoming; track offer.id) {
+              <li app-dossier-offer [offer]="offer" (explain)="explain(offer.id, $event)"></li>
+            }
+          </ul>
+        </section>
+      }
+      @if (view().lapsed.length) {
+        <section class="dossier__offers" aria-labelledby="dossier-lapsed">
+          <h3 id="dossier-lapsed">Expired or stale</h3>
+          <ul class="board board--drawer">
+            @for (offer of view().lapsed; track offer.id) {
+              <li app-dossier-offer [offer]="offer" [lapsed]="true" (explain)="explain(offer.id, $event)"></li>
+            }
+          </ul>
+        </section>
+      }
+      <p class="dialog__note">
+        Store details verified on {{ view().verified }}.
+        @for (url of view().sources; track url) {
+          <a class="dossier__source" [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Store source ' + ($index + 1) + ' for ' + view().name">Store source{{ view().sources.length > 1 ? ' ' + ($index + 1) : '' }}</a>
+        }
+      </p>
+    </div>
+  </div>
+</dialog>
+@if (subject(); as subject) {
+  <app-score-dialog [subject]="subject" (closed)="closeExplanation()" />
+}

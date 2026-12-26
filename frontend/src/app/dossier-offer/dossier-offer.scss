@@ -1,0 +1,9 @@
+/* The card comes from the design system. Long conditions wrap rather than widen it. */
+.deal__meta,
+.deal__main {
+  overflow-wrap: anywhere;
+}
+
+.deal__line {
+  flex-basis: 100%;
+}

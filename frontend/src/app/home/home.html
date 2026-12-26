@@ -1,4 +1,7 @@
 <p class="visually-hidden" role="status">{{ announcement() }}</p>
+@if (unknownStore()) {
+  <app-store-not-found />
+} @else {
 <div #region [attr.aria-busy]="state().kind === 'loading' || null">
   @switch (state().kind) {
     @case ('loading') {
@@ -41,5 +44,13 @@
 @if (summary(); as summary) {
   @defer (on idle; when calculatorWanted()) {
     <app-truth-calculator #calculator [catalog]="summary.catalog" />
+  }
+}
+}
+@if (summary(); as summary) {
+  @if (storeId() && !unknownStore()) {
+    @defer (on immediate) {
+      <app-dossier [catalog]="summary.catalog" [id]="storeId()!" />
+    }
   }
 }

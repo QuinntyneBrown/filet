@@ -2,7 +2,7 @@
 <ul class="unpriced" aria-labelledby="unpriced-title">
   @for (entry of entries(); track entry.id) {
     <li>
-      <strong data-testid="store-name">{{ entry.name }}</strong>
+      <button class="ledger__store" type="button" (click)="openDossier(entry.id, $event)"><strong data-testid="store-name">{{ entry.name }}</strong><span class="visually-hidden">, store dossier</span></button>
       @if (entry.outside) {
         <span class="badge badge--warn">Outside Mississauga</span>
       }

@@ -86,6 +86,9 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
   const weights = offer.packageGrams;
   return {
     id: offer.id,
+    storeId: store.id,
+    kind: [SPECIES_NAMES[offer.species], capital(CUT_NAMES[offer.format]), capital(harvest), capital(freshness)].join(' · '),
+    origin: `Origin: ${offer.origin ?? 'Not stated'}`,
     score: score?.total ?? null,
     notRated: reason && NOT_RATED[reason],
     store: name,

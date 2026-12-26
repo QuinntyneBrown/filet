@@ -75,7 +75,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [034](034-hero-selection.md) | Select the Catch of the Week | Slice | Completed | J01 | 3 days | #027, #031 |
 | [035](035-hero-content-and-saving.md) | Show the hero facts, saving and directions fast | Slice | Completed | J01 | 3 days | #034 |
 | [036](036-countdown-and-live-recalculation.md) | Count down and recalculate when a flyer lapses | Slice | Completed | J01 | 2 days | #029, #035 |
-| [037](037-store-dossier.md) | Open a store dossier by link or click | Slice | Open | J06 | 3 days | #033, #035 |
+| [037](037-store-dossier.md) | Open a store dossier by link or click | Slice | Completed | J06 | 3 days | #033, #035 |
 | [038](038-store-directions.md) | Label travel times and link directions | Slice | Open | J06 | 2 days | #035, #037 |
 | [039](039-neighbourhood-radar.md) | Plot stores on the neighbourhood radar | Slice | Open | J12 | 3 days | #037 |
 | [040](040-compare-selection.md) | Select up to three offers to compare | Slice | Open | J10 | 2 days | #031, #037 |

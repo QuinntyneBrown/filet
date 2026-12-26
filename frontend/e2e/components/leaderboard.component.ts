@@ -225,4 +225,13 @@ export class Leaderboard {
       })),
     );
   }
+
+  /** The store name on a row, which opens that store's dossier. */
+  storeLink(row: Locator) {
+    return row.getByRole('button', { name: /dossier$/ });
+  }
+
+  async openStore(row: Locator) {
+    await this.storeLink(row).click();
+  }
 }

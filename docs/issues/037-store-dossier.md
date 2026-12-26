@@ -1,6 +1,6 @@
 # 037 — Open a store dossier by link or click
 
-**Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 3 days · **Depends on:** #033, #035
+**Status:** Completed · **Type:** Slice · **Journey:** J06 · **Effort:** 3 days · **Depends on:** #033, #035
 
 **Build step:** B08 Store radar and dossier drawer. **Epic:** [006 — Get to the store](006-epic-get-to-the-store.md)
 
@@ -84,14 +84,14 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -99,3 +99,15 @@ See [the definition of done](../definition-of-done.md).
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
 - From B03: label an Oakville dossier "Outside Mississauga" (`L2-005.4`), show "Not published" for unknown hours (`L2-035.1`), and make the leaderboard's store names open the dossier.
+
+## Result
+
+Verified on 2026-12-26 against the production build.
+
+- **Tests:** `dossier-dialog.spec.ts`, `dossier-content.spec.ts`, `flyer-time.spec.ts` (`L2-032.6`), `retailer-integrity.spec.ts` (`L2-007.2`), `responsive.spec.ts` (`L2-051.2`, `.5`), `perf/interaction.perf.ts` (`L2-053.1`).
+- **RED:** 22 failed and 7 passed before the code; the passes were existing behaviour, including `L2-051.5` for the filter sheet, which #033 already met. `L2-053.1` timed out looking for a dossier control on the previous build. The `L2-005.4` case was added after its notice was built.
+- **GREEN:** all pass. INP at 4× CPU with 200 offers: unit 88 ms, sort under 16 ms, filter 64 ms, drawer 128 ms.
+- **Catalog:** Montanha's `hours` is now `null`, as `L2-021.4` records it; the old value was a remark, not hours.
+- **Loading:** a store address opened before the catalog arrives shows the page skeleton, then the dossier. The mock's in-drawer skeleton needs the store's name, which only the catalog has.
+- Steps 3–5: the MagicOS frame, mocks and design system already cover the dossier and were not changed.
+- **Skills:** implementing-issues, implementing-incrementally, angular-developer.

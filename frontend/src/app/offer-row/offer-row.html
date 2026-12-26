@@ -11,12 +11,13 @@
 }
 <ng-content />
 <div class="ledger__main">
-  <p class="ledger__store">
+  <button class="ledger__store" type="button" (click)="openDossier(offer().storeId, $event)">
     <span data-testid="store">{{ offer().store }}</span>&ngsp;
     @if (offer().branch) {
       <span class="ledger__branch">{{ offer().branch }}</span>
     }
-  </p>
+    <span class="visually-hidden">, store dossier</span>
+  </button>
   <p class="ledger__what">{{ offer().what }}</p>
   <p class="ledger__status">
     @for (badge of offer().badges; track badge.text) {

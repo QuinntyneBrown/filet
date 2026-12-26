@@ -1,0 +1,38 @@
+<div class="deal__main">
+  <p>{{ offer().product }}</p>
+</div>
+<div class="deal__price">
+  <div class="deal__amount">{{ offer().amount }}</div>
+  <div class="deal__note">{{ offer().weighed ? offer().per : 'as sold' }}</div>
+</div>
+<div class="deal__meta">
+  <span>{{ offer().kind }}</span>
+  <span class="deal__intro">{{ offer().origin }}</span>
+  <span class="deal__intro">{{ offer().detailFacts }}</span>
+  @for (badge of offer().badges; track badge.text) {
+    <span class="badge" [class]="'badge--' + badge.tone">{{ badge.text }}</span>
+  }
+  @for (line of [offer().condition, offer().loyalty, offer().packRange, offer().caveat]; track $index) {
+    @if (line) {
+      <span class="deal__line">{{ line }}</span>
+    }
+  }
+</div>
+<div class="deal__acts">
+  @if (offer().score !== null) {
+    <button class="score" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
+      <span class="score__num" [style.--v]="offer().score">{{ offer().score }}</span>&ngsp;
+      <span lang="it">Il Taglio</span><span class="visually-hidden"> score out of 100, how this is scored: {{ offer().product }}</span>
+    </button>
+  } @else {
+    <span class="badge">Not rated: {{ offer().notRated }}</span>
+  }
+  <span class="deal__note">
+    {{ offer().verifiedOn }} ·
+    @if (offer().sourceUrl; as url) {
+      <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+    } @else {
+      No source link
+    }
+  </span>
+</div>

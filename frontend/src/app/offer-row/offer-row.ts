@@ -1,4 +1,5 @@
 import { Component, computed, input, output, signal } from '@angular/core';
+import { injectOpenDossier } from '../core/open-dossier';
 import type { OfferView } from './offer-view';
 
 /** One offer on the board. From 768px the advertised price and serving cost have their own column. */
@@ -21,6 +22,7 @@ export class OfferRow {
   /** The control that asked for the explanation, so focus can return to it. */
   readonly explain = output<HTMLElement>();
 
+  protected readonly openDossier = injectOpenDossier();
   protected readonly open = signal(false);
   protected readonly detailId = computed(() => `offer-${this.offer().id}`);
 

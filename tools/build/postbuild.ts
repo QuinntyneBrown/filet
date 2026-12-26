@@ -33,8 +33,9 @@ if (!built.includes(THEME)) throw new Error('index.html has no theme script to p
 writeFileSync(index, rest.replace('</head>', `${head}</head>`));
 
 copyFileSync(index, path.join(dist, '404.html'));
-// Store and deal paths are added when the catalog exists (their ids come from it).
-for (const route of ['guide', 'lista', 'compare']) {
+// Every store has its own address (L2-020.3); deal paths follow with the deal card.
+const stores: { id: string }[] = JSON.parse(readFileSync(path.join(dist, 'data', catalog), 'utf8')).stores;
+for (const route of ['guide', 'lista', 'compare', ...stores.map((store) => `store/${store.id}`)]) {
   mkdirSync(path.join(dist, route), { recursive: true });
   copyFileSync(index, path.join(dist, route, 'index.html'));
 }

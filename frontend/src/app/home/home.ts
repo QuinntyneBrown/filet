@@ -1,5 +1,10 @@
 import { Component, ElementRef, Injector, afterNextRender, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { CatalogRepository } from '../catalog/catalog-repository';
+import { Dossier } from '../dossier/dossier';
+import { StoreNotFound } from '../store-not-found/store-not-found';
 import { Hero } from '../hero/hero';
 import { Leaderboard } from '../leaderboard/leaderboard';
 import { LoadError } from '../load-error/load-error';
@@ -13,7 +18,7 @@ import { TimeStore } from '../time/time-store';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator],
+  imports: [Dossier, StoreNotFound, Hero, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
@@ -26,6 +31,23 @@ export class Home {
   // By reference name, not class: naming the classes here would put them back in the first download.
   private readonly leaderboard = viewChild<Leaderboard>('board');
   private readonly calculator = viewChild<TruthCalculator>('calculator');
+
+  private readonly route = inject(ActivatedRoute);
+
+  /** The store named in the address, when it is a store's address. */
+  protected readonly storeId = toSignal(
+    inject(Router).events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.route.snapshot.firstChild?.paramMap.get('id') ?? null),
+    ),
+    { initialValue: this.route.snapshot.firstChild?.paramMap.get('id') ?? null },
+  );
+
+  protected readonly unknownStore = computed(() => {
+    const state = this.state();
+    const id = this.storeId();
+    return !!id && state.kind === 'ready' && !state.catalog.stores.some((store) => store.id === id);
+  });
 
   protected readonly state = this.repository.state;
   protected readonly dismissed = signal(false);

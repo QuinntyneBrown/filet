@@ -43,7 +43,7 @@ test('L2-036.4 the output holds the catalog the application names, and every fon
   assert.ok(catalog, 'the application names no catalog');
   assert.ok(existsSync(inDist(catalog)), `${catalog} is missing`);
   const styles = output.filter((f) => f.endsWith('.css')).map((f) => read(inDist(f))).join('');
-  const used = [...`${styles}${bundles}`.matchAll(/["'(]((?:\.\/|\/)?(?:media|fonts|art|brand)\/[^"')]+\.(?:woff2|svg|png))["')]/g)].map((m) => m[1].replace(/^\.?\//, ''));
+  const used = [...`${styles}${bundles}`.matchAll(/["'`(]((?:\.\/|\/)?(?:media|fonts|art|brand)\/[^"'`)]+\.(?:woff2|svg|png))["'`)]/g)].map((m) => m[1].replace(/^\.?\//, ''));
   assert.ok(used.some((f) => f.endsWith('.woff2')) && used.some((f) => f.startsWith('art/')), `fonts and art are not referenced: ${used}`);
   assert.deepEqual(used.filter((f) => !existsSync(inDist(f))), []);
 });

@@ -1,6 +1,7 @@
-/* The ledger styles come from the design system. The store name is text until the dossier (#037) makes it a control. */
+/* The ledger styles come from the design system. */
 .ledger__store {
-  cursor: auto;
+  justify-self: start;
+  color: inherit;
 }
 
 /* A caveat or a long condition must wrap rather than widen the card. */

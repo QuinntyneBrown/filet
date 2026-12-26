@@ -20,7 +20,9 @@ The radar uses no map service. A list with the same stores and actions is its ac
 - **`RadarComponent`** — inline SVG with labelled rings and one focusable marker per store. Shape and text label, not colour alone, distinguish Oakville and unpriced stores.
 - **`StoreListComponent`** — the equivalent list, with the regional notes.
 - **`DossierComponent`** — content of one store, bound to the `:id` route parameter.
-- **`DrawerComponent`** — shared modal built on the native `dialog` element: side drawer from 768px, bottom sheet below, scroll lock and focus return.
+- The drawer is `DossierComponent`'s own native `dialog`, styled by the design system: side drawer from 768px, bottom sheet below, focus trap and focus return. No separate drawer component exists yet.
+- **`DossierOfferComponent`** — one offer in a dossier group.
+- **`dossierFor(catalog, listed, id)`** — groups one store's offers and picks its notes; null for an unknown id.
 - **`directionsUrl(provider, address)`** and **`DirectionsComponent`** — build the two map links.
 
 ### Interfaces
@@ -30,7 +32,6 @@ The radar uses no map service. A list with the same stores and actions is its ac
 | Route `/store/:id` | Child of the home route, so the page stays behind the drawer |
 | Google | `https://www.google.com/maps/dir/?api=1&origin=L5A+4E6,+Mississauga,+ON&destination=<encoded address>` |
 | Apple | `https://maps.apple.com/?saddr=L5A+4E6,+Mississauga,+ON&daddr=<encoded address>` |
-| `DrawerComponent` | `open` input, `closed` output, `label` input |
 
 On open, focus goes to the dossier heading; [route focus handling](../../platform/app-shell-theming/README.md) does not override it, or the return to the opener. Closing calls `Location.back()` when the drawer was opened inside the app, and navigates to `/` when the URL was opened directly.
 

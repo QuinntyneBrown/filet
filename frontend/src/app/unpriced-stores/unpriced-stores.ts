@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { injectOpenDossier } from '../core/open-dossier';
 import type { Unpriced } from '../domain/leaderboard';
 import { longDate, shortDate, storeName } from '../offer-row/offer-view';
 
@@ -17,6 +18,8 @@ const REASON: Record<Unpriced['reason'], (date: string) => string> = {
 })
 export class UnpricedStores {
   readonly stores = input.required<Unpriced[]>();
+
+  protected readonly openDossier = injectOpenDossier();
 
   protected readonly entries = computed(() =>
     this.stores().map((entry) => ({
