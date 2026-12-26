@@ -107,3 +107,12 @@ test('L2-009.5 validate fails a recorded value that disagrees with the conversio
   assert.match(output, /sobeys-coho-fillet-899.*recordedNormalized\.perKg/);
   assert.match(validate(sourceFile).output, /unit conversions: ok/);
 });
+
+// Traces to: L2-034
+test('L2-034.2 validation computes Il Taglio results for the given date and reports the check', () => {
+  const christmas = validate(sourceFile, '--date', '2026-12-25');
+  assert.equal(christmas.code, 0, christmas.output);
+  assert.match(christmas.output, /Il Taglio results on 2026-12-25: ok \(\d+ offers scored\)/);
+  // Without a date the scores are computed for the day the catalog was verified.
+  assert.match(validate(sourceFile).output, /Il Taglio results on 2026-12-24: ok \(47 offers scored\)/);
+});

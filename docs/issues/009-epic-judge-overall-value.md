@@ -1,6 +1,6 @@
 # 009 — Judge overall value
 
-**Status:** Open · **Type:** Epic · **Journey:** J09 · **Effort:** 4 days
+**Status:** In Progress · **Type:** Epic · **Journey:** J09 · **Effort:** 4 days
 
 ## Goal
 
@@ -10,7 +10,7 @@ Value rank 9 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#030 — Compute the Il Taglio score](030-il-taglio-domain.md) (B05, 2 days)
+- [x] [#030 — Compute the Il Taglio score](030-il-taglio-domain.md) (B05, 2 days)
 - [ ] [#031 — Show scores and explain them](031-scores-and-explanation.md) (B05, 2 days)
 
 ## Requirements

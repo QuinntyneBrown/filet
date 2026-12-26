@@ -18,7 +18,7 @@ The score is deterministic: the same catalog and Toronto date give the same numb
 
 - **`formatClass(format)`** and **`qualityPoints(offer)`** — total lookup tables; an unknown value is a compile error and a validation failure.
 - **`priceComponent(offer, cohort)`** — percentile `100 × (h + e ÷ 2) ÷ (n − 1)` on cent-rounded `$/kg`, or 50 when `n` is 1.
-- **`scoreAll(offers, stores, today)`** — returns a map from offer id to `Score`, computed with `Rational`.
+- **`scoreAll(listed)`** — takes every offer with its store and Toronto status, picks the rankable ones and returns a map from offer id to `Score`, computed with `Rational`.
 - **`compareByValue`** — comparator implementing the tie-break chain of `L2-015`.
 - **`ScoreBadgeComponent`** — shows the score, or "Not rated" with the reason.
 - **`ScoreExplainerComponent`** — dialog titled "How this is scored", showing four weights and the offer's four components.
@@ -27,9 +27,9 @@ The score is deterministic: the same catalog and Toronto date give the same numb
 
 | Function | Result |
 |---|---|
-| `scoreAll(rankable, stores, today)` | `ReadonlyMap<OfferId, Score>` |
-| `Score` | `{total: number; p: Rational; q: Rational; d: Rational; f: Rational}` |
-| `notRatedReason(view)` | `'expired' \| 'stale' \| 'upcoming' \| 'weight not published' \| 'price anomaly'` |
+| `scoreAll(listed)` | `Map<OfferId, Score>` |
+| `Score` | `{total: number; p: Rational; q: Rational; d: Rational; f: Rational; cohort: {n, higher, equal}}` |
+| `notRatedReason(listed)` | `'expired' \| 'stale' \| 'upcoming' \| 'weight not published' \| 'price anomaly'` |
 
 ### Data
 
@@ -37,7 +37,7 @@ Weights are the constants 0.45, 0.25, 0.15 and 0.15 (assumption A-10). Scores ar
 
 ### Failure handling
 
-A non-rankable offer has no entry in the map. A species or format outside the tables fails validation at build and rejects the record in the browser.
+A non-rankable offer has no entry in the map. A species or format outside the tables (including a Sockeye or unnamed Pacific fish not recorded as wild) fails validation at build and rejects the record in the browser.
 
 ### Security
 

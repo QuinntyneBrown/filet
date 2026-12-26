@@ -23,7 +23,7 @@ class Score { +total: number
  +f: Rational }
 class Scoring { +formatClass(f): FormatClass
  +qualityPoints(o): Rational
- +scoreAll(offers, stores, today): Map }
+ +scoreAll(listed): Map }
 class ScoreBadgeComponent { +view: Input<OfferView> }
 class ScoreExplainerComponent { +view: Input<OfferView> }
 Scoring ..> Score : creates

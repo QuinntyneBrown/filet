@@ -8,7 +8,7 @@
 | J06 | Get to the store | Open store details, hours, counter tips, offers and map directions. | 0% | 5 | [006](issues/006-epic-get-to-the-store.md) |
 | J07 | Filter and sort offers | Narrow by salmon type, distance or store, then reorder. | 0% | 3 | [007](issues/007-epic-filter-and-sort-offers.md) |
 | J08 | Check flyer math | Turn any flyer price into true unit and serving cost. | 100% | 3 | [008](issues/008-epic-check-flyer-math.md) |
-| J09 | Judge overall value | Rank offers by Il Taglio score and see why. | 0% | 4 | [009](issues/009-epic-judge-overall-value.md) |
+| J09 | Judge overall value | Rank offers by Il Taglio score and see why. | 50% | 4 | [009](issues/009-epic-judge-overall-value.md) |
 | J10 | Compare deals side-by-side | Weigh two or three offers on serving cost, quality, distance. | 0% | 4 | [010](issues/010-epic-compare-deals-side-by-side.md) |
 | J11 | Keep a shopping list | Save offers to La Mia Lista for the grocery run. | 0% | 3 | [011](issues/011-epic-keep-a-shopping-list.md) |
 | J12 | Explore store radar | Spot nearby stores by direction and distance from L5A 4E6. | 0% | 3 | [012](issues/012-epic-explore-store-radar.md) |

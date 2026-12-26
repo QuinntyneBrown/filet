@@ -1,6 +1,6 @@
 # 030 — Compute the Il Taglio score
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 2 days · **Depends on:** #019, #021, #022
+**Status:** Completed · **Type:** Slice · **Journey:** J09 · **Effort:** 2 days · **Depends on:** #019, #021, #022
 
 **Build step:** B05 Il Taglio value index. **Epic:** [009 — Judge overall value](009-epic-judge-overall-value.md)
 
@@ -70,17 +70,19 @@ A setup, import, selector-typo or build error does not count. Add only the scaff
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) N/A — no visible surface
-- [ ] 4. HTML mocks match the design (UI) N/A — no visible surface
-- [ ] 5. Design system updated (UI) N/A — no visible surface
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) N/A — no visible surface
+- [x] 4. HTML mocks match the design (UI) N/A — no visible surface
+- [x] 5. Design system updated (UI) N/A — no visible surface
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Wire the score check into `catalog:validate`, which completes `L2-034.2`.
 - Skills: `implementing-issues`, `implementing-incrementally`.
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+- 2026-12-26: `L2-014.1` and `L2-014.2` are verified here as unit tests in `il-taglio.spec.ts`, because this issue has no visible surface; #031 runs them in the browser. `L2-012.3` belongs to #032.
+- 2026-12-26 evidence: `npm run test:unit` failed 16 score tests against zero-returning stubs, then `L2-014.1`/`.2` failed with the total zeroed, then 70 of 70 passed. `node --test tools/catalog/tests/commands.test.ts` failed on the missing "Il Taglio results" line, then `npm run test:catalog` passed 24 of 24.
