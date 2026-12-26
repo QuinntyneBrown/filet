@@ -1,0 +1,473 @@
+{
+ "$comment": "Foreground/background pairs the filet components rely on; checked by check_contrast.py in both themes.",
+ "pairs": [
+  {
+   "fg": "--color-fg-default",
+   "bg": "--color-bg-canvas",
+   "min": 4.5,
+   "note": "text on canvas"
+  },
+  {
+   "fg": "--color-fg-default",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "text on surface"
+  },
+  {
+   "fg": "--color-fg-default",
+   "bg": "--color-bg-surface-raised",
+   "min": 4.5,
+   "note": "text on surface-raised"
+  },
+  {
+   "fg": "--color-fg-default",
+   "bg": "--color-bg-surface-sunken",
+   "min": 4.5,
+   "note": "text on surface-sunken"
+  },
+  {
+   "fg": "--color-fg-default",
+   "bg": "--color-bg-subtle",
+   "min": 4.5,
+   "note": "text on subtle"
+  },
+  {
+   "fg": "--color-fg-muted",
+   "bg": "--color-bg-canvas",
+   "min": 4.5,
+   "note": "text on canvas"
+  },
+  {
+   "fg": "--color-fg-muted",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "text on surface"
+  },
+  {
+   "fg": "--color-fg-muted",
+   "bg": "--color-bg-surface-raised",
+   "min": 4.5,
+   "note": "text on surface-raised"
+  },
+  {
+   "fg": "--color-fg-muted",
+   "bg": "--color-bg-surface-sunken",
+   "min": 4.5,
+   "note": "text on surface-sunken"
+  },
+  {
+   "fg": "--color-fg-muted",
+   "bg": "--color-bg-subtle",
+   "min": 4.5,
+   "note": "text on subtle"
+  },
+  {
+   "fg": "--color-fg-subtle",
+   "bg": "--color-bg-canvas",
+   "min": 4.5,
+   "note": "text on canvas"
+  },
+  {
+   "fg": "--color-fg-subtle",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "text on surface"
+  },
+  {
+   "fg": "--color-fg-subtle",
+   "bg": "--color-bg-surface-raised",
+   "min": 4.5,
+   "note": "text on surface-raised"
+  },
+  {
+   "fg": "--color-fg-subtle",
+   "bg": "--color-bg-surface-sunken",
+   "min": 4.5,
+   "note": "text on surface-sunken"
+  },
+  {
+   "fg": "--color-fg-subtle",
+   "bg": "--color-bg-subtle",
+   "min": 4.5,
+   "note": "text on subtle"
+  },
+  {
+   "fg": "--color-fg-accent",
+   "bg": "--color-bg-canvas",
+   "min": 4.5,
+   "note": "text on canvas"
+  },
+  {
+   "fg": "--color-fg-accent",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "text on surface"
+  },
+  {
+   "fg": "--color-fg-accent",
+   "bg": "--color-bg-surface-raised",
+   "min": 4.5,
+   "note": "text on surface-raised"
+  },
+  {
+   "fg": "--color-fg-accent",
+   "bg": "--color-bg-surface-sunken",
+   "min": 4.5,
+   "note": "text on surface-sunken"
+  },
+  {
+   "fg": "--color-fg-accent",
+   "bg": "--color-bg-subtle",
+   "min": 4.5,
+   "note": "text on subtle"
+  },
+  {
+   "fg": "--color-fg-link",
+   "bg": "--color-bg-canvas",
+   "min": 4.5,
+   "note": "text on canvas"
+  },
+  {
+   "fg": "--color-fg-link",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "text on surface"
+  },
+  {
+   "fg": "--color-fg-link",
+   "bg": "--color-bg-surface-raised",
+   "min": 4.5,
+   "note": "text on surface-raised"
+  },
+  {
+   "fg": "--color-fg-link",
+   "bg": "--color-bg-surface-sunken",
+   "min": 4.5,
+   "note": "text on surface-sunken"
+  },
+  {
+   "fg": "--color-fg-link",
+   "bg": "--color-bg-subtle",
+   "min": 4.5,
+   "note": "text on subtle"
+  },
+  {
+   "fg": "--color-fg-link-hover",
+   "bg": "--color-bg-canvas",
+   "min": 4.5,
+   "note": "text on canvas"
+  },
+  {
+   "fg": "--color-fg-link-hover",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "text on surface"
+  },
+  {
+   "fg": "--color-fg-link-hover",
+   "bg": "--color-bg-surface-raised",
+   "min": 4.5,
+   "note": "text on surface-raised"
+  },
+  {
+   "fg": "--color-fg-link-hover",
+   "bg": "--color-bg-surface-sunken",
+   "min": 4.5,
+   "note": "text on surface-sunken"
+  },
+  {
+   "fg": "--color-fg-link-hover",
+   "bg": "--color-bg-subtle",
+   "min": 4.5,
+   "note": "text on subtle"
+  },
+  {
+   "fg": "--color-fg-default",
+   "bg": "--color-bg-subtle-hover",
+   "min": 4.5,
+   "note": "hovered row or chip"
+  },
+  {
+   "fg": "--color-fg-default",
+   "bg": "--color-accent-subtle",
+   "min": 4.5,
+   "note": "selected nav item"
+  },
+  {
+   "fg": "--color-fg-accent",
+   "bg": "--color-accent-subtle",
+   "min": 4.5,
+   "note": "current nav item"
+  },
+  {
+   "fg": "--color-fg-inverse",
+   "bg": "--color-bg-inverse",
+   "min": 4.5,
+   "note": "tooltip text and mock bar"
+  },
+  {
+   "fg": "--color-fg-on-accent",
+   "bg": "--color-accent",
+   "min": 4.5,
+   "note": "primary button and selected segment label"
+  },
+  {
+   "fg": "--color-fg-on-accent",
+   "bg": "--color-accent-hover",
+   "min": 4.5,
+   "note": "primary button and selected segment label"
+  },
+  {
+   "fg": "--color-fg-on-accent",
+   "bg": "--color-accent-active",
+   "min": 4.5,
+   "note": "primary button and selected segment label"
+  },
+  {
+   "fg": "--color-fg-on-danger",
+   "bg": "--color-danger-solid",
+   "min": 4.5,
+   "note": "destructive button"
+  },
+  {
+   "fg": "--color-fg-on-danger",
+   "bg": "--color-danger-solid-hover",
+   "min": 4.5,
+   "note": "destructive button hover"
+  },
+  {
+   "fg": "--color-accent",
+   "bg": "--color-bg-surface",
+   "min": 3,
+   "note": "primary control edge on surface"
+  },
+  {
+   "fg": "--color-border-strong",
+   "bg": "--color-bg-surface",
+   "min": 3,
+   "note": "input and chip borders on surface"
+  },
+  {
+   "fg": "--color-focus-ring",
+   "bg": "--color-bg-surface",
+   "min": 3,
+   "note": "focus ring on surface"
+  },
+  {
+   "fg": "--color-danger-solid",
+   "bg": "--color-bg-surface",
+   "min": 3,
+   "note": "invalid field border on surface"
+  },
+  {
+   "fg": "--color-accent",
+   "bg": "--color-bg-canvas",
+   "min": 3,
+   "note": "primary control edge on canvas"
+  },
+  {
+   "fg": "--color-border-strong",
+   "bg": "--color-bg-canvas",
+   "min": 3,
+   "note": "input and chip borders on canvas"
+  },
+  {
+   "fg": "--color-focus-ring",
+   "bg": "--color-bg-canvas",
+   "min": 3,
+   "note": "focus ring on canvas"
+  },
+  {
+   "fg": "--color-danger-solid",
+   "bg": "--color-bg-canvas",
+   "min": 3,
+   "note": "invalid field border on canvas"
+  },
+  {
+   "fg": "--color-info-fg",
+   "bg": "--color-info-bg",
+   "min": 4.5,
+   "note": "info notice and badge text"
+  },
+  {
+   "fg": "--color-info-icon",
+   "bg": "--color-info-bg",
+   "min": 3,
+   "note": "info icon"
+  },
+  {
+   "fg": "--color-success-fg",
+   "bg": "--color-success-bg",
+   "min": 4.5,
+   "note": "success notice and badge text"
+  },
+  {
+   "fg": "--color-success-icon",
+   "bg": "--color-success-bg",
+   "min": 3,
+   "note": "success icon"
+  },
+  {
+   "fg": "--color-warning-fg",
+   "bg": "--color-warning-bg",
+   "min": 4.5,
+   "note": "warning notice and badge text"
+  },
+  {
+   "fg": "--color-warning-icon",
+   "bg": "--color-warning-bg",
+   "min": 3,
+   "note": "warning icon"
+  },
+  {
+   "fg": "--color-danger-fg",
+   "bg": "--color-danger-bg",
+   "min": 4.5,
+   "note": "danger notice and badge text"
+  },
+  {
+   "fg": "--color-danger-icon",
+   "bg": "--color-danger-bg",
+   "min": 3,
+   "note": "danger icon"
+  },
+  {
+   "fg": "--color-success-fg",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "good text on card"
+  },
+  {
+   "fg": "--color-warning-fg",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "caveat text on card"
+  },
+  {
+   "fg": "--color-danger-fg",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "field error on card"
+  },
+  {
+   "fg": "--color-danger-fg",
+   "bg": "--color-bg-canvas",
+   "min": 4.5,
+   "note": "field error on page"
+  },
+  {
+   "fg": "--color-on-flesh",
+   "bg": "--color-flesh",
+   "min": 4.5,
+   "note": "hero and result slabs"
+  },
+  {
+   "fg": "--color-on-flesh",
+   "bg": "--color-flesh-deep",
+   "min": 4.5,
+   "note": "slab gradient end"
+  },
+  {
+   "fg": "--color-marble",
+   "bg": "--color-on-flesh",
+   "min": 4.5,
+   "note": "saving box and pill on slab"
+  },
+  {
+   "fg": "--color-ink-fixed",
+   "bg": "--color-marble",
+   "min": 4.5,
+   "note": "cream plate on slab"
+  },
+  {
+   "fg": "--color-fg-muted",
+   "bg": "--color-bg-surface",
+   "min": 4.5,
+   "note": "radar map labels"
+  },
+  {
+   "fg": "--color-bg-canvas",
+   "bg": "--color-fg-default",
+   "min": 4.5,
+   "note": "cut number disc"
+  },
+  {
+   "fg": "--color-ink-fixed",
+   "bg": "--color-marble-fixed",
+   "min": 4.5,
+   "note": "counter ticket (paper, both themes)"
+  },
+  {
+   "fg": "--color-paper-muted",
+   "bg": "--color-marble-fixed",
+   "min": 4.5,
+   "note": "counter ticket (paper, both themes)"
+  },
+  {
+   "fg": "--color-paper-accent",
+   "bg": "--color-marble-fixed",
+   "min": 4.5,
+   "note": "counter ticket (paper, both themes)"
+  },
+  {
+   "fg": "--color-paper-danger",
+   "bg": "--color-marble-fixed",
+   "min": 4.5,
+   "note": "counter ticket (paper, both themes)"
+  },
+  {
+   "fg": "--color-paper-warn",
+   "bg": "--color-marble-fixed",
+   "min": 4.5,
+   "note": "counter ticket (paper, both themes)"
+  },
+  {
+   "fg": "--color-paper-white",
+   "bg": "--color-ink-fixed",
+   "min": 4.5,
+   "note": "ticket primary button"
+  },
+  {
+   "fg": "--color-paper-danger",
+   "bg": "--color-paper-danger-bg",
+   "min": 4.5,
+   "note": "ticket danger badge"
+  },
+  {
+   "fg": "--color-paper-warn",
+   "bg": "--color-paper-warn-bg",
+   "min": 4.5,
+   "note": "ticket warn badge"
+  },
+  {
+   "fg": "--color-paper-line",
+   "bg": "--color-marble-fixed",
+   "min": 3,
+   "note": "ticket control border"
+  },
+  {
+   "fg": "--color-paper-focus",
+   "bg": "--color-marble-fixed",
+   "min": 3,
+   "note": "ticket focus ring"
+  },
+  {
+   "fg": "--color-ink-fixed",
+   "bg": "--color-paper-dim",
+   "min": 4.5,
+   "note": "sticker sum, dark theme"
+  },
+  {
+   "fg": "--color-paper-muted",
+   "bg": "--color-paper-dim",
+   "min": 4.5,
+   "note": "sticker sum hint, dark theme"
+  },
+  {
+   "fg": "--color-on-flesh",
+   "bg": "--color-flesh",
+   "min": 3,
+   "note": "focus ring on slab"
+  }
+ ]
+}

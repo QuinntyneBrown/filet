@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialogs and overlays — filet design system</title>
+<meta name="description" content="Overlay for detail you return from; a page for things you share.">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../assets/components.css">
+<link rel="stylesheet" href="../assets/ds.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="ds-shell">
+<nav class="ds-nav" aria-label="Design system"><div class="ds-nav__brand"><a href="../index.html">filet DS</a><button class="ds-theme-toggle" type="button" aria-pressed="false">☾ Dark</button></div><details open><summary>Foundations</summary><ul><li><a href="../foundations/color.html">Color</a></li><li><a href="../foundations/typography.html">Typography</a></li><li><a href="../foundations/spacing.html">Spacing</a></li><li><a href="../foundations/layout.html">Layout</a></li><li><a href="../foundations/elevation.html">Elevation</a></li><li><a href="../foundations/shape.html">Shape</a></li><li><a href="../foundations/motion.html">Motion</a></li><li><a href="../foundations/iconography.html">Iconography</a></li><li><a href="../foundations/theming.html">Theming</a></li><li><a href="../foundations/responsive.html">Responsive</a></li><li><a href="../foundations/accessibility.html">Accessibility</a></li><li><a href="../foundations/content.html">Content</a></li></ul></details><details open><summary>Components</summary><ul><li><a href="../components/button.html">Button</a></li><li><a href="../components/link.html">Link</a></li><li><a href="../components/button-group.html">Unit switcher (segmented control)</a></li><li><a href="../components/chip.html">Chip</a></li><li><a href="../components/menu.html">Menu</a></li><li><a href="../components/text-field.html">Text field</a></li><li><a href="../components/textarea.html">Textarea</a></li><li><a href="../components/select.html">Select</a></li><li><a href="../components/checkbox.html">Checkbox</a></li><li><a href="../components/radio-group.html">Radio group</a></li><li><a href="../components/switch.html">Switch</a></li><li><a href="../components/form-field.html">Form field</a></li><li><a href="../components/form-layout.html">Form layout</a></li><li><a href="../components/top-bar.html">Top bar</a></li><li><a href="../components/sidebar-navigation.html">Sidebar navigation</a></li><li><a href="../components/tabs.html">Tabs</a></li><li><a href="../components/breadcrumb.html">Breadcrumb</a></li><li><a href="../components/pagination.html">Pagination</a></li><li><a href="../components/skip-link.html">Skip link</a></li><li><a href="../components/footer.html">Footer</a></li><li><a href="../components/tab-bar.html">Tab bar</a></li><li><a href="../components/dock.html">Filter ribbon and dock</a></li><li><a href="../components/card.html">Card</a></li><li><a href="../components/divider.html">Divider</a></li><li><a href="../components/container.html">Container, grid and stack</a></li><li><a href="../components/dialog.html">Dialog</a></li><li><a href="../components/drawer.html">Drawer (store dossier)</a></li><li><a href="../components/tooltip.html">Tooltip</a></li><li><a href="../components/table.html">Table</a></li><li><a href="../components/list.html">List</a></li><li><a href="../components/description-list.html">Description list</a></li><li><a href="../components/avatar.html">Avatar (store initial)</a></li><li><a href="../components/badge.html">Badge</a></li><li><a href="../components/score-chip.html">Il Taglio score chip</a></li><li><a href="../components/toast.html">Toast</a></li><li><a href="../components/banner.html">Banner and notice</a></li><li><a href="../components/inline-message.html">Inline message</a></li><li><a href="../components/progress-bar.html">Progress bar</a></li><li><a href="../components/spinner.html">Spinner and scale dial</a></li><li><a href="../components/skeleton.html">Skeleton</a></li><li><a href="../components/empty-state.html">Empty state</a></li><li><a href="../components/error-page.html">Error and not-found</a></li><li><a href="../components/hero-slab.html">Hero slab</a></li><li><a href="../components/price-ledger.html">Price ledger</a></li><li><a href="../components/offer-row.html">Offer row</a></li><li><a href="../components/comparison-table.html">Comparison table</a></li><li><a href="../components/verdict.html">Verdict</a></li><li><a href="../components/store-radar.html">Store radar</a></li><li><a href="../components/banco-strip.html">Lowest fillet strip</a></li><li><a href="../components/truth-calculator.html">Truth Calculator result</a></li><li><a href="../components/butcher-ticket.html">Butcher ticket</a></li><li><a href="../components/deal-card.html">Deal card</a></li><li><a href="../components/price-proof.html">Price proof ticket</a></li><li><a href="../components/cut-chart.html">Cut chart</a></li><li><a href="../components/lapsed-card.html">Lapsed counter card</a></li><li><a href="../components/sticker-sum.html">Sticker sum</a></li></ul></details><details open><summary>Patterns</summary><ul><li><a href="../patterns/forms.html">Forms</a></li><li><a href="../patterns/feedback.html">Feedback and loading</a></li><li><a href="../patterns/empty-states.html">Empty and error states</a></li><li><a href="../patterns/navigation.html">Navigation and page structure</a></li><li><a href="../patterns/dialogs.html">Dialogs and overlays</a></li><li><a href="../patterns/tables.html">Data tables and lists</a></li><li><a href="../patterns/notifications.html">Notifications</a></li><li><a href="../patterns/content.html">Content and tone</a></li></ul></details></nav>
+<main id="main" class="ds-main">
+<header class="ds-header"><p class="ds-kicker">Pattern</p><h1>Dialogs and overlays</h1><p class="ds-lead">Overlay for detail you return from; a page for things you share.</p>
+<div class="ds-meta"><span class="ds-pill ds-pill--ok">WCAG 2.2 AA</span><span class="ds-pill">Status: stable</span><span class="ds-pill">Since v1.0</span></div>
+<ul class="ds-toc"><li><a href="#overview">Overview</a></li><li><a href="#when">When</a></li><li><a href="#structure">Structure</a></li><li><a href="#states">States</a></li><li><a href="#responsive">Responsive</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#content">Content</a></li><li><a href="#do-dont">Do and don’t</a></li><li><a href="#sources">Sources</a></li></ul></header>
+<section class="ds-section" id="overview"><h2><a href="#overview">Overview</a></h2>
+<p>Open one overlay at a time; a dossier can open a price proof, which closes back to it.</p>
+</section>
+<section class="ds-section" id="when"><h2><a href="#when">When</a></h2>
+<div class="ds-table-wrap" tabindex="0" role="group" aria-label="Need table"><table class="ds-table"><thead><tr><th scope="col">Need</th><th scope="col">Use</th></tr></thead><tbody><tr><td>Choose filters</td><td><a href="../components/dialog.html">dialog</a> (sheet on phones)</td></tr><tr><td>Explain a score or price</td><td><a href="../components/dialog.html">dialog</a></td></tr><tr><td>Everything about a store</td><td><a href="../components/drawer.html">drawer</a></td></tr><tr><td>Something with its own address</td><td>A page (<a href="../components/deal-card.html">deal card</a>)</td></tr><tr><td>Destructive action</td><td>None in filet; use Undo</td></tr></tbody></table></div>
+</section>
+<section class="ds-section" id="structure"><h2><a href="#structure">Structure</a></h2>
+<ul><li>Scrim, panel, head with Close, scrolling body, optional foot.</li></ul><div class="ds-example"><div class="ds-example__canvas ds-example__canvas--canvas ds-example__canvas--stack"><div class="app app--embed ds-stage"><div class="ds-stage__tall"><div class="scrim"><div aria-labelledby="dialog-title-971" aria-modal="true" class="dialog" role="dialog" tabindex="-1"><div class="dialog__head"><div><h2 class="dialog__title" id="dialog-title-971">How this is scored</h2><p class="dialog__sub">Fresh Atlantic Salmon Fillets (Family Size), Loblaws</p></div><a aria-label="Close" class="btn btn--icon btn--quiet" href="../../mocks/pages/leaderboard/default.html"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></a></div><div class="dialog__body"><p class="score-card__total">88<span class="score-card__of"> / 100</span></p><div><div class="score-card__line"><strong>Price <span class="score-card__weight">45%</span></strong><span class="score-card__value">95</span></div><div class="score-card__bar"><div class="score-card__fill" style="--v: 95;"></div></div><p class="score-card__why">Beats 18 of 20 other offers of its kind, 2 tied</p></div><div><div class="score-card__line"><strong>Cut and species <span class="score-card__weight">25%</span></strong><span class="score-card__value">72.5</span></div><div class="score-card__bar"><div class="score-card__fill" style="--v: 72.5;"></div></div><p class="score-card__why">Atlantic, fillet</p></div><div><div class="score-card__line"><strong>Proximity <span class="score-card__weight">15%</span></strong><span class="score-card__value">80</span></div><div class="score-card__bar"><div class="score-card__fill" style="--v: 80;"></div></div><p class="score-card__why">4.00 km drive from L5A 4E6</p></div><div><div class="score-card__line"><strong>Freshness of check <span class="score-card__weight">15%</span></strong><span class="score-card__value">100</span></div><div class="score-card__bar"><div class="score-card__fill" style="--v: 100;"></div></div><p class="score-card__why">Days since the price was verified</p></div><p class="score-card__formula">Score = 45% price + 25% cut and species + 15% proximity + 15% freshness. Filters and units never change it.</p></div><div class="dialog__foot"><a class="btn btn--primary" href="../../mocks/pages/leaderboard/default.html">Done</a></div></div></div></div></div></div><div class="ds-example__caption"><span>Composed from the system, with mock content</span></div><details class="ds-example__code"><summary>HTML</summary><pre><code>&lt;div class=&quot;ds-stage__tall&quot;&gt;
+&lt;div class=&quot;scrim&quot;&gt;
+&lt;div aria-labelledby=&quot;dialog-title&quot; aria-modal=&quot;true&quot; class=&quot;dialog&quot; role=&quot;dialog&quot; tabindex=&quot;-1&quot;&gt;
+&lt;div class=&quot;dialog__head&quot;&gt;
+&lt;div&gt;
+&lt;h2 class=&quot;dialog__title&quot; id=&quot;dialog-title&quot;&gt;How this is scored&lt;/h2&gt;
+&lt;p class=&quot;dialog__sub&quot;&gt;Fresh Atlantic Salmon Fillets (Family Size), Loblaws&lt;/p&gt;&lt;/div&gt;
+&lt;a aria-label=&quot;Close&quot; class=&quot;btn btn--icon btn--quiet&quot; href=&quot;../../mocks/pages/leaderboard/default.html&quot;&gt;
+&lt;svg class=&quot;icon&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;div class=&quot;dialog__body&quot;&gt;
+&lt;p class=&quot;score-card__total&quot;&gt;88&lt;span class=&quot;score-card__of&quot;&gt; / 100&lt;/span&gt;&lt;/p&gt;
+&lt;div&gt;
+&lt;div class=&quot;score-card__line&quot;&gt;&lt;strong&gt;Price &lt;span class=&quot;score-card__weight&quot;&gt;45%&lt;/span&gt;&lt;/strong&gt;&lt;span class=&quot;score-card__value&quot;&gt;95&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;score-card__bar&quot;&gt;
+&lt;div class=&quot;score-card__fill&quot; style=&quot;--v: 95;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p class=&quot;score-card__why&quot;&gt;Beats 18 of 20 other offers of its kind, 2 tied&lt;/p&gt;&lt;/div&gt;
+&lt;div&gt;
+&lt;div class=&quot;score-card__line&quot;&gt;&lt;strong&gt;Cut and species &lt;span class=&quot;score-card__weight&quot;&gt;25%&lt;/span&gt;&lt;/strong&gt;&lt;span class=&quot;score-card__value&quot;&gt;72.5&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;score-card__bar&quot;&gt;
+&lt;div class=&quot;score-card__fill&quot; style=&quot;--v: 72.5;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p class=&quot;score-card__why&quot;&gt;Atlantic, fillet&lt;/p&gt;&lt;/div&gt;
+&lt;div&gt;
+&lt;div class=&quot;score-card__line&quot;&gt;&lt;strong&gt;Proximity &lt;span class=&quot;score-card__weight&quot;&gt;15%&lt;/span&gt;&lt;/strong&gt;&lt;span class=&quot;score-card__value&quot;&gt;80&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;score-card__bar&quot;&gt;
+&lt;div class=&quot;score-card__fill&quot; style=&quot;--v: 80;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p class=&quot;score-card__why&quot;&gt;4.00 km drive from L5A 4E6&lt;/p&gt;&lt;/div&gt;
+&lt;div&gt;
+&lt;div class=&quot;score-card__line&quot;&gt;&lt;strong&gt;Freshness of check &lt;span class=&quot;score-card__weight&quot;&gt;15%&lt;/span&gt;&lt;/strong&gt;&lt;span class=&quot;score-card__value&quot;&gt;100&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;score-card__bar&quot;&gt;
+&lt;div class=&quot;score-card__fill&quot; style=&quot;--v: 100;&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p class=&quot;score-card__why&quot;&gt;Days since the price was verified&lt;/p&gt;&lt;/div&gt;
+&lt;p class=&quot;score-card__formula&quot;&gt;Score = 45% price + 25% cut and species + 15% proximity + 15% freshness. Filters and units never change it.&lt;/p&gt;&lt;/div&gt;
+&lt;div class=&quot;dialog__foot&quot;&gt;
+&lt;a class=&quot;btn btn--primary&quot; href=&quot;../../mocks/pages/leaderboard/default.html&quot;&gt;Done&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre></details></div>
+</section>
+<section class="ds-section" id="states"><h2><a href="#states">States</a></h2>
+<ul><li>Open and closed. Nothing submits, so no busy or failed state.</li></ul>
+</section>
+<section class="ds-section" id="responsive"><h2><a href="#responsive">Responsive</a></h2>
+<p>Bottom sheet below 768px; centred or right drawer above.</p>
+</section>
+<section class="ds-section" id="accessibility"><h2><a href="#accessibility">Accessibility</a></h2>
+<ul><li>Focus moves in, is trapped, and returns.</li><li>Escape, Close and the backdrop close.</li><li>The page behind is inert.</li></ul>
+</section>
+<section class="ds-section" id="content"><h2><a href="#content">Content</a></h2>
+<ul><li>Title names the thing; subject on the second line.</li></ul>
+</section>
+<section class="ds-section" id="do-dont"><h2><a href="#do-dont">Do and don’t</a></h2>
+<div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas ds-example__canvas--canvas"><div class="app app--embed"><div class="ds-flow"><div aria-labelledby="dialog-title-972" aria-modal="true" class="dialog" role="dialog" tabindex="-1"><div class="dialog__head"><div><h2 class="dialog__title" id="dialog-title-972">Copy this deal</h2><p class="dialog__sub">Sharing is not available in this browser.</p></div><a aria-label="Close" class="btn btn--icon btn--quiet" href="../../mocks/pages/deal/default.html"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></a></div><div class="dialog__body"><label class="field">Press Ctrl+C or long-press to copy<textarea class="field__input manual-copy__text" data-select="" readonly="" rows="5">Fresh Atlantic Salmon Fillets (Family Size) at Loblaws: $19.58/kg. Ends tonight. Verified on Dec 24, 2026. https://filet.to/deal/loblaws-fresh-atlantic-fillet-888</textarea></label></div><div class="dialog__foot"><a class="btn btn--primary" href="../../mocks/pages/deal/default.html">Done</a></div></div></div></div></div><figcaption>Keep the text ready to copy.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas ds-example__canvas--canvas"><div class="app app--embed"><div class="dialog ds-flow"><div class="dialog__body"><p>Copy failed.</p></div></div></div></div><figcaption>Fail with no alternative.</figcaption></figure></div><div class="ds-dodont"><figure class="ds-do"><div class="ds-example__canvas ds-example__canvas--canvas"><div class="app app--embed"><button class="btn btn--quiet" type="button">Undo</button></div></div><figcaption>Undo a removal.</figcaption></figure><figure class="ds-dont"><div class="ds-example__canvas ds-example__canvas--canvas"><div class="app app--embed"><div class="dialog ds-flow"><div class="dialog__body"><p>Are you sure?</p></div></div></div></div><figcaption>Confirm a reversible action.</figcaption></figure></div>
+</section>
+<section class="ds-section" id="sources"><h2><a href="#sources">Sources</a></h2>
+<ul><li><a href="../../mocks/dialogs/filter-sheet/default.html">dialogs/filter-sheet/default</a></li><li><a href="../../mocks/dialogs/dossier/default.html">dialogs/dossier/default</a></li><li><a href="../../mocks/dialogs/price-source/default.html">dialogs/price-source/default</a></li></ul>
+</section>
+
+<footer class="ds-footer"><span>filet design system · extracted from <a href="../../mocks/index.html">docs/mocks</a> on 2026-12-26</span><a href="#top">Back to top</a></footer>
+</main>
+</div>
+<script src="../assets/ds.js"></script>
+</body>
+</html>

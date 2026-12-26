@@ -11,7 +11,7 @@ const pages = () => ['pages', 'dialogs'].flatMap((folder) =>
 
 // Traces to: L2-050
 test('colours and lengths in the component kit come from tokens', () => {
-  const css = read('assets/ui.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media[^{]*/g, '');
+  const css = read('../design-system/assets/components.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media[^{]*/g, '');
   assert.deepEqual(css.match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)|(?<![-\w.])\d*\.?\d+(px|rem)\b/gi), null);
 });
 
@@ -33,4 +33,20 @@ test('mocks use BEM classes with no utility classes, framework leftovers or inli
     }
   }
   assert.deepEqual([...new Set(bad)], []);
+});
+
+// Traces to: L2-050
+test('every mock takes its tokens and components from the design system', () => {
+  const all = ['pages', 'dialogs', 'notifications'].flatMap((folder) =>
+    readdirSync(path.join(mocks, folder), { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => path.join(folder, f)));
+  const bad = all.filter((file) => {
+    const html = read(file);
+    return !html.includes('href="../../../design-system/tokens/tokens.css"')
+      || !html.includes('href="../../../design-system/assets/components.css"')
+      || /href="[./]*assets\/(tokens|ui)\.css"/.test(html);
+  });
+  assert.deepEqual(bad, []);
+  // The generated gallery links assets/tokens.css, which only forwards to the system.
+  assert.equal(read('assets/tokens.css').replace(/\/\*[\s\S]*?\*\//g, '').trim(),
+    '@import url(../../design-system/tokens/tokens.css);');
 });
