@@ -1,6 +1,6 @@
 # 029 — Validate calculator input and recover
 
-**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 1 day · **Depends on:** #028
+**Status:** Completed · **Type:** Slice · **Journey:** J08 · **Effort:** 1 day · **Depends on:** #028
 
 **Build step:** B04 Unit switcher and Truth Calculator. **Epic:** [008 — Check flyer math](008-epic-check-flyer-math.md)
 
@@ -61,16 +61,24 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI): "Truth Calculator" screen in project `4QKLgrmmqXcN9Q9euLSFvN`
+- [x] 4. HTML mocks match the design (UI): existing `pages/calculator/invalid` mock
+- [x] 5. Design system updated (UI) N/A — existing calculator, field, chip and empty-state styles are used
+- [x] 6. Detailed design written (updated where the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- `domain/calculator-input.ts` matches typed text against a strict pattern and each range; nothing is evaluated or rendered as markup. Errors show once a field has been typed in or left.
+- Tests: `L2-011.3` in `frontend/src/app/domain/calculator-input.spec.ts`; `L2-011.1`, `.2`, `.4`, `.5` in `frontend/e2e/specs/truth-calculator-validation.spec.ts`.
+- RED: `npm run test:unit` with the parser stubbed to refuse everything: 9 of the 10 new cases failed (the refusal-of-non-numbers case cannot fail against such a stub). The browser cases failed with the calculator absent (see #028).
+- GREEN: `npm run test:unit` 53 of 53; the browser command in #028, 23 of 23.
+- Each control is labelled beside its message rather than around it, unlike the mock markup, so the message is its description and not part of its name.

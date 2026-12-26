@@ -46,7 +46,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [005](005-epic-switch-price-units.md) | Switch price units | Epic | Completed | J05 | 3 days | — |
 | [006](006-epic-get-to-the-store.md) | Get to the store | Epic | Open | J06 | 5 days | — |
 | [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | Open | J07 | 3 days | — |
-| [008](008-epic-check-flyer-math.md) | Check flyer math | Epic | Open | J08 | 3 days | — |
+| [008](008-epic-check-flyer-math.md) | Check flyer math | Epic | Completed | J08 | 3 days | — |
 | [009](009-epic-judge-overall-value.md) | Judge overall value | Epic | Open | J09 | 4 days | — |
 | [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Open | J10 | 4 days | — |
 | [011](011-epic-keep-a-shopping-list.md) | Keep a shopping list | Epic | Open | J11 | 3 days | — |
@@ -66,8 +66,8 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [025](025-coverage-and-unpriced.md) | Show full coverage and unpriced stores | Slice | Completed | J02 | 2 days | #024 |
 | [026](026-expired-and-missing-facts.md) | Label expired offers and unknown facts honestly | Slice | Completed | J04 | 1 day | #024 |
 | [027](027-unit-switcher.md) | Switch every price between lb, kg and 100 g | Slice | Completed | J05 | 2 days | #024 |
-| [028](028-truth-calculator.md) | Turn a flyer price into true cost | Slice | Open | J08 | 2 days | #027 |
-| [029](029-calculator-validation.md) | Validate calculator input and recover | Slice | Open | J08 | 1 day | #028 |
+| [028](028-truth-calculator.md) | Turn a flyer price into true cost | Slice | Completed | J08 | 2 days | #027 |
+| [029](029-calculator-validation.md) | Validate calculator input and recover | Slice | Completed | J08 | 1 day | #028 |
 | [030](030-il-taglio-domain.md) | Compute the Il Taglio score | Slice | Open | J09 | 2 days | #019, #021, #022 |
 | [031](031-scores-and-explanation.md) | Show scores and explain them | Slice | Open | J09 | 2 days | #024, #026, #027, #030 |
 | [032](032-leaderboard-filters.md) | Filter offers and recover from no matches | Slice | Open | J07 | 2 days | #031 |

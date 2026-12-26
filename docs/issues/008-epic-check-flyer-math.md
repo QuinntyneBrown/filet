@@ -1,6 +1,6 @@
 # 008 — Check flyer math
 
-**Status:** Open · **Type:** Epic · **Journey:** J08 · **Effort:** 3 days
+**Status:** Completed · **Type:** Epic · **Journey:** J08 · **Effort:** 3 days
 
 ## Goal
 
@@ -10,8 +10,8 @@ Value rank 8 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#028 — Turn a flyer price into true cost](028-truth-calculator.md) (B04, 2 days)
-- [ ] [#029 — Validate calculator input and recover](029-calculator-validation.md) (B04, 1 day)
+- [x] [#028 — Turn a flyer price into true cost](028-truth-calculator.md) (B04, 2 days)
+- [x] [#029 — Validate calculator input and recover](029-calculator-validation.md) (B04, 1 day)
 
 ## Requirements
 
