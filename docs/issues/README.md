@@ -35,6 +35,56 @@ Then open **<http://127.0.0.1:4321/>** in your browser.
 
 ## Issue Index
 
+Epics 001–014 follow the value order of [journeys](../journeys.md). Slices follow the build order in the [implementation plan](implementation-plan.md).
+
 | # | Title | Type | Status | Journey | Effort | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | *No numbered issues yet. Create the first issue from [TEMPLATE.md](TEMPLATE.md).* | — | — | — | — | — |
+| [001](001-epic-find-best-deal.md) | Find best deal | Epic | Open | J01 | 21 days | — |
+| [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Open | J02 | 11 days | — |
+| [003](003-epic-refresh-verified-prices.md) | Refresh verified prices | Epic | Open | J03 | 3 days | — |
+| [004](004-epic-verify-a-price.md) | Verify a price | Epic | Open | J04 | 4 days | — |
+| [005](005-epic-switch-price-units.md) | Switch price units | Epic | Open | J05 | 3 days | — |
+| [006](006-epic-get-to-the-store.md) | Get to the store | Epic | Open | J06 | 5 days | — |
+| [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | Open | J07 | 3 days | — |
+| [008](008-epic-check-flyer-math.md) | Check flyer math | Epic | Open | J08 | 3 days | — |
+| [009](009-epic-judge-overall-value.md) | Judge overall value | Epic | Open | J09 | 4 days | — |
+| [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Open | J10 | 4 days | — |
+| [011](011-epic-keep-a-shopping-list.md) | Keep a shopping list | Epic | Open | J11 | 3 days | — |
+| [012](012-epic-explore-store-radar.md) | Explore store radar | Epic | Open | J12 | 3 days | — |
+| [013](013-epic-share-a-deal.md) | Share a deal | Epic | Open | J13 | 2 days | — |
+| [014](014-epic-learn-to-buy-salmon.md) | Learn to buy salmon | Epic | Open | J14 | 2 days | — |
+| [015](015-static-angular-app.md) | Scaffold the static Angular app and production build | Slice | Open | J01 | 2 days | None |
+| [016](016-shell-brand-tokens.md) | Build the branded shell from the design tokens | Slice | Open | J01 | 2 days | #015 |
+| [017](017-light-dark-theme.md) | Switch between light and dark themes | Slice | Open | J01 | 1 day | #016 |
+| [018](018-routes-guards-budgets.md) | Add routes, the not-found page and release guards | Slice | Open | J01 | 2 days | #016 |
+| [019](019-catalog-schema-validator.md) | Define the catalog schema, source data and validator | Slice | Open | J03 | 2 days | #015 |
+| [020](020-catalog-build-command.md) | Build the catalog reproducibly | Slice | Open | J03 | 1 day | #019 |
+| [021](021-toronto-offer-status.md) | Compute offer status and staleness in Toronto time | Slice | Open | J04 | 1 day | #019 |
+| [022](022-exact-price-conversion.md) | Convert advertised prices exactly | Slice | Open | J05 | 1 day | #019 |
+| [023](023-load-catalog-safely.md) | Load the catalog safely and show a loading state | Slice | Open | J02 | 2 days | #017, #018, #020 |
+| [024](024-ranked-leaderboard-rows.md) | Show ranked leaderboard rows | Slice | Open | J02 | 3 days | #022, #023, #021 |
+| [025](025-coverage-and-unpriced.md) | Show full coverage and unpriced stores | Slice | Open | J02 | 2 days | #024 |
+| [026](026-expired-and-missing-facts.md) | Label expired offers and unknown facts honestly | Slice | Open | J04 | 1 day | #024 |
+| [027](027-unit-switcher.md) | Switch every price between lb, kg and 100 g | Slice | Open | J05 | 2 days | #024 |
+| [028](028-truth-calculator.md) | Turn a flyer price into true cost | Slice | Open | J08 | 2 days | #027 |
+| [029](029-calculator-validation.md) | Validate calculator input and recover | Slice | Open | J08 | 1 day | #028 |
+| [030](030-il-taglio-domain.md) | Compute the Il Taglio score | Slice | Open | J09 | 2 days | #019, #021, #022 |
+| [031](031-scores-and-explanation.md) | Show scores and explain them | Slice | Open | J09 | 2 days | #024, #026, #027, #030 |
+| [032](032-leaderboard-filters.md) | Filter offers and recover from no matches | Slice | Open | J07 | 2 days | #031 |
+| [033](033-sort-and-filter-sheet.md) | Sort offers and fit the ribbon to any screen | Slice | Open | J07 | 1 day | #032 |
+| [034](034-hero-selection.md) | Select the Catch of the Week | Slice | Open | J01 | 3 days | #027, #031 |
+| [035](035-hero-content-and-saving.md) | Show the hero facts, saving and directions fast | Slice | Open | J01 | 3 days | #034 |
+| [036](036-countdown-and-live-recalculation.md) | Count down and recalculate when a flyer lapses | Slice | Open | J01 | 2 days | #029, #035 |
+| [037](037-store-dossier.md) | Open a store dossier by link or click | Slice | Open | J06 | 3 days | #033, #035 |
+| [038](038-store-directions.md) | Label travel times and link directions | Slice | Open | J06 | 2 days | #035, #037 |
+| [039](039-neighbourhood-radar.md) | Plot stores on the neighbourhood radar | Slice | Open | J12 | 3 days | #037 |
+| [040](040-compare-selection.md) | Select up to three offers to compare | Slice | Open | J10 | 2 days | #031, #037 |
+| [041](041-compare-content.md) | Compare offers on true cost and quality | Slice | Open | J10 | 2 days | #040 |
+| [042](042-la-mia-lista.md) | Keep a shopping ticket in La Mia Lista | Slice | Open | J11 | 3 days | #027, #037 |
+| [043](043-price-share-card.md) | Share a deal card | Slice | Open | J13 | 2 days | #042 |
+| [044](044-price-provenance.md) | Open the proof behind any price | Slice | Open | J04 | 2 days | #037, #041, #043 |
+| [045](045-buyer-guide.md) | Publish the buyer's guide | Slice | Open | J14 | 2 days | #039, #043, #044 |
+| [046](046-load-failure-and-offline.md) | Recover from load failures and going offline | Slice | Open | J02 | 2 days | #034, #039, #044 |
+| [047](047-storage-resilience.md) | Work when device storage is blocked or full | Slice | Open | J02 | 2 days | #042 |
+| [048](048-keyboard-and-visual-access.md) | Pass the keyboard, contrast and layout sweep | Slice | Open | J01 | 3 days | #045, #046, #047 |
+| [049](049-canonical-shots-release-gate.md) | Verify shots A to F and the release gate | Slice | Open | J01 | 3 days | #048 |

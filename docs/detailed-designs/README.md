@@ -1,6 +1,6 @@
 # filet detailed designs
 
-Detailed software design for **filet** (`filet.to`, edition `filet-v1`), written against the [L2 requirements](../specs/L2.md) and [L1 requirements](../specs/L1.md). No application code exists yet, so every component named here is proposed. [AGENTS.md](../../AGENTS.md) wins where a design disagrees with an engineering rule.
+Detailed software design for **filet** (`filet.to`, edition `filet-v1`), written against the [L2 requirements](../specs/L2.md) and [L1 requirements](../specs/L1.md). No application code exists yet, so every component named here is proposed. The build order by issue is in the [implementation plan](../issues/implementation-plan.md). [AGENTS.md](../../AGENTS.md) wins where a design disagrees with an engineering rule.
 
 ## Coverage
 
@@ -88,10 +88,10 @@ The validator's conversion and score checks are completed in steps 2 and 3, when
 
 | Item | State on 2026-12-24 | Effect |
 |---|---|---|
-| Magic Patterns champion frames | Pending, per [designs.md](../designs.md) | Visual layout, type and artwork are `<TO SUPPLY>`. |
-| `docs/mocks/` and `docs/design-system/` | Not present | BEM block names and token values are taken from them when they exist. |
+| Magic Patterns champion frames | Locked on 2026-12-25, per [designs.md](../designs.md) | Visual layout, type and artwork come from the locked frames. |
+| [`docs/mocks/`](../mocks/README.md) and [`docs/design-system/`](../design-system/README.md) | Present | BEM block names and token values come from the design system, and override any proposed name in a feature design. |
 | Angular, Vitest, Playwright and axe versions | `<TO SUPPLY>` at scaffold, pinned in the lockfile | None on design. |
-| Self-hosted fonts and licences | `<TO SUPPLY>` | Counts against the 100 KB font budget. |
+| Self-hosted fonts and licences | In [design-system/assets/fonts](../design-system/assets/fonts/) | Counts against the 100 KB font budget. |
 | Price data refresh | Most dated offers end on 2026-12-24 or 2026-12-25 | No current fresh fillet from 2027-01-01 without it. |
 | Proof images against `L2-029` and `L2-050` | Open product-owner decision; default is unbranded crops | Fewer offers show a proof image. |
 | Source for the 62% whole-salmon yield | Research estimate only; no external URL states it | Shown as "about 62% (estimate)". |
