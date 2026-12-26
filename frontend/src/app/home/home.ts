@@ -30,6 +30,11 @@ export class Home {
     return kind === 'loading' ? 'Loading verified prices' : kind === 'ready' ? 'Verified prices loaded' : '';
   });
 
+  protected readonly errorReason = computed(() => {
+    const state = this.state();
+    return state.kind === 'error' ? state.reason : 'load';
+  });
+
   protected readonly summary = computed(() => {
     const state = this.state();
     if (state.kind !== 'ready') return null;

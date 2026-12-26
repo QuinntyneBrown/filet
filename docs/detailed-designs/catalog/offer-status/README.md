@@ -18,8 +18,8 @@ This feature is the single place that decides status. Lists, the hero, the media
 
 - **`Clock`** — injection token with `now(): number`. Production reads `Date.now()`.
 - **`torontoDate(instant)`** — calendar date of an instant in `America/Toronto`, from `Intl.DateTimeFormat`.
-- **`startOfTorontoDay(date)`** — UTC instant of 00:00:00 on that date, which applies the daylight saving offset in force.
-- **`effectiveNow(deviceNow, verifiedAt)`** — the later of the two instants.
+- **`torontoInstant(date, hour = 0)`** — UTC instant of that hour on that date, which applies the daylight saving offset in force.
+- **Effective now** — `offerStatus` itself uses the later of the device instant and the offer's `verifiedAt`, so no caller can leave it out.
 - **`offerStatus(offer, now)`** — pure function returning kind, expiry instant and age in days.
 - **`TimeStore`** — service holding a `now` signal, updated every 30 s, at the next expiry instant and on `visibilitychange`. A second signal, `boundaryKey`, changes only when some offer changes status or the Toronto date changes.
 - **`OfferIndex`** — computed view that joins offers, stores, status, unit price and score. It recomputes on `boundaryKey`, not on each tick.
