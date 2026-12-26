@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Footer } from './footer/footer';
+import { Header } from './header/header';
+import { SkipLink } from './skip-link/skip-link';
+import { TabBar } from './tab-bar/tab-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, SkipLink, Header, Footer, TabBar],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

@@ -1,0 +1,4 @@
+/* The sticky tab bar must stick within the page, not within its host element. */
+:host {
+  display: contents;
+}

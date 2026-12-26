@@ -30,7 +30,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
+            "styles": ["../docs/design-system/tokens/tokens.css", "../docs/design-system/assets/components.css", 
               "src/styles.scss"
             ],
             "outputPath": {

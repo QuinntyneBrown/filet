@@ -1,0 +1,57 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { appDir, existsSync, files, path, read, root } from './lib.ts';
+
+const frontend = path.join(root, 'frontend');
+const appFiles = (extension: string) => files(appDir).filter((f) => f.endsWith(extension)).map((f) => ({ file: f, text: read(path.join(appDir, f)) }));
+const block = /^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$/;
+
+// Traces to: L2-050
+test('L2-050.3 the application is styled only from the design system', () => {
+  const { projects } = JSON.parse(read(path.join(frontend, 'angular.json')));
+  const styles: string[] = projects.frontend.architect.build.options.styles;
+  for (const sheet of ['docs/design-system/tokens/tokens.css', 'docs/design-system/assets/components.css']) {
+    assert.ok(styles.includes(`../${sheet}`), `${sheet} is not applied`);
+  }
+  const pkg = JSON.parse(read(path.join(frontend, 'package.json')));
+  const installed = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
+  assert.deepEqual(installed.filter((name) => /tailwind|unocss|bootstrap|windicss|tachyons/i.test(name)), [], 'utility framework');
+});
+
+// Traces to: L2-050
+test('L2-050.3 component styles use tokens, never raw colours or lengths', () => {
+  const bad = appFiles('.scss').filter(({ text }) =>
+    /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(|(?<![-\w.])\d*\.?\d+(px|rem|em)\b|@tailwind|@apply/i.test(text.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '').replace(/@media[^{]*/g, '')),
+  );
+  assert.deepEqual(bad.map((b) => b.file), []);
+});
+
+// Traces to: L2-050
+test('L2-050.3 templates use BEM class names and no inline styling', () => {
+  const templates = appFiles('.html').filter(({ file }) => file.startsWith('app/'));
+  const classes = templates.flatMap(({ file, text }) => [...text.matchAll(/\sclass="([^"]*)"/g)].flatMap(([, list]) => list.split(/\s+/).filter(Boolean).map((name) => ({ file, name }))));
+  assert.ok(classes.length > 0, 'no styled templates found');
+  assert.deepEqual(classes.filter(({ name }) => !block.test(name)), []);
+  assert.deepEqual(templates.filter(({ text }) => /\sstyle="/.test(text)).map((t) => t.file), []);
+});
+
+// Traces to: L2-050
+test('L2-050.1 every shipped image, icon and font is recorded in the originality review', () => {
+  const record = path.join(root, 'docs/reviews/originality.md');
+  assert.ok(existsSync(record), 'docs/reviews/originality.md is missing');
+  const review = read(record);
+  const assets = files(path.join(frontend, 'public')).filter((f) => /\.(svg|png|ico|woff2?|jpe?g|webp)$/.test(f));
+  assert.ok(assets.length > 0, 'no brand assets are shipped');
+  assert.deepEqual(assets.filter((f) => !review.includes(`\`${path.posix.basename(f)}\``)), []);
+});
+
+// Traces to: L2-050
+test('L2-050.1 shipped logos and icons are the recorded originals, byte for byte', () => {
+  const shipped = files(path.join(frontend, 'public/brand'));
+  assert.ok(shipped.length > 0, 'no brand assets are shipped');
+  for (const file of shipped) {
+    const original = readFileSync(path.join(root, 'docs/assets/brand', file.replace(/^logo-(light|dark)\.svg$/, '../logo-$1.svg')));
+    assert.ok(readFileSync(path.join(frontend, 'public/brand', file)).equals(original), `${file} differs from docs/assets`);
+  }
+});

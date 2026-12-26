@@ -1,6 +1,6 @@
 # 016 — Build the branded shell from the design tokens
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** #015
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** #015
 
 **Build step:** B01 Static app shell, tokens, themes and brand. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -66,14 +66,14 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -81,3 +81,17 @@ See [the definition of done](../definition-of-done.md).
 - `L2-050.1` includes a recorded manual originality review.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Verification
+
+Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind). Step 3: the locked `filet` design (`4QKLgrmmqXcN9Q9euLSFvN`) is used as already translated into `docs/mocks/`; steps 4–5 N/A — no mock or design-system component changed. Step 6: the design holds; unit switcher and catalog footer facts arrive with #027 and the L2-059 footer work.
+
+| Criterion | Test | RED before the code | GREEN |
+|---|---|---|---|
+| L2-047.3 | `frontend/e2e/specs/keyboard.spec.ts`, `shell.spec.ts` | no banner, navigation, main or footer; no skip link | pass |
+| L2-049.1, 049.3 | `frontend/e2e/specs/motion-language.spec.ts` | shell elements not found | pass |
+| L2-050.1 | `tools/build/tests/brand.test.ts`, `docs/reviews/originality.md` (manual) | `originality.md is missing`, `no brand assets are shipped` | pass |
+| L2-050.3 | `tools/build/tests/brand.test.ts` | `tokens.css is not applied`, `no styled templates found` | pass; the raw colour and length scan passed with no styles to scan and now scans the app |
+| L2-050.4 | `frontend/e2e/specs/brand.spec.ts` | logo and "filetto" not found | pass |
+
+Commands: `npm run build`, `npm run test:e2e:app`, `npm run test:scripts`, `npm run test:unit`; regression: `npm test`.

@@ -1,0 +1,14 @@
+<header class="header">
+  <div class="header__in container">
+    <a class="header__logo" routerLink="/">
+      <img class="header__mark header__mark--light" src="brand/logo-light.svg" alt="filet.to home" width="158" height="37" />
+      <img class="header__mark header__mark--dark" src="brand/logo-dark.svg" alt="filet.to home" width="158" height="37" />
+    </a>
+    <nav class="header__nav" aria-label="Main">
+      @for (item of items; track item.path) {
+        <a class="header__link" [routerLink]="item.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" [attr.lang]="item.lang">{{ item.label }}</a>
+      }
+    </nav>
+    <div class="header__tools"></div>
+  </div>
+</header>

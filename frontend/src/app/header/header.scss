@@ -1,0 +1,4 @@
+/* The sticky header must stick within the page, not within its host element. */
+:host {
+  display: contents;
+}
