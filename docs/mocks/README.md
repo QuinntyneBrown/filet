@@ -276,8 +276,8 @@ differences; and the three requirement wordings in the table above.
 | Check | Method and result |
 |---|---|
 | Manifest and files | `check_mocks.py`: 16 screens, 112 mocks, 0 errors, 0 warnings. |
-| Screenshots | `screenshot_mocks.py`: every state, light and dark, 360 and 1280 px (and 768 px in the design comparison). |
-| Design comparison | 672 mock and design pairs (112 states, 3 widths, 2 themes), compared pixel by pixel before the three wording additions and the control wiring. Remaining differences are those listed in this file. |
+| Screenshots | `screenshot_mocks.py` on the final mock pages: 672 images (every state, light and dark, at 360, 768 and 1280 px). |
+| Design comparison | 672 mock and design pairs (786 images) compared pixel by pixel, with the three requirement wordings below taken out of the mock: 714 images differ in under 0.5% of pixels. Above that: `counter-price` (the stale banner), the toasts and toast-like notes at 768 px (above the tab bar), the invalid calculator at 360 px, and the manual-copy focus at 768 px. With the wordings in, the content below them on home, leaderboard, radar and price proof shifts down. |
 | Keyboard, dialogs, overflow | The Playwright suite in [tools/mocks](../../tools/mocks/), including a check that no visible button is unanswered. |
 | Contrast | Computed for 69,688 text elements in both themes at 360 and 1280 px, before the audit notes were added (those use the `--color-muted` token). No failure on a flat colour. The lead-row label over artwork, which cannot be computed, measured 8:1 or better against the pixels behind it; the radar pin digits sit on filled circles. |
 
