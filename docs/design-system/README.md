@@ -131,6 +131,7 @@ Catalog entries not extracted, because no mock uses them and they are not in the
 - The questions in the [mocks README](../mocks/README.md#open-questions) stay open (current nav item, “0 days”, per-row score).
 - At 360 and 768px the sticky bars cover part of a row until scrolled (axe `target-size`, recorded with the designs).
 - No manual screen reader pass has been done on these pages.
+- Anatomy markers on component pages are numbered in a row above the example, not placed on each part.
 
 ## Verification
 
@@ -144,4 +145,4 @@ Run on 2026-12-26.
 | `check_mocks.py docs/mocks` | 16 screens, 112 mocks, 0 errors, 0 warnings |
 | All 77 pages at 360 and 1280px, light and dark | No horizontal scroll, page errors, failed requests or broken images |
 | Screenshots read by eye | Index, color, typography, button, dialog, price ledger, comparison table, dock, toast and dialogs pattern; the other pages had only the automated checks |
-| Mocks before and after moving the stylesheet | 672 screenshots compared pixel by pixel. Differences seen were loading animations, entrance animations of overlays caught mid-way, and one dashed border on the read-only copy box, since removed |
+| Mocks before and after moving the stylesheet | 672 screenshots compared pixel by pixel; 33 differed. Those 33, shot again from both revisions with animations frozen, are identical |
