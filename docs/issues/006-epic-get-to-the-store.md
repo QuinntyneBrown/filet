@@ -1,6 +1,6 @@
 # 006 — Get to the store
 
-**Status:** Open · **Type:** Epic · **Journey:** J06 · **Effort:** 5 days
+**Status:** Completed · **Type:** Epic · **Journey:** J06 · **Effort:** 5 days
 
 ## Goal
 
@@ -11,7 +11,7 @@ Value rank 6 of 14 in [journeys](../journeys.md).
 ## Issues
 
 - [x] [#037 — Open a store dossier by link or click](037-store-dossier.md) (B08, 3 days)
-- [ ] [#038 — Label travel times and link directions](038-store-directions.md) (B08, 2 days)
+- [x] [#038 — Label travel times and link directions](038-store-directions.md) (B08, 2 days)
 
 ## Requirements
 

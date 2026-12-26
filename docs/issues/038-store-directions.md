@@ -1,6 +1,6 @@
 # 038 — Label travel times and link directions
 
-**Status:** Open · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days · **Depends on:** #035, #037
+**Status:** Completed · **Type:** Slice · **Journey:** J06 · **Effort:** 2 days · **Depends on:** #035, #037
 
 **Build step:** B08 Store radar and dossier drawer. **Epic:** [006 — Get to the store](006-epic-get-to-the-store.md)
 
@@ -68,16 +68,27 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Result
+
+Verified on 2026-12-26 against the production build.
+
+- **Tests:** `directions.spec.ts`, `distance-labels.spec.ts` (`L2-023.1`, `.2`), `privacy.spec.ts` (`L2-055.2`).
+- **RED:** 6 failed and 3 passed before the code. `L2-023.1` already passed, because #035 and #037 added the "(estimate)" wording; `L2-055.1` and `.3` are earlier behaviour.
+- **GREEN:** all pass.
+- **Distances:** rows, the no-match suggestions and dossiers now show two decimals, as `L2-023.2` requires. Three existing expectations were updated to match. The HTML mocks still print one decimal in leaderboard rows; the specification decides.
+- Steps 3–5: the MagicOS frame, mocks and design system already cover the links and were not changed.
+- **Skills:** implementing-issues, implementing-incrementally, angular-developer.

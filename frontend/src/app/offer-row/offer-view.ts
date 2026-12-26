@@ -38,6 +38,9 @@ const long = format({ month: 'short', day: 'numeric', year: 'numeric' });
 export const shortDate = (date: string) => short.format(Date.parse(date));
 export const longDate = (date: string) => long.format(Date.parse(date));
 
+/** Driving distance, as every list and dossier shows it (L2-023). */
+export const kilometres = (km: number) => `${km.toFixed(2)} km`;
+
 const money = (dollars: number) => formatCad({ num: BigInt(Math.round(dollars * 100)), den: 1n });
 const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
 
@@ -94,7 +97,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     store: name,
     branch,
     product: offer.productName,
-    what: `${SPECIES_NAMES[offer.species]} ${CUT_NAMES[offer.format]}, ${freshness}, ${harvest} · ${store.drivingKm.toFixed(1)} km`,
+    what: `${SPECIES_NAMES[offer.species]} ${CUT_NAMES[offer.format]}, ${freshness}, ${harvest} · ${kilometres(store.drivingKm)}`,
     facts: `${capital(harvest)} · ${capital(freshness)} · Origin: ${offer.origin ?? 'Not stated'}`,
     badges,
     verified: age ?? `Verified ${shortDate(verified)}`,
@@ -103,7 +106,7 @@ export function offerView(entry: Listed, unit: Unit, score?: Score) {
     sourceLabel: `Source for ${offer.productName} at ${name}`,
     advertised,
     serving: units && `${units.perServing} for a 170g serving`,
-    detailFacts: [advertised, units && `${units.perServing} / 170g`, `${store.drivingKm} km drive`].filter(Boolean).join(' · '),
+    detailFacts: [advertised, units && `${units.perServing} / 170g`, `${kilometres(store.drivingKm)} drive`].filter(Boolean).join(' · '),
     amount: units?.[IN_UNIT[unit]] ?? money(offer.price),
     per: UNIT_NAMES[unit].per,
     weighed: !!units,

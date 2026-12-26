@@ -44,7 +44,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [003](003-epic-refresh-verified-prices.md) | Refresh verified prices | Epic | Completed | J03 | 3 days | — |
 | [004](004-epic-verify-a-price.md) | Verify a price | Epic | Open | J04 | 4 days | — |
 | [005](005-epic-switch-price-units.md) | Switch price units | Epic | Completed | J05 | 3 days | — |
-| [006](006-epic-get-to-the-store.md) | Get to the store | Epic | Open | J06 | 5 days | — |
+| [006](006-epic-get-to-the-store.md) | Get to the store | Epic | Completed | J06 | 5 days | — |
 | [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | Completed | J07 | 3 days | — |
 | [008](008-epic-check-flyer-math.md) | Check flyer math | Epic | Completed | J08 | 3 days | — |
 | [009](009-epic-judge-overall-value.md) | Judge overall value | Epic | Completed | J09 | 4 days | — |
@@ -76,7 +76,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [035](035-hero-content-and-saving.md) | Show the hero facts, saving and directions fast | Slice | Completed | J01 | 3 days | #034 |
 | [036](036-countdown-and-live-recalculation.md) | Count down and recalculate when a flyer lapses | Slice | Completed | J01 | 2 days | #029, #035 |
 | [037](037-store-dossier.md) | Open a store dossier by link or click | Slice | Completed | J06 | 3 days | #033, #035 |
-| [038](038-store-directions.md) | Label travel times and link directions | Slice | Open | J06 | 2 days | #035, #037 |
+| [038](038-store-directions.md) | Label travel times and link directions | Slice | Completed | J06 | 2 days | #035, #037 |
 | [039](039-neighbourhood-radar.md) | Plot stores on the neighbourhood radar | Slice | Open | J12 | 3 days | #037 |
 | [040](040-compare-selection.md) | Select up to three offers to compare | Slice | Open | J10 | 2 days | #031, #037 |
 | [041](041-compare-content.md) | Compare offers on true cost and quality | Slice | Open | J10 | 2 days | #040 |

@@ -99,6 +99,9 @@
         }
       </p>
     </div>
+    <div class="dialog__foot">
+      <app-directions [name]="view().name" [address]="view().store.address" />
+    </div>
   </div>
 </dialog>
 @if (subject(); as subject) {

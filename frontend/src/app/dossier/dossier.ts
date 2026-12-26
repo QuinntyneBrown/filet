@@ -6,8 +6,9 @@ import type { Catalog } from '../domain/catalog.ts';
 import { dossierFor } from '../domain/dossier';
 import { scoreAll } from '../domain/il-taglio';
 import { listOffers, type Listed, type Unpriced } from '../domain/leaderboard';
+import { Directions } from '../directions/directions';
 import { DossierOffer } from '../dossier-offer/dossier-offer';
-import { longDate, offerView, shortDate, storeName } from '../offer-row/offer-view';
+import { kilometres, longDate, offerView, shortDate, storeName } from '../offer-row/offer-view';
 import { RouteFocus } from '../route-focus';
 import { ScoreDialog } from '../score-dialog/score-dialog';
 import { TimeStore } from '../time/time-store';
@@ -27,7 +28,7 @@ const TABBABLE = 'a[href], button:not([disabled]), summary, [tabindex="0"]';
 /** One store, as a drawer from 768px and a bottom sheet below it (L2-020, L2-021). */
 @Component({
   selector: 'app-dossier',
-  imports: [DossierOffer, ScoreDialog],
+  imports: [Directions, DossierOffer, ScoreDialog],
   templateUrl: './dossier.html',
   styleUrl: './dossier.scss',
 })
@@ -66,7 +67,7 @@ export class Dossier {
       tel: `tel:${store.phone.replace(/\D/g, '')}`,
       drive: `${range(store.driveMin)} (estimate)`,
       transit: `${range(store.transitMin)}${walk} (estimate)`,
-      distance: `${store.drivingKm.toFixed(2)} km`,
+      distance: kilometres(store.drivingKm),
       verified: longDate(store.verifiedDate),
       sources: store.sourceUrls.filter((url): url is string => !!url),
     };

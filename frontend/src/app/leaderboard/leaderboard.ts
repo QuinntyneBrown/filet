@@ -11,7 +11,7 @@ import { isCurrent } from '../domain/offer-status';
 import { FilterRibbon, type StoreChoice } from '../filter-ribbon/filter-ribbon';
 import { NoMatches, type Way } from '../no-matches/no-matches';
 import { OfferRow } from '../offer-row/offer-row';
-import { longDate, offerView, storeName } from '../offer-row/offer-view';
+import { kilometres, longDate, offerView, storeName } from '../offer-row/offer-view';
 import { ScoreDialog } from '../score-dialog/score-dialog';
 import { UnpricedStores } from '../unpriced-stores/unpriced-stores';
 import { TimeStore } from '../time/time-store';
@@ -198,7 +198,7 @@ export class Leaderboard {
         without: filter.without,
         amount: view.amount,
         unit: view.weighed ? unit : null,
-        what: `${offers} ${view.store}, ${lowest.store.drivingKm.toFixed(1)} km · ${view.badges[0].text}`,
+        what: `${offers} ${view.store}, ${kilometres(lowest.store.drivingKm)} · ${view.badges[0].text}`,
       }];
     });
   });

@@ -27,7 +27,7 @@ test('L2-006.2 offers are ranked by price per kg, and equal prices share a rank 
   await expect(first).toContainText('$2.99 for a 170g serving');
   await expect(first).toContainText('Ends tonight');
   await expect(first).toContainText('Verified Dec 24');
-  await expect(first).toContainText('7.3 km');
+  await expect(first).toContainText('7.33 km');
   await expect(board.sourceLink(first)).toHaveAttribute('href', /^https:\/\/flipp\.com/);
 
   const ranking = await board.ranking();

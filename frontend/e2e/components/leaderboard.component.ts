@@ -234,4 +234,10 @@ export class Leaderboard {
   async openStore(row: Locator) {
     await this.storeLink(row).click();
   }
+
+  /** The line on each row that says what the offer is and how far the store is. */
+  async distances(): Promise<string[]> {
+    await this.drawn();
+    return this.page.locator('.ledger__what').allInnerTexts();
+  }
 }
