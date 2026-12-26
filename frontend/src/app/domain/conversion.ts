@@ -17,16 +17,22 @@ export interface UnitPrices { perKg: string; perLb: string; per100g: string; per
 const LB = { num: 45_359_237n, den: 100_000_000n };
 const times = (a: Rational, num: bigint, den = 1n): Rational => ({ num: a.num * num, den: a.den * den });
 
+/** Cents per kilogram from a price in cents on a weighed basis; a pack's grams are its whole weight. */
+export function perKgFrom(cents: Rational, basis: 'lb' | 'kg' | '100g' | 'pack', grams: Rational = { num: 1n, den: 1n }): Rational {
+  switch (basis) {
+    case 'lb': return times(cents, LB.den, LB.num);
+    case 'kg': return cents;
+    case '100g': return times(cents, 10n);
+    case 'pack': return times(cents, 1000n * grams.den, grams.num);
+  }
+}
+
 /** Cents per kilogram, or null when the price has no weight. A weight range uses its smallest. */
 export function pricePerKg(offer: Priced): Rational | null {
   if (offer.basis === 'unweighed' || priceError(offer)) return null;
   const cents = { num: BigInt(Math.round(offer.price * 100)), den: 1n };
-  switch (offer.basis) {
-    case 'lb': return times(cents, LB.den, LB.num);
-    case 'kg': return cents;
-    case '100g': return times(cents, 10n);
-    case 'pack': return times(cents, 1000n, BigInt(offer.packageGrams!.min));
-  }
+  const grams = offer.basis === 'pack' ? { num: BigInt(offer.packageGrams!.min), den: 1n } : undefined;
+  return perKgFrom(cents, offer.basis, grams);
 }
 
 /** Half up to the whole cent. */

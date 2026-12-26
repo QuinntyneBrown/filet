@@ -3,6 +3,7 @@ import { CatalogRepository } from '../catalog/catalog-repository';
 import { Leaderboard } from '../leaderboard/leaderboard';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
+import { TruthCalculator } from '../truth-calculator/truth-calculator';
 import { storeCounts } from '../domain/leaderboard';
 import { statusCounts } from '../domain/offer-status';
 import { longDate } from '../offer-row/offer-view';
@@ -10,7 +11,7 @@ import { CLOCK } from '../time/clock';
 
 @Component({
   selector: 'app-home',
-  imports: [LoadingSkeleton, LoadError, Leaderboard],
+  imports: [LoadingSkeleton, LoadError, Leaderboard, TruthCalculator],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

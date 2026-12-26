@@ -1,0 +1,128 @@
+<section class="container region" id="calculator" aria-labelledby="calc-title">
+  <h2 class="calc__title" id="calc-title">Truth Calculator</h2>
+  <p class="container__intro">Type the price the way the flyer prints it. We turn it into true price per kilogram.</p>
+  <div class="calc calc--answer-first">
+    <form class="panel" aria-label="Flyer price" novalidate (submit)="$event.preventDefault()">
+      <div class="calc__try calc__try--top">
+        <ng-container [ngTemplateOutlet]="examples" />
+      </div>
+      <div class="field field--price">
+        <label for="calc-price">Price ($)</label>
+        <input class="field__input" id="calc-price" inputmode="decimal" autocomplete="off" [formField]="fields.price"
+          [attr.aria-invalid]="!!errors().price" [attr.aria-describedby]="errors().price ? 'calc-price-error' : null" />
+        @if (errors().price) {
+          <span class="field__error" id="calc-price-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().price }}</span>
+        }
+      </div>
+      <div class="field field--basis">
+        <label for="calc-basis">The price is</label>
+        <select class="field__input" id="calc-basis" [formField]="fields.basis">
+          <option value="lb">per lb</option>
+          <option value="kg">per kg</option>
+          <option value="100g">per 100g</option>
+          <option value="pack">per pack</option>
+          <option value="fillets">for a number of fillets</option>
+        </select>
+      </div>
+      @if (basis() === 'fillets') {
+        <div class="field field--count">
+          <label for="calc-count">Number of fillets</label>
+          <input class="field__input" id="calc-count" inputmode="numeric" autocomplete="off" [formField]="fields.count"
+            [attr.aria-invalid]="!!errors().count" [attr.aria-describedby]="errors().count ? 'calc-count-error' : null" />
+          @if (errors().count) {
+            <span class="field__error" id="calc-count-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().count }}</span>
+          }
+        </div>
+      }
+      @if (basis() === 'fillets' || basis() === 'pack') {
+        <div class="field field--grams">
+          <label for="calc-grams">{{ basis() === 'fillets' ? 'Weight of each fillet (g)' : 'Pack weight (g)' }}</label>
+          <input class="field__input" id="calc-grams" inputmode="decimal" autocomplete="off" [formField]="fields.grams"
+            [attr.aria-invalid]="!!errors().grams" [attr.aria-describedby]="errors().grams ? 'calc-grams-error' : null" />
+          @if (errors().grams) {
+            <span class="field__error" id="calc-grams-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().grams }}</span>
+          }
+        </div>
+      }
+      <div class="field field--yld">
+        <label for="calc-yield">Edible yield % (optional)</label>
+        <input class="field__input" id="calc-yield" inputmode="decimal" autocomplete="off" [formField]="fields.yield"
+          [attr.aria-invalid]="!!errors().yield" [attr.aria-describedby]="errors().yield ? 'calc-yield-error calc-yield-hint' : 'calc-yield-hint'" />
+        @if (errors().yield) {
+          <span class="field__error" id="calc-yield-error" role="alert"><ng-container [ngTemplateOutlet]="warning" />{{ errors().yield }}</span>
+        }
+        <span class="field__note calc__hint" id="calc-yield-hint">For whole fish. Skin, bone and head are not dinner.</span>
+      </div>
+      <div class="calc__try calc__try--foot">
+        <ng-container [ngTemplateOutlet]="examples" />
+      </div>
+      <button class="btn" type="button" (click)="reset()">Reset calculator</button>
+    </form>
+
+    <div class="calc__answer" aria-live="polite">
+      @if (result(); as result) {
+        <div class="calc__result">
+          <p class="calc__label">True price</p>
+          <p class="calc__big" data-testid="true-price">{{ result.perKg }}<span class="calc__per">/kg</span></p>
+          <div class="sum" role="group" aria-label="The maths">
+            <dl>
+              <div class="sum__line sum__line--key">
+                <dt>Per kg</dt>
+                <dd>{{ result.working }} <strong>= {{ result.perKg }}</strong></dd>
+              </div>
+            </dl>
+            <dl class="sum__strip">
+              <div>
+                <dt>Per lb</dt>
+                <dd><strong>{{ result.perLb }}</strong><span>kg × 0.4536</span></dd>
+              </div>
+              <div>
+                <dt>Per 100g</dt>
+                <dd><strong>{{ result.per100g }}</strong><span>kg ÷ 10</span></dd>
+              </div>
+              <div>
+                <dt>170g serving</dt>
+                <dd><strong>{{ result.perServing }}</strong><span>kg × 0.170</span></dd>
+              </div>
+            </dl>
+            @if (result.ediblePerKg) {
+              <dl>
+                <div class="sum__line">
+                  <dt>Edible</dt>
+                  <dd>{{ result.perKg }} ÷ {{ result.yield }}% yield <strong>= {{ result.ediblePerKg }}/kg</strong></dd>
+                </div>
+              </dl>
+            }
+          </div>
+          @if (example(); as example) {
+            <p class="calc__from" data-testid="example-source">
+              {{ example.source }}
+              @if (example.sourceUrl; as url) {
+                <a [href]="url" [attr.aria-label]="example.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+              } @else {
+                No source link
+              }
+            </p>
+          }
+        </div>
+      } @else {
+        <div class="empty calc__waiting" data-testid="waiting">
+          <svg aria-hidden="true" class="icon" fill="none" height="28" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="28"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg>
+          <h3>Your true price appears here</h3>
+          <p>{{ waiting() }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<ng-template #examples>
+  <span class="calc__note">Try a verified one:</span>
+  @for (preset of presets(); track preset.id) {
+    <button class="chip" type="button" [attr.aria-pressed]="example()?.id === preset.id" (click)="use(preset)">{{ preset.label }}</button>
+  }
+</ng-template>
+
+<ng-template #warning>
+  <svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+</ng-template>

@@ -40,3 +40,6 @@
     }
   }
 </section>
+@if (summary(); as summary) {
+  <app-truth-calculator [catalog]="summary.catalog" />
+}

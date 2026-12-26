@@ -1,0 +1,5 @@
+/* The calculator's styles come from the design system. The mock nests each control in its label;
+   here the message sits beside the label so that it does not become part of the field's name. */
+:host {
+  display: block;
+}

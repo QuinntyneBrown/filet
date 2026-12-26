@@ -1,6 +1,6 @@
 # 028 — Turn a flyer price into true cost
 
-**Status:** Open · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days · **Depends on:** #027
+**Status:** Completed · **Type:** Slice · **Journey:** J08 · **Effort:** 2 days · **Depends on:** #027
 
 **Build step:** B04 Unit switcher and Truth Calculator. **Epic:** [008 — Check flyer math](008-epic-check-flyer-math.md)
 
@@ -61,17 +61,27 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI): "Truth Calculator" screen in project `4QKLgrmmqXcN9Q9euLSFvN`
+- [x] 4. HTML mocks match the design (UI): existing `pages/calculator` mocks
+- [x] 5. Design system updated (UI) N/A — existing calculator, field, chip and empty-state styles are used
+- [x] 6. Detailed design written (updated where the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - The comparison with the hero (`L2-010.4`) is #036.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- `truth-calculator/` is the `#calculator` section of the home page, an Angular signal form; `domain/calculator.ts` does the exact arithmetic with the same conversion as the board; `calculator-presets.ts` builds the examples from the catalog.
+- Tests: `L2-010.1`, `.2`, `.3`, `.5`, `.6` in `frontend/e2e/specs/truth-calculator.spec.ts`. Page object `Calculator`.
+- RED: `npm run build && npx playwright test --config frontend/playwright.config.ts truth-calculator` with the calculator left off the home page: 15 of 15 (this file and #029's) failed, no "Truth Calculator" region.
+- GREEN: `... truth-calculator unit-switcher`: 23 of 23.
+- The whole-salmon example leaves yield empty: the catalog records no sourced yield for that offer, so none is filled in. The mock shows 62, which the shopper can type (`L2-010.3`).
+- The result always heads with $/kg and writes out $/lb, $/100g and the serving (`L2-010`); the header unit does not change it.
+- Compared with mocks `pages/calculator` (`default`, `result-pack`, `invalid`) at 360, 768 and 1280 px in both themes. Absent by plan: the comparison with the Catch of the Week (`L2-010.4`, #036).
