@@ -18,4 +18,16 @@ export class Header {
   link(name: string) {
     return this.navigation().getByRole('link', { name });
   }
+
+  themeToggle() {
+    return this.root().getByRole('button', { name: /^Theme:/ });
+  }
+
+  async chooseOtherTheme() {
+    await this.themeToggle().click();
+  }
+
+  async themeName() {
+    return this.themeToggle().getAttribute('aria-label');
+  }
 }

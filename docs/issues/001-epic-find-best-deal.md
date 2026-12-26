@@ -12,7 +12,7 @@ Value rank 1 of 14 in [journeys](../journeys.md).
 
 - [x] [#015 — Scaffold the static Angular app and production build](015-static-angular-app.md) (B01, 2 days)
 - [x] [#016 — Build the branded shell from the design tokens](016-shell-brand-tokens.md) (B01, 2 days)
-- [ ] [#017 — Switch between light and dark themes](017-light-dark-theme.md) (B01, 1 day)
+- [x] [#017 — Switch between light and dark themes](017-light-dark-theme.md) (B01, 1 day)
 - [ ] [#018 — Add routes, the not-found page and release guards](018-routes-guards-budgets.md) (B01, 2 days)
 - [ ] [#034 — Select the Catch of the Week](034-hero-selection.md) (B07, 3 days)
 - [ ] [#035 — Show the hero facts, saving and directions fast](035-hero-content-and-saving.md) (B07, 3 days)

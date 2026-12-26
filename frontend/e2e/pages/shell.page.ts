@@ -102,4 +102,38 @@ export class ShellPage {
   async overflowsSideways(): Promise<boolean> {
     return this.page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   }
+
+  /** The theme the page is painted in, read from the canvas colour actually applied. */
+  async paintedTheme(): Promise<'light' | 'dark'> {
+    const colour = await this.page.locator('body').evaluate((body) => getComputedStyle(body).backgroundColor);
+    const [r, g, b] = colour.match(/\d+/g)!.map(Number);
+    return r + g + b > 384 ? 'light' : 'dark';
+  }
+
+  /** Records the theme at the first frame of every later load. */
+  async recordFirstPaint() {
+    await this.page.addInitScript(() => {
+      requestAnimationFrame(() => ((window as unknown as { firstTheme: string | null }).firstTheme = document.documentElement.getAttribute('data-theme')));
+    });
+  }
+
+  async firstPaintTheme() {
+    return this.page.evaluate(() => (window as unknown as { firstTheme: string | null }).firstTheme);
+  }
+
+  async store(key: string, value: string) {
+    await this.page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, value]);
+  }
+
+  async stored(key: string) {
+    return this.page.evaluate((k) => localStorage.getItem(k), key);
+  }
+
+  async blockStorage() {
+    await this.page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get: () => { throw new DOMException('blocked', 'SecurityError'); } }));
+  }
+
+  async reload() {
+    await this.page.reload();
+  }
 }

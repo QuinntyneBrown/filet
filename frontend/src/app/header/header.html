@@ -9,6 +9,8 @@
         <a class="header__link" [routerLink]="item.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" [attr.lang]="item.lang">{{ item.label }}</a>
       }
     </nav>
-    <div class="header__tools"></div>
+    <div class="header__tools">
+      <app-theme-toggle />
+    </div>
   </div>
 </header>

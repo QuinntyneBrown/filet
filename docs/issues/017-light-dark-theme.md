@@ -1,6 +1,6 @@
 # 017 — Switch between light and dark themes
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** #016
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** #016
 
 **Build step:** B01 Static app shell, tokens, themes and brand. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -58,14 +58,14 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -73,3 +73,15 @@ See [the definition of done](../definition-of-done.md).
 - Uses `theme-init.js` so the policy in #018 needs no inline script.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Verification
+
+Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (signals; no Tailwind). Step 3: the header theme control of the locked design, as translated in `docs/mocks/`; steps 4–5 N/A — no mock or design-system change.
+
+| Criterion | Test | RED before the code | GREEN |
+|---|---|---|---|
+| L2-042.1 | `frontend/e2e/specs/theme.spec.ts` (follows system; damaged value and repair) | no theme control found | pass |
+| L2-042.2 | `theme.spec.ts` (first paint; blocked storage), `theme-store.spec.ts` | no control to click | pass |
+| L2-042.3 | `theme.spec.ts` | no control to focus | pass |
+
+Commands: `npm run build`, `npm run test:e2e:app`, `npm run test:unit`; regression: `npm test`. Screens compared with `docs/mocks/pages/not-found/default.html` at 360, 768 and 1280px in both themes: header, footer and tab bar match, apart from the unit switcher (#027).
