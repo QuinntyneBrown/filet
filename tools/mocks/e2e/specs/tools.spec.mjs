@@ -16,6 +16,8 @@ test('each worked example shows the sum the requirement states', async ({ page }
   await calc.preset('Whole salmon (expired)').click();
   for (const figure of ['$10.56', '$17.03', 'lower than']) await expect(calc.truePrice).toContainText(figure);
   await calc.reset.click();
+  // Reset is a link to the empty state: typing must wait for that page, or it lands on the old one.
+  await expect(calc.truePrice).toContainText('Your true price appears here');
   await calc.basis.selectOption('fillets');
   await calc.price.fill('12.00');
   await calc.count.fill('2');

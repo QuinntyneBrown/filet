@@ -82,3 +82,4 @@ See [the definition of done](../definition-of-done.md).
 - RED: `npm run test:unit` with the parser stubbed to refuse everything: 9 of the 10 new cases failed (the refusal-of-non-numbers case cannot fail against such a stub). The browser cases failed with the calculator absent (see #028).
 - GREEN: `npm run test:unit` 53 of 53; the browser command in #028, 23 of 23.
 - Each control is labelled beside its message rather than around it, unlike the mock markup, so the message is its description and not part of its name.
+- The full run exposed a race in an older mock check (`tools/mocks/e2e/specs/tools.spec.mjs`, "each worked example"): it typed before the page behind "Reset calculator" had loaded, and failed 1 time in 60. It now asserts the empty state first; 150 of 150 repeats passed.
