@@ -29,9 +29,12 @@ export function pricePerKg(offer: Priced): Rational | null {
   }
 }
 
+/** Half up to the whole cent. */
+export const wholeCents = ({ num, den }: Rational): bigint => (2n * num + den) / (2n * den);
+
 /** Rounds half up to the cent and writes it as $1,234.56. */
-export function formatCad({ num, den }: Rational): string {
-  const cents = (2n * num + den) / (2n * den);
+export function formatCad(amount: Rational): string {
+  const cents = wholeCents(amount);
   const dollars = String(cents / 100n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return `$${dollars}.${String(cents % 100n).padStart(2, '0')}`;
 }

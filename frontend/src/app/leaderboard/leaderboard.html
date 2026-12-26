@@ -1,6 +1,26 @@
 <section aria-labelledby="board-title">
   <div class="board__head">
     <h2 id="board-title">Salmon price leaderboard</h2>
-    <p class="board__count" data-testid="board-count">{{ current() }} current offers</p>
+    <p class="board__count" data-testid="board-count">{{ rows().ranked.length + rows().unranked.length }} current offers</p>
+  </div>
+  <div class="board__body region--tight">
+    @if (rows().ranked.length) {
+      <div>
+        <p class="ledger__head" aria-hidden="true"><span>Store and cut</span><span>Price per kg</span></p>
+        <ol class="ledger" aria-label="Offers">
+          @for (row of rows().ranked; track row.id) {
+            <li app-offer-row [offer]="row" [lead]="$first"></li>
+          }
+        </ol>
+      </div>
+    }
+    @if (rows().unranked.length) {
+      <h3 class="board__subheading board__spaced board__minor">Listed, not ranked</h3>
+      <ul class="ledger" aria-label="Listed, not ranked">
+        @for (row of rows().unranked; track row.id) {
+          <li app-offer-row [offer]="row"></li>
+        }
+      </ul>
+    }
   </div>
 </section>

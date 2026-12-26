@@ -1,3 +1,8 @@
 :host {
   display: block;
 }
+
+/* The design system sizes the minor heading on an h2; here it sits under the board's own h2. */
+.board__minor {
+  font-size: var(--font-size-21);
+}

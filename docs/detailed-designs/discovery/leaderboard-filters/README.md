@@ -18,8 +18,9 @@ The list shows honest gaps: unpriced stores appear with their audit note, and cl
 
 - **`LeaderboardStore`** — holds `filters`, `sort` and `showLapsed` signals, and derives ranked, unranked, upcoming, lapsed and unpriced lists.
 - **`applyFilters`**, **`sortOffers`**, **`assignRanks`** — pure functions.
-- **`LeaderboardComponent`** — renders one semantic table from 768px and one card list below it, from the same row view model.
-- **`OfferRowComponent`** — one offer with every field of `L2-006`, plus "Compare" and "Add to La Mia Lista" actions.
+- **`LeaderboardComponent`** — renders the design system's price ledger: one ordered list of ranked offers, then the unranked list. Below 768px each entry is a single-column card; from 768px the advertised price and serving cost move into their own column (`L2-006.6`). No table is used, so there is one DOM for every width.
+- **`board`**, **`listOffers`** (`domain/leaderboard.ts`) — pure functions that split current offers into ranked and unranked and assign competition ranks.
+- **`OfferRowComponent`** — one offer; `offerView` builds its text from the catalog. A "More" button discloses product, origin, caveat and dated provenance. The score (#031), store dossier control (#037) and the "Compare" (#040) and "Add to La Mia Lista" (#042) actions are added by their issues.
 - **`FilterRibbonComponent`** — checkboxes, radio groups and selects, with counts and removable chips.
 - **`FilterSheetComponent`** — opens below 768px and hosts the same ribbon inside the shared `DrawerComponent`. A sheet that is already open stays mounted when the width crosses 768px, with its content and focus, until it is closed (`L2-051`).
 - **`UnpricedStoresComponent`** — lists stores without a current price and the reason.

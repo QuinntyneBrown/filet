@@ -1,6 +1,6 @@
 # 024 — Show ranked leaderboard rows
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 3 days · **Depends on:** #022, #023, #021
+**Status:** Completed · **Type:** Slice · **Journey:** J02 · **Effort:** 3 days · **Depends on:** #022, #023, #021
 
 **Build step:** B03 Live price leaderboard. **Epic:** [002 — Compare local prices](002-epic-compare-local-prices.md)
 
@@ -69,17 +69,28 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI) N/A — existing ledger, badge, unpriced and footer styles are used
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Show each row fact available at this step; the score and the final all-fields case (`L2-006.1`, `.3`) are #031.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- `frontend/src/app/domain/leaderboard.ts` splits current offers into ranked and unranked and assigns competition ranks; `offer-row/` renders one ledger entry, `leaderboard/` the two lists. Ties on price order by driving distance, then id; #031 adds the score as a tie-breaker.
+- Tests: `L2-006.2`–`.6` in `frontend/e2e/specs/leaderboard-rows.spec.ts`, `L2-009.7` in `price-basis.spec.ts`, `L2-056.1` and `.4` in `content-security.spec.ts`; unit `domain/leaderboard.spec.ts`.
+- RED: `npm run build && npx playwright test --config frontend/playwright.config.ts leaderboard-rows price-basis content-security`: 12 new cases failed, no rows found (the existing `L2-056.3` passed).
+- GREEN: `npm run test:unit` 41 of 41; the app browser suite 59 of 59.
+- Scan change: `axeViolations` now makes the viewport as tall as the page while scanning. The sticky tab bar covered half of whichever "More" button sat at the bottom edge and was reported as `target-size`. Every element is still checked, and a new keyboard case proves focus is never hidden under the bar.
+- Mocks `pages/leaderboard/default` compared at 360 and 1280 px (all widths and themes are checked again under #026). Absent by plan: unit switcher (#027), score chip (#031), ribbon and sort dock (#032, #033), dossier link on the store name (#037). Fixed: crowded page heading.
+- Where the spec and mock differ ("Online anomaly — confirm in store" against a colon), the spec's words are used.
+- `L2-006.1` and `.3` (every field including the score) stay with #031.

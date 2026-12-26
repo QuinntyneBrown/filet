@@ -1,0 +1,14 @@
+/* The ledger styles come from the design system. The store name is text until the dossier (#037) makes it a control. */
+.ledger__store {
+  cursor: auto;
+}
+
+.ledger__rank--none::before {
+  content: '–';
+}
+
+/* A caveat or a long condition must wrap rather than widen the card. */
+.ledger__detail,
+.ledger__status {
+  overflow-wrap: anywhere;
+}

@@ -1,11 +1,14 @@
 import { Component, computed, inject, input } from '@angular/core';
 import type { Catalog } from '../domain/catalog.ts';
-import { statusCounts } from '../domain/offer-status';
+import { board, listOffers } from '../domain/leaderboard';
+import { OfferRow } from '../offer-row/offer-row';
+import { offerView } from '../offer-row/offer-view';
 import { CLOCK } from '../time/clock';
 
 /** The list of salmon offers that apply now. */
 @Component({
   selector: 'app-leaderboard',
+  imports: [OfferRow],
   templateUrl: './leaderboard.html',
   styleUrl: './leaderboard.scss',
 })
@@ -14,5 +17,13 @@ export class Leaderboard {
 
   private readonly clock = inject(CLOCK);
 
-  protected readonly current = computed(() => statusCounts(this.catalog().offers, this.clock.now()).current);
+  private readonly listed = computed(() => listOffers(this.catalog().offers, this.catalog().stores, this.clock.now()));
+
+  protected readonly rows = computed(() => {
+    const { ranked, unranked } = board(this.listed());
+    return {
+      ranked: ranked.map((entry) => offerView(entry, entry.rank)),
+      unranked: unranked.map((entry) => offerView(entry, null)),
+    };
+  });
 }

@@ -1,0 +1,90 @@
+@if (lead()) {
+  <div class="ledger__art">
+    <div class="slab__ice" aria-hidden="true">
+      <img class="slab__ice-bed slab__ice-bed--light" alt="" src="art/slab-ice-bed-1-light.svg" />
+      <img class="slab__ice-bed slab__ice-bed--dark" alt="" src="art/slab-ice-bed-1-dark.svg" />
+      <img class="slab__fish slab__fish--light" alt="" src="art/slab-fish-1-light.svg" />
+      <img class="slab__fish slab__fish--dark" alt="" src="art/slab-fish-1-dark.svg" />
+    </div>
+    <p class="ledger__lead">Cheapest per kg</p>
+  </div>
+}
+<div class="ledger__rank" data-testid="rank" [class.ledger__rank--none]="offer().rank === null">
+  @if (offer().rank !== null) {
+    <span class="visually-hidden">Rank </span>{{ offer().rank }}
+  } @else {
+    <span class="visually-hidden">Unranked</span>
+  }
+</div>
+<div class="ledger__main">
+  <p class="ledger__store">
+    {{ offer().store }}
+    @if (offer().branch) {
+      <span class="ledger__branch">{{ offer().branch }}</span>
+    }
+  </p>
+  <p class="ledger__what">{{ offer().what }}</p>
+  <p class="ledger__status">
+    @for (badge of offer().badges; track badge.text) {
+      <span class="badge" [class]="'badge--' + badge.tone">
+        @if (badge.icon) {
+          <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        }
+        {{ badge.text }}
+      </span>
+    }
+    <span class="ledger__verified">
+      {{ offer().verified }} ·
+      @if (offer().sourceUrl; as url) {
+        <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+      } @else {
+        No source link
+      }
+    </span>
+  </p>
+  @if (offer().condition) {
+    <p class="ledger__status">{{ offer().condition }}</p>
+  }
+  @if (offer().loyalty) {
+    <p class="ledger__status">{{ offer().loyalty }}</p>
+  }
+</div>
+<div class="ledger__side" data-testid="side">
+  <span>{{ offer().advertised }}</span>
+  @if (offer().serving) {
+    <span class="ledger__serving">{{ offer().serving }}</span>
+  }
+</div>
+<div class="ledger__price">
+  <div class="ledger__amount" data-testid="amount">{{ offer().amount }}</div>
+  @if (offer().weighed) {
+    <span class="visually-hidden">per kg</span>
+  } @else {
+    <div class="ledger__sold">as sold</div>
+  }
+  <button class="ledger__more" type="button" [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? detailId() : null" (click)="toggle()">
+    {{ open() ? 'Less' : 'More' }}<span class="visually-hidden"> about {{ offer().product }} at {{ offer().store }}</span>
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </button>
+</div>
+@if (open()) {
+  <div class="ledger__detail" data-testid="detail" [id]="detailId()">
+    <p><strong>{{ offer().product }}</strong></p>
+    <p>{{ offer().facts }}</p>
+    <p class="ledger__detail-facts">{{ offer().detailFacts }}</p>
+    @if (offer().packRange) {
+      <p>{{ offer().packRange }}</p>
+    }
+    @if (offer().caveat) {
+      <p>{{ offer().caveat }}</p>
+    }
+    <p class="ticketfacts__source">
+      {{ offer().verifiedOn }} ·
+      @if (offer().sourceUrl; as url) {
+        <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+      } @else {
+        No source link
+      }
+    </p>
+  </div>
+}

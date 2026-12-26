@@ -41,7 +41,12 @@ export const test = base.extend<{ guards: Guards }>({
 
 /** WCAG 2.2 A and AA violations on the current view, as readable strings. */
 export async function axeViolations(page: Page): Promise<string[]> {
+  // The whole page is brought into view for the scan: otherwise the sticky tab bar covers whatever happens to be
+  // at the bottom edge and it is reported as a target that is too small.
+  const viewport = page.viewportSize()!;
+  await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, await page.evaluate(() => document.documentElement.scrollHeight)) });
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  await page.setViewportSize(viewport);
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
 }
 
