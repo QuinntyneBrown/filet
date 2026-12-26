@@ -6,7 +6,7 @@
 | J04 | Verify a price | Check source, verification date, proof and stale or expired warnings. | 50% | 4 | [004](issues/004-epic-verify-a-price.md) |
 | J05 | Switch price units | See every price per pound, kilogram or 100 g. | 100% | 3 | [005](issues/005-epic-switch-price-units.md) |
 | J06 | Get to the store | Open store details, hours, counter tips, offers and map directions. | 0% | 5 | [006](issues/006-epic-get-to-the-store.md) |
-| J07 | Filter and sort offers | Narrow by salmon type, distance or store, then reorder. | 67% | 3 | [007](issues/007-epic-filter-and-sort-offers.md) |
+| J07 | Filter and sort offers | Narrow by salmon type, distance or store, then reorder. | 100% | 3 | [007](issues/007-epic-filter-and-sort-offers.md) |
 | J08 | Check flyer math | Turn any flyer price into true unit and serving cost. | 100% | 3 | [008](issues/008-epic-check-flyer-math.md) |
 | J09 | Judge overall value | Rank offers by Il Taglio score and see why. | 100% | 4 | [009](issues/009-epic-judge-overall-value.md) |
 | J10 | Compare deals side-by-side | Weigh two or three offers on serving cost, quality, distance. | 0% | 4 | [010](issues/010-epic-compare-deals-side-by-side.md) |

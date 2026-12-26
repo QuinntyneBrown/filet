@@ -1,0 +1,18 @@
+<div class="dock" role="group" aria-label="Sort and filter">
+  <div class="dock__quick" role="group" aria-label="Quick filters">
+    @for (choice of quick(); track choice.label) {
+      <button class="chip dock__chip" type="button" [attr.aria-pressed]="choice.pressed" [disabled]="choice.disabled" (click)="toggle(choice.toggle)">{{ choice.label }}</button>
+    }
+  </div>
+  <div class="dock__bar">
+    <div class="dock__sort" role="group" aria-label="Sort by">
+      <button class="dock__opt" type="button" [attr.aria-pressed]="sort() === 'price'" (click)="sort.set('price')">Cheapest</button>
+      <button class="dock__opt" type="button" lang="it" [attr.aria-pressed]="sort() === 'value'" (click)="sort.set('value')">Il Taglio</button>
+      <button class="dock__opt" type="button" [attr.aria-pressed]="sort() === 'drive'" (click)="sort.set('drive')">Closest</button>
+    </div>
+    <button class="dock__filters" type="button" aria-haspopup="dialog" (click)="open($event)">
+      <svg aria-hidden="true" class="icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg>
+      {{ active() ? 'Filters (' + active() + ')' : 'Filters' }}
+    </button>
+  </div>
+</div>

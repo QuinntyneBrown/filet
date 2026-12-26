@@ -16,5 +16,10 @@ export class NoMatches {
   readonly verified = input.required<string>();
   readonly taken = output<Filters>();
   readonly cleared = output<void>();
-  readonly changed = output<void>();
+  /** The control used, so focus can come back to it from the sheet. */
+  readonly changed = output<HTMLElement>();
+
+  protected change(event: Event): void {
+    this.changed.emit(event.currentTarget as HTMLElement);
+  }
 }

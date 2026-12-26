@@ -2,7 +2,10 @@ import { Component, ElementRef, Injector, afterNextRender, computed, inject, inp
 import { ActiveFilters } from '../active-filters/active-filters';
 import type { Catalog } from '../domain/catalog.ts';
 import { activeFilters, applyFilters, matches, NO_FILTERS, optionCounts, type Filters } from '../domain/filters';
-import { compareByValue, scoreAll } from '../domain/il-taglio';
+import { scoreAll } from '../domain/il-taglio';
+import { sortRanked, tiedUnder, type Sort } from '../domain/sort';
+import { FilterDock } from '../filter-dock/filter-dock';
+import { FilterSheet } from '../filter-sheet/filter-sheet';
 import { board, listOffers, place, unpricedStores, type Listed, type Placed } from '../domain/leaderboard';
 import { isCurrent } from '../domain/offer-status';
 import { FilterRibbon, type StoreChoice } from '../filter-ribbon/filter-ribbon';
@@ -18,7 +21,7 @@ import { UnitStore } from '../units/unit-store';
 /** The salmon offers that apply now, and on request those that have lapsed. */
 @Component({
   selector: 'app-leaderboard',
-  imports: [ActiveFilters, FilterRibbon, NoMatches, OfferRow, ScoreDialog, UnpricedStores],
+  imports: [ActiveFilters, FilterDock, FilterRibbon, FilterSheet, NoMatches, OfferRow, ScoreDialog, UnpricedStores],
   templateUrl: './leaderboard.html',
   styleUrl: './leaderboard.scss',
 })
@@ -43,7 +46,8 @@ export class Leaderboard {
   protected readonly showUpcoming = signal(false);
 
   /** Neither is stored: the next visit starts with the cheapest first. */
-  protected readonly sort = signal<'price' | 'value'>('price');
+  protected readonly sort = signal<Sort>('price');
+  protected readonly leadText: Record<Sort, string> = { price: 'Cheapest per kg', value: 'Top Il Taglio score', drive: 'Closest drive' };
 
   /** Not stored either (L2-039): every visit starts with everything. */
   protected readonly filters = signal<Filters>(NO_FILTERS);
@@ -74,6 +78,8 @@ export class Leaderboard {
   /** Sorted once; a filter only takes offers out of it. */
   private readonly everything = computed(() => board(this.listed()));
 
+  private readonly ordered = computed(() => sortRanked(this.everything().ranked, this.sort(), this.scores()));
+
   /**
    * Every current offer keeps its row whatever the filters; those left out are hidden rather than removed, so a
    * long list answers within 100 ms (L2-016.6).
@@ -81,17 +87,10 @@ export class Leaderboard {
   private readonly sections = computed(() => {
     const filters = this.filters();
     const keep = (entry: Listed) => matches(entry, filters);
-    const { ranked, unranked, lapsed, upcoming } = this.everything();
-    const placed = place(ranked, keep);
-    if (this.sort() === 'value') {
-      // By value the order is total, so each place is its own rank.
-      const byValue = compareByValue(this.scores());
-      placed.sort(byValue);
-      let next = 0;
-      for (const entry of placed) entry.rank = entry.shown ? ++next : null;
-    }
+    const { unranked, lapsed, upcoming } = this.everything();
     const others = (list: Listed[]): Placed[] => list.map((entry) => ({ ...entry, shown: keep(entry), rank: null }));
-    return { ranked: placed, unranked: others(unranked), lapsed: lapsed.filter(keep), upcoming: upcoming.filter(keep) };
+    const ranked = place(this.ordered(), keep, tiedUnder(this.sort(), this.scores()));
+    return { ranked, unranked: others(unranked), lapsed: lapsed.filter(keep), upcoming: upcoming.filter(keep) };
   });
 
   /** What each row says, worked out once per offer and unit: a filter changes none of it, so no row redraws. */
@@ -151,6 +150,9 @@ export class Leaderboard {
     });
   });
 
+  /** The control that opened the sheet, while it is open. */
+  protected readonly sheet = signal<HTMLElement | null>(null);
+
   private readonly explaining = signal<{ id: string; opener: HTMLElement } | null>(null);
 
   protected readonly subject = computed(() => {
@@ -160,7 +162,7 @@ export class Leaderboard {
   });
 
   protected sortBy(event: Event): void {
-    this.sort.set((event.target as HTMLSelectElement).value as 'price' | 'value');
+    this.sort.set((event.target as HTMLSelectElement).value as Sort);
   }
 
   /** The control that was used goes away, so focus moves to the results (L2-044.2). */
@@ -173,8 +175,19 @@ export class Leaderboard {
     afterNextRender(() => this.heading().nativeElement.focus(), { injector: this.injector });
   }
 
-  protected changeFilters(): void {
-    this.host.nativeElement.querySelector<HTMLElement>('app-filter-ribbon button:enabled')?.focus();
+  /** To the ribbon from 768px; below that, where it is not shown, into the sheet. */
+  protected changeFilters(opener: HTMLElement): void {
+    const choice = this.host.nativeElement.querySelector<HTMLElement>('.ribbon__wide button:enabled');
+    if (choice?.offsetParent) choice.focus();
+    else this.sheet.set(opener);
+  }
+
+  protected closeSheet(): void {
+    const opener = this.sheet();
+    this.sheet.set(null);
+    // "Change filters" goes once something matches, and the dock goes if the window has grown wide.
+    if (opener?.isConnected && opener.offsetParent) opener.focus();
+    else this.focusHeading();
   }
 
   protected explain(id: string, opener: HTMLElement): void {

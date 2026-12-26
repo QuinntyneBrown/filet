@@ -20,7 +20,7 @@
   }
   <div class="nomatch__acts">
     <button class="btn btn--primary" type="button" (click)="cleared.emit()">Clear filters</button>
-    <button class="btn" type="button" (click)="changed.emit()">Change filters</button>
+    <button class="btn" type="button" (click)="change($event)">Change filters</button>
   </div>
   <p class="nomatch__proof">Prices verified on {{ verified() }}.</p>
 </div>

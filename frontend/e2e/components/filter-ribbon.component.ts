@@ -7,6 +7,28 @@ export type SelectName = 'Harvest' | 'State' | 'Max driving distance' | 'Store';
 export class FilterRibbon {
   constructor(private readonly page: Page) {}
 
+  sortControl() {
+    return this.board().getByRole('combobox', { name: 'Sort by' });
+  }
+
+  async sortBy(choice: 'Lowest $/kg' | 'Highest Il Taglio' | 'Closest drive') {
+    await this.sortControl().selectOption({ label: choice });
+  }
+
+  /** One of the dock's quick filters, the phone's shortcuts. */
+  quick(label: string) {
+    return this.page.getByRole('group', { name: 'Quick filters' }).getByRole('button', { name: label, exact: true });
+  }
+
+  dockSort(choice: 'Cheapest' | 'Il Taglio' | 'Closest') {
+    return this.page.getByRole('group', { name: 'Sort by' }).getByRole('button', { name: choice });
+  }
+
+  /** Whether focus is on a control, not on the page body. */
+  focusIsOnControl() {
+    return this.page.evaluate(() => !!document.activeElement?.matches('button, select, a[href], input, h2[tabindex]'));
+  }
+
   private board() {
     return this.page.getByRole('region', { name: 'Salmon price leaderboard' });
   }

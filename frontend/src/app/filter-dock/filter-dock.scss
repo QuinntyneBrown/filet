@@ -1,0 +1,4 @@
+/* The dock sticks within the board, so it must be laid out as the board's own child. */
+:host {
+  display: contents;
+}

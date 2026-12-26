@@ -1,6 +1,6 @@
 # 033 — Sort offers and fit the ribbon to any screen
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 1 day · **Depends on:** #032
+**Status:** Completed · **Type:** Slice · **Journey:** J07 · **Effort:** 1 day · **Depends on:** #032
 
 **Build step:** B06 Filter and sort ribbon. **Epic:** [007 — Filter and sort offers](007-epic-filter-and-sort-offers.md)
 
@@ -67,17 +67,25 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI) — N/A: only existing components and tokens are used
+- [x] 6. Detailed design written (updated to match the build)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
 - 2026-12-26: #031 already has "Sort by" with "Lowest $/kg" and "Highest Il Taglio", and the dock with those two. Add "Closest drive", the `L2-017` tie order for price (km, score, id) and the filters. Remove the two-column override in `leaderboard.scss`.
+- 2026-12-26: `L2-018.5` (the dock's quick filters and filter count, as the mocks draw them) was added before coding. Steps 3 and 4: the frames and mocks already existed and were not changed.
+- 2026-12-26: The sheet is a native dialog, as the score explanation is; no shared drawer component exists yet.
+
+## Evidence
+
+- RED: 11 browser cases in `sorting.spec.ts` and `filter-ribbon.spec.ts` failed on the missing "Closest drive", dock filters and sheet, and two cases in `domain/sort.spec.ts` failed on an unsorted stub (`npm run test:unit`, 2 failed of 77).
+- Passed before any #033 code, because #031 and #032 had already built the behaviour: `L2-017.4`, `L2-018.2`, `L2-018.3`, the 1280px `L2-018.4` case and the price-order case of `L2-017.1`. They are kept as regression checks.
+- GREEN and regression: `npm test` on the pushed revision.

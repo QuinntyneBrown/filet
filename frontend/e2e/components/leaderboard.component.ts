@@ -12,6 +12,10 @@ export class Leaderboard {
     return this.page.getByRole('heading', { level: 2, name: 'Salmon price leaderboard' });
   }
 
+  headingSize() {
+    return this.heading().evaluate((el) => getComputedStyle(el).fontSize);
+  }
+
   count() {
     return this.page.getByTestId('board-count');
   }

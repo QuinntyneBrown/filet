@@ -7,11 +7,6 @@
   font-size: var(--font-size-21);
 }
 
-/* Two choices so far; the design system lays out three, for when closest drive joins them (#033). */
-.dock__sort {
-  grid-template-columns: repeat(2, 1fr);
-}
-
 /* The design system sets these as flex or grid boxes, which would otherwise win over `hidden`. */
 [hidden] {
   display: none !important;
@@ -20,4 +15,11 @@
 /* The rank is handed into each row, so that when a filter moves the ranks up no row redraws (L2-016.6). */
 .ledger__rank--none::before {
   content: '–';
+}
+
+/* On a phone the design system shrinks the heading over the list's lead row; the no-match panel is drawn the same. */
+@media (width <= 767px) {
+  :host:has(app-no-matches) #board-title {
+    font-size: var(--font-size-24);
+  }
 }

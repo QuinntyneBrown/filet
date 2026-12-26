@@ -15,6 +15,7 @@
       <select (change)="sortBy($event)">
         <option value="price" [selected]="sort() === 'price'">Lowest $/kg</option>
         <option value="value" lang="it" [selected]="sort() === 'value'">Highest Il Taglio</option>
+        <option value="drive" [selected]="sort() === 'drive'">Closest drive</option>
       </select>
     </label>
     <div class="ribbon__wide">
@@ -24,14 +25,14 @@
   <app-active-filters [active]="active()" (removed)="filters.set($event)" (cleared)="reset()" (emptied)="focusHeading()" />
   <div class="board__body region--tight">
     @if (noMatches()) {
-      <app-no-matches [summary]="summary()" [ways]="ways()" [verified]="verified()" (taken)="reset($event)" (cleared)="reset()" (changed)="changeFilters()" />
+      <app-no-matches [summary]="summary()" [ways]="ways()" [verified]="verified()" (taken)="reset($event)" (cleared)="reset()" (changed)="changeFilters($event)" />
     }
     @if (rows().ranked.length) {
       <div [hidden]="!shown().ranked">
         <p class="ledger__head" aria-hidden="true"><span>Store and cut</span><span data-testid="price-heading">Price {{ per() }}</span></p>
         <ol class="ledger" aria-label="Offers">
           @for (row of rows().ranked; track row.offer.id) {
-            <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown" [offer]="row.offer" [lead]="row.offer.id === leadId() ? (sort() === 'value' ? 'Top Il Taglio score' : 'Cheapest per kg') : null" (explain)="explain(row.offer.id, $event)">
+            <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown" [offer]="row.offer" [lead]="row.offer.id === leadId() ? leadText[sort()] : null" (explain)="explain(row.offer.id, $event)">
               <div class="ledger__rank" data-testid="rank"><span class="visually-hidden">Rank </span>{{ row.rank }}</div>
             </li>
           }
@@ -76,15 +77,10 @@
       <app-unpriced-stores [stores]="unpriced()" />
     }
   </div>
-  <!-- Below 768px the sort sits in a dock above the tab bar; from there the ribbon takes over. -->
-  <div class="dock" role="group" aria-label="Sort and filter">
-    <div class="dock__bar">
-      <div class="dock__sort" role="group" aria-label="Sort by">
-        <button class="dock__opt" type="button" [attr.aria-pressed]="sort() === 'price'" (click)="sort.set('price')">Cheapest</button>
-        <button class="dock__opt" type="button" lang="it" [attr.aria-pressed]="sort() === 'value'" (click)="sort.set('value')">Il Taglio</button>
-      </div>
-    </div>
-  </div>
+  <app-filter-dock [(filters)]="filters" [(sort)]="sort" [counts]="counts()" [active]="active().length" (opened)="sheet.set($event)" />
+  @if (sheet()) {
+    <app-filter-sheet [(filters)]="filters" [counts]="counts()" [stores]="stores()" [active]="active()" [matching]="shown().total" (closed)="closeSheet()" />
+  }
   @if (subject(); as subject) {
     <app-score-dialog [subject]="subject" (closed)="closeExplanation()" />
   }

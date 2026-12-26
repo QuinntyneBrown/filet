@@ -1,6 +1,6 @@
 # 007 — Filter and sort offers
 
-**Status:** In progress · **Type:** Epic · **Journey:** J07 · **Effort:** 3 days
+**Status:** Completed · **Type:** Epic · **Journey:** J07 · **Effort:** 3 days
 
 ## Goal
 
@@ -11,7 +11,7 @@ Value rank 7 of 14 in [journeys](../journeys.md).
 ## Issues
 
 - [x] [#032 — Filter offers and recover from no matches](032-leaderboard-filters.md) (B06, 2 days)
-- [ ] [#033 — Sort offers and fit the ribbon to any screen](033-sort-and-filter-sheet.md) (B06, 1 day)
+- [x] [#033 — Sort offers and fit the ribbon to any screen](033-sort-and-filter-sheet.md) (B06, 1 day)
 
 ## Requirements
 

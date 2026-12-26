@@ -39,14 +39,15 @@ export function listOffers(offers: Offer[], stores: Store[], now: number): Liste
   return offers.map((offer) => ({ offer, store: byId.get(offer.storeId)!, status: offerStatus(offer, now) }));
 }
 
-/** Competition ranking of a list already in price order: equal cent prices share a rank and the next one skips. */
-function rank(ordered: Listed[]): Ranked[] {
+type Tied = (a: Listed, b: Listed) => boolean;
+
+const samePrice: Tied = (a, b) => perKgCents(a.offer) === perKgCents(b.offer);
+
+/** Competition ranking of an ordered list: tied neighbours share a rank and the next one skips. */
+function rank(ordered: Listed[], tied: Tied = samePrice): Ranked[] {
   const places: Ranked[] = [];
-  let previous: bigint | null = null;
   ordered.forEach((entry, i) => {
-    const cents = perKgCents(entry.offer);
-    places.push({ ...entry, rank: cents === previous ? places[i - 1].rank : i + 1 });
-    previous = cents;
+    places.push({ ...entry, rank: i && tied(ordered[i - 1], entry) ? places[i - 1].rank : i + 1 });
   });
   return places;
 }
@@ -54,9 +55,9 @@ function rank(ordered: Listed[]): Ranked[] {
 /** A place in a list that stays whole: an offer the filters leave out has no place and no rank. */
 export type Placed = Listed & { shown: boolean; rank: number | null };
 
-/** Which offers of a price-ordered list are shown, the ranks closing up over the rest. Nothing is sorted again. */
-export function place(ordered: Listed[], keep: (entry: Listed) => boolean): Placed[] {
-  const ranks = new Map(rank(ordered.filter(keep)).map((entry) => [entry.offer.id, entry.rank]));
+/** Which offers of an ordered list are shown, the ranks closing up over the rest. Nothing is sorted again. */
+export function place(ordered: Listed[], keep: (entry: Listed) => boolean, tied?: Tied): Placed[] {
+  const ranks = new Map(rank(ordered.filter(keep), tied).map((entry) => [entry.offer.id, entry.rank]));
   return ordered.map((entry) => ({ ...entry, shown: ranks.has(entry.offer.id), rank: ranks.get(entry.offer.id) ?? null }));
 }
 
