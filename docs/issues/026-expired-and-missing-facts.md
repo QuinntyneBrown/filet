@@ -16,6 +16,7 @@ Lapsed offers stay hidden until asked for, show clear labels, and nothing unknow
 
 - [L2-029](../specs/L2.md#l2-029-verification-provenance-on-every-offer) — Verification provenance on every offer (criteria 3)
 - [L2-030](../specs/L2.md#l2-030-stale-and-expired-warnings) — Stale and expired warnings (criteria 1, 2, 3)
+- [L2-033](../specs/L2.md#l2-033-staleness-of-prices-without-a-flyer-window) — Staleness of prices without a flyer window (the browser part of criteria 2 and 3; #021 covers the status)
 - [L2-035](../specs/L2.md#l2-035-no-invented-or-unsupported-facts) — No invented or unsupported facts (criteria 1, 4)
 - [L2-059](../specs/L2.md#l2-059-build-and-data-diagnostics) — Build and data diagnostics (criteria 1)
 
@@ -28,6 +29,8 @@ Write each case first, annotated `// Traces to: L2-xxx` with the criterion id in
 | `L2-030.1` | E2E | `frontend/e2e/specs/stale-warnings.spec.ts` | Load on 2026-12-24. | Lapsed excluded; control states the count. |
 | `L2-030.2` | E2E | `frontend/e2e/specs/stale-warnings.spec.ts` | Turn the control on, then off. | Badges with text and icon; no rank or score; hidden again when off. |
 | `L2-030.3` | E2E | `frontend/e2e/specs/stale-warnings.spec.ts` | Show the T&T steak on 2026-12-24. | Reads expired. |
+| `L2-033.2` | E2E | `frontend/e2e/specs/staleness.spec.ts` | Fix `2027-01-01T00:00:00-05:00` and reveal lapsed offers. | Badge "Stale — verified Dec 24, 2026"; no rank or score; not in hero or median. |
+| `L2-033.3` | E2E | `frontend/e2e/specs/staleness.spec.ts` | Clock 2027-01-01 noon; read the Farm Boy smoked offer. | Current, and its row and provenance read "Verified 8 days ago". |
 | `L2-029.3` | E2E | `frontend/e2e/specs/provenance.spec.ts` | Activate a source link. | New tab with `rel="noopener noreferrer"`. |
 | `L2-035.1` | E2E | `frontend/e2e/specs/unsupported-facts.spec.ts` | Open a dossier and rows with unknown origin, harvest and hours. | Text reads "Not stated", "Unspecified" or "Not published"; no zero or guess. |
 | `L2-035.4` | E2E | `frontend/e2e/specs/unsupported-facts.spec.ts` | Clock 2026-12-25 noon; view the Sobeys loyalty offer. | The loyalty condition is stated beside the price. |

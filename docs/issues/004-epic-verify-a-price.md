@@ -10,7 +10,7 @@ Value rank 4 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#021 — Compute offer status and staleness in Toronto time](021-toronto-offer-status.md) (B02, 1 day)
+- [x] [#021 — Compute offer status and staleness in Toronto time](021-toronto-offer-status.md) (B02, 1 day)
 - [ ] [#026 — Label expired offers and unknown facts honestly](026-expired-and-missing-facts.md) (B03, 1 day)
 - [ ] [#044 — Open the proof behind any price](044-price-provenance.md) (B11, 2 days)
 

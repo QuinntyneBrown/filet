@@ -86,3 +86,12 @@ test('L2-034.6 build and validate succeed with the network blocked, and link che
   assert.match(links.output, /unreachable/i);
   assert.doesNotMatch(links.output, /price (is |was )?(verified|confirmed)\b/i);
 });
+
+// Traces to: L2-034
+test('L2-034.4 --date counts current, ends-today, expired, upcoming and stale offers', () => {
+  const on = (date: string) => validate(sourceFile, '--date', date).output;
+  assert.match(on('2026-12-24'), /current: 50\b.*expired: 2\b.*upcoming: 3\b.*stale: 0\b/);
+  assert.match(on('2026-12-24'), /ends today: [1-9]/);
+  assert.match(on('2027-01-01'), /stale: [1-9]/);
+  assert.equal(validate(sourceFile, '--date', '2026-02-30').code, 1);
+});
