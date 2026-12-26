@@ -139,4 +139,65 @@ export class Leaderboard {
     const [tab] = await Promise.all([this.page.context().waitForEvent('page'), this.sourceLink(row).click()]);
     return tab;
   }
+
+  /** The score control on a row; it opens the explanation. */
+  score(row: Locator) {
+    return row.getByRole('button', { name: /Il Taglio score out of 100, how this is scored/ });
+  }
+
+  scoreNumber(row: Locator) {
+    return row.getByTestId('score');
+  }
+
+  /** The reason a row gives for having no score. */
+  notRatedReason(row: Locator) {
+    return row.getByTestId('not-rated');
+  }
+
+  notRated(row: Locator) {
+    return row.getByRole('button', { name: /^Not rated/ });
+  }
+
+  async explainScore(row: Locator) {
+    await this.score(row).click();
+  }
+
+  async explainNotRated(row: Locator) {
+    await this.notRated(row).click();
+  }
+
+  upcoming() {
+    return this.page.getByRole('list', { name: 'Starting soon' }).getByRole('listitem');
+  }
+
+  async showUpcoming() {
+    await this.page.getByRole('button', { name: /^Show offers starting soon/ }).click();
+  }
+
+  sortControl() {
+    return this.root().getByRole('combobox', { name: 'Sort by' });
+  }
+
+  async sortBy(choice: 'Lowest $/kg' | 'Highest Il Taglio') {
+    await this.sortControl().selectOption({ label: choice });
+  }
+
+  /** The sort buttons in the dock, the phone's form of the sort control. */
+  dockSort(choice: 'Cheapest' | 'Il Taglio') {
+    return this.page.getByRole('group', { name: 'Sort by' }).getByRole('button', { name: choice });
+  }
+
+  /** The offer ids of the ranked list, top to bottom. */
+  async rankedIds(): Promise<string[]> {
+    await this.ranked().first().waitFor();
+    return this.ranked().evaluateAll((rows) => rows.map((row) => row.getAttribute('data-offer')!));
+  }
+
+  /** Every score shown, by offer id. */
+  async scores(): Promise<Record<string, number>> {
+    await this.ranked().first().waitFor();
+    return Object.fromEntries(
+      await this.page.getByTestId('score').evaluateAll((all) => all.map((el) => [el.closest('[data-offer]')!.getAttribute('data-offer')!, Number(el.textContent)])),
+    );
+  }
 }

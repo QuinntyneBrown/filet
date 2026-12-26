@@ -1,16 +1,17 @@
 // What one row says. Every word comes from the catalog or a calculation on it (L2-035).
 import type { Format, Offer, Species, Store } from '../domain/catalog.ts';
 import { formatCad, unitPrices } from '../domain/conversion.ts';
+import { notRatedReason, type NotRated, type Score } from '../domain/il-taglio.ts';
 import type { Unit } from '../core/codecs.ts';
 import { UNIT_NAMES } from '../units/unit-names.ts';
 import { isAnomaly, type Listed } from '../domain/leaderboard.ts';
 import { isCurrent, torontoDate, type OfferStatus } from '../domain/offer-status.ts';
 
-const SPECIES: Record<Species, string> = {
+export const SPECIES_NAMES: Record<Species, string> = {
   atlantic: 'Atlantic', coho: 'Coho', chinook: 'Chinook', sockeye: 'Sockeye', pink: 'Pink', pinkPacific: 'Pink Pacific', pacificUnnamed: 'Pacific', steelhead: 'Steelhead',
 };
 
-const CUTS: Record<Format, string> = {
+export const CUT_NAMES: Record<Format, string> = {
   fresh_fillet_skin_on: 'skin-on fillet', fresh_fillet_skinless: 'skinless fillet', fresh_fillet_unspecified: 'fillet', fresh_portion: 'portion',
   fresh_side: 'side', fresh_steak: 'steak', fresh_tail: 'tail', frozen_marinated_or_tataki: 'marinated or tataki', frozen_value_pack: 'frozen value pack',
   sashimi_grade_fillet: 'sashimi-grade fillet', smoked_chunks: 'smoked chunks', smoked_cold: 'cold-smoked', whole_dressed: 'whole dressed',
@@ -18,6 +19,15 @@ const CUTS: Record<Format, string> = {
 
 const FRESHNESS: Record<Offer['freshness'], string> = {
   fresh: 'fresh', frozen: 'frozen', frozen_or_previously_frozen: 'frozen or previously frozen', smoked_chilled: 'smoked, chilled', smoked_frozen: 'smoked, frozen',
+};
+
+/** Finishes "Not rated: …" on a row and "no score because …" in the explanation. */
+export const NOT_RATED: Record<NotRated, string> = {
+  expired: 'the flyer has expired',
+  stale: 'the price is stale',
+  upcoming: 'the flyer has not started',
+  'weight not published': 'no package weight is published',
+  'price anomaly': 'the online price is an unconfirmed anomaly',
 };
 
 const HARVEST: Record<Offer['harvest'], string> = { farmed: 'farmed', wild: 'wild', unspecified: 'Unspecified harvest' };
@@ -44,6 +54,7 @@ function statusBadge(offer: Offer, status: OfferStatus): Badge {
   switch (status.kind) {
     case 'expired': return { tone: 'danger', text: `Expired ${shortDate(offer.window!.to)}`, icon: true };
     case 'stale': return { tone: 'danger', text: `Stale — verified ${longDate(verified)}`, icon: true };
+    case 'upcoming': return { tone: 'warn', text: `Starts ${shortDate(offer.window!.from)}` };
     case 'endsToday': return { tone: 'warn', text: 'Ends tonight' };
     default:
       return { tone: 'good', text: offer.window ? `Ends ${shortDate(offer.window.to)}` : `Counter price, verified ${shortDate(verified)}` };
@@ -54,7 +65,9 @@ export type OfferView = ReturnType<typeof offerView>;
 
 const IN_UNIT = { lb: 'perLb', kg: 'perKg', '100g': 'per100g' } as const;
 
-export function offerView({ offer, store, status }: Listed, rank: number | null, unit: Unit) {
+export function offerView(entry: Listed, rank: number | null, unit: Unit, score?: Score) {
+  const { offer, store, status } = entry;
+  const reason = notRatedReason(entry);
   const units = unitPrices(offer);
   const loyalty = offer.loyaltyPrice ? unitPrices({ ...offer, price: offer.loyaltyPrice }) : null;
   const { name, branch } = storeName(store);
@@ -74,10 +87,12 @@ export function offerView({ offer, store, status }: Listed, rank: number | null,
   return {
     id: offer.id,
     rank,
+    score: score?.total ?? null,
+    notRated: reason && NOT_RATED[reason],
     store: name,
     branch,
     product: offer.productName,
-    what: `${SPECIES[offer.species]} ${CUTS[offer.format]}, ${freshness}, ${harvest} · ${store.drivingKm.toFixed(1)} km`,
+    what: `${SPECIES_NAMES[offer.species]} ${CUT_NAMES[offer.format]}, ${freshness}, ${harvest} · ${store.drivingKm.toFixed(1)} km`,
     facts: `${capital(harvest)} · ${capital(freshness)} · Origin: ${offer.origin ?? 'Not stated'}`,
     badges,
     verified: age ?? `Verified ${shortDate(verified)}`,

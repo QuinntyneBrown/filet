@@ -6,3 +6,8 @@
 .board__minor {
   font-size: var(--font-size-21);
 }
+
+/* Two choices so far; the design system lays out three, for when closest drive joins them (#033). */
+.dock__sort {
+  grid-template-columns: repeat(2, 1fr);
+}

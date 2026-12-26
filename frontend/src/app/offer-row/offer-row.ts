@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import type { OfferView } from './offer-view';
 
 /** One offer on the board. From 768px the advertised price and serving cost have their own column. */
@@ -15,12 +15,18 @@ import type { OfferView } from './offer-view';
 })
 export class OfferRow {
   readonly offer = input.required<OfferView>();
-  /** The cheapest offer carries the art. */
-  readonly lead = input(false);
+  /** The first offer of the ranked list carries the art and says why it is first. */
+  readonly lead = input<string | null>(null);
   readonly lapsed = input(false);
+  /** The control that asked for the explanation, so focus can return to it. */
+  readonly explain = output<HTMLElement>();
 
   protected readonly open = signal(false);
   protected readonly detailId = computed(() => `offer-${this.offer().id}`);
+
+  protected explainScore(event: Event): void {
+    this.explain.emit(event.currentTarget as HTMLElement);
+  }
 
   protected toggle(): void {
     this.open.update((open) => !open);

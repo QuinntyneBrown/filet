@@ -1,6 +1,6 @@
 # 031 — Show scores and explain them
 
-**Status:** Open · **Type:** Slice · **Journey:** J09 · **Effort:** 2 days · **Depends on:** #024, #026, #027, #030
+**Status:** Completed · **Type:** Slice · **Journey:** J09 · **Effort:** 2 days · **Depends on:** #024, #026, #027, #030
 
 **Build step:** B05 Il Taglio value index. **Epic:** [009 — Judge overall value](009-epic-judge-overall-value.md)
 
@@ -70,16 +70,19 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+- 2026-12-26: `L2-015.1` needs a sort by value, so this slice adds "Sort by" with "Lowest $/kg" and "Highest Il Taglio" (a two-choice dock below 768px). #033 adds "Closest drive" and owns `L2-017` and `L2-018`.
+- 2026-12-26: `L2-014.4` needs an upcoming offer to be visible, so the board lists flyers that have not started under "Starting soon", closed by default (`L2-033.6`). The Magic Patterns leaderboard, mocks and score chip page show this and the "Not rated" chip.
+- 2026-12-26 evidence: `npx playwright test --config frontend/playwright.config.ts il-taglio leaderboard-rows` failed 11 tests on the missing score, reason, sort and dialog before the code, and the 360px dock test failed before the dock; all 12 `il-taglio.spec.ts` tests of that time passed afterwards, and the dock test with them.

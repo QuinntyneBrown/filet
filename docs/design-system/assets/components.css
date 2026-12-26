@@ -126,6 +126,7 @@ html { scroll-padding: var(--size-80) 0; }
 .ledger__amount { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 6; font-size: var(--font-size-30); font-weight: 800; line-height: var(--size-26); }
 .ledger__price .score { gap: var(--space-1); min-height: var(--size-28); padding: 0 var(--space-2) 0 var(--size-2); font-size: var(--font-size-12); }
 .ledger__price .score__num { width: var(--space-6); height: var(--space-6); }
+.ledger__price .score--none { padding-inline: var(--space-2); }
 .ledger__more { cursor: pointer; background: 0 0; border: 0; justify-content: flex-end; align-items: center; gap: var(--size-2); min-width: var(--size-64); min-height: var(--space-8); padding: 0; font-size: var(--font-size-13); font-weight: 700; display: inline-flex; color: var(--color-salmon-text) !important; }
 .ledger__more[aria-expanded="true"] > svg { transform: rotate(180deg); }
 .ledger__detail { gap: var(--space-2); margin-top: var(--space-2); padding-top: var(--space-3); border-top: var(--border-1) dashed var(--color-line); flex-direction: column; grid-area: detail; font-size: var(--font-size-13_5); display: flex; }

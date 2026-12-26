@@ -51,6 +51,25 @@ test('L2-006.3 the online anomaly is listed with its reason and no rank', async 
   await expect(row).toContainText('Online anomaly — confirm in store');
   await expect(board.rank(row)).toHaveText('Unranked');
   await expect(board.unranked()).toHaveCount(3);
+  await expect(board.score(row)).toHaveCount(0);
+  await expect(board.notRatedReason(row)).toHaveText('Not rated: the online price is an unconfirmed anomaly');
+});
+
+// Traces to: L2-006
+test('L2-006.1 a ranked row carries every field, saying so when origin and harvest are unknown', async ({ page }) => {
+  const home = new HomePage(page);
+  const board = new Leaderboard(page);
+  await open(home, board);
+  const row = board.offer('walmart-coho-side-897');
+  await expect(board.rank(row)).toHaveText(/^Rank \d+\s*$/);
+  for (const field of ['Walmart Supercentre', 'Coho side', 'fresh', 'Unspecified harvest', 'km', 'Advertised $', '170g serving', 'Verified Dec 24', 'Ends tonight']) {
+    await expect(row).toContainText(field);
+  }
+  await expect(board.price(row)).toContainText('per kg');
+  await expect(board.scoreNumber(row)).toHaveText(/^\d{1,3}$/);
+  await expect(board.sourceLink(row)).toHaveAttribute('href', /^https:/);
+  await board.more(row).click();
+  for (const field of ['Coho Salmon Side', 'Origin: Not stated', 'Unspecified harvest']) await expect(board.detail(row)).toContainText(field);
 });
 
 test('L2-006.4 sheet and unweighed offers show the advertised price, the reason and no unit price or rank', async ({ page }) => {

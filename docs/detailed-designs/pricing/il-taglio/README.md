@@ -20,8 +20,9 @@ The score is deterministic: the same catalog and Toronto date give the same numb
 - **`priceComponent(offer, cohort)`** — percentile `100 × (h + e ÷ 2) ÷ (n − 1)` on cent-rounded `$/kg`, or 50 when `n` is 1.
 - **`scoreAll(listed)`** — takes every offer with its store and Toronto status, picks the rankable ones and returns a map from offer id to `Score`, computed with `Rational`.
 - **`compareByValue`** — comparator implementing the tie-break chain of `L2-015`.
-- **`ScoreBadgeComponent`** — shows the score, or "Not rated" with the reason.
-- **`ScoreExplainerComponent`** — dialog titled "How this is scored", showing four weights and the offer's four components.
+- **`OfferRow`** — shows the score chip, or a "Not rated" chip and the reason on the row.
+- **`ScoreDialog`** (`score-dialog/`) — native modal dialog titled "How this is scored", showing four weights and the offer's four components, or why there is no score.
+- **`Leaderboard`** — computes `scoreAll` once over every offer, offers the "Sort by" control (dock below 768px) and lists upcoming offers under "Starting soon".
 
 ### Interfaces
 

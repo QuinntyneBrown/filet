@@ -79,3 +79,4 @@ See [the definition of done](../definition-of-done.md).
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+- 2026-12-26: #031 already has "Sort by" with "Lowest $/kg" and "Highest Il Taglio", and the dock with those two. Add "Closest drive", the `L2-017` tie order for price (km, score, id) and the filters. Remove the two-column override in `leaderboard.scss`.

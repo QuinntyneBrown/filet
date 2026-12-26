@@ -5,7 +5,7 @@ import { isCurrent, offerStatus, torontoDate, type OfferStatus } from './offer-s
 
 export interface Listed { offer: Offer; store: Store; status: OfferStatus }
 export interface Ranked extends Listed { rank: number }
-export interface Board { ranked: Ranked[]; unranked: Listed[]; lapsed: Listed[] }
+export interface Board { ranked: Ranked[]; unranked: Listed[]; lapsed: Listed[]; upcoming: Listed[] }
 
 /** A price the check flagged as out of line with the retailer's own prices; it is listed but never ranked. */
 export const isAnomaly = (offer: Offer) => offer.verification === 'verified_with_anomaly_caveat';
@@ -40,7 +40,9 @@ export function board(listed: Listed[]): Board {
   const ranked = current.filter(rankable).map((entry) => ({ ...entry, rank: prices.indexOf(perKgCents(entry.offer)) + 1 }));
   // Lapsed offers are kept apart and are never ranked (L2-030, L2-033).
   const lapsed = listed.filter((entry) => entry.status.kind === 'expired' || entry.status.kind === 'stale').sort(byPrice);
-  return { ranked, unranked: current.filter((entry) => !rankable(entry)), lapsed };
+  // Flyers that have not started are listed only as starting soon (L2-033.6).
+  const upcoming = listed.filter((entry) => entry.status.kind === 'upcoming').sort(byPrice);
+  return { ranked, unranked: current.filter((entry) => !rankable(entry)), lapsed, upcoming };
 }
 
 /** Why an audited store has no price: what lapsed last, what starts next, or nothing at all. */

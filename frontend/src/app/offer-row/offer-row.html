@@ -6,7 +6,7 @@
       <img class="slab__fish slab__fish--light" alt="" src="art/slab-fish-1-light.svg" />
       <img class="slab__fish slab__fish--dark" alt="" src="art/slab-fish-1-dark.svg" />
     </div>
-    <p class="ledger__lead">Cheapest per kg</p>
+    <p class="ledger__lead">{{ lead() }}</p>
   </div>
 }
 <div class="ledger__rank" data-testid="rank" [class.ledger__rank--none]="offer().rank === null">
@@ -42,6 +42,9 @@
       }
     </span>
   </p>
+  @if (offer().notRated) {
+    <p class="ledger__status"><span class="badge" data-testid="not-rated">Not rated: {{ offer().notRated }}</span></p>
+  }
   @if (offer().condition) {
     <p class="ledger__status">{{ offer().condition }}</p>
   }
@@ -61,6 +64,16 @@
     <span class="visually-hidden">{{ offer().per }}</span>
   } @else {
     <div class="ledger__sold">as sold</div>
+  }
+  @if (offer().score !== null) {
+    <button class="score" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
+      <span class="score__num" data-testid="score" [style.--v]="offer().score">{{ offer().score }}</span>&ngsp;
+      <span lang="it">Il Taglio</span><span class="visually-hidden"> score out of 100, how this is scored: {{ offer().product }} at {{ offer().store }}</span>
+    </button>
+  } @else {
+    <button class="score score--none" type="button" aria-haspopup="dialog" (click)="explainScore($event)">
+      Not rated<span class="visually-hidden">, why: {{ offer().product }} at {{ offer().store }}</span>
+    </button>
   }
   <button class="ledger__more" type="button" [attr.aria-expanded]="open()" [attr.aria-controls]="open() ? detailId() : null" (click)="toggle()">
     {{ open() ? 'Less' : 'More' }}<span class="visually-hidden"> about {{ offer().product }} at {{ offer().store }}</span>
