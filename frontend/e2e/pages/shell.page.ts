@@ -110,10 +110,14 @@ export class ShellPage {
     return r + g + b > 384 ? 'light' : 'dark';
   }
 
-  /** Records the theme at the first frame of every later load. */
+  /** Records the theme the moment <body> appears on later loads: nothing can be painted before that. */
   async recordFirstPaint() {
     await this.page.addInitScript(() => {
-      requestAnimationFrame(() => ((window as unknown as { firstTheme: string | null }).firstTheme = document.documentElement.getAttribute('data-theme')));
+      new MutationObserver((_, observer) => {
+        if (!document.body) return;
+        observer.disconnect();
+        (window as unknown as { firstTheme: string | null }).firstTheme = document.documentElement.getAttribute('data-theme');
+      }).observe(document, { childList: true, subtree: true });
     });
   }
 
