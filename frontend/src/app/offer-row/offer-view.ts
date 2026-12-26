@@ -2,7 +2,7 @@
 import type { Format, Offer, Species, Store } from '../domain/catalog.ts';
 import { formatCad, pricePerKg, unitPrices } from '../domain/conversion.ts';
 import { isAnomaly, type Listed } from '../domain/leaderboard.ts';
-import { torontoDate, type OfferStatus } from '../domain/offer-status.ts';
+import { isCurrent, torontoDate, type OfferStatus } from '../domain/offer-status.ts';
 
 const SPECIES: Record<Species, string> = {
   atlantic: 'Atlantic', coho: 'Coho', chinook: 'Chinook', sockeye: 'Sockeye', pink: 'Pink', pinkPacific: 'Pink Pacific', pacificUnnamed: 'Pacific', steelhead: 'Steelhead',
@@ -57,6 +57,8 @@ export function offerView({ offer, store, status }: Listed, rank: number | null)
   const harvest = HARVEST[offer.harvest];
   const freshness = FRESHNESS[offer.freshness];
   const advertised = `Advertised ${money(offer.price)} per ${offer.advertisedUnit.replace(/\s*\(.*\)$/, '')}`;
+  // A flyer offer can stay current past seven days; its age is then said outright (L2-033).
+  const age = isCurrent(status) && status.ageDays > 7 ? `Verified ${status.ageDays} days ago` : null;
   const badges: Badge[] = [statusBadge(offer, status)];
   if (isAnomaly(offer)) badges.push({ tone: 'warn', text: 'Online anomaly — confirm in store' });
   if (offer.basis === 'unweighed') badges.push({ tone: 'warn', text: 'Weight varies — check counter label' });
@@ -73,8 +75,8 @@ export function offerView({ offer, store, status }: Listed, rank: number | null)
     what: `${SPECIES[offer.species]} ${CUTS[offer.format]}, ${freshness}, ${harvest} · ${store.drivingKm.toFixed(1)} km`,
     facts: `${capital(harvest)} · ${capital(freshness)} · Origin: ${offer.origin ?? 'Not stated'}`,
     badges,
-    verified: `Verified ${shortDate(verified)}`,
-    verifiedOn: `Verified on ${longDate(verified)}`,
+    verified: age ?? `Verified ${shortDate(verified)}`,
+    verifiedOn: [`Verified on ${longDate(verified)}`, age].filter(Boolean).join(' · '),
     sourceUrl: offer.sourceUrl,
     sourceLabel: `Source for ${offer.productName} at ${name}`,
     advertised,

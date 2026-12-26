@@ -6,4 +6,8 @@ export class Footer {
   root() {
     return this.page.getByRole('contentinfo');
   }
+
+  buildLine() {
+    return this.root().getByTestId('build-line');
+  }
 }

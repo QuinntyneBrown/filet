@@ -1,6 +1,8 @@
 /* The list styles come from the design system. */
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .board__minor {

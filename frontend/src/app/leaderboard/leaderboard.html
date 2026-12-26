@@ -22,6 +22,18 @@
         }
       </ul>
     }
+    @if (rows().lapsed.length) {
+      <button class="btn btn--quiet" type="button" [attr.data-state]="showLapsed() ? 'pressed' : null" (click)="showLapsed.set(!showLapsed())">
+        {{ showLapsed() ? 'Hide' : 'Show' }} expired and stale offers ({{ rows().lapsed.length }})
+      </button>
+      @if (showLapsed()) {
+        <ul class="ledger" aria-label="Expired and stale offers">
+          @for (row of rows().lapsed; track row.id) {
+            <li app-offer-row [offer]="row" [lapsed]="true"></li>
+          }
+        </ul>
+      }
+    }
     @if (unpriced().length) {
       <app-unpriced-stores [stores]="unpriced()" />
     }

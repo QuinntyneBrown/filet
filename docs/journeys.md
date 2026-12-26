@@ -3,7 +3,7 @@
 | J01 | Find best deal | See today's best fresh fillet; includes shared app foundation. | 33% | 21 | [001](issues/001-epic-find-best-deal.md) |
 | J02 | Compare local prices | Scan ranked salmon offers across nearby stores and unpriced gaps. | 64% | 11 | [002](issues/002-epic-compare-local-prices.md) |
 | J03 | Refresh verified prices | Maintainer rebuilds and validates the catalog so deals stay current. | 100% | 3 | [003](issues/003-epic-refresh-verified-prices.md) |
-| J04 | Verify a price | Check source, verification date, proof and stale or expired warnings. | 25% | 4 | [004](issues/004-epic-verify-a-price.md) |
+| J04 | Verify a price | Check source, verification date, proof and stale or expired warnings. | 50% | 4 | [004](issues/004-epic-verify-a-price.md) |
 | J05 | Switch price units | See every price per pound, kilogram or 100 g. | 33% | 3 | [005](issues/005-epic-switch-price-units.md) |
 | J06 | Get to the store | Open store details, hours, counter tips, offers and map directions. | 0% | 5 | [006](issues/006-epic-get-to-the-store.md) |
 | J07 | Filter and sort offers | Narrow by salmon type, distance or store, then reorder. | 0% | 3 | [007](issues/007-epic-filter-and-sort-offers.md) |

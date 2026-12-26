@@ -93,4 +93,34 @@ export class Leaderboard {
   storeNames() {
     return this.rows().getByTestId('store');
   }
+
+  lapsed() {
+    return this.page.getByRole('list', { name: 'Expired and stale offers' }).getByRole('listitem');
+  }
+
+  showLapsedControl() {
+    return this.page.getByRole('button', { name: /^Show expired and stale offers/ });
+  }
+
+  hideLapsedControl() {
+    return this.page.getByRole('button', { name: /^Hide expired and stale offers/ });
+  }
+
+  async showLapsed() {
+    await this.showLapsedControl().click();
+  }
+
+  async hideLapsed() {
+    await this.hideLapsedControl().click();
+  }
+
+  badgeIcon(row: Locator, text: string | RegExp) {
+    return row.locator('.badge', { hasText: text }).locator('svg');
+  }
+
+  /** Follows the row's source link and returns the tab it opens. */
+  async openSource(row: Locator) {
+    const [tab] = await Promise.all([this.page.context().waitForEvent('page'), this.sourceLink(row).click()]);
+    return tab;
+  }
 }

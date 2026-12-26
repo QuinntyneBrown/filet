@@ -39,6 +39,7 @@ test('L2-006.2 offers are ranked by price per kg, and equal prices share a rank 
     expect(rank).toBe(price === previous.price ? previous.rank : index + 1);
   });
   expect(ranking.filter((r) => r.rank === 3).length).toBeGreaterThan(1);
+  await expect(board.offer('a1-frozen-portions-5lb-3998')).toContainText('A1 Cash + Carry Mississauga Kennedy', { useInnerText: true });
 });
 
 test('L2-006.3 the online anomaly is listed with its reason and no rank', async ({ page }) => {

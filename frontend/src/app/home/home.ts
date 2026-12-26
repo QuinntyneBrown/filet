@@ -5,9 +5,8 @@ import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
 import { storeCounts } from '../domain/leaderboard';
 import { statusCounts } from '../domain/offer-status';
+import { longDate } from '../offer-row/offer-view';
 import { CLOCK } from '../time/clock';
-
-const longDate = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 @Component({
   selector: 'app-home',
@@ -45,7 +44,7 @@ export class Home {
       catalog,
       ...statusCounts(catalog.offers, this.clock.now()),
       stores: storeCounts(catalog.stores),
-      verified: longDate.format(Date.parse(catalog.metadata.verifiedDate)),
+      verified: longDate(catalog.metadata.verifiedDate),
       rejected: rejected.length,
     };
   });

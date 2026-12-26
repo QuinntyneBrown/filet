@@ -1,6 +1,6 @@
 # 026 — Label expired offers and unknown facts honestly
 
-**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 1 day · **Depends on:** #024
+**Status:** Completed · **Type:** Slice · **Journey:** J04 · **Effort:** 1 day · **Depends on:** #024
 
 **Build step:** B03 Live price leaderboard. **Epic:** [004 — Verify a price](004-epic-verify-a-price.md)
 
@@ -72,16 +72,27 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI) N/A — existing ledger, badge, unpriced and footer styles are used
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- `board` also returns lapsed (expired or stale) offers; the leaderboard shows them only after "Show expired and stale offers (n)", struck through, badged with text and an icon, unranked. A flyer offer older than 7 days says "Verified n days ago". `tools/build/postbuild.ts` stamps the revision, and the footer names edition, build, schema and verification date.
+- Tests: `L2-030.1`–`.3` `stale-warnings.spec.ts`, `L2-033.2`–`.3` `staleness.spec.ts`, `L2-029.3` `provenance.spec.ts`, `L2-035.1` and `.4` `unsupported-facts.spec.ts`, `L2-059.1` `diagnostics.spec.ts`.
+- RED: `npm run build && npx playwright test --config frontend/playwright.config.ts stale provenance unsupported diagnostics`: 9 of 11 failed (no lapsed control or footer line). `L2-035.1` and `.4` passed because #024's rows already said these things; with the wording removed from the code both failed, then passed restored.
+- `L2-029.3`: its first failure was a wrong assertion (Playwright's `opener()` ignores `noopener`). It now reads `window.opener` in the new tab, and fails when `rel` is changed to `opener`.
+- GREEN: `npm run test:unit` 43 of 43; `npm run test:scripts` 19 of 19; app browser suite 80 of 80.
+- `L2-035.1` for unknown hours, and the dossier named in the case above, belong to #037, which extends the same spec: no view renders hours yet.
+- Mocks `pages/leaderboard` `default`, `row-open` and `expired-shown` compared at 360, 768 and 1280 px in both themes. Fixed: branch names running into store names (with a failing assertion first), a heading rendering small at 1280 px, the lapsed toggle's pressed style, list spacing and footer wording. Absent by plan: unit switcher (#027), score (#031), filters and sort (#032, #033), dossier controls (#037), row actions and Proof (#040, #042–#044).
+- The persistent stale-catalog banner (`L2-030.4`) is #044.
