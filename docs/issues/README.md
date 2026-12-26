@@ -60,7 +60,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [019](019-catalog-schema-validator.md) | Define the catalog schema, source data and validator | Slice | Completed | J03 | 2 days | #015 |
 | [020](020-catalog-build-command.md) | Build the catalog reproducibly | Slice | Completed | J03 | 1 day | #019 |
 | [021](021-toronto-offer-status.md) | Compute offer status and staleness in Toronto time | Slice | Completed | J04 | 1 day | #019 |
-| [022](022-exact-price-conversion.md) | Convert advertised prices exactly | Slice | Open | J05 | 1 day | #019 |
+| [022](022-exact-price-conversion.md) | Convert advertised prices exactly | Slice | Completed | J05 | 1 day | #019 |
 | [023](023-load-catalog-safely.md) | Load the catalog safely and show a loading state | Slice | Open | J02 | 2 days | #017, #018, #020 |
 | [024](024-ranked-leaderboard-rows.md) | Show ranked leaderboard rows | Slice | Open | J02 | 3 days | #022, #023, #021 |
 | [025](025-coverage-and-unpriced.md) | Show full coverage and unpriced stores | Slice | Open | J02 | 2 days | #024 |

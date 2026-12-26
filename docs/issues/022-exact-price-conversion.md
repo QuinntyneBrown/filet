@@ -1,6 +1,6 @@
 # 022 — Convert advertised prices exactly
 
-**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 1 day · **Depends on:** #019
+**Status:** Completed · **Type:** Slice · **Journey:** J05 · **Effort:** 1 day · **Depends on:** #019
 
 **Build step:** B02 Price catalog, schema and validator. **Epic:** [005 — Switch price units](005-epic-switch-price-units.md)
 
@@ -56,17 +56,26 @@ A setup, import, selector-typo or build error does not count. Add only the scaff
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI) N/A — no visible surface
-- [ ] 4. HTML mocks match the design (UI) N/A — no visible surface
-- [ ] 5. Design system updated (UI) N/A — no visible surface
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) N/A — no visible surface
+- [x] 4. HTML mocks match the design (UI) N/A — no visible surface
+- [x] 5. Design system updated (UI) N/A — no visible surface
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Decimal or scaled-integer arithmetic; wire the check into `catalog:validate`.
 - Skills: `implementing-issues`, `implementing-incrementally`.
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- `unitPrices`, `pricePerKg` and `formatCad` in `frontend/src/app/domain/conversion.ts`, on `bigint` fractions. `catalog:validate` compares every recorded normalized value with them.
+- RED: `npm run test:unit` against a stub returning empty strings: the nine conversion cases failed (six table rows, `L2-009.2`, `.3`, `.5`); the validator case failed because a wrong recorded value was accepted.
+- GREEN: the same commands, 23 of 23 unit tests and 23 of 23 script tests.
+- All 53 weighed offers match R01 to the cent; the 2 unweighed offers yield no number.
+- The `L2-038.1` script test now drops the recorded conversions when it changes a price, because the validator rejects the contradiction. Its assertions are unchanged.
+- Browser exemption: pure domain functions; the visible behaviour is #027.

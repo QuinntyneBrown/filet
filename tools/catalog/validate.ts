@@ -18,7 +18,7 @@ if (failures.length) {
   console.error(`catalog invalid: ${new Set(failures.map((f) => f.record)).size} failing record(s)`);
   process.exit(1);
 }
-console.log('schema: ok\nunique ids and references: ok\ndate windows: ok\ndistance metadata and source URLs: ok');
+console.log('schema: ok\nunique ids and references: ok\ndate windows: ok\nunit conversions: ok\ndistance metadata and source URLs: ok');
 console.log(`catalog valid: ${catalog.stores.length} stores, ${catalog.offers.length} offers`);
 if (values.date) {
   // Judged at Toronto noon of that day; a date before the check is judged as the day of the check.

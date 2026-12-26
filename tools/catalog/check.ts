@@ -5,7 +5,7 @@ import path from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import ajvFormats from 'ajv-formats';
 import type { Catalog } from '../../frontend/src/app/domain/catalog.ts';
-import { priceError } from '../../frontend/src/app/domain/conversion.ts';
+import { priceError, unitPrices, type UnitPrices } from '../../frontend/src/app/domain/conversion.ts';
 import { qualityInputError } from '../../frontend/src/app/domain/il-taglio.ts';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -49,6 +49,11 @@ function crossFailures(catalog: Catalog): Failure[] {
     if (price) fail(price.split(' ')[0], price);
     const quality = qualityInputError(offer);
     if (quality) fail('species or format', quality);
+    const converted = !price && offer.recordedNormalized ? unitPrices(offer) : null;
+    for (const [unit, value] of Object.entries(converted ?? {})) {
+      const recorded = offer.recordedNormalized![unit as keyof UnitPrices];
+      if (value.replace(/[$,]/g, '') !== Number(recorded).toFixed(2)) fail(`recordedNormalized.${unit}`, `recorded ${recorded}, converts to ${value}`);
+    }
   }
   return failures;
 }

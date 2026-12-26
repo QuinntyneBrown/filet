@@ -1,8 +1,48 @@
+// Exact conversion on integers (L2-009). Money is a fraction of cents and is rounded once, at display.
 import type { Offer } from './catalog.ts';
 
+type Priced = Pick<Offer, 'price' | 'basis' | 'packageGrams'>;
+
 /** The reason a price cannot be used, or null. A pack needs a positive weight. */
-export function priceError(offer: Pick<Offer, 'price' | 'basis' | 'packageGrams'>): string | null {
+export function priceError(offer: Priced): string | null {
   if (!(offer.price > 0)) return 'price must be greater than zero';
   if (offer.basis === 'pack' && !(offer.packageGrams && offer.packageGrams.min > 0)) return 'packageGrams must give a positive weight for a pack';
   return null;
+}
+
+export interface Rational { num: bigint; den: bigint }
+export interface UnitPrices { perKg: string; perLb: string; per100g: string; perServing: string }
+
+/** 1 lb = 45359237 / 100000000 kg, exactly. */
+const LB = { num: 45_359_237n, den: 100_000_000n };
+const times = (a: Rational, num: bigint, den = 1n): Rational => ({ num: a.num * num, den: a.den * den });
+
+/** Cents per kilogram, or null when the price has no weight. A weight range uses its smallest. */
+export function pricePerKg(offer: Priced): Rational | null {
+  if (offer.basis === 'unweighed' || priceError(offer)) return null;
+  const cents = { num: BigInt(Math.round(offer.price * 100)), den: 1n };
+  switch (offer.basis) {
+    case 'lb': return times(cents, LB.den, LB.num);
+    case 'kg': return cents;
+    case '100g': return times(cents, 10n);
+    case 'pack': return times(cents, 1000n, BigInt(offer.packageGrams!.min));
+  }
+}
+
+/** Rounds half up to the cent and writes it as $1,234.56. */
+export function formatCad({ num, den }: Rational): string {
+  const cents = (2n * num + den) / (2n * den);
+  const dollars = String(cents / 100n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return `$${dollars}.${String(cents % 100n).padStart(2, '0')}`;
+}
+
+export function unitPrices(offer: Priced): UnitPrices | null {
+  const perKg = pricePerKg(offer);
+  if (!perKg) return null;
+  return {
+    perKg: formatCad(perKg),
+    perLb: formatCad(times(perKg, LB.num, LB.den)),
+    per100g: formatCad(times(perKg, 1n, 10n)),
+    perServing: formatCad(times(perKg, 17n, 100n)),
+  };
 }

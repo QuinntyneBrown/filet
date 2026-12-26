@@ -46,7 +46,11 @@ test('L2-034.1 an invalid source stops the build and writes no catalog', () => {
 // Traces to: L2-038
 test('L2-038.1 changed data changes the file name and the manifest, which drops the old name', () => {
   const before = build(sourceFile);
-  const after = build(variant((c) => (offer(c, 'sobeys-coho-fillet-899').price = 9.49)));
+  // A new price comes with no recorded conversions, which would otherwise contradict it.
+  const after = build(variant((c) => {
+    offer(c, 'sobeys-coho-fillet-899').price = 9.49;
+    delete offer(c, 'sobeys-coho-fillet-899').recordedNormalized;
+  }));
   assert.ok(before.name && after.name, before.output);
   assert.notEqual(after.name, before.name);
   assert.ok(after.read('catalog-manifest.ts').includes(after.name!));
@@ -94,4 +98,12 @@ test('L2-034.4 --date counts current, ends-today, expired, upcoming and stale of
   assert.match(on('2026-12-24'), /ends today: [1-9]/);
   assert.match(on('2027-01-01'), /stale: [1-9]/);
   assert.equal(validate(sourceFile, '--date', '2026-02-30').code, 1);
+});
+
+// Traces to: L2-009
+test('L2-009.5 validate fails a recorded value that disagrees with the conversion', () => {
+  const { code, output } = validate(variant((c) => (offer(c, 'sobeys-coho-fillet-899').recordedNormalized.perKg = 19.83)));
+  assert.equal(code, 1, output);
+  assert.match(output, /sobeys-coho-fillet-899.*recordedNormalized\.perKg/);
+  assert.match(validate(sourceFile).output, /unit conversions: ok/);
 });
