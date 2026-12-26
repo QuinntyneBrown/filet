@@ -2,6 +2,9 @@ import { MockPage } from './mock-page.mjs';
 import { Dialog } from '../components/dialog.mjs';
 
 export class LeaderboardPage extends MockPage {
+  storeButton(name) {
+    return this.page.getByRole('button', { name, exact: true }).filter({ visible: true }).first();
+  }
   constructor(page) {
     super(page);
     this.rows = page.getByRole('list', { name: 'Offers' }).getByRole('listitem');
@@ -14,6 +17,7 @@ export class LeaderboardPage extends MockPage {
     this.clearFilters = page.getByRole('link', { name: 'Clear filters' });
     this.removeCoho = page.getByRole('link', { name: 'Remove filter: Coho' });
     this.retry = page.getByRole('link', { name: 'Try again' });
+    this.unpriced = page.locator('.unpriced > li');
     this.proofButton = page.getByRole('link', { name: 'Proof', exact: true }).or(page.getByRole('button', { name: 'Proof', exact: true })).first();
     this.showExpired = page.getByRole('link', { name: /Show expired and stale offers/ });
     this.busy = page.locator('[aria-busy="true"]');

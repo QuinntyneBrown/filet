@@ -142,7 +142,7 @@ html { scroll-padding: var(--size-80) 0; }
 .ledger__lead { left: var(--space-3); color: var(--color-marble); text-shadow: 0 var(--size-1) var(--size-6) var(--color-counter-deep), 0 0 var(--size-2) var(--color-counter-deep); font-family: var(--font-display); font-size: var(--font-size-20); font-style: italic; font-weight: 700; line-height: 1.2; position: absolute; top: 50%; transform: translateY(-50%); }
 @media (width <= 767px) {
   .region:has(.ledger__row--lead) { padding-top: var(--space-4); }
-  .app .region:has(.ledger__row--lead) :is(h1, h2) { font-size: var(--font-size-24); }
+  .app .region:has(.ledger__row--lead) :is(h1, h2:not(.board__minor)) { font-size: var(--font-size-24); }
 }
 .ledger__row--lead :is(.ledger__verified, .ledger__serving, .ledger__branch, .ledger__sold, .unpriced__reason, .board__count, .dialog__sub, .score-card__weight, .score-card__why, .ticketfacts__source, .ledger__detail-facts), .ledger__row--lead .ledger__rank, .ledger__row--lead .ledger__more, .app .ledger__row--lead .ledger__status a { color: var(--color-on-flesh) !important; }
 .ledger__row--lead .badge { background: var(--color-marble); color: var(--color-ink-fixed); border-color: transparent; }
@@ -381,6 +381,8 @@ html { scroll-padding: var(--size-80) 0; }
 .board__body { display: flex; flex-direction: column; gap: var(--space-3); }
 .board__tools, .ticketfacts__actions, .filters__chips, .filters__selects { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .filters__chips { gap: var(--space-2); }
+/* The strip of filters in force, above the results or the sheet's groups. */
+.filters__chips:has(> [aria-label^="Remove filter"]) { gap: var(--space-3); }
 .filters__selects { align-items: flex-end; }
 .filters__legend { font-weight: 700; margin-bottom: var(--space-2); }
 .filters__summary { font-weight: 700; }
@@ -403,6 +405,8 @@ html { scroll-padding: var(--size-80) 0; }
 .icon { flex: 0 0 auto; }
 .icon--inline { display: inline; vertical-align: -0.125em; }
 .app a.btn--link, .btn--link { min-height: var(--space-5); padding: 0; border: 0; text-decoration: underline; color: var(--color-salmon-text); font-weight: 400; }
+/* The 24px target of an inline link overlaps its line rather than opening it up. */
+.app a.btn--link, .btn--link { margin-block: calc(-1 * var(--space-1)); }
 /* Controls that became links keep the look they had as buttons. The low specificity lets each
    component's own rules (such as the score pill on the salmon row) still win. */
 :where(.app) a.seg__opt, :where(.app) a.chip, :where(.app) a.score, :where(.app) a.ledger__more,
@@ -840,3 +844,7 @@ html { scroll-padding: var(--size-80) 0; }
   .app .proof__step p { font-size: var(--font-size-14); line-height: 1.4; }
   .app .ticket--proof { padding-bottom: var(--space-3); }
 }
+
+/* The audit note an unpriced store carries (L2-005.2), folded so the list keeps its shape. */
+.unpriced__note { flex-basis: 100%; font-size: var(--font-size-13); color: var(--color-muted); overflow-wrap: anywhere; }
+.unpriced__summary { cursor: pointer; min-height: var(--space-6); }

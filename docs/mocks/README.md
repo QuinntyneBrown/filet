@@ -127,7 +127,7 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 
 | Screen | default | loading | empty | error | unit-lb | unit-100g | christmas-day | boxing-day | last-hour | counter-price | lapsed-shown | invalid | success | offline-at-load | offline-after-load | catalog-version-error | invalid-record | storage-unavailable | storage-reset | focus-rings | no-results | partial | submitting | forbidden | long | edge | selected | read-only | sort-value | sort-drive | filtered | row-open | expired-shown | offline | result-pack | result-yield | result-fillets | no-current-deal | two | one | full-refused | dropped-ids | expired-offer | removed-undo | expired-and-unlisted | full | copied | expired | stale | store | offer | Requirements |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Home: Catch of the Week (`home`) | [✅](pages/home/default.html) | [✅](pages/home/loading.html) | [✅](pages/home/empty.html) | [✅](pages/home/error.html) | [✅](pages/home/unit-lb.html) | [✅](pages/home/unit-100g.html) | [✅](pages/home/christmas-day.html) | [✅](pages/home/boxing-day.html) | [✅](pages/home/last-hour.html) | [✅](pages/home/counter-price.html) | [✅](pages/home/lapsed-shown.html) | [✅](pages/home/invalid.html) | [✅](pages/home/success.html) | [✅](pages/home/offline-at-load.html) | [✅](pages/home/offline-after-load.html) | [✅](pages/home/catalog-version-error.html) | [✅](pages/home/invalid-record.html) | [✅](pages/home/storage-unavailable.html) | [✅](pages/home/storage-reset.html) | [✅](pages/home/focus-rings.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-001`, `L2-002`, `L2-003`, `L2-004`, `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-030`, `L2-038`, `L2-040`, `L2-041`, `L2-043`, `L2-045`, `L2-046`, `L2-047` |
+| Home: Catch of the Week (`home`) | [✅](pages/home/default.html) | [✅](pages/home/loading.html) | [✅](pages/home/empty.html) | [✅](pages/home/error.html) | [✅](pages/home/unit-lb.html) | [✅](pages/home/unit-100g.html) | [✅](pages/home/christmas-day.html) | [✅](pages/home/boxing-day.html) | [✅](pages/home/last-hour.html) | [✅](pages/home/counter-price.html) | [✅](pages/home/lapsed-shown.html) | [✅](pages/home/invalid.html) | [✅](pages/home/success.html) | [✅](pages/home/offline-at-load.html) | [✅](pages/home/offline-after-load.html) | [✅](pages/home/catalog-version-error.html) | [✅](pages/home/invalid-record.html) | [✅](pages/home/storage-unavailable.html) | [✅](pages/home/storage-reset.html) | [✅](pages/home/focus-rings.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-001`, `L2-002`, `L2-003`, `L2-004`, `L2-007`, `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-019`, `L2-022`, `L2-023`, `L2-030`, `L2-038`, `L2-040`, `L2-041`, `L2-043`, `L2-045`, `L2-046`, `L2-047` |
 | Salmon price leaderboard (`leaderboard`) | [✅](pages/leaderboard/default.html) | [✅](pages/leaderboard/loading.html) | [✅](pages/leaderboard/empty.html) | [✅](pages/leaderboard/error.html) | [✅](pages/leaderboard/unit-lb.html) | [✅](pages/leaderboard/unit-100g.html) |  |  |  |  |  | ➖ | ➖ |  |  |  |  |  |  | [✅](pages/leaderboard/focus-rings.html) | [✅](pages/leaderboard/no-results.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | [✅](pages/leaderboard/sort-value.html) | [✅](pages/leaderboard/sort-drive.html) | [✅](pages/leaderboard/filtered.html) | [✅](pages/leaderboard/row-open.html) | [✅](pages/leaderboard/expired-shown.html) | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-005`, `L2-006`, `L2-008`, `L2-009`, `L2-012`, `L2-014`, `L2-015`, `L2-016`, `L2-017`, `L2-018`, `L2-030`, `L2-043`, `L2-044`, `L2-046`, `L2-047` |
 | Store radar (`radar`) | [✅](pages/radar/default.html) | [✅](pages/radar/loading.html) | ➖ | [✅](pages/radar/error.html) | [✅](pages/radar/unit-lb.html) | [✅](pages/radar/unit-100g.html) |  |  |  |  |  | ➖ | ➖ |  |  |  |  |  |  | [✅](pages/radar/focus-rings.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-007`, `L2-009`, `L2-019`, `L2-022`, `L2-023`, `L2-043`, `L2-046`, `L2-047` |
 | Truth Calculator (`calculator`) | [✅](pages/calculator/default.html) | ➖ | ➖ | ➖ | [✅](pages/calculator/unit-lb.html) | [✅](pages/calculator/unit-100g.html) |  |  |  |  |  | [✅](pages/calculator/invalid.html) | ➖ |  |  |  |  |  |  | [✅](pages/calculator/focus-rings.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | ➖ | [✅](pages/calculator/result-pack.html) | [✅](pages/calculator/result-yield.html) | [✅](pages/calculator/result-fillets.html) | [✅](pages/calculator/no-current-deal.html) |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-047` |
@@ -158,21 +158,16 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 
 ## Assumptions and limits
 
-- **What works on the static files:** the sort select and phone sort dock on the default, `sort-value`
-  and `sort-drive` boards; the unit switch; theme; Filters; scores; the first row's "More";
-  "Clear filters" and the removable chip; "Show expired"; Retry; and the sticker sum for `8.88` per lb
-  (press Enter). The filter chips, the "Let go of" offers and the sort controls on other states do not
-  recalculate.
-- A score opened from a sorted board closes back to the default order.
+- **The static files do not recalculate.** A control the app would answer in place opens the state file
+  that shows that kind of answer (`answer()` in [assets/mock.js](assets/mock.js)). That file is a
+  representative example: its figures are not those of the row, chip or offer that opened it. The same
+  is true of the score, price proof and dossier dialogs; a store without its own dossier frame opens the
+  Loblaws one, or the FreshCo one when it has no price. Dialogs close back to the page that opened them.
 - **Not drawn by the locked designs:** `last-hour` and `counter-price` apply the L2 wording to the
   locked hero layout and need a design decision if the product should look different. `counter-price`
   has fewer than three comparable offers in its group, so it shows no saving and no median (L2-003.3).
-- **Controls that show but do nothing:** Compare, La Mia Lista and Guide navigation, Add to La Mia Lista,
-  Compare, Deal card, Proof, store dossier and store names. Their screens belong to other shots.
-- A static file cannot recalculate. The unit switch opens the matching unit mock of the default data,
-  and every rated score opens the same worked example (the Loblaws salmon offer).
 - **One deliberate difference from the designs:** "Prices" stays marked as the current section on the
-  leaderboard mocks.
+  home, leaderboard, radar and calculator mocks.
 - The footer's "Build design-baseline" is the design's placeholder for the build identifier.
 - Fonts (Archivo, Bodoni Moda) are self-hosted under the SIL Open Font License; the licence texts are
   in [assets/fonts](assets/fonts/).
@@ -192,39 +187,44 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
   compare's add, remove and clear along Loblaws, Walmart, Adonis; removing Angelo's from the ticket and
   Undo; removing the unlisted line; the Deal card links for Loblaws and T&T; dismiss on toasts and
   banners; and Share, which calls the browser's share sheet, then the clipboard, then the copy dialog.
-- **Controls that show but do nothing:** the other 19 stores on the radar (the design draws dossiers for
-  seven), Add to La Mia Lista, Compare, Proof and store names inside a dossier, other Remove and Deal
-  card buttons, Guide, and the calculator for figures that are not a worked example.
-- Links out to Directions and Source are real. A rated score opens the same worked example as elsewhere,
-  and closes to the leaderboard.
+- Links out to Directions and Source are real.
 - **Unit switch:** it opens the unit mock of the default data. The calculator shows every unit at once,
   so its unit states differ only in the switch.
 - **Differences from the designs:** "Prices" stays marked on the radar and calculator, as on the
   leaderboard; section titles are each page's `h1`; a dialog focuses its Close control rather than the
   dialog box; the calculator's error icon keeps its size at 360px; from 768 to 991px toasts sit above the tab
   bar, where the frames let them cover La Mia Lista and Guide.
-- The shot A and B pages still draw Compare, La Mia Lista and store names as inert controls. Joining them
-  to these screens is left to the cross-screen review.
-
 ### Shots E and F
 
 - **What works on the static files:** the navigation on the new pages; the guide's species links and unit
   switch; the leaderboard's first "Proof" button in `row-open`, which opens the price proof; closing that
   dialog by Escape, the close control or the backdrop, with focus kept inside; dismiss and Escape on
   toasts and banners; the sticker sum on the offline and catalog-version pages for any price (Enter).
-- **Controls that show but do nothing:** the other "Proof" buttons on the older mocks, and store
-  names on the new pages' backdrops. Retry on the offline page, and the toasts' View, Compare and Undo, open
-  the matching page mock without changing any data. Source links are real.
+- Retry on the offline page, and the toasts' View, Compare and Undo, open the matching page mock without
+  changing any data. Source links are real.
 - **Notification behaviour:** the mocks do not time toasts out or queue them. `stacked` shows three.
   While toasts are up the page reserves scroll room below the focused control, and a focused phone sort
   dock comes in front of the toasts, so focus is never hidden (L2-047). Neither is drawn by the frame.
-- **Differences from the designs:** "Prices" stays marked on the home states and notifications, as
-  elsewhere; the Notifications frame draws only the hero behind each notification, the mocks draw the
-  whole home page; the price proof sits over the default leaderboard.
+- **Differences from the designs:** "Prices" stays marked on the home states and notifications; the
+  price proof sits over the default leaderboard.
+
+## Where the requirements and the locked designs differ
+
+The mocks follow the requirement for behaviour and wording and the design for look.
+
+| Requirement | What the mocks do |
+|---|---|
+| L2-005.2 audit note on unpriced stores | Added as a folded "Audit note" with the catalog's text; the design shows none in the list. |
+| L2-007.1 store counts | The radar note adds "24 in Mississauga"; the design names only Oakville. |
+| L2-009.6 "Printed on flyer" | The price proof labels the printed per-kg figure so. The Metro $2.21/100g example has no frame of its own. |
+| L2-030.4 stale banner | `counter-price` is day 7, so it shows no banner; the design render ties one to that date. |
+| L2-010.4 "the same" | No frame or state has an offer equal to the hero; "higher" and "lower" are drawn. Left to the build's tests. |
+| L2-009, L2-006 punctuation and detail | "Online anomaly: confirm in store" and "Weight varies: check counter label" keep the design's colon; some row fields sit under "More". |
 
 ## Open questions
 
 - Should the built product mark "Prices" as current on the leaderboard, as these mocks do?
+- The christmas-day hero reads "0 days 12 h left", as the design does. Should the zero be dropped?
 - Should each score open its own breakdown in the product (assumed yes; L2-012 to L2-015)?
 
 ## Review
@@ -262,6 +262,24 @@ live region; the not-found and load-error pages each offer a way on.
 
 Keyboard, focus, dialog, sorting, sticker, countdown, calculator, sharing and failure-recovery behaviour is
 covered by the browser tests in [tools/mocks](../../tools/mocks/).
+
+### Cross-screen review (2026-12-26)
+
+All 112 state files were checked again, against [designs.md](../designs.md) and the UI requirements in
+[L2.md](../specs/L2.md). The inventory matched: every design state has a mock.
+
+Fixed: the home states lacked the store radar and Truth Calculator that the Home frame draws; the
+notifications drew the whole home page where the frame draws only the hero; many buttons did nothing;
+a dialog opened from the home page closed to another page; small spacing, heading-size and link-target
+differences; and the three requirement wordings in the table above.
+
+| Check | Method and result |
+|---|---|
+| Manifest and files | `check_mocks.py`: 16 screens, 112 mocks, 0 errors, 0 warnings. |
+| Screenshots | `screenshot_mocks.py`: every state, light and dark, 360 and 1280 px (and 768 px in the design comparison). |
+| Design comparison | 672 mock and design pairs (112 states, 3 widths, 2 themes), compared pixel by pixel before the three wording additions and the control wiring. Remaining differences are those listed in this file. |
+| Keyboard, dialogs, overflow | The Playwright suite in [tools/mocks](../../tools/mocks/), including a check that no visible button is unanswered. |
+| Contrast | Computed for 69,688 text elements in both themes at 360 and 1280 px, before the audit notes were added (those use the `--color-muted` token). No failure on a flat colour. The lead-row label over artwork, which cannot be computed, measured 8:1 or better against the pixels behind it; the radar pin digits sit on filled circles. |
 
 ## Re-check and re-screenshot
 

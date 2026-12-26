@@ -96,14 +96,78 @@
   var dialog = document.querySelector('[data-dialog]');
   var from = params.get('from');
 
+  function closeHref(close) {
+    var back = params.get('back');
+    return back && /^(pages|notifications)\/[a-z-]+\/[a-z0-9-]+\.html$/.test(back) ? '../../' + back : close.getAttribute('href');
+  }
+  // The page a dialog was opened from, so that closing it returns there.
+  function here() {
+    var match = location.pathname.match(/\/((?:pages|notifications)\/[a-z-]+\/[a-z0-9-]+\.html)$/);
+    return match ? { back: match[1] } : {};
+  }
+
+  /* Controls the app answers in place open the state file that shows the answer. A file is a
+     representative example of its state: its figures are not those of the row that opened it. */
+  var dossiers = { 'Loblaws': 'default', 'T&T Supermarket': 'expired', 'Sobeys': 'starting-soon', 'Montanha Fish Store': 'hours-not-published',
+    'Food World Plus': 'closure-note', 'FreshCo': 'no-price', "Angelo's Waterfront Seafood Market": 'no-weekly-flyer' };
+  function dossier(text) {
+    var name = Object.keys(dossiers).filter(function (store) { return text.indexOf(store) !== -1; })[0];
+    return 'dialogs/dossier/' + (name ? dossiers[name] : /No current price/.test(text) ? 'no-price' : 'default') + '.html';
+  }
+  function answer(button) {
+    var text = button.textContent.trim();
+    var name = button.getAttribute('aria-label') || text;
+    var is = function (list) { return list.split(' ').some(function (c) { return button.classList.contains(c); }); };
+    var dialogDrawn = !!button.closest('[data-dialog]');
+    if (is('header__link tabbar__link')) return { Compare: 'pages/compare/default.html', 'La Mia Lista': 'pages/lista/default.html', Guide: 'pages/guide/default.html' }[text];
+    if (is('verified__proof') || text === 'Proof') return 'dialogs/price-source/default.html';
+    if (text === 'Deal card') return 'pages/deal/default.html';
+    if (text === 'Add to La Mia Lista') return 'notifications/toast/success.html';
+    if (text === 'Compare') return 'notifications/toast/compare-added.html';
+    if (text === 'Store dossier' || is('ledger__store banco__store deal__store radar__item')) return dossier(name);
+    if (is('ledger__more')) return 'pages/leaderboard/row-open.html';
+    if (is('dock__opt')) return 'pages/leaderboard/' + ({ 'Il Taglio': 'sort-value', Closest: 'sort-drive' }[text] || 'default') + '.html';
+    if (/from comparison$/.test(name)) return 'pages/compare/' + ({ 3: 'two', 2: 'one' }[document.querySelectorAll('[aria-label$="from comparison"]').length] || 'empty') + '.html';
+    if (/from La Mia Lista$/.test(name)) return 'pages/lista/removed-undo.html';
+    if (/^\+ /.test(text)) return 'pages/compare/' + (document.querySelector('[aria-label$="from comparison"]') ? 'two' : 'one') + '.html';
+    if (/^Check a sticker price/.test(text)) return 'pages/calculator/default.html';
+    if (text === 'Change filters') return 'dialogs/filter-sheet/default.html';
+    if (text === 'Clear filters' || /^Remove filter/.test(name) || is('nomatch__way')) return dialogDrawn ? 'dialogs/filter-sheet/default.html' : 'pages/leaderboard/default.html';
+    if (is('chip')) return dialogDrawn ? 'dialogs/filter-sheet/selected.html' : 'pages/leaderboard/filtered.html';
+    if (button.closest('.closed, .nomatch') || is('btn--quiet')) return dossier(name);
+    return null;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('button'), function (button, index) {
+    var own = Array.prototype.some.call(button.attributes, function (a) { return a.name.indexOf('data-') === 0; });
+    if (own || button.disabled || button.type === 'submit' && button.form || button.closest('.mock-bar, [inert]')) return;
+    var target = answer(button);
+    if (!target) return;
+    if (!button.id) button.id = 'act-' + index;
+    button.setAttribute('data-answers', target);
+    button.addEventListener('click', function () {
+      var extra = here();
+      // Filtering inside the open sheet keeps the way back to the page the sheet came from.
+      if (button.closest('[data-dialog]') && params.get('back')) extra.back = params.get('back');
+      if (/^dialogs\//.test(target)) extra.from = button.id;
+      location.href = carried('../../' + target, extra);
+    });
+  });
+
   document.addEventListener('click', function (event) {
     var link = event.target.closest('a[href]');
     if (!link || link.closest('.mock-bar')) return;
     var href = link.getAttribute('href');
     if (/^(https?:|#)/.test(href)) return;
     var extra = {};
-    if (link.hasAttribute('data-opens')) extra.from = link.id;
-    if (link.hasAttribute('data-dialog-close') && from) extra.focus = from;
+    if (link.hasAttribute('data-opens')) {
+      extra.from = link.id;
+      // A dialog closes back to the page it was opened from, not to the one drawn behind it.
+      Object.assign(extra, here());
+    }
+    if (link.hasAttribute('data-dialog-close')) {
+      if (from) extra.focus = from;
+      href = closeHref(link);
+    }
     // An SVG link's href is read-only as a property, so set the attribute.
     link.setAttribute('href', carried(href, extra));
   });
@@ -122,7 +186,7 @@
     if (!dialog) return;
     if (event.key === 'Escape') {
       var close = dialog.querySelector('[data-dialog-close]');
-      if (close) location.href = carried(close.getAttribute('href'), from ? { focus: from } : {});
+      if (close) location.href = carried(closeHref(close), from ? { focus: from } : {});
     }
     if (event.key === 'Tab') {
       var items = Array.prototype.filter.call(dialog.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]'),
@@ -194,7 +258,7 @@
   document.addEventListener('click', function (event) {
     if (!dialog || !event.target.classList || !event.target.classList.contains('scrim')) return;
     var close = dialog.querySelector('[data-dialog-close]');
-    if (close) location.href = carried(close.getAttribute('href'), from ? { focus: from } : {});
+    if (close) location.href = carried(closeHref(close), from ? { focus: from } : {});
   });
 
   document.querySelectorAll('[data-select]').forEach(function (field) {
@@ -216,7 +280,8 @@
       event.preventDefault();
       var typed = [basis.value, read('price'), read('count'), read('grams'), read('yld')].join('|');
       var example = { 'pack|4.99||113|': 'result-pack', 'lb|4.79|||62': 'result-yield', 'fillets|12.00|2|170|': 'result-fillets', 'pack|9,99||0|': 'invalid' }[typed];
-      if (example) location.href = carried(example + '.html?focus=price');
+      // The home page carries the same calculator, so the path is spelled out.
+      if (example) location.href = carried('../../pages/calculator/' + example + '.html?focus=price');
     });
   }
 
