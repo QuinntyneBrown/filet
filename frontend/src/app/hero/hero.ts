@@ -6,7 +6,8 @@ import { lastCatch, selectHero } from '../domain/hero';
 import { listOffers, type Listed } from '../domain/leaderboard';
 import { longDate, shortDate, SPECIES_NAMES, storeName } from '../offer-row/offer-view';
 import { torontoDate } from '../domain/offer-status';
-import { CLOCK } from '../time/clock';
+import { Countdown } from '../countdown/countdown';
+import { TimeStore } from '../time/time-store';
 import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
 
@@ -43,6 +44,7 @@ const together = new Intl.ListFormat('en-CA', { style: 'long', type: 'conjunctio
 /** The Catch of the Week: the best fresh fillet deal today, or plainly that there is none (L2-001). */
 @Component({
   selector: 'app-hero',
+  imports: [Countdown],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
@@ -52,10 +54,10 @@ export class Hero {
   readonly revealLapsed = output<void>();
   readonly checkSticker = output<void>();
 
-  private readonly clock = inject(CLOCK);
+  private readonly time = inject(TimeStore);
   private readonly units = inject(UnitStore);
 
-  private readonly listed = computed(() => listOffers(this.catalog().offers, this.catalog().stores, this.clock.now()));
+  private readonly listed = computed(() => listOffers(this.catalog().offers, this.catalog().stores, this.time.asOf()));
   private readonly selection = computed(() => selectHero(this.listed()));
 
   private price(entry: Listed) {
@@ -87,6 +89,9 @@ export class Hero {
       serving: `${unitPrices(offer)!.perServing} / 170g`,
       advertised: `${dollars(offer.price)} per ${offer.advertisedUnit.replace(/\s*\(.*\)$/, '')}`,
       condition: offer.memberCondition ?? null,
+      end: offer.window?.to ?? null,
+      expiresAt: hero.status.expiresAt,
+      lastDay: hero.status.kind === 'endsToday',
       directions: directionsUrls(store.address),
       verified: shortDate(verified),
       verifiedOn: longDate(verified),

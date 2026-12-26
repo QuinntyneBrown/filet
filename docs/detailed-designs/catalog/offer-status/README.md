@@ -21,8 +21,8 @@ This feature is the single place that decides status. Lists, the hero, the media
 - **`torontoInstant(date, hour = 0)`** — UTC instant of that hour on that date, which applies the daylight saving offset in force.
 - **Effective now** — `offerStatus` itself uses the later of the device instant and the offer's `verifiedAt`, so no caller can leave it out.
 - **`offerStatus(offer, now)`** — pure function returning kind, expiry instant and age in days.
-- **`TimeStore`** — service holding a `now` signal, updated every 30 s, at the next expiry instant and on `visibilitychange`. A second signal, `boundaryKey`, changes only when some offer changes status or the Toronto date changes.
-- **`OfferIndex`** — computed view that joins offers, stores, status, unit price and score. It recomputes on `boundaryKey`, not on each tick.
+- **`TimeStore`** — service holding a `now` signal, updated every second and on `visibilitychange`, for countdowns only. A second signal, `asOf`, holds the instant statuses are judged at; it moves only when Toronto midnight is passed (or the clock is set back), which is the only time a status can change.
+- **`OfferIndex`** — computed view that joins offers, stores, status, unit price and score. It recomputes on `asOf`, not on each tick.
 
 ### Interfaces
 
@@ -30,7 +30,7 @@ This feature is the single place that decides status. Lists, the hero, the media
 |---|---|
 | `offerStatus(offer, now)` | `{kind: 'upcoming' \| 'active' \| 'endsToday' \| 'expired' \| 'stale'; expiresAt: number; ageDays: number}` |
 | `isCurrent(status)` | true for `active` and `endsToday` |
-| `TimeStore.now`, `TimeStore.boundaryKey` | read-only signals |
+| `TimeStore.now`, `TimeStore.asOf` | read-only signals |
 
 For a windowless offer, `active` covers ages 0 to 7 and `expiresAt` is the start of the eighth Toronto day after verification (`L2-033`, assumption A-03).
 
@@ -83,6 +83,6 @@ Time enters through `Clock` only, which keeps every status decision testable.
 
 ### Behaviour — an offer lapses while the page is open
 
-The tick that crosses an expiry instant changes `boundaryKey`, and the views recompute once.
+The tick that passes Toronto midnight moves `asOf`, and the views recompute once.
 
 ![Sequence diagram: an offer lapses while the page is open](diagrams/sequence-boundary.png)

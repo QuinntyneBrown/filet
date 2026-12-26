@@ -92,7 +92,8 @@ test('L2-016.6 with 200 offers on a slow processor the announced count matches t
     served.offers = Array.from({ length: 200 }, (_, i) => ({ ...source[i % source.length], id: `${source[i % source.length].id}-${i}` }));
   });
   await home.open();
-  await expect(board.ranked().first()).toBeVisible();
+  // Timed on the whole list, not while its rows are still arriving.
+  await board.drawn();
   await expect(board.count()).toHaveAttribute('aria-live', 'polite');
   await home.throttleCpu(4);
   // On, off and on again: narrowing and widening both count.

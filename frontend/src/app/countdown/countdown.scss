@@ -1,0 +1,4 @@
+/* The paragraph takes its place in the panel as if this element were not there. */
+:host {
+  display: contents;
+}

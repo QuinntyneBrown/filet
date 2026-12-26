@@ -29,13 +29,14 @@
             <li class="badge">{{ badge }}</li>
           }
         </ul>
+        <app-countdown [end]="deal.end" [expiresAt]="deal.expiresAt" [lastDay]="deal.lastDay" [verified]="deal.verified" />
         @if (deal.condition) {
           <p class="slab__what">{{ deal.condition }}</p>
         }
         <div class="slab__go">
-          <a class="slab__dir" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Get directions to ' + deal.name + ' in Google Maps'">Get directions</a>
+          <a class="slab__dir" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Get directions to ' + deal.name + ' in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="17"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Get directions</a>
           <p>
-            Verified {{ deal.verified }}<br />
+            <svg aria-hidden="true" class="icon" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Verified {{ deal.verified }}<br />
             @if (deal.sourceUrl; as url) {
               <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Check the source for ' + deal.product + ' at ' + deal.name">Source</a>
             } @else {
@@ -60,7 +61,7 @@
           </div>
         </dl>
         <div class="ticketfacts__actions">
-          <a class="btn btn--primary" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Google Maps'">Google Maps</a>
+          <a class="btn btn--primary" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="17"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Google Maps</a>
           <a class="btn" [href]="deal.directions.apple" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Apple Maps'">Apple Maps</a>
         </div>
         <p class="ticketfacts__source">

@@ -48,6 +48,11 @@ export class Calculator {
       .locator('strong');
   }
 
+  /** How the result sits against the Catch of the Week. */
+  versusHero() {
+    return this.root().getByTestId('versus-hero');
+  }
+
   /** What stands where the result will be, while there is none. */
   waiting() {
     return this.root().getByTestId('waiting');

@@ -9,7 +9,7 @@ import { TruthCalculator } from '../truth-calculator/truth-calculator';
 import { storeCounts } from '../domain/leaderboard';
 import { statusCounts } from '../domain/offer-status';
 import { longDate } from '../offer-row/offer-view';
-import { CLOCK } from '../time/clock';
+import { TimeStore } from '../time/time-store';
 
 @Component({
   selector: 'app-home',
@@ -19,7 +19,7 @@ import { CLOCK } from '../time/clock';
 })
 export class Home {
   private readonly repository = inject(CatalogRepository);
-  private readonly clock = inject(CLOCK);
+  private readonly time = inject(TimeStore);
   private readonly injector = inject(Injector);
   private readonly region = viewChild.required<ElementRef<HTMLElement>>('region');
 
@@ -49,7 +49,7 @@ export class Home {
     const { catalog, rejected } = state;
     return {
       catalog,
-      ...statusCounts(catalog.offers, this.clock.now()),
+      ...statusCounts(catalog.offers, this.time.asOf()),
       stores: storeCounts(catalog.stores),
       verified: longDate(catalog.metadata.verifiedDate),
       rejected: rejected.length,

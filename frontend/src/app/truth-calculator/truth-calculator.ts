@@ -2,10 +2,13 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
 import { parseCalculatorField, type FieldKind } from '../domain/calculator-input';
-import { calculate, type CalcBasis } from '../domain/calculator';
+import { calculate, compareToHero, typedPerKg, type CalcBasis } from '../domain/calculator';
 import type { Catalog } from '../domain/catalog.ts';
-import type { Rational } from '../domain/conversion';
-import { CLOCK } from '../time/clock';
+import { pricePerKg, unitPrices, type Rational } from '../domain/conversion';
+import { selectHero } from '../domain/hero';
+import { listOffers } from '../domain/leaderboard';
+import { storeName } from '../offer-row/offer-view';
+import { TimeStore } from '../time/time-store';
 import { calculatorPresets, type Preset } from './calculator-presets';
 
 const EMPTY = { price: '', basis: 'lb' as string, count: '', grams: '', yield: '' };
@@ -35,11 +38,19 @@ export class TruthCalculator {
 
   private readonly price = viewChild.required<ElementRef<HTMLInputElement>>('price');
 
-  private readonly clock = inject(CLOCK);
+  private readonly time = inject(TimeStore);
   private readonly model = signal({ ...EMPTY });
   protected readonly fields = form(this.model);
 
-  protected readonly presets = computed(() => calculatorPresets(this.catalog(), this.clock.now()));
+  protected readonly presets = computed(() => calculatorPresets(this.catalog(), this.time.asOf()));
+
+  private readonly hero = computed(() => {
+    const { offers, stores } = this.catalog();
+    const deal = selectHero(listOffers(offers, stores, this.time.asOf()))?.hero;
+    if (!deal) return null;
+    const perKg = pricePerKg(deal.offer)!;
+    return { perKg, shown: unitPrices(deal.offer)!.perKg, store: storeName(deal.store).name };
+  });
 
   protected readonly basis = computed(() => this.model().basis as CalcBasis);
   private readonly needs = computed(() => ({
@@ -72,11 +83,18 @@ export class TruthCalculator {
     const fields = [parsed.price, parsed.count, parsed.grams, parsed.yield];
     if (fields.some((field) => field && 'error' in field)) return null;
     const value = (name: Name) => (parsed[name] as { value: Rational } | null)?.value;
-    const figures = calculate({ cents: value('price')!, basis: this.basis(), grams: value('grams'), count: value('count'), yieldPercent: value('yield') });
+    const input = { cents: value('price')!, basis: this.basis(), grams: value('grams'), count: value('count'), yieldPercent: value('yield') };
+    const figures = calculate(input);
+    const hero = this.hero();
     const { price, grams, count } = this.model();
     const typed = price.trim().replace(/^\$/, '').trim();
     const shown = `$${Number(typed).toFixed(2)}`;
-    return { ...figures, working: working(this.basis(), shown, grams.trim(), count.trim()), yield: this.model().yield.trim() };
+    return {
+      ...figures,
+      working: working(this.basis(), shown, grams.trim(), count.trim()),
+      yield: this.model().yield.trim(),
+      versus: hero && { ...compareToHero(typedPerKg(input), hero.perKg), heroPerKg: hero.shown, store: hero.store },
+    };
   });
 
   /** What stands in the result's place. */

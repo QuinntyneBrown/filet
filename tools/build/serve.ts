@@ -14,6 +14,19 @@ const types: Record<string, string> = {
   '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8',
 };
+// Compressing is slow and synchronous: done for every request it queues a page's later files behind other pages'.
+const packed = new Map<string, { stamp: number; body: Buffer }>();
+function compressed(file: string, encoding: 'br' | 'gzip'): Buffer {
+  const stamp = statSync(file).mtimeMs;
+  const key = `${encoding} ${file}`;
+  let held = packed.get(key);
+  if (held?.stamp !== stamp) {
+    const raw = readFileSync(file);
+    packed.set(key, (held = { stamp, body: encoding === 'br' ? brotliCompressSync(raw) : gzipSync(raw) }));
+  }
+  return held.body;
+}
+
 const isFile = (file: string) => existsSync(file) && statSync(file).isFile();
 
 createServer((request, response) => {
@@ -46,8 +59,8 @@ createServer((request, response) => {
   let body: Buffer = readFileSync(file);
   if (/text|javascript|json|svg|manifest/.test(type)) {
     const accept = String(request.headers['accept-encoding'] ?? '');
-    if (accept.includes('br')) [body, headers['content-encoding']] = [brotliCompressSync(body), 'br'];
-    else if (accept.includes('gzip')) [body, headers['content-encoding']] = [gzipSync(body), 'gzip'];
+    if (accept.includes('br')) [body, headers['content-encoding']] = [compressed(file, 'br'), 'br'];
+    else if (accept.includes('gzip')) [body, headers['content-encoding']] = [compressed(file, 'gzip'), 'gzip'];
   }
   headers['content-length'] = String(body.length);
   response.writeHead(status, headers).end(request.method === 'HEAD' ? undefined : body);

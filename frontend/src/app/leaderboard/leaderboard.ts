@@ -14,7 +14,7 @@ import { OfferRow } from '../offer-row/offer-row';
 import { longDate, offerView, storeName } from '../offer-row/offer-view';
 import { ScoreDialog } from '../score-dialog/score-dialog';
 import { UnpricedStores } from '../unpriced-stores/unpriced-stores';
-import { CLOCK } from '../time/clock';
+import { TimeStore } from '../time/time-store';
 import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
 
@@ -34,7 +34,7 @@ export class Leaderboard {
   readonly catalog = input.required<Catalog>();
   readonly coverage = input('');
 
-  private readonly clock = inject(CLOCK);
+  private readonly time = inject(TimeStore);
   private readonly injector = inject(Injector);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
@@ -42,7 +42,7 @@ export class Leaderboard {
   private readonly units = inject(UnitStore);
   protected readonly per = computed(() => UNIT_NAMES[this.units.unit()].per);
 
-  private readonly listed = computed(() => listOffers(this.catalog().offers, this.catalog().stores, this.clock.now()));
+  private readonly listed = computed(() => listOffers(this.catalog().offers, this.catalog().stores, this.time.asOf()));
 
   /** Lapsed offers stay out of sight until asked for. Not stored: the next visit starts without them. */
   protected readonly showLapsed = signal(false);

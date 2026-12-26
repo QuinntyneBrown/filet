@@ -94,6 +94,16 @@
               </dl>
             }
           </div>
+          @if (result.versus; as versus) {
+            <p class="calc__verdict" data-testid="versus-hero">
+              @if (versus.direction === 'the same') {
+                <strong>The same as</strong>
+              } @else {
+                <strong>{{ versus.delta }}/kg ({{ versus.percent }}%) {{ versus.direction }} than</strong>
+              }
+              the Catch of the Week, {{ versus.heroPerKg }}/kg at {{ versus.store }}.
+            </p>
+          }
           @if (example(); as example) {
             <p class="calc__from" data-testid="example-source">
               {{ example.source }}

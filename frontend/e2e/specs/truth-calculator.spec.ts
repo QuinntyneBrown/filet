@@ -101,3 +101,26 @@ for (const theme of ['light', 'dark'] as const) {
     }
   });
 }
+
+for (const [price, basis, verdict] of [
+  ['25', 'per kg', '$5.42/kg (27.7%) higher than the Catch of the Week, $19.58/kg at Loblaws.'],
+  ['15', 'per kg', '$4.58/kg (23.4%) lower than the Catch of the Week, $19.58/kg at Loblaws.'],
+  ['8.88', 'per lb', 'The same as the Catch of the Week, $19.58/kg at Loblaws.'],
+] as const) {
+  test(`L2-010.4 ${price} ${basis} is compared with the current hero`, async ({ page }) => {
+    const calculator = new Calculator(page);
+    await new HomePage(page).open();
+    await calculator.chooseBasis(basis);
+    await calculator.fill('Price ($)', price);
+    await expect(calculator.versusHero()).toHaveText(verdict);
+  });
+}
+
+test('L2-010.4 with no current hero the result makes no comparison', async ({ page }) => {
+  const calculator = new Calculator(page);
+  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00-05:00'));
+  await new HomePage(page).open();
+  await calculator.fill('Price ($)', '12');
+  await expect(calculator.result()).toBeVisible();
+  await expect(calculator.versusHero()).toHaveCount(0);
+});

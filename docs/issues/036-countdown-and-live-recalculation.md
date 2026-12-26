@@ -1,6 +1,6 @@
 # 036 — Count down and recalculate when a flyer lapses
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** #029, #035
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** #029, #035
 
 **Build step:** B07 Catch of the Week hero. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -72,16 +72,23 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
+
+**Built (2026-12-26).**
+
+- Countdown, midnight recalculation, the calculator's comparison and the time-zone check are covered by `hero-countdown.spec.ts`, `flyer-time.spec.ts` and `truth-calculator.spec.ts`. Before the code, 11 cases failed because the countdown and comparison line did not exist; "no hero, no comparison" passed from the start.
+- `L2-053.3`: [memory profile](../reviews/memory-profile.md), scripted over the running build rather than driven by hand.
+- Steps 3 to 5 needed no change: the countdown and verdict were already in Magic Patterns, the mocks and the design system.
+- No toast announces a lapse. No criterion in scope asks for one; the `deal-lapsed` mock is unbuilt.
 
 - `L2-053.3` is a recorded manual memory profile.
 - Use `page.clock`; never sleep.

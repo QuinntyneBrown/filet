@@ -15,9 +15,9 @@ The hero shows the store, price, saving, cut and species, drive estimate, time l
 ### Components
 
 - **`selectHero(views)`** — pure function returning the hero, the other offers at the same cent price, the median, the saving and the set size, or `null`.
-- **`HeroComponent`** — reads the selection from `HeroStore` and renders either the deal or the no-deal panel.
-- **`HeroStore`** — computed signals over `OfferIndex`; recalculates on `boundaryKey`.
-- **`CountdownComponent`** — reads `TimeStore.now` and formats the time left. It is the only hero element that updates on each tick.
+- **`Hero`** (view) — renders either the deal or the no-deal panel.
+- **`Hero`** — computed signals over the listed offers and `selectHero`; recalculates when `TimeStore.asOf` moves.
+- **`Countdown`** — reads `TimeStore.now` and formats the time left. It is the only hero element that updates on each tick.
 - **`ProvenanceComponent`**, **`DirectionsComponent`** — shared, described in [guide and provenance](../../trust/guide-verification/README.md) and [radar and dossier](../../stores/radar-dossier/README.md).
 
 ### Interfaces
