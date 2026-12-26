@@ -1,0 +1,26 @@
+<div class="nomatch" role="region" aria-label="No matches">
+  <div class="nomatch__head">
+    <svg aria-hidden="true" class="nomatch__ice" preserveAspectRatio="xMidYMax slice" viewBox="-180 0 720 104"><g transform="translate(-360 0)"><path d="M0 104V82l26-13 22 8 30-17 28 11 24-8 30 9 34-14 30 13 34-11 28 10 30-1326 12L360 82v42Z" fill="var(--color-art-dcecf1)"></path><path d="M26 69l12 20-26 6ZM78 60l18 16-30 8ZM130 63l8 22-28-4ZM196 58l14 20-32 5ZM260 60l6 24-30-7ZM318 59l10 22-28 1Z" fill="var(--color-art-white)"></path><path d="M48 77l18 19H36ZM158 72l22 24-34-3ZM228 71l20 18-26 8ZM290 70l14 24-30-6ZM342 71l18 14v12l-30-8Z" fill="var(--color-art-a9c9d5)"></path></g><g transform="translate(360 0)"><path d="M0 104V82l26-13 22 8 30-17 28 11 24-8 30 9 34-14 30 13 34-11 28 10 30-1326 12L360 82v42Z" fill="var(--color-art-dcecf1)"></path><path d="M26 69l12 20-26 6ZM78 60l18 16-30 8ZM130 63l8 22-28-4ZM196 58l14 20-32 5ZM260 60l6 24-30-7ZM318 59l10 22-28 1Z" fill="var(--color-art-white)"></path><path d="M48 77l18 19H36ZM158 72l22 24-34-3ZM228 71l20 18-26 8ZM290 70l14 24-30-6ZM342 71l18 14v12l-30-8Z" fill="var(--color-art-a9c9d5)"></path></g><path d="M0 104V82l26-13 22 8 30-17 28 11 24-8 30 9 34-14 30 13 34-11 28 10 30-1326 12L360 82v42Z" fill="var(--color-art-dcecf1)"></path><path d="M26 69l12 20-26 6ZM78 60l18 16-30 8ZM130 63l8 22-28-4ZM196 58l14 20-32 5ZM260 60l6 24-30-7ZM318 59l10 22-28 1Z" fill="var(--color-art-white)"></path><path d="M48 77l18 19H36ZM158 72l22 24-34-3ZM228 71l20 18-26 8ZM290 70l14 24-30-6ZM342 71l18 14v12l-30-8Z" fill="var(--color-art-a9c9d5)"></path><path d="M180 62v34" stroke="var(--color-art-13232c)" stroke-linecap="round" stroke-width="5"></path><g transform="rotate(-4 180 38)"><rect fill="var(--color-marble-fixed)" height="56" rx="6" stroke="var(--color-art-13232c)" stroke-width="2.5" width="136" x="112" y="10"></rect><text class="nomatch__sign" lang="it" text-anchor="middle" x="180" y="49">niente</text></g></svg>
+    <h3>Not today, <span lang="it">amico</span>.</h3>
+    <p>None of the current offers is {{ summary() }}.</p>
+  </div>
+  @if (ways().length) {
+    <p class="nomatch__lede">Give a little on one thing:</p>
+    <ul class="nomatch__ways">
+      @for (way of ways(); track way.key) {
+        <li>
+          <button class="nomatch__way" type="button" (click)="taken.emit(way.without)">
+            <span class="nomatch__drop">{{ way.drop }}</span>
+            <span class="nomatch__price">{{ way.amount }}@if (way.unit) {<small>/{{ way.unit }}</small>}</span>
+            <span class="nomatch__what">{{ way.what }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <div class="nomatch__acts">
+    <button class="btn btn--primary" type="button" (click)="cleared.emit()">Clear filters</button>
+    <button class="btn" type="button" (click)="changed.emit()">Change filters</button>
+  </div>
+  <p class="nomatch__proof">Prices verified on {{ verified() }}.</p>
+</div>

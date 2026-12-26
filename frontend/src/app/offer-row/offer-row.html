@@ -9,13 +9,7 @@
     <p class="ledger__lead">{{ lead() }}</p>
   </div>
 }
-<div class="ledger__rank" data-testid="rank" [class.ledger__rank--none]="offer().rank === null">
-  @if (offer().rank !== null) {
-    <span class="visually-hidden">Rank </span>{{ offer().rank }}
-  } @else {
-    <span class="visually-hidden">Unranked</span>
-  }
-</div>
+<ng-content />
 <div class="ledger__main">
   <p class="ledger__store">
     <span data-testid="store">{{ offer().store }}</span>&ngsp;

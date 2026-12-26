@@ -10,9 +10,16 @@ export interface Board { ranked: Ranked[]; unranked: Listed[]; lapsed: Listed[];
 /** A price the check flagged as out of line with the retailer's own prices; it is listed but never ranked. */
 export const isAnomaly = (offer: Offer) => offer.verification === 'verified_with_anomaly_caveat';
 
+const known = new WeakMap<Offer, bigint | null>();
+
+/** Worked out once per offer: sorting and ranking ask for it over and over. */
 const perKgCents = (offer: Offer) => {
-  const perKg = pricePerKg(offer);
-  return perKg ? wholeCents(perKg) : null;
+  let cents = known.get(offer);
+  if (cents === undefined) {
+    const perKg = pricePerKg(offer);
+    known.set(offer, (cents = perKg ? wholeCents(perKg) : null));
+  }
+  return cents;
 };
 
 /** Nearest first, then by id, so the order never depends on the catalog's. */
@@ -32,12 +39,31 @@ export function listOffers(offers: Offer[], stores: Store[], now: number): Liste
   return offers.map((offer) => ({ offer, store: byId.get(offer.storeId)!, status: offerStatus(offer, now) }));
 }
 
+/** Competition ranking of a list already in price order: equal cent prices share a rank and the next one skips. */
+function rank(ordered: Listed[]): Ranked[] {
+  const places: Ranked[] = [];
+  let previous: bigint | null = null;
+  ordered.forEach((entry, i) => {
+    const cents = perKgCents(entry.offer);
+    places.push({ ...entry, rank: cents === previous ? places[i - 1].rank : i + 1 });
+    previous = cents;
+  });
+  return places;
+}
+
+/** A place in a list that stays whole: an offer the filters leave out has no place and no rank. */
+export type Placed = Listed & { shown: boolean; rank: number | null };
+
+/** Which offers of a price-ordered list are shown, the ranks closing up over the rest. Nothing is sorted again. */
+export function place(ordered: Listed[], keep: (entry: Listed) => boolean): Placed[] {
+  const ranks = new Map(rank(ordered.filter(keep)).map((entry) => [entry.offer.id, entry.rank]));
+  return ordered.map((entry) => ({ ...entry, shown: ranks.has(entry.offer.id), rank: ranks.get(entry.offer.id) ?? null }));
+}
+
 export function board(listed: Listed[]): Board {
   const current = listed.filter((entry) => isCurrent(entry.status)).sort(byPrice);
   const rankable = (entry: Listed) => !isAnomaly(entry.offer) && perKgCents(entry.offer) !== null;
-  const prices = current.filter(rankable).map((entry) => perKgCents(entry.offer));
-  // Competition ranking: equal cent prices share a rank and the next rank skips past them.
-  const ranked = current.filter(rankable).map((entry) => ({ ...entry, rank: prices.indexOf(perKgCents(entry.offer)) + 1 }));
+  const ranked = rank(current.filter(rankable));
   // Lapsed offers are kept apart and are never ranked (L2-030, L2-033).
   const lapsed = listed.filter((entry) => entry.status.kind === 'expired' || entry.status.kind === 'stale').sort(byPrice);
   // Flyers that have not started are listed only as starting soon (L2-033.6).

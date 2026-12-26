@@ -1,0 +1,74 @@
+import type { Page } from '@playwright/test';
+
+export type ChipGroup = 'Species' | 'Cut';
+export type SelectName = 'Harvest' | 'State' | 'Max driving distance' | 'Store';
+
+/** The filter controls and the chips of the filters that are on. */
+export class FilterRibbon {
+  constructor(private readonly page: Page) {}
+
+  private board() {
+    return this.page.getByRole('region', { name: 'Salmon price leaderboard' });
+  }
+
+  /** A species or cut choice; its name ends with the number of offers it has. */
+  option(group: ChipGroup, label: string) {
+    return this.board().getByRole('group', { name: group }).getByRole('button', { name: new RegExp(`^${label.replace('/', '\\/')} \\d+$`) });
+  }
+
+  select(name: SelectName) {
+    return this.board().getByRole('combobox', { name });
+  }
+
+  selectOption(name: SelectName, label: string | RegExp) {
+    return this.select(name).locator('option', { hasText: label });
+  }
+
+  async choose(group: ChipGroup, label: string) {
+    await this.option(group, label).click();
+  }
+
+  async set(name: SelectName, value: string) {
+    await this.select(name).selectOption(value);
+  }
+
+  chip(label: string) {
+    return this.page.getByRole('button', { name: `Remove filter: ${label}`, exact: true });
+  }
+
+  chips() {
+    return this.page.getByRole('button', { name: /^Remove filter: / });
+  }
+
+  clearControl() {
+    return this.board().getByRole('button', { name: 'Clear filters' });
+  }
+
+  async clear() {
+    await this.clearControl().first().click();
+  }
+
+  /**
+   * Activates a species or cut choice inside the page and returns the milliseconds until the count
+   * has changed and the new list has been laid out.
+   */
+  async timeChoice(group: ChipGroup, label: string): Promise<number> {
+    const choice = await this.option(group, label).elementHandle();
+    return this.page.evaluate(
+      (button) =>
+        new Promise<number>((resolve) => {
+          const count = document.querySelector('[data-testid="board-count"]')!;
+          const before = count.textContent;
+          const start = performance.now();
+          new MutationObserver((_, observer) => {
+            if (count.textContent === before) return;
+            observer.disconnect();
+            void document.body.offsetHeight;
+            resolve(performance.now() - start);
+          }).observe(count, { childList: true, subtree: true, characterData: true });
+          (button as HTMLButtonElement).click();
+        }),
+      choice!,
+    );
+  }
+}

@@ -16,12 +16,12 @@ The list shows honest gaps: unpriced stores appear with their audit note, and cl
 
 ### Components
 
-- **`LeaderboardStore`** — holds `filters`, `sort` and `showLapsed` signals, and derives ranked, unranked, upcoming, lapsed and unpriced lists.
-- **`applyFilters`**, **`sortOffers`**, **`assignRanks`** — pure functions.
+- **`LeaderboardComponent`** holds the `filters`, `sort` and `showLapsed` signals and derives the lists; there is no separate store.
+- **`applyFilters`**, **`matches`**, **`activeFilters`**, **`optionCounts`** (`domain/filters.ts`) and **`board`**, **`place`** (`domain/leaderboard.ts`) — pure functions. The board is sorted once; `place` hides the offers a filter leaves out and closes up the ranks. Hidden rows stay in the DOM and the rank is handed into each row, so a filter change redraws no row (`L2-016.6`). In a list over 100 ranked offers, rows past the sixth use `content-visibility: auto`.
 - **`LeaderboardComponent`** — renders the design system's price ledger: one ordered list of ranked offers, then the unranked list. Below 768px each entry is a single-column card; from 768px the advertised price and serving cost move into their own column (`L2-006.6`). No table is used, so there is one DOM for every width.
 - **`board`**, **`listOffers`** (`domain/leaderboard.ts`) — pure functions that split current offers into ranked and unranked and assign competition ranks.
 - **`OfferRowComponent`** — one offer; `offerView` builds its text from the catalog. A "More" button discloses product, origin, caveat and dated provenance. The row shows the Il Taglio score or "Not rated" with its reason; flyers that have not started are listed only under "Starting soon", and "Sort by" offers price or score. The store dossier control (#037) and the "Compare" (#040) and "Add to La Mia Lista" (#042) actions are added by their issues.
-- **`FilterRibbonComponent`** — checkboxes, radio groups and selects, with counts and removable chips.
+- **`FilterRibbonComponent`** — toggle chips for species and cut, selects for harvest, state, distance and store, with counts. **`ActiveFiltersComponent`** shows the removable chips and "Clear filters"; **`NoMatchesComponent`** names the filters and offers each one whose removal alone returns offers (`L2-044.4`).
 - **`FilterSheetComponent`** — opens below 768px and hosts the same ribbon inside the shared `DrawerComponent`. A sheet that is already open stays mounted when the width crosses 768px, with its content and focus, until it is closed (`L2-051`).
 - **`UnpricedStoresComponent`** — lists stores without a current price and the reason.
 
@@ -29,7 +29,7 @@ The list shows honest gaps: unpriced stores appear with their audit note, and cl
 
 | Interface | Contract |
 |---|---|
-| `Filters` | `{species: Set; cut: Set; harvest; state; maxKm: 2\|5\|8\|10\|15\|null; stores: Set}` |
+| `Filters` | `{species: Set; cut: Set; harvest; state; maxKm: 2\|5\|8\|10\|15\|null; store: string\|null}` — one store at a time, as the mock's select draws it |
 | `applyFilters(views, filters)` | OR within a filter, AND across filters |
 | `sortOffers(views, sort)` | `'price'` (default), `'value'`, `'drive'`; unranked after ranked |
 | `assignRanks(sorted)` | competition ranking: equal cent `$/kg` share a rank under price sort |

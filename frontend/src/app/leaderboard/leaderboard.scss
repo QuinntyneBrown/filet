@@ -11,3 +11,13 @@
 .dock__sort {
   grid-template-columns: repeat(2, 1fr);
 }
+
+/* The design system sets these as flex or grid boxes, which would otherwise win over `hidden`. */
+[hidden] {
+  display: none !important;
+}
+
+/* The rank is handed into each row, so that when a filter moves the ranks up no row redraws (L2-016.6). */
+.ledger__rank--none::before {
+  content: '–';
+}

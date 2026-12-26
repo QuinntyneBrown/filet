@@ -1,0 +1,10 @@
+@if (active().length) {
+  <div class="filters__chips board__spaced-top">
+    @for (filter of active(); track filter.key; let i = $index) {
+      <button class="chip" type="button" [attr.aria-label]="'Remove filter: ' + filter.label" (click)="remove(filter, i)">{{ filter.label }} ×</button>
+    }
+    @if (clearable()) {
+      <button class="btn btn--sm btn--quiet" type="button" (click)="cleared.emit()">Clear filters</button>
+    }
+  </div>
+}

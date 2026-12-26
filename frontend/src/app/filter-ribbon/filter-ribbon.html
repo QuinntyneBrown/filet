@@ -1,0 +1,64 @@
+<fieldset class="filters__group">
+  <legend class="filters__legend">Species</legend>
+  <div class="filters__chips">
+    @for (choice of species; track choice.key) {
+      <button class="chip" type="button" [attr.aria-pressed]="filters().species.has(choice.key)"
+        [disabled]="!counts().species[choice.key] && !filters().species.has(choice.key)" (click)="toggleSpecies(choice.key)">
+        {{ choice.label }} <span class="chip__count">{{ counts().species[choice.key] }}</span>
+      </button>
+    }
+  </div>
+</fieldset>
+<fieldset class="filters__group">
+  <legend class="filters__legend">Cut</legend>
+  <div class="filters__chips">
+    @for (choice of cuts; track choice.key) {
+      <button class="chip" type="button" [attr.aria-pressed]="filters().cut.has(choice.key)"
+        [disabled]="!counts().cut[choice.key] && !filters().cut.has(choice.key)" (click)="toggleCut(choice.key)">
+        {{ choice.label }} <span class="chip__count">{{ counts().cut[choice.key] }}</span>
+      </button>
+    }
+  </div>
+</fieldset>
+<div class="filters__selects">
+  <label class="ribbon__label">
+    Harvest
+    <select (change)="set('harvest', $event)">
+      <option value="any" [selected]="!filters().harvest">Any</option>
+      @for (choice of harvests; track choice.key) {
+        <option [value]="choice.key" [selected]="filters().harvest === choice.key" [disabled]="!counts().harvest[choice.key]">
+          {{ choice.label }}{{ counts().harvest[choice.key] ? '' : ' (0)' }}
+        </option>
+      }
+    </select>
+  </label>
+  <label class="ribbon__label">
+    State
+    <select (change)="set('state', $event)">
+      <option value="any" [selected]="!filters().state">Any</option>
+      @for (choice of states; track choice.key) {
+        <option [value]="choice.key" [selected]="filters().state === choice.key" [disabled]="!counts().state[choice.key]">
+          {{ choice.label }} ({{ counts().state[choice.key] }})
+        </option>
+      }
+    </select>
+  </label>
+  <label class="ribbon__label">
+    Max driving distance
+    <select (change)="set('maxKm', $event)">
+      <option value="" [selected]="filters().maxKm === null">Any</option>
+      @for (km of distances; track km) {
+        <option [value]="km" [selected]="filters().maxKm === km" [disabled]="!counts().maxKm[km]">{{ km }} km{{ counts().maxKm[km] ? '' : ' (0)' }}</option>
+      }
+    </select>
+  </label>
+  <label class="ribbon__label">
+    Store
+    <select (change)="set('store', $event)">
+      <option value="" [selected]="!filters().store">Every store</option>
+      @for (store of stores(); track store.id) {
+        <option [value]="store.id" [selected]="filters().store === store.id">{{ store.name }}</option>
+      }
+    </select>
+  </label>
+</div>

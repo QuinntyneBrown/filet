@@ -65,7 +65,7 @@ export type OfferView = ReturnType<typeof offerView>;
 
 const IN_UNIT = { lb: 'perLb', kg: 'perKg', '100g': 'per100g' } as const;
 
-export function offerView(entry: Listed, rank: number | null, unit: Unit, score?: Score) {
+export function offerView(entry: Listed, unit: Unit, score?: Score) {
   const { offer, store, status } = entry;
   const reason = notRatedReason(entry);
   const units = unitPrices(offer);
@@ -86,7 +86,6 @@ export function offerView(entry: Listed, rank: number | null, unit: Unit, score?
   const weights = offer.packageGrams;
   return {
     id: offer.id,
-    rank,
     score: score?.total ?? null,
     notRated: reason && NOT_RATED[reason],
     store: name,

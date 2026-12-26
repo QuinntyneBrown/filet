@@ -1,4 +1,5 @@
 // Traces to: L2-014, L2-015
+import { FilterRibbon } from '../components/filter-ribbon.component';
 import { Leaderboard } from '../components/leaderboard.component';
 import { ScoreDialog } from '../components/score-dialog.component';
 import { UnitSwitcher } from '../components/unit-switcher.component';
@@ -126,6 +127,21 @@ test('L2-015.3 How this is scored shows the four weights and component values, a
   await board.explainScore(row);
   await dialog.close();
   await expect(board.score(row)).toBeFocused();
+});
+
+// Traces to: L2-012 (criterion 3)
+test('L2-012.3 filters change no score', async ({ page }) => {
+  const board = new Leaderboard(page);
+  const ribbon = new FilterRibbon(page);
+  await new HomePage(page).open();
+  const before = await board.scores();
+  for (const apply of [() => ribbon.choose('Species', 'Atlantic'), () => ribbon.set('Max driving distance', '5')]) {
+    await apply();
+    await expect(ribbon.chips().first()).toBeVisible();
+    const after = await board.scores();
+    expect(Object.keys(after).length).toBeLessThan(Object.keys(before).length);
+    for (const [id, score] of Object.entries(after)) expect(score, id).toBe(before[id]);
+  }
 });
 
 test('L2-015.4 the unit changes no score', async ({ page }) => {

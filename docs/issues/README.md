@@ -45,7 +45,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [004](004-epic-verify-a-price.md) | Verify a price | Epic | Open | J04 | 4 days | — |
 | [005](005-epic-switch-price-units.md) | Switch price units | Epic | Completed | J05 | 3 days | — |
 | [006](006-epic-get-to-the-store.md) | Get to the store | Epic | Open | J06 | 5 days | — |
-| [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | Open | J07 | 3 days | — |
+| [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | In progress | J07 | 3 days | — |
 | [008](008-epic-check-flyer-math.md) | Check flyer math | Epic | Completed | J08 | 3 days | — |
 | [009](009-epic-judge-overall-value.md) | Judge overall value | Epic | Completed | J09 | 4 days | — |
 | [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Open | J10 | 4 days | — |
@@ -70,7 +70,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [029](029-calculator-validation.md) | Validate calculator input and recover | Slice | Completed | J08 | 1 day | #028 |
 | [030](030-il-taglio-domain.md) | Compute the Il Taglio score | Slice | Completed | J09 | 2 days | #019, #021, #022 |
 | [031](031-scores-and-explanation.md) | Show scores and explain them | Slice | Completed | J09 | 2 days | #024, #026, #027, #030 |
-| [032](032-leaderboard-filters.md) | Filter offers and recover from no matches | Slice | Open | J07 | 2 days | #031 |
+| [032](032-leaderboard-filters.md) | Filter offers and recover from no matches | Slice | Completed | J07 | 2 days | #031 |
 | [033](033-sort-and-filter-sheet.md) | Sort offers and fit the ribbon to any screen | Slice | Open | J07 | 1 day | #032 |
 | [034](034-hero-selection.md) | Select the Catch of the Week | Slice | Open | J01 | 3 days | #027, #031 |
 | [035](035-hero-content-and-saving.md) | Show the hero facts, saving and directions fast | Slice | Open | J01 | 3 days | #034 |

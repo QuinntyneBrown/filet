@@ -1,7 +1,13 @@
 <section aria-labelledby="board-title">
   <div class="board__head">
-    <h2 id="board-title">Salmon price leaderboard</h2>
-    <p class="board__count" data-testid="board-count">{{ rows().ranked.length + rows().unranked.length }} offers: {{ rows().ranked.length }} ranked, {{ rows().unranked.length }} unranked</p>
+    <h2 id="board-title" tabindex="-1" #heading>Salmon price leaderboard</h2>
+    <p class="board__count" data-testid="board-count" aria-live="polite">
+      @if (noMatches()) {
+        No offers match your filters
+      } @else {
+        {{ shown().total }} {{ shown().total === 1 ? 'offer' : 'offers' }}: {{ shown().ranked }} ranked, {{ shown().unranked }} unranked
+      }
+    </p>
   </div>
   <div class="ribbon">
     <label class="ribbon__label">
@@ -11,23 +17,34 @@
         <option value="value" lang="it" [selected]="sort() === 'value'">Highest Il Taglio</option>
       </select>
     </label>
+    <div class="ribbon__wide">
+      <app-filter-ribbon [(filters)]="filters" [counts]="counts()" [stores]="stores()" />
+    </div>
   </div>
+  <app-active-filters [active]="active()" (removed)="filters.set($event)" (cleared)="reset()" (emptied)="focusHeading()" />
   <div class="board__body region--tight">
+    @if (noMatches()) {
+      <app-no-matches [summary]="summary()" [ways]="ways()" [verified]="verified()" (taken)="reset($event)" (cleared)="reset()" (changed)="changeFilters()" />
+    }
     @if (rows().ranked.length) {
-      <div>
+      <div [hidden]="!shown().ranked">
         <p class="ledger__head" aria-hidden="true"><span>Store and cut</span><span data-testid="price-heading">Price {{ per() }}</span></p>
         <ol class="ledger" aria-label="Offers">
-          @for (row of rows().ranked; track row.id) {
-            <li app-offer-row [offer]="row" [lead]="$first ? (sort() === 'value' ? 'Top Il Taglio score' : 'Cheapest per kg') : null" (explain)="explain(row.id, $event)"></li>
+          @for (row of rows().ranked; track row.offer.id) {
+            <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown" [offer]="row.offer" [lead]="row.offer.id === leadId() ? (sort() === 'value' ? 'Top Il Taglio score' : 'Cheapest per kg') : null" (explain)="explain(row.offer.id, $event)">
+              <div class="ledger__rank" data-testid="rank"><span class="visually-hidden">Rank </span>{{ row.rank }}</div>
+            </li>
           }
         </ol>
       </div>
     }
     @if (rows().unranked.length) {
-      <h3 class="board__subheading board__spaced board__minor">Listed, not ranked</h3>
-      <ul class="ledger" aria-label="Listed, not ranked">
-        @for (row of rows().unranked; track row.id) {
-          <li app-offer-row [offer]="row" (explain)="explain(row.id, $event)"></li>
+      <h3 class="board__subheading board__spaced board__minor" [hidden]="!shown().unranked">Listed, not ranked</h3>
+      <ul class="ledger" aria-label="Listed, not ranked" [hidden]="!shown().unranked">
+        @for (row of rows().unranked; track row.offer.id) {
+          <li app-offer-row [hidden]="!row.shown" [offer]="row.offer" (explain)="explain(row.offer.id, $event)">
+            <div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div>
+          </li>
         }
       </ul>
     }
@@ -38,7 +55,7 @@
       @if (showLapsed()) {
         <ul class="ledger" aria-label="Expired and stale offers">
           @for (row of rows().lapsed; track row.id) {
-            <li app-offer-row [offer]="row" [lapsed]="true" (explain)="explain(row.id, $event)"></li>
+            <li app-offer-row [offer]="row" [lapsed]="true" (explain)="explain(row.id, $event)"><div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div></li>
           }
         </ul>
       }
@@ -50,7 +67,7 @@
       @if (showUpcoming()) {
         <ul class="ledger" aria-label="Starting soon">
           @for (row of rows().upcoming; track row.id) {
-            <li app-offer-row [offer]="row" (explain)="explain(row.id, $event)"></li>
+            <li app-offer-row [offer]="row" (explain)="explain(row.id, $event)"><div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div></li>
           }
         </ul>
       }

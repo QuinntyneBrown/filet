@@ -100,6 +100,13 @@ export class Leaderboard {
     });
   }
 
+  /** The ids of every current offer shown, ranked first. */
+  async currentIds(): Promise<string[]> {
+    await this.count().waitFor();
+    const ids = (list: Locator) => list.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-offer')!));
+    return [...(await ids(this.ranked())), ...(await ids(this.unranked()))];
+  }
+
   /** Every offer row in any list. */
   rows() {
     return this.page.locator('[data-offer]');
@@ -197,7 +204,10 @@ export class Leaderboard {
   async scores(): Promise<Record<string, number>> {
     await this.ranked().first().waitFor();
     return Object.fromEntries(
-      await this.page.getByTestId('score').evaluateAll((all) => all.map((el) => [el.closest('[data-offer]')!.getAttribute('data-offer')!, Number(el.textContent)])),
+      await this.page.getByTestId('score').evaluateAll((all) => all.flatMap((el) => {
+        const row = el.closest<HTMLElement>('[data-offer]')!;
+        return row.hidden ? [] : [[row.getAttribute('data-offer')!, Number(el.textContent)]];
+      })),
     );
   }
 }

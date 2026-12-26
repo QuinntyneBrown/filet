@@ -1,0 +1,4 @@
+/* The design system lays the groups out as the ribbon's or the sheet's own children. */
+:host {
+  display: contents;
+}

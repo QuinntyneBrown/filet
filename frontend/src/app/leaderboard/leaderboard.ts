@@ -1,9 +1,14 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ActiveFilters } from '../active-filters/active-filters';
 import type { Catalog } from '../domain/catalog.ts';
+import { activeFilters, applyFilters, matches, NO_FILTERS, optionCounts, type Filters } from '../domain/filters';
 import { compareByValue, scoreAll } from '../domain/il-taglio';
-import { board, listOffers, unpricedStores, type Listed } from '../domain/leaderboard';
+import { board, listOffers, place, unpricedStores, type Listed, type Placed } from '../domain/leaderboard';
+import { isCurrent } from '../domain/offer-status';
+import { FilterRibbon, type StoreChoice } from '../filter-ribbon/filter-ribbon';
+import { NoMatches, type Way } from '../no-matches/no-matches';
 import { OfferRow } from '../offer-row/offer-row';
-import { offerView } from '../offer-row/offer-view';
+import { longDate, offerView, storeName } from '../offer-row/offer-view';
 import { ScoreDialog } from '../score-dialog/score-dialog';
 import { UnpricedStores } from '../unpriced-stores/unpriced-stores';
 import { CLOCK } from '../time/clock';
@@ -13,7 +18,7 @@ import { UnitStore } from '../units/unit-store';
 /** The salmon offers that apply now, and on request those that have lapsed. */
 @Component({
   selector: 'app-leaderboard',
-  imports: [OfferRow, ScoreDialog, UnpricedStores],
+  imports: [ActiveFilters, FilterRibbon, NoMatches, OfferRow, ScoreDialog, UnpricedStores],
   templateUrl: './leaderboard.html',
   styleUrl: './leaderboard.scss',
 })
@@ -21,6 +26,9 @@ export class Leaderboard {
   readonly catalog = input.required<Catalog>();
 
   private readonly clock = inject(CLOCK);
+  private readonly injector = inject(Injector);
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+  private readonly heading = viewChild.required<ElementRef<HTMLElement>>('heading');
 
   private readonly units = inject(UnitStore);
   protected readonly per = computed(() => UNIT_NAMES[this.units.unit()].per);
@@ -37,27 +45,110 @@ export class Leaderboard {
   /** Neither is stored: the next visit starts with the cheapest first. */
   protected readonly sort = signal<'price' | 'value'>('price');
 
+  /** Not stored either (L2-039): every visit starts with everything. */
+  protected readonly filters = signal<Filters>(NO_FILTERS);
+
+  private readonly current = computed(() => this.listed().filter((entry) => isCurrent(entry.status)));
+  protected readonly counts = computed(() => optionCounts(this.current()));
+
+  private readonly chosenStore = computed(() => this.filters().store);
+
+  /** Every store with a current offer, nearest first; a second branch of a name is told apart by its own. */
+  protected readonly stores = computed((): StoreChoice[] => {
+    const priced = new Set(this.current().map((entry) => entry.store.id));
+    const chosen = this.chosenStore();
+    const stores = this.catalog().stores
+      .filter((store) => priced.has(store.id) || store.id === chosen)
+      .sort((a, b) => a.drivingKm - b.drivingKm || a.id.localeCompare(b.id))
+      .map((store) => ({ id: store.id, ...storeName(store) }));
+    return stores.map(({ id, name, branch }) => ({ id, name: stores.some((s) => s.id !== id && s.name === name) ? `${name}, ${branch}` : name }));
+  });
+
+  protected readonly active = computed(() => activeFilters(this.filters(), this.catalog().stores, (store) => storeName(store).name));
+  protected readonly summary = computed(() => this.active().map((filter) => filter.label).join(' + '));
+  protected readonly verified = computed(() => longDate(this.catalog().metadata.verifiedDate));
+
   /** Scored over every offer, so nothing the shopper chooses can move a score (L2-012). */
   private readonly scores = computed(() => scoreAll(this.listed()));
 
+  /** Sorted once; a filter only takes offers out of it. */
+  private readonly everything = computed(() => board(this.listed()));
+
+  /**
+   * Every current offer keeps its row whatever the filters; those left out are hidden rather than removed, so a
+   * long list answers within 100 ms (L2-016.6).
+   */
   private readonly sections = computed(() => {
-    const sections = board(this.listed());
-    if (this.sort() === 'price') return sections;
-    // By value the order is total, so each place is its own rank.
-    const ranked = [...sections.ranked].sort(compareByValue(this.scores())).map((entry, i) => ({ ...entry, rank: i + 1 }));
-    return { ...sections, ranked };
+    const filters = this.filters();
+    const keep = (entry: Listed) => matches(entry, filters);
+    const { ranked, unranked, lapsed, upcoming } = this.everything();
+    const placed = place(ranked, keep);
+    if (this.sort() === 'value') {
+      // By value the order is total, so each place is its own rank.
+      const byValue = compareByValue(this.scores());
+      placed.sort(byValue);
+      let next = 0;
+      for (const entry of placed) entry.rank = entry.shown ? ++next : null;
+    }
+    const others = (list: Listed[]): Placed[] => list.map((entry) => ({ ...entry, shown: keep(entry), rank: null }));
+    return { ranked: placed, unranked: others(unranked), lapsed: lapsed.filter(keep), upcoming: upcoming.filter(keep) };
+  });
+
+  /** What each row says, worked out once per offer and unit: a filter changes none of it, so no row redraws. */
+  private readonly views = computed(() => {
+    const unit = this.units.unit();
+    const scores = this.scores();
+    return new Map(this.listed().map((entry) => [entry.offer.id, offerView(entry, unit, scores.get(entry.offer.id))]));
   });
 
   protected readonly rows = computed(() => {
     const { ranked, unranked, lapsed, upcoming } = this.sections();
-    const unit = this.units.unit();
-    const view = (entry: Listed, rank: number | null = null) => offerView(entry, rank, unit, this.scores().get(entry.offer.id));
+    const views = this.views();
+    const row = ({ offer, shown, rank }: Placed) => ({ offer: views.get(offer.id)!, shown, rank });
     return {
-      ranked: ranked.map((entry) => view(entry, entry.rank)),
-      unranked: unranked.map((entry) => view(entry)),
-      lapsed: lapsed.map((entry) => view(entry)),
-      upcoming: upcoming.map((entry) => view(entry)),
+      ranked: ranked.map(row),
+      unranked: unranked.map(row),
+      lapsed: lapsed.map((entry) => views.get(entry.offer.id)!),
+      upcoming: upcoming.map((entry) => views.get(entry.offer.id)!),
     };
+  });
+
+  protected readonly shown = computed(() => {
+    const { ranked, unranked } = this.sections();
+    const count = (list: Placed[]) => list.reduce((n, entry) => n + Number(entry.shown), 0);
+    return { ranked: count(ranked), unranked: count(unranked), total: count(ranked) + count(unranked) };
+  });
+
+  /**
+   * The catalog holds about fifty offers. In a much longer list only the first rows are drawn ahead of need, so
+   * that a change of filter still shows within 100 ms (L2-016.6).
+   */
+  protected readonly long = computed(() => this.rows().ranked.length > 100);
+  protected readonly firstRows = 6;
+
+  protected readonly noMatches = computed(() => this.active().length > 0 && !this.shown().total);
+
+  protected readonly leadId = computed(() => this.rows().ranked.find((row) => row.shown)?.offer.id);
+
+  /** Each filter whose removal alone brings offers back, with the lowest of them. */
+  protected readonly ways = computed(() => {
+    const unit = this.units.unit();
+    return this.active().flatMap((filter): Way[] => {
+      const { ranked, unranked } = board(applyFilters(this.listed(), filter.without));
+      const lowest = ranked[0] ?? unranked[0];
+      if (!lowest) return [];
+      const count = ranked.length + unranked.length;
+      const view = offerView(lowest, unit);
+      const offers = count === 1 ? '1 offer, at' : `${count} offers, lowest at`;
+      return [{
+        key: filter.key,
+        drop: filter.drop,
+        without: filter.without,
+        amount: view.amount,
+        unit: view.weighed ? unit : null,
+        what: `${offers} ${view.store}, ${lowest.store.drivingKm.toFixed(1)} km · ${view.badges[0].text}`,
+      }];
+    });
   });
 
   private readonly explaining = signal<{ id: string; opener: HTMLElement } | null>(null);
@@ -70,6 +161,20 @@ export class Leaderboard {
 
   protected sortBy(event: Event): void {
     this.sort.set((event.target as HTMLSelectElement).value as 'price' | 'value');
+  }
+
+  /** The control that was used goes away, so focus moves to the results (L2-044.2). */
+  protected reset(filters: Filters = NO_FILTERS): void {
+    this.filters.set(filters);
+    this.focusHeading();
+  }
+
+  protected focusHeading(): void {
+    afterNextRender(() => this.heading().nativeElement.focus(), { injector: this.injector });
+  }
+
+  protected changeFilters(): void {
+    this.host.nativeElement.querySelector<HTMLElement>('app-filter-ribbon button:enabled')?.focus();
   }
 
   protected explain(id: string, opener: HTMLElement): void {

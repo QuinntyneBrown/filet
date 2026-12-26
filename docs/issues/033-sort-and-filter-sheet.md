@@ -31,6 +31,7 @@ Write each case first, annotated `// Traces to: L2-xxx` with the criterion id in
 | `L2-018.2` | E2E | `frontend/e2e/specs/filter-ribbon.spec.ts` | 768px and 1280px. | Filters and sort visible without a sheet. |
 | `L2-018.3` | E2E | `frontend/e2e/specs/filter-ribbon.spec.ts` | Apply Coho. | Chip named "Remove filter: Coho"; activating it removes the filter. |
 | `L2-018.4` | E2E | `frontend/e2e/specs/filter-ribbon.spec.ts` | Keyboard only through choose, change and remove. | Focus moves to a remaining control and is never on `body`. |
+| `L2-018.5` | E2E | `frontend/e2e/specs/filter-ribbon.spec.ts` | 360px, toggle a dock quick filter. | Same filter applied; "Filters (1)"; empty choices disabled. |
 
 ### Initial failure (RED)
 

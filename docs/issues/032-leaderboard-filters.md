@@ -1,6 +1,6 @@
 # 032 — Filter offers and recover from no matches
 
-**Status:** Open · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days · **Depends on:** #031
+**Status:** Completed · **Type:** Slice · **Journey:** J07 · **Effort:** 2 days · **Depends on:** #031
 
 **Build step:** B06 Filter and sort ribbon. **Epic:** [007 — Filter and sort offers](007-epic-filter-and-sort-offers.md)
 
@@ -16,7 +16,7 @@ A shopper narrows the list by species, cut, harvest, state, distance and store, 
 
 - [L2-012](../specs/L2.md#l2-012-il-taglio-price-component) — Il Taglio price component (criteria 3)
 - [L2-016](../specs/L2.md#l2-016-filters) — Filters (all criteria)
-- [L2-044](../specs/L2.md#l2-044-empty-and-no-match-states) — Empty and no-match states (criteria 1, 2)
+- [L2-044](../specs/L2.md#l2-044-empty-and-no-match-states) — Empty and no-match states (criteria 1, 2, 4)
 
 ## ATDD cases
 
@@ -33,6 +33,7 @@ Write each case first, annotated `// Traces to: L2-xxx` with the criterion id in
 | `L2-012.3` | E2E | `frontend/src/app/domain/il-taglio.spec.ts` | Read scores, apply filters, read again (`il-taglio.spec.ts` in `e2e/specs`). | Each visible score is unchanged. |
 | `L2-044.1` | E2E | `frontend/e2e/specs/empty-states.spec.ts` | Filters matching nothing. | "No matches" with active filters and "Clear filters". |
 | `L2-044.2` | E2E | `frontend/e2e/specs/empty-states.spec.ts` | Activate "Clear filters". | Offers return; focus on results heading. |
+| `L2-044.4` | E2E | `frontend/e2e/specs/empty-states.spec.ts` | Coho, Wild, 2 km; activate "Let go of Coho". | Each way names the dropped filter, offer count and lowest offer; activating it returns them. |
 
 ### Initial failure (RED)
 
@@ -69,17 +70,27 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI) — N/A: only existing components and tokens are used
+- [x] 6. Detailed design written (updated to match the build)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Filters and sort are not stored (`L2-039`).
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+- 2026-12-26: `L2-044.4` (the ways back on the no-match screen) was added from the mock before coding. Steps 3 and 4: the frame and `no-results`, `filtered` mocks already existed and were not changed.
+- 2026-12-26: Store is a single choice, as the mock draws it. Filtered offers are hidden rather than removed, and in a list over 100 ranked offers the rows past the sixth are drawn only when near, to meet `L2-016.6`.
+- 2026-12-26: `L2-016.6` passes, but with little margin: in repeated runs on a shared machine one change in ten measured 116 ms.
+- Below 768px the filters are reached from the sheet and dock that #033 adds.
+
+## Evidence
+
+- RED: the 15 cases in `filters.spec.ts`, `empty-states.spec.ts` and `il-taglio.spec.ts` (`L2-012.3`) failed on the missing controls (`node node_modules/@playwright/test/cli.js test --config frontend/playwright.config.ts filters.spec empty-states.spec il-taglio.spec`). "Change filters" and the no-match count line failed on their absence before being built.
+- GREEN: `npm run test:unit` (74) and the app browser suite (148) passed after `npm run build`.
+- `frontend/src/app/domain/filters.spec.ts` covers the catalog-value mapping; it was written beside the functions, not before them.
