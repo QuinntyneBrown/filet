@@ -1,6 +1,6 @@
 import source from '../../../../data/catalog.source.json';
 import type { Catalog } from './catalog.ts';
-import { board, listOffers } from './leaderboard.ts';
+import { board, listOffers, storeCounts, unpricedStores } from './leaderboard.ts';
 
 const catalog = source as unknown as Catalog;
 const at = (instant: string) => board(listOffers(catalog.offers, catalog.stores, Date.parse(instant)));
@@ -16,5 +16,21 @@ describe('the board', () => {
   it('L2-005.1 holds 47 ranked and 3 unranked offers on the fixture date', () => {
     const { ranked, unranked } = at('2026-12-24T12:00:00-05:00');
     expect([ranked.length, unranked.length]).toEqual([47, 3]);
+  });
+});
+
+// Traces to: L2-005
+describe('stores without a price', () => {
+  const unpricedAt = (instant: string) => unpricedStores(listOffers(catalog.offers, catalog.stores, Date.parse(instant)), catalog.stores);
+
+  it('L2-005.3 names the last expiry of a store whose flyers lapsed', () => {
+    const entries = unpricedAt('2026-12-24T12:00:00-05:00');
+    expect(entries.length).toBe(9);
+    expect(entries.find((e) => e.store.id === 'tnt-central-pkwy')).toMatchObject({ reason: 'expired', date: '2026-12-21' });
+    expect(entries.find((e) => e.store.id === 'costco-dundas-e')).toMatchObject({ reason: 'none' });
+  });
+
+  it('L2-007.1 counts the audited stores by city', () => {
+    expect(storeCounts(catalog.stores)).toBe('26 audited stores: 24 in Mississauga and 2 in Oakville');
   });
 });

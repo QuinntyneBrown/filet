@@ -1,0 +1,8 @@
+/* The list styles come from the design system. */
+:host {
+  display: block;
+}
+
+.board__minor {
+  font-size: var(--font-size-21);
+}

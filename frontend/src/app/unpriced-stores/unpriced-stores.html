@@ -1,0 +1,18 @@
+<h3 class="board__subheading board__spaced--wide board__minor" id="unpriced-title">Audited, no current price</h3>
+<ul class="unpriced" aria-labelledby="unpriced-title">
+  @for (entry of entries(); track entry.id) {
+    <li>
+      <strong data-testid="store-name">{{ entry.name }}</strong>
+      @if (entry.outside) {
+        <span class="badge badge--warn">Outside Mississauga</span>
+      }
+      <span class="unpriced__reason">{{ entry.reason }} · checked {{ entry.checked }}</span>
+      @if (entry.note) {
+        <details class="unpriced__note">
+          <summary class="unpriced__summary">Audit note</summary>
+          <p data-testid="audit-note">{{ entry.note }}</p>
+        </details>
+      }
+    </li>
+  }
+</ul>

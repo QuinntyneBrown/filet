@@ -83,4 +83,14 @@ export class Leaderboard {
       return focused !== document.body && !!hit && (focused.contains(hit) || hit.contains(focused));
     });
   }
+
+  /** Every offer row in any list. */
+  rows() {
+    return this.page.locator('[data-offer]');
+  }
+
+  /** The store named on each row, ranked or not. */
+  storeNames() {
+    return this.rows().getByTestId('store');
+  }
 }

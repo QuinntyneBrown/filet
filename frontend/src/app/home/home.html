@@ -30,7 +30,7 @@
         <div class="home__intro">
           <h1 id="view-title" tabindex="-1">Catch of the Week</h1>
           <p class="home__summary" data-testid="catalog-summary">
-          Verified on {{ summary.verified }}: {{ summary.current }} offers current, {{ summary.upcoming }} starting soon, {{ summary.expired }} lapsed@if (summary.stale) {, {{ summary.stale }} stale}. {{ summary.stores }} audited stores in all.
+          Verified on {{ summary.verified }}: {{ summary.current }} offers current, {{ summary.upcoming }} starting soon, {{ summary.expired }} lapsed@if (summary.stale) {, {{ summary.stale }} stale}. {{ summary.stores }}.
           </p>
         </div>
         <app-leaderboard [catalog]="summary.catalog" />

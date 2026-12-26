@@ -3,6 +3,7 @@ import { CatalogRepository } from '../catalog/catalog-repository';
 import { Leaderboard } from '../leaderboard/leaderboard';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
+import { storeCounts } from '../domain/leaderboard';
 import { statusCounts } from '../domain/offer-status';
 import { CLOCK } from '../time/clock';
 
@@ -43,7 +44,7 @@ export class Home {
     return {
       catalog,
       ...statusCounts(catalog.offers, this.clock.now()),
-      stores: catalog.stores.length,
+      stores: storeCounts(catalog.stores),
       verified: longDate.format(Date.parse(catalog.metadata.verifiedDate)),
       rejected: rejected.length,
     };

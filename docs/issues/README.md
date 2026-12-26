@@ -63,7 +63,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [022](022-exact-price-conversion.md) | Convert advertised prices exactly | Slice | Completed | J05 | 1 day | #019 |
 | [023](023-load-catalog-safely.md) | Load the catalog safely and show a loading state | Slice | Completed | J02 | 1 day | #050 |
 | [024](024-ranked-leaderboard-rows.md) | Show ranked leaderboard rows | Slice | Completed | J02 | 3 days | #022, #023, #021 |
-| [025](025-coverage-and-unpriced.md) | Show full coverage and unpriced stores | Slice | Open | J02 | 2 days | #024 |
+| [025](025-coverage-and-unpriced.md) | Show full coverage and unpriced stores | Slice | Completed | J02 | 2 days | #024 |
 | [026](026-expired-and-missing-facts.md) | Label expired offers and unknown facts honestly | Slice | Open | J04 | 1 day | #024 |
 | [027](027-unit-switcher.md) | Switch every price between lb, kg and 100 g | Slice | Open | J05 | 2 days | #024 |
 | [028](028-truth-calculator.md) | Turn a flyer price into true cost | Slice | Open | J08 | 2 days | #027 |

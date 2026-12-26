@@ -1,7 +1,7 @@
 // Which offers are on the board, and in what order (L2-005, L2-006, L2-017).
 import type { Offer, Store } from './catalog.ts';
 import { pricePerKg, wholeCents } from './conversion.ts';
-import { isCurrent, offerStatus, type OfferStatus } from './offer-status.ts';
+import { isCurrent, offerStatus, torontoDate, type OfferStatus } from './offer-status.ts';
 
 export interface Listed { offer: Offer; store: Store; status: OfferStatus }
 export interface Ranked extends Listed { rank: number }
@@ -39,4 +39,35 @@ export function board(listed: Listed[]): Board {
   // Competition ranking: equal cent prices share a rank and the next rank skips past them.
   const ranked = current.filter(rankable).map((entry) => ({ ...entry, rank: prices.indexOf(perKgCents(entry.offer)) + 1 }));
   return { ranked, unranked: current.filter((entry) => !rankable(entry)) };
+}
+
+/** Why an audited store has no price: what lapsed last, what starts next, or nothing at all. */
+export type Unpriced =
+  | { store: Store; reason: 'none' }
+  | { store: Store; reason: 'expired' | 'stale' | 'upcoming'; date: string };
+
+/** Every audited store with no current offer, nearest first. A store is never here and on the board. */
+export function unpricedStores(listed: Listed[], stores: Store[]): Unpriced[] {
+  const priced = new Set(listed.filter((entry) => isCurrent(entry.status)).map((entry) => entry.store.id));
+  return stores
+    .filter((store) => !priced.has(store.id))
+    .sort((a, b) => a.drivingKm - b.drivingKm || a.id.localeCompare(b.id))
+    .map((store): Unpriced => {
+      const own = listed.filter((entry) => entry.store.id === store.id);
+      const latest = (dates: string[]) => dates.sort().at(-1);
+      const expired = latest(own.filter((e) => e.status.kind === 'expired').map((e) => e.offer.window!.to));
+      if (expired) return { store, reason: 'expired', date: expired };
+      const stale = latest(own.filter((e) => e.status.kind === 'stale').map((e) => torontoDate(Date.parse(e.offer.verifiedAt))));
+      if (stale) return { store, reason: 'stale', date: stale };
+      const next = own.filter((e) => e.status.kind === 'upcoming').map((e) => e.offer.window!.from).sort()[0];
+      return next ? { store, reason: 'upcoming', date: next } : { store, reason: 'none' };
+    });
+}
+
+/** "26 audited stores: 24 in Mississauga and 2 in Oakville", counted from the catalog. */
+export function storeCounts(stores: Store[]): string {
+  const cities = new Map<string, number>();
+  for (const { city } of stores) cities.set(city, (cities.get(city) ?? 0) + 1);
+  const parts = [...cities].sort((a, b) => b[1] - a[1]).map(([city, count]) => `${count} in ${city}`);
+  return `${stores.length} audited stores: ${parts.join(' and ')}`;
 }

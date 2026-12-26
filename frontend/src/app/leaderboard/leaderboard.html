@@ -1,7 +1,7 @@
 <section aria-labelledby="board-title">
   <div class="board__head">
     <h2 id="board-title">Salmon price leaderboard</h2>
-    <p class="board__count" data-testid="board-count">{{ rows().ranked.length + rows().unranked.length }} current offers</p>
+    <p class="board__count" data-testid="board-count">{{ rows().ranked.length + rows().unranked.length }} offers: {{ rows().ranked.length }} ranked, {{ rows().unranked.length }} unranked</p>
   </div>
   <div class="board__body region--tight">
     @if (rows().ranked.length) {
@@ -21,6 +21,9 @@
           <li app-offer-row [offer]="row"></li>
         }
       </ul>
+    }
+    @if (unpriced().length) {
+      <app-unpriced-stores [stores]="unpriced()" />
     }
   </div>
 </section>

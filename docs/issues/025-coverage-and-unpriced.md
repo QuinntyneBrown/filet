@@ -1,6 +1,6 @@
 # 025 — Show full coverage and unpriced stores
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days · **Depends on:** #024
+**Status:** Completed · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days · **Depends on:** #024
 
 **Build step:** B03 Live price leaderboard. **Epic:** [002 — Compare local prices](002-epic-compare-local-prices.md)
 
@@ -63,16 +63,25 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI) N/A — existing ledger, badge, unpriced and footer styles are used
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- `unpricedStores` and `storeCounts` in `domain/leaderboard.ts`; new `unpriced-stores/` component; the board count reads "50 offers: 47 ranked, 3 unranked".
+- Tests: `L2-005.1`–`.5` in `frontend/e2e/specs/leaderboard-coverage.spec.ts`, `L2-007.1` in `retailer-integrity.spec.ts`; unit cases in `domain/leaderboard.spec.ts`.
+- RED: `npm run build && npx playwright test --config frontend/playwright.config.ts leaderboard-coverage retailer`: 9 of 10 failed (no unpriced list, counts or totals). The tenth, the Oakville row label, passed because #024 had already added the row badge; with the badge line removed it failed on the missing "Outside Mississauga", then passed with it restored.
+- GREEN: `npm run test:unit` 43 of 43; app browser suite 69 of 69.
+- Store entries show the name only, as the mock does, so no list of places to buy reads "Highland Farms". The audit note is shown for stores with no price history.
+- `L2-005.4` for the store dossier is checked when #037 builds it.

@@ -98,3 +98,4 @@ See [the definition of done](../definition-of-done.md).
 - #038 adds the store directions links to the dossier.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+- From B03: label an Oakville dossier "Outside Mississauga" (`L2-005.4`), show "Not published" for unknown hours (`L2-035.1`), and make the leaderboard's store names open the dossier.
