@@ -3,9 +3,10 @@
 (function () {
   var stored = null;
   try {
-    stored = localStorage.getItem('filet.v1.theme');
+    var saved = JSON.parse(localStorage.getItem('filet.v1.theme'));
+    stored = saved && saved.v === 1 ? saved.value : null;
   } catch {
-    // Storage is blocked: follow the system.
+    // Storage is blocked or holds something unreadable: follow the system.
   }
   var system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', stored === 'light' || stored === 'dark' ? stored : system);

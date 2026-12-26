@@ -21,8 +21,8 @@ The conversion functions are shared by every view, the calculator and the catalo
 - **`convert(perKg)`** — returns `perKg`, `perLb`, `per100g` and `perServing`, unrounded.
 - **`formatCad(value)`** — the only rounding and formatting step.
 - **`UnitStore`** — signal holding `'lb' | 'kg' | '100g'`, default `'kg'`, persisted through [device state](../../platform/resilience-states/README.md).
-- **`UnitSwitcherComponent`** — native radio group in the header, so arrow keys work without custom handling.
-- **`PriceComponent`** — renders one price with its unit, using `tabular-nums`.
+- **`UnitSwitcherComponent`** — `role="radiogroup"` of buttons in the header, as the design system draws it: one tab stop, and the arrow keys move the choice. A polite live region names the new unit.
+- **`UNIT_NAMES`** — how each unit is written on a control, after a price and aloud. Views format their own price from the exact `$/kg`.
 - **`TruthCalculatorComponent`** — reactive form in the `#calculator` section, with a result that updates on each change.
 - **`parseCalculatorField(kind, text)`** — pure parser returning a value or a range message.
 

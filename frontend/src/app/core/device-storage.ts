@@ -1,0 +1,65 @@
+import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { CODECS, type Codec } from './codecs';
+
+/** Every value is stored with the schema version it was written in. */
+const VERSION = 1;
+
+/** The only code that reads or writes localStorage. It never throws. */
+@Injectable({ providedIn: 'root' })
+export class DeviceStorage {
+  private readonly window = inject(DOCUMENT).defaultView;
+  private readonly memory = new Map<string, unknown>();
+  /** Keys whose stored content could not be read and was put back to its default on this visit. */
+  readonly reset: Codec<unknown>[] = [];
+
+  constructor() {
+    for (const codec of CODECS) this.load(codec);
+  }
+
+  read<T>(codec: Codec<T>): T {
+    return this.memory.has(codec.key) ? (this.memory.get(codec.key) as T) : codec.fallback;
+  }
+
+  /** False when the browser would not keep it; the value still applies for this visit. */
+  write<T>(codec: Codec<T>, value: T): boolean {
+    this.memory.set(codec.key, value);
+    try {
+      this.window!.localStorage.setItem(codec.key, JSON.stringify({ v: VERSION, value }));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Whether anything is held under this key. */
+  holds(codec: Codec<unknown[]>): boolean {
+    return this.read(codec).length > 0;
+  }
+
+  private load(codec: Codec<unknown>): void {
+    let raw: string | null;
+    try {
+      raw = this.window!.localStorage.getItem(codec.key);
+    } catch {
+      return;
+    }
+    if (raw === null) return;
+    const value = decode(codec, raw);
+    if (value === undefined) {
+      this.write(codec, codec.fallback);
+      this.reset.push(codec);
+    } else {
+      this.memory.set(codec.key, value);
+    }
+  }
+}
+
+function decode<T>(codec: Codec<T>, raw: string): T | undefined {
+  try {
+    const stored: unknown = JSON.parse(raw);
+    if (!stored || typeof stored !== 'object' || !('v' in stored) || stored.v !== VERSION || !('value' in stored)) return undefined;
+    return codec.decode(stored.value);
+  } catch {
+    return undefined;
+  }
+}

@@ -1,6 +1,6 @@
 # 027 — Switch every price between lb, kg and 100 g
 
-**Status:** Open · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days · **Depends on:** #024
+**Status:** Completed · **Type:** Slice · **Journey:** J05 · **Effort:** 2 days · **Depends on:** #024
 
 **Build step:** B04 Unit switcher and Truth Calculator. **Epic:** [005 — Switch price units](005-epic-switch-price-units.md)
 
@@ -68,17 +68,27 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI): "Leaderboard" and "Notifications" screens in project `4QKLgrmmqXcN9Q9euLSFvN`
+- [x] 4. HTML mocks match the design (UI): existing `unit-lb`, `unit-100g` and `storage-reset` mocks
+- [x] 5. Design system updated (UI) N/A — existing segmented control and banner styles are used
+- [x] 6. Detailed design written (updated where the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Introduces the `DeviceStorage` service. Each later price view (#034, #037, #041, #042, #043) extends the `L2-008.2` spec.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Delivery (2026-12-26)
+
+- `unit-switcher/` is the header radio group; `units/unit-store.ts` holds the unit; `core/device-storage.ts` and `core/codecs.ts` are the only code that touches `localStorage`; `notice-area/` names what was reset. The theme is now stored in the same `{v: 1, value}` envelope, and `theme-init.js` reads it.
+- Tests: `L2-008.1`–`.6` in `frontend/e2e/specs/unit-switcher.spec.ts`; `L2-041.1`, `.2`, `.4` in `storage-repair.spec.ts`. Page objects `UnitSwitcher`, `Notices`, `Leaderboard`.
+- RED: `npm run build && npx playwright test --config frontend/playwright.config.ts unit-switcher storage-repair`: 14 of 14 failed, with no "Price unit" group and no storage notice.
+- GREEN: the same command, 24 of 24 after the corrupt cases were split into one test each (one test per key passed the 30 s limit). The `L2-008.2` case first matched the "Cheapest per kg" ranking label, which the mock keeps in every unit; it now looks only at prices and at "/kg".
+- Two earlier assertions changed with the stored format: `L2-042.1` (E2E) and the `ThemeStore` unit test now expect the envelope.
+- `L2-008.2` covers the views that exist: the leaderboard. The hero, dossier, comparator, shortlist and deal card extend the same spec (#034, #037, #041, #042, #043).
+- Compared with mocks `pages/leaderboard/unit-lb` at 360, 768 and 1280 px in both themes. Absent by plan: scores, filter ribbon and sort dock.

@@ -1,6 +1,6 @@
 # 005 — Switch price units
 
-**Status:** Open · **Type:** Epic · **Journey:** J05 · **Effort:** 3 days
+**Status:** Completed · **Type:** Epic · **Journey:** J05 · **Effort:** 3 days
 
 ## Goal
 
@@ -11,7 +11,7 @@ Value rank 5 of 14 in [journeys](../journeys.md).
 ## Issues
 
 - [x] [#022 — Convert advertised prices exactly](022-exact-price-conversion.md) (B02, 1 day)
-- [ ] [#027 — Switch every price between lb, kg and 100 g](027-unit-switcher.md) (B04, 2 days)
+- [x] [#027 — Switch every price between lb, kg and 100 g](027-unit-switcher.md) (B04, 2 days)
 
 ## Requirements
 

@@ -15,8 +15,8 @@ A shopper uses filet on a phone with weak signal and may block browser storage. 
 ### Components
 
 - **`DeviceStorage`** — the only code that touches `localStorage`. It guards every call, keeps an in-memory copy and reacts to the `storage` event from other tabs.
-- **`readState(key, codec)`** — decodes a `{v: 1, value}` envelope and repairs invalid content.
-- **`NoticeService`** and **`NoticeAreaComponent`** — dismissible notices, each shown once per cause.
+- **`Codec`** — one per key: decodes the value inside a `{v: 1, value}` envelope. `DeviceStorage` reads all four keys when it is created and rewrites invalid content with the default. A theme of `null` follows the system.
+- **`NoticeAreaComponent`** — a dismissible notice naming the keys reset on this visit.
 - **`LoadingSkeletonComponent`**, **`LoadErrorComponent`**, **`NoMatchesComponent`**, **`NoCurrentOffersComponent`**, **`OfflineIndicatorComponent`**.
 - **`ConnectivityStore`** — signal over `navigator.onLine` and the `online` and `offline` events.
 - **`SectionBoundary`** — guards the view-model computation of one section and renders a retry message when it throws.

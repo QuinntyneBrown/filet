@@ -41,7 +41,11 @@ export function formatCad(amount: Rational): string {
 
 export function unitPrices(offer: Priced): UnitPrices | null {
   const perKg = pricePerKg(offer);
-  if (!perKg) return null;
+  return perKg && convert(perKg);
+}
+
+/** The four prices of one exact $/kg, each rounded once from it. */
+export function convert(perKg: Rational): UnitPrices {
   return {
     perKg: formatCad(perKg),
     perLb: formatCad(times(perKg, LB.num, LB.den)),

@@ -10,11 +10,11 @@ describe('L2-042.2 ThemeStore', () => {
     store.choose('dark');
     expect(store.theme()).toBe('dark');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(localStorage.getItem('filet.v1.theme')).toBe('dark');
+    expect(localStorage.getItem('filet.v1.theme')).toBe('{"v":1,"value":"dark"}');
   });
 
   it('ignores a stored value that is not a theme', () => {
-    localStorage.setItem('filet.v1.theme', 'mauve');
+    localStorage.setItem('filet.v1.theme', '{"v":1,"value":"mauve"}');
     expect(TestBed.inject(ThemeStore).theme()).toBe('light');
   });
 });

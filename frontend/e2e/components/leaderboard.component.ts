@@ -42,6 +42,22 @@ export class Leaderboard {
     return row.getByTestId('amount');
   }
 
+  /** A row's price with the unit it is named in. */
+  price(row: Locator) {
+    return row.getByTestId('price');
+  }
+
+  /** The column heading over the prices. */
+  priceHeading() {
+    return this.root().getByTestId('price-heading');
+  }
+
+  /** The numeric styling of every price, weight and distance on the board. */
+  async numericStyles(): Promise<string[]> {
+    const figures = this.page.locator('[data-testid="amount"], [data-testid="side"], [data-testid="detail"] p, .ledger__what, [data-testid="board-count"]');
+    return figures.evaluateAll((all) => all.map((el) => getComputedStyle(el).fontVariantNumeric));
+  }
+
   /** The advertised price and serving cost columns, shown from 768px. */
   side(row: Locator) {
     return row.getByTestId('side');

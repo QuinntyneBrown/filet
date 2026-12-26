@@ -6,7 +6,7 @@
   <div class="board__body region--tight">
     @if (rows().ranked.length) {
       <div>
-        <p class="ledger__head" aria-hidden="true"><span>Store and cut</span><span>Price per kg</span></p>
+        <p class="ledger__head" aria-hidden="true"><span>Store and cut</span><span data-testid="price-heading">Price {{ per() }}</span></p>
         <ol class="ledger" aria-label="Offers">
           @for (row of rows().ranked; track row.id) {
             <li app-offer-row [offer]="row" [lead]="$first"></li>

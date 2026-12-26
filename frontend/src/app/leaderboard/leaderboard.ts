@@ -5,6 +5,8 @@ import { OfferRow } from '../offer-row/offer-row';
 import { offerView } from '../offer-row/offer-view';
 import { UnpricedStores } from '../unpriced-stores/unpriced-stores';
 import { CLOCK } from '../time/clock';
+import { UNIT_NAMES } from '../units/unit-names';
+import { UnitStore } from '../units/unit-store';
 
 /** The salmon offers that apply now, and on request those that have lapsed. */
 @Component({
@@ -18,6 +20,9 @@ export class Leaderboard {
 
   private readonly clock = inject(CLOCK);
 
+  private readonly units = inject(UnitStore);
+  protected readonly per = computed(() => UNIT_NAMES[this.units.unit()].per);
+
   private readonly listed = computed(() => listOffers(this.catalog().offers, this.catalog().stores, this.clock.now()));
 
   /** Lapsed offers stay out of sight until asked for. Not stored: the next visit starts without them. */
@@ -27,10 +32,11 @@ export class Leaderboard {
 
   protected readonly rows = computed(() => {
     const { ranked, unranked, lapsed } = board(this.listed());
+    const unit = this.units.unit();
     return {
-      ranked: ranked.map((entry) => offerView(entry, entry.rank)),
-      unranked: unranked.map((entry) => offerView(entry, null)),
-      lapsed: lapsed.map((entry) => offerView(entry, null)),
+      ranked: ranked.map((entry) => offerView(entry, entry.rank, unit)),
+      unranked: unranked.map((entry) => offerView(entry, null, unit)),
+      lapsed: lapsed.map((entry) => offerView(entry, null, unit)),
     };
   });
 }

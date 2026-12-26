@@ -1,6 +1,8 @@
 // What one row says. Every word comes from the catalog or a calculation on it (L2-035).
 import type { Format, Offer, Species, Store } from '../domain/catalog.ts';
-import { formatCad, pricePerKg, unitPrices } from '../domain/conversion.ts';
+import { formatCad, unitPrices } from '../domain/conversion.ts';
+import type { Unit } from '../core/codecs.ts';
+import { UNIT_NAMES } from '../units/unit-names.ts';
 import { isAnomaly, type Listed } from '../domain/leaderboard.ts';
 import { isCurrent, torontoDate, type OfferStatus } from '../domain/offer-status.ts';
 
@@ -50,8 +52,11 @@ function statusBadge(offer: Offer, status: OfferStatus): Badge {
 
 export type OfferView = ReturnType<typeof offerView>;
 
-export function offerView({ offer, store, status }: Listed, rank: number | null) {
+const IN_UNIT = { lb: 'perLb', kg: 'perKg', '100g': 'per100g' } as const;
+
+export function offerView({ offer, store, status }: Listed, rank: number | null, unit: Unit) {
   const units = unitPrices(offer);
+  const loyalty = offer.loyaltyPrice ? unitPrices({ ...offer, price: offer.loyaltyPrice }) : null;
   const { name, branch } = storeName(store);
   const verified = torontoDate(Date.parse(offer.verifiedAt));
   const harvest = HARVEST[offer.harvest];
@@ -82,10 +87,11 @@ export function offerView({ offer, store, status }: Listed, rank: number | null)
     advertised,
     serving: units && `${units.perServing} for a 170g serving`,
     detailFacts: [advertised, units && `${units.perServing} / 170g`, `${store.drivingKm} km drive`].filter(Boolean).join(' · '),
-    amount: units?.perKg ?? money(offer.price),
+    amount: units?.[IN_UNIT[unit]] ?? money(offer.price),
+    per: UNIT_NAMES[unit].per,
     weighed: !!units,
     condition: offer.memberCondition ?? null,
-    loyalty: offer.loyaltyPrice ? `With points: ${formatCad(pricePerKg({ ...offer, price: offer.loyaltyPrice })!)}/kg` : null,
+    loyalty: loyalty && `With points: ${loyalty[IN_UNIT[unit]]}/${unit}`,
     packRange: weights && weights.min !== weights.max ? `Pack weight ${weights.min}–${weights.max} g` : null,
     caveat: offer.caveat ?? null,
   };

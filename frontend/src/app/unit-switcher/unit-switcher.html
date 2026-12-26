@@ -1,0 +1,13 @@
+<div class="seg header__unit" role="radiogroup" aria-label="Price unit" (keydown)="move($event)">
+  @for (option of options; track option.unit) {
+    <button
+      class="seg__opt"
+      type="button"
+      role="radio"
+      [attr.aria-checked]="option.unit === unit()"
+      [tabindex]="option.unit === unit() ? 0 : -1"
+      (click)="choose(option.unit)"
+    >{{ option.label }}</button>
+  }
+</div>
+<p class="visually-hidden" aria-live="polite">{{ announcement() }}</p>

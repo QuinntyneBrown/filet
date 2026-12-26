@@ -54,6 +54,19 @@ export class HomePage {
     return this.page.getByRole('main').getByText(/\$\s?\d/);
   }
 
+  /** Slows the processor, as a mid-range phone would be. */
+  async throttleCpu(rate: number) {
+    const session = await this.page.context().newCDPSession(this.page);
+    await session.send('Emulation.setCPUThrottlingRate', { rate });
+  }
+
+  /** Every request made from this call on. */
+  watchRequests(): string[] {
+    const requests: string[] = [];
+    this.page.on('request', (request) => requests.push(request.url()));
+    return requests;
+  }
+
   /** Keeps the catalog response waiting until the returned function is called. */
   async holdCatalog(): Promise<() => void> {
     let release!: () => void;

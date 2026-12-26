@@ -1,0 +1,8 @@
+@if (message && !dismissed()) {
+  <div class="notice banner" role="status" data-testid="storage-notice">
+    <div class="notice__body"><strong>Some saved choices were reset. </strong>{{ message }}</div>
+    <button class="btn btn--sm btn--icon" type="button" aria-label="Dismiss notice" (click)="dismissed.set(true)">
+      <svg aria-hidden="true" class="icon" width="16" height="16" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+}

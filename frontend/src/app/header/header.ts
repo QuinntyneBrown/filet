@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NAVIGATION } from '../navigation';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
+import { UnitSwitcher } from '../unit-switcher/unit-switcher';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, ThemeToggle],
+  imports: [RouterLink, RouterLinkActive, ThemeToggle, UnitSwitcher],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })

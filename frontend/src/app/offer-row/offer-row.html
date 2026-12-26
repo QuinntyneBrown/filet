@@ -55,10 +55,10 @@
     <span class="ledger__serving">{{ offer().serving }}</span>
   }
 </div>
-<div class="ledger__price">
+<div class="ledger__price" data-testid="price">
   <div class="ledger__amount" data-testid="amount">{{ offer().amount }}</div>
   @if (offer().weighed) {
-    <span class="visually-hidden">per kg</span>
+    <span class="visually-hidden">{{ offer().per }}</span>
   } @else {
     <div class="ledger__sold">as sold</div>
   }

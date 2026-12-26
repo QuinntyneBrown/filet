@@ -47,7 +47,7 @@ test('L2-042.1 a damaged stored value falls back to the system theme and a new c
   await shell.reload();
   await expect(shell.header.themeToggle()).toHaveAccessibleName('Theme: dark. Switch to light');
   await shell.header.chooseOtherTheme();
-  expect(await shell.stored(KEY)).toBe('light');
+  expect(await shell.stored(KEY)).toBe('{"v":1,"value":"light"}');
   await shell.reload();
   await expect(shell.header.themeToggle()).toHaveAccessibleName('Theme: light. Switch to dark');
 });
