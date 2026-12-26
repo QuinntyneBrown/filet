@@ -56,7 +56,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [015](015-static-angular-app.md) | Scaffold the static Angular app and production build | Slice | Completed | J01 | 2 days | None |
 | [016](016-shell-brand-tokens.md) | Build the branded shell from the design tokens | Slice | Completed | J01 | 2 days | #015 |
 | [017](017-light-dark-theme.md) | Switch between light and dark themes | Slice | Completed | J01 | 1 day | #016 |
-| [018](018-routes-guards-budgets.md) | Add routes, the not-found page and release guards | Slice | Open | J01 | 2 days | #016 |
+| [018](018-routes-guards-budgets.md) | Add routes, the not-found page and release guards | Slice | Completed | J01 | 2 days | #016 |
 | [019](019-catalog-schema-validator.md) | Define the catalog schema, source data and validator | Slice | Open | J03 | 2 days | #015 |
 | [020](020-catalog-build-command.md) | Build the catalog reproducibly | Slice | Open | J03 | 1 day | #019 |
 | [021](021-toronto-offer-status.md) | Compute offer status and staleness in Toronto time | Slice | Open | J04 | 1 day | #019 |

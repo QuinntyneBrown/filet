@@ -1,6 +1,6 @@
 | ID | Name | Description | Completion % | Effort (days) | Epic |
 |---|---|---|---|---|---|
-| J01 | Find best deal | See today's best fresh fillet; includes shared app foundation. | 24% | 21 | [001](issues/001-epic-find-best-deal.md) |
+| J01 | Find best deal | See today's best fresh fillet; includes shared app foundation. | 33% | 21 | [001](issues/001-epic-find-best-deal.md) |
 | J02 | Compare local prices | Scan ranked salmon offers across nearby stores and unpriced gaps. | 0% | 11 | [002](issues/002-epic-compare-local-prices.md) |
 | J03 | Refresh verified prices | Maintainer rebuilds and validates the catalog so deals stay current. | 0% | 3 | [003](issues/003-epic-refresh-verified-prices.md) |
 | J04 | Verify a price | Check source, verification date, proof and stale or expired warnings. | 0% | 4 | [004](issues/004-epic-verify-a-price.md) |

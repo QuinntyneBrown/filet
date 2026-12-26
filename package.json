@@ -22,11 +22,17 @@
     "test:scripts": "node --test tools/build/tests/*.test.ts",
     "test:e2e:app": "playwright test --config frontend/playwright.config.ts",
     "test:e2e": "npm run build && npm run test:e2e:app",
-    "test:app": "npm run build && npm run test:unit && npm run test:scripts && npm run test:e2e:app"
+    "test:app": "npm run build && npm run test:unit && npm run test:scripts && npm run test:e2e:app",
+    "test:budgets": "node tools/build/budgets.ts",
+    "test:secrets": "node tools/build/secrets.ts",
+    "test:audit": "npm audit --omit=dev --audit-level=high",
+    "fonts:subset": "node tools/build/subset-fonts.ts",
+    "test:perf": "playwright test --config frontend/playwright.config.ts perf/"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "subset-font": "^2.10.0"
   },
   "workspaces": [
     "frontend"

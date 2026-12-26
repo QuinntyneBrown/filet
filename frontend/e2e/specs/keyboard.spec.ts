@@ -30,3 +30,22 @@ test('L2-047.3 the skip link moves focus to the prices, from any view', async ({
     await expect(shell.prices()).toBeFocused();
   }
 });
+
+test('L2-047.6 a route change names the view in the title and focuses its heading', async ({ page }) => {
+  const shell = new ShellPage(page);
+  await shell.open('/');
+  await expect(page).toHaveTitle('Catch of the Week · filet');
+  await expect(shell.focusedHeading()).toHaveCount(0);
+  for (const [link, title, heading] of [
+    ['Guide', 'Guide · filet', "Buyer's guide"],
+    ['Compare', 'Compare · filet', 'Compare deals'],
+    ['La Mia Lista', 'La Mia Lista · filet', 'La Mia Lista'],
+    ['Prices', 'Catch of the Week · filet', 'Catch of the Week'],
+  ]) {
+    await shell.follow(link);
+    await expect(page).toHaveTitle(title);
+    await expect(shell.focusedHeading()).toHaveText(heading);
+  }
+  await shell.goBack();
+  await expect(shell.focusedHeading()).toHaveText('La Mia Lista');
+});

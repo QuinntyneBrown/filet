@@ -1,6 +1,6 @@
 # 018 — Add routes, the not-found page and release guards
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** #016
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** #016
 
 **Build step:** B01 Static app shell, tokens, themes and brand. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -73,14 +73,14 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -88,3 +88,21 @@ See [the definition of done](../definition-of-done.md).
 - Route views that do not exist yet may be titled placeholders inside the app only; they are replaced by #037, #040, #042, #043 and #045 before release.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Verification
+
+Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (router title, app initializer, `afterNextRender`; no Tailwind). Step 3: the locked Not found frame as translated in `docs/mocks/pages/not-found/`; step 4 N/A — no mock changed; step 5: fonts subset to meet the font budget, noted in the design-system README; step 6: static build design updated (`manifest-src`, as-built notes).
+
+| Criterion | Test | RED before the code | GREEN |
+|---|---|---|---|
+| L2-037.3 | `frontend/e2e/specs/direct-paths.spec.ts` | no "Page not found" heading | pass |
+| L2-047.6 | `frontend/e2e/specs/keyboard.spec.ts` | title was `filet`, expected `Catch of the Week · filet` | pass |
+| L2-056.3 | `frontend/e2e/specs/content-security.spec.ts` | no policy element | pass |
+| L2-054.1 | `frontend/e2e/specs/no-privileged-surface.spec.ts` | unknown `/admin` had no not-found view | pass |
+| L2-054.2 | `tools/build/tests/security.test.ts` | `there is no secret scan` | pass; a seeded token and address fail it, removing them passes |
+| L2-054.3 | `tools/build/tests/security.test.ts` | ran with the script test file: the case itself asserts lockfile and `npm audit`, which held already (0 vulnerabilities) | pass |
+| L2-055.1, 055.3 | `frontend/e2e/specs/privacy.spec.ts` | the session's not-found step failed; the no-request, no-cookie and no-permission assertions are guards that had nothing to catch | pass |
+| L2-052.3, 052.4 | `tools/build/tests/budgets.test.ts` | `there is no budget check` | pass: JavaScript 73.0, CSS 17.6, fonts 97.2, total 190.9 KB |
+| L2-052.5 | `frontend/e2e/perf/load.perf.ts` | passed before the code, because `tokens.css` already set `font-display: swap` (#016). Strengthened to check it, and shown to fail with `block` substituted in the built CSS | pass |
+
+Commands: `npm run build`, `npm run test:e2e:app`, `npm run test:scripts`, `npm run test:unit`, `npm run test:budgets`, `npm run test:secrets`, `npm run test:audit`; regression: `npm test`. The not-found view was compared with its mock at 360, 768 and 1280px in both themes.

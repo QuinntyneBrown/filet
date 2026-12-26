@@ -140,4 +140,79 @@ export class ShellPage {
   async reload() {
     await this.page.reload();
   }
+
+  focusedHeading() {
+    return this.page.locator('h1:focus');
+  }
+
+  async follow(name: string) {
+    await this.header.link(name).click();
+  }
+
+  async goBack() {
+    await this.page.goBack();
+  }
+
+  contentSecurityPolicy() {
+    return this.page.locator('meta[http-equiv="Content-Security-Policy"]');
+  }
+
+  /** Collects policy violations across every later load. */
+  async watchViolations(found: string[]) {
+    await this.page.exposeFunction('reportViolation', (violation: string) => found.push(violation));
+    await this.page.addInitScript(() => {
+      document.addEventListener('securitypolicyviolation', (event) =>
+        (window as unknown as { reportViolation(v: string): void }).reportViolation(`${event.violatedDirective} ${event.blockedURI}`),
+      );
+    });
+  }
+
+  /** Controls that would sign in, upload or send data to a server. */
+  async privilegedControls(): Promise<number> {
+    return this.page.locator('form[action], form[method="post" i], input[type="password"], input[type="file"]').count();
+  }
+
+  async cookies() {
+    return this.page.context().cookies();
+  }
+
+  /** Records every call to an API that would raise a browser permission prompt. */
+  async watchPermissions() {
+    await this.page.addInitScript(() => {
+      const asked: string[] = [];
+      (window as unknown as { asked: string[] }).asked = asked;
+      const spy = (target: object | undefined, method: string) => {
+        if (!target) return;
+        Object.defineProperty(target, method, { configurable: true, value: () => { asked.push(method); return new Promise(() => {}); } });
+      };
+      spy(navigator.geolocation, 'getCurrentPosition');
+      spy(navigator.geolocation, 'watchPosition');
+      spy((window as unknown as { Notification?: object }).Notification, 'requestPermission');
+      spy(navigator.mediaDevices, 'getUserMedia');
+      spy(navigator.permissions, 'request');
+    });
+  }
+
+  async permissionsAsked(): Promise<string[]> {
+    return this.page.evaluate(() => (window as unknown as { asked: string[] }).asked);
+  }
+
+  async holdFonts(): Promise<() => number> {
+    let held = 0;
+    await this.page.route('**/*.woff2', () => { held += 1; });
+    return () => held;
+  }
+
+  async fontsStillLoading(): Promise<boolean> {
+    return this.page.evaluate(() => document.fonts.status === 'loading');
+  }
+
+  async openWithoutWaiting(path = '/') {
+    await this.page.goto(path, { waitUntil: 'domcontentloaded' });
+  }
+
+  /** The font-display of every web font: "swap" is what draws text before the font arrives. */
+  async fontDisplayModes(): Promise<string[]> {
+    return this.page.evaluate(() => [...new Set([...document.fonts].map((font) => font.display))]);
+  }
 }

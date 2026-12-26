@@ -32,7 +32,9 @@ Nothing is deployed and no DNS record is changed by this work.
 | `npm run serve` | serves `dist/` as a static host would |
 | `npm run test:budgets`, `test:perf`, `test:secrets`, `test:audit` | part of `npm test` |
 
-The policy in `index.html`: `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'`. Critical-CSS inlining is disabled, because it adds an inline event handler the policy blocks.
+The policy in `index.html`: `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'`. Critical-CSS inlining is disabled, because it adds an inline event handler the policy blocks. `manifest-src` is listed for the web app manifest that carries the maskable icons.
+
+**As built (B01).** `postbuild.ts` writes `404.html` and the `/guide`, `/lista` and `/compare` copies; the `store/<id>/` and `deal/<id>/` copies follow with the catalog and the views that need them. `CNAME`, `.nojekyll`, `theme-init.js`, brand icons and `site.webmanifest` are in `frontend/public/`. `npm run fonts:subset` cuts the design-system fonts to the characters and axis ranges filet uses (97 KB in all); it is run by hand when a font changes and its result is committed.
 
 ### Data
 

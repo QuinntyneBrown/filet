@@ -1,5 +1,7 @@
 # filet design system
 
+> **Fonts are subset.** `assets/fonts/` holds only the English, French and Italian characters, price symbols and axis ranges filet uses, so the home route stays within its 100 KB font budget. After replacing a font file, run `npm run fonts:subset` (`tools/build/subset-fonts.ts`); add any new character to that script.
+
 Extracted from [docs/mocks](../mocks/README.md) on 2026-12-26. Open [index.html](index.html) locally; no server is needed.
 
 Example prices, stores and dates are copied from the mocks (release R01, dated 2026-12-24). They illustrate components and are not current offers.
