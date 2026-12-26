@@ -1,10 +1,11 @@
 import { Component, computed, inject, input, output } from '@angular/core';
-import type { Catalog, Store } from '../domain/catalog.ts';
-import { unitPrices } from '../domain/conversion';
+import type { Catalog, Format, Offer, Store } from '../domain/catalog.ts';
+import { convert, unitPrices } from '../domain/conversion';
 import { directionsUrls } from '../domain/directions';
 import { lastCatch, selectHero } from '../domain/hero';
 import { listOffers, type Listed } from '../domain/leaderboard';
 import { longDate, shortDate, SPECIES_NAMES, storeName } from '../offer-row/offer-view';
+import { torontoDate } from '../domain/offer-status';
 import { CLOCK } from '../time/clock';
 import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
@@ -18,6 +19,24 @@ const placed = (store: Store) => {
 
 /** A chain is named as a chain; an independent shop by its own name. */
 const chainOf = (store: Store) => (store.chain === 'Independent Fishmonger' ? storeName(store).name : store.chain);
+
+const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
+
+const CUTS: Partial<Record<Format, string>> = { fresh_side: 'side', sashimi_grade_fillet: 'sashimi-grade fillet' };
+
+/** Cut, species and harvest. Fish labelled frozen is never called fresh. */
+function badges(offer: Offer): string[] {
+  const cut = CUTS[offer.format] ?? 'fillet';
+  const fresh = offer.freshness === 'fresh';
+  return [
+    fresh ? `Fresh ${cut}` : capital(cut),
+    ...(fresh ? [] : [offer.freshness === 'frozen' ? 'Frozen' : 'Frozen or previously frozen']),
+    SPECIES_NAMES[offer.species],
+    offer.harvest === 'unspecified' ? 'Harvest not stated' : capital(offer.harvest),
+  ];
+}
+
+const dollars = (amount: number) => `$${amount.toFixed(2)}`;
 
 const together = new Intl.ListFormat('en-CA', { style: 'long', type: 'conjunction' });
 
@@ -46,16 +65,32 @@ export class Hero {
   protected readonly deal = computed(() => {
     const selection = this.selection();
     if (!selection) return null;
-    const { hero, alsoAt } = selection;
+    const { hero, alsoAt, saving, count } = selection;
+    const { offer, store } = hero;
+    const name = storeName(store).name;
+    const verified = torontoDate(Date.parse(offer.verifiedAt));
     const unit = this.units.unit();
     const others = [...new Set(alsoAt.filter((e) => e.store.id !== hero.store.id).map((e) => chainOf(e.store)))];
     return {
       price: this.price(hero),
       per: UNIT_NAMES[unit].per,
       unit,
-      perKg: unit === 'kg' ? null : unitPrices(hero.offer)!.perKg,
-      store: placed(hero.store),
+      perKg: unit === 'kg' ? null : unitPrices(offer)!.perKg,
+      store: placed(store),
+      name,
       alsoAt: others.length ? together.format(others) : null,
+      saving: saving && { percent: saving.percent, median: `${convert(saving.median)[IN_UNIT[unit]]}/${unit}`, count },
+      product: offer.productName,
+      origin: offer.origin ?? 'Origin not stated',
+      badges: badges(offer),
+      drive: `${store.driveMin.min}–${store.driveMin.max} min drive (estimate)`,
+      serving: `${unitPrices(offer)!.perServing} / 170g`,
+      advertised: `${dollars(offer.price)} per ${offer.advertisedUnit.replace(/\s*\(.*\)$/, '')}`,
+      condition: offer.memberCondition ?? null,
+      directions: directionsUrls(store.address),
+      verified: shortDate(verified),
+      verifiedOn: longDate(verified),
+      sourceUrl: offer.sourceUrl,
     };
   });
 

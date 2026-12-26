@@ -4,3 +4,8 @@
   display: block;
   min-height: 100vh;
 }
+
+/* The list keeps its place until it arrives, so what follows does not jump. */
+.home__hold {
+  min-height: 100vh;
+}

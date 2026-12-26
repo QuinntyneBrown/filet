@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
 import { ActiveFilters } from '../active-filters/active-filters';
 import type { Catalog } from '../domain/catalog.ts';
 import { activeFilters, applyFilters, matches, NO_FILTERS, optionCounts, type Filters } from '../domain/filters';
@@ -17,6 +17,11 @@ import { UnpricedStores } from '../unpriced-stores/unpriced-stores';
 import { CLOCK } from '../time/clock';
 import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
+
+/** Rows drawn at a time. */
+const BATCH = 2;
+/** The longest the list waits for the web fonts before it is built in the fallback ones. */
+const FONT_WAIT_MS = 1500;
 
 /** The salmon offers that apply now, and on request those that have lapsed. */
 @Component({
@@ -113,6 +118,53 @@ export class Leaderboard {
     };
   });
 
+  /**
+   * The list is built in small tasks after the catch, so that no one of them blocks a mid-range phone for long
+   * (L2-052.2): the heading, then the offers worked out, then the controls, then the rows a few at a time.
+   */
+  protected readonly furnished = signal(false);
+  private workedOut = false;
+  private readonly drawn = signal(0);
+  private readonly total = computed(() => this.rows().ranked.length + this.rows().unranked.length);
+  protected readonly complete = computed(() => this.furnished() && this.drawn() >= this.total());
+  protected readonly rankedDrawn = computed(() => this.rows().ranked.slice(0, this.drawn()));
+  protected readonly unrankedDrawn = computed(() => this.rows().unranked.slice(0, Math.max(0, this.drawn() - this.rows().ranked.length)));
+
+  private pending: ReturnType<typeof setTimeout> | undefined;
+  private destroyed = false;
+
+  /** Takes the next step once the last one is on the screen. */
+  private drawNext(): void {
+    afterNextRender(() => (this.pending = setTimeout(() => this.draw())), { injector: this.injector });
+  }
+
+  private draw(): void {
+    if (!this.workedOut) {
+      this.total();
+      this.workedOut = true;
+      this.pending = setTimeout(() => this.draw());
+      return;
+    }
+    if (!this.furnished()) this.furnished.set(true);
+    else {
+      const next = this.drawn() + BATCH;
+      // Once all are in, rows that arrive later are drawn at once.
+      this.drawn.set(next < this.total() ? next : Infinity);
+      if (next >= this.total()) return;
+    }
+    this.drawNext();
+  }
+
+  constructor() {
+    // Fonts that arrive over a long list lay the whole of it out again, so the list waits for them (L2-052.2).
+    const fonts = Promise.race([document.fonts.ready, new Promise((done) => (this.pending = setTimeout(done, FONT_WAIT_MS)))]);
+    afterNextRender(() => void fonts.then(() => this.destroyed || this.drawNext()));
+    inject(DestroyRef).onDestroy(() => {
+      this.destroyed = true;
+      clearTimeout(this.pending);
+    });
+  }
+
   protected readonly shown = computed(() => {
     const { ranked, unranked } = this.sections();
     const count = (list: Placed[]) => list.reduce((n, entry) => n + Number(entry.shown), 0);
@@ -174,6 +226,9 @@ export class Leaderboard {
 
   /** Asked for from the hero when it has no deal to show (L2-001.6). */
   revealLapsed(): void {
+    // Asked for while the list may still be on its way, so the list they sit in is put up now.
+    this.workedOut = true;
+    this.furnished.set(true);
     this.showLapsed.set(true);
     afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>('.board__lapsed')?.focus(), { injector: this.injector });
   }

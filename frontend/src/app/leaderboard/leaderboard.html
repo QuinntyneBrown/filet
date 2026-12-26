@@ -1,8 +1,9 @@
-<section id="prices" tabindex="-1" aria-labelledby="board-title">
+<div [attr.data-drawn]="complete() || null">
   <div class="board__head">
     <h2 id="board-title" tabindex="-1" #heading>Salmon price leaderboard</h2>
     <p class="board__count" data-testid="board-count" aria-live="polite">
-      @if (noMatches()) {
+      @if (!furnished()) {
+      } @else if (noMatches()) {
         No offers match your filters
       } @else {
         {{ shown().total }} {{ shown().total === 1 ? 'offer' : 'offers' }}: {{ shown().ranked }} ranked, {{ shown().unranked }} unranked
@@ -20,9 +21,12 @@
       </select>
     </label>
     <div class="ribbon__wide">
-      <app-filter-ribbon [(filters)]="filters" [counts]="counts()" [stores]="stores()" />
+      @if (furnished()) {
+        <app-filter-ribbon [(filters)]="filters" [counts]="counts()" [stores]="stores()" />
+      }
     </div>
   </div>
+  @if (furnished()) {
   <app-active-filters [active]="active()" (removed)="filters.set($event)" (cleared)="reset()" (emptied)="focusHeading()" />
   <div class="board__body region--tight">
     @if (noMatches()) {
@@ -32,7 +36,7 @@
       <div [hidden]="!shown().ranked">
         <p class="ledger__head" aria-hidden="true"><span>Store and cut</span><span data-testid="price-heading">Price {{ per() }}</span></p>
         <ol class="ledger" aria-label="Offers">
-          @for (row of rows().ranked; track row.offer.id) {
+          @for (row of rankedDrawn(); track row.offer.id) {
             <li app-offer-row [class.ledger__row--far]="long() && $index >= firstRows" [hidden]="!row.shown" [offer]="row.offer" [lead]="row.offer.id === leadId() ? leadText[sort()] : null" (explain)="explain(row.offer.id, $event)">
               <div class="ledger__rank" data-testid="rank"><span class="visually-hidden">Rank </span>{{ row.rank }}</div>
             </li>
@@ -43,7 +47,7 @@
     @if (rows().unranked.length) {
       <h3 class="board__subheading board__spaced board__minor" [hidden]="!shown().unranked">Listed, not ranked</h3>
       <ul class="ledger" aria-label="Listed, not ranked" [hidden]="!shown().unranked">
-        @for (row of rows().unranked; track row.offer.id) {
+        @for (row of unrankedDrawn(); track row.offer.id) {
           <li app-offer-row [hidden]="!row.shown" [offer]="row.offer" (explain)="explain(row.offer.id, $event)">
             <div class="ledger__rank ledger__rank--none" data-testid="rank"><span class="visually-hidden">Unranked</span></div>
           </li>
@@ -74,15 +78,16 @@
         </ul>
       }
     }
-    @if (unpriced().length) {
+    @if (unpriced().length && complete()) {
       <app-unpriced-stores [stores]="unpriced()" />
     }
   </div>
   <app-filter-dock [(filters)]="filters" [(sort)]="sort" [counts]="counts()" [active]="active().length" (opened)="sheet.set($event)" />
+  }
   @if (sheet()) {
     <app-filter-sheet [(filters)]="filters" [counts]="counts()" [stores]="stores()" [active]="active()" [matching]="shown().total" (closed)="closeSheet()" />
   }
   @if (subject(); as subject) {
     <app-score-dialog [subject]="subject" (closed)="closeExplanation()" />
   }
-</section>
+</div>

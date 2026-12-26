@@ -26,13 +26,20 @@
         }
         <app-hero [catalog]="summary.catalog" (revealLapsed)="revealLapsed()" (checkSticker)="checkSticker()" />
         <div class="container"><app-marble /></div>
-        <div class="container region">
-          <app-leaderboard [catalog]="summary.catalog" [coverage]="coverage()" />
-        </div>
+        <!-- The catch is painted first; the long list and the calculator follow it (L2-052). -->
+        <section class="container region home__below" id="prices" tabindex="-1" aria-labelledby="board-title">
+          @defer (on immediate) {
+            <app-leaderboard #board [catalog]="summary.catalog" [coverage]="coverage()" />
+          } @placeholder {
+            <div class="home__hold"></div>
+          }
+        </section>
       }
     }
   }
 </div>
 @if (summary(); as summary) {
-  <app-truth-calculator [catalog]="summary.catalog" />
+  @defer (on idle; when calculatorWanted()) {
+    <app-truth-calculator #calculator [catalog]="summary.catalog" />
+  }
 }

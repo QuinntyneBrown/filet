@@ -1,6 +1,6 @@
 // Turns the Angular output into a site a plain static host can serve on every known path.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -17,7 +17,20 @@ function revision(): string {
   }
 }
 
-writeFileSync(index, readFileSync(index, 'utf8').replace('</head>', `<meta name="build-revision" content="${revision()}"></head>`));
+// The catalog is asked for alongside the application, so the first prices do not wait for the script to run (L2-052).
+const [catalog] = readdirSync(path.join(dist, 'data')).filter((name) => /^catalog\.[0-9a-f]+\.json$/.test(name));
+const preload = `<link rel="preload" href="data/${catalog}" as="fetch" type="application/json" crossorigin="anonymous">`;
+
+// The theme script blocks the parser, so everything else is named ahead of it: otherwise each of those requests
+// waits a whole round trip for the script to arrive. It still runs before anything is painted.
+const THEME = '<script src="theme-init.js"></script>';
+const built = readFileSync(index, 'utf8');
+const early = built.match(/<link rel="(?:stylesheet|modulepreload)"[^>]*>/g) ?? [];
+const rest = [THEME, ...early].reduce((html, tag) => html.replace(tag, ''), built);
+const head = [preload, ...early, THEME, `<meta name="build-revision" content="${revision()}">`].join('');
+if (!built.includes(THEME)) throw new Error('index.html has no theme script to place');
+
+writeFileSync(index, rest.replace('</head>', `${head}</head>`));
 
 copyFileSync(index, path.join(dist, '404.html'));
 // Store and deal paths are added when the catalog exists (their ids come from it).

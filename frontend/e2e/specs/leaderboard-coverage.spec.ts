@@ -45,6 +45,7 @@ test('L2-005.3 a store whose only flyer has lapsed says when it expired', async 
 test('L2-005.4 every Oakville row and list entry is labelled "Outside Mississauga"', async ({ page }) => {
   const { board } = await open(page);
   for (const store of ['Sobeys', 'Fortinos']) {
+    await board.drawn();
     const rows = await board.rows().filter({ hasText: store }).all();
     expect(rows.length).toBeGreaterThan(0);
     for (const row of rows) await expect(row).toContainText('Outside Mississauga');

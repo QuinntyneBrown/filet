@@ -6,7 +6,7 @@ test('the hero states the deal, its saving, its countdown and directions', async
   const home = new HomePage(page);
   await home.goto();
   for (const text of ['$19.58', 'per kg', 'Loblaws, Port Credit', 'Also at this price: No Frills and Real Canadian Superstore',
-    '15.3% less', '$23.13/kg median of 18 fresh fillet offers', 'Ends tonight · 12 h 0 min left', '$3.33', 'origin not stated']) {
+    '15.3% below the Mississauga fresh fillet median of $23.13/kg (18 offers)', 'Ends tonight · 12 h 0 min left', '$3.33', 'Origin not stated']) {
     await expect(home.hero).toContainText(text);
   }
   await expect(home.googleMaps()).toHaveAttribute('href', /origin=L5A\+4E6.*destination=250%20Lakeshore/);

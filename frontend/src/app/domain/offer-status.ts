@@ -14,19 +14,36 @@ const toronto = new Intl.DateTimeFormat('en-CA', {
   year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
 });
 
-function wallClock(instant: number) {
+/**
+ * Asking the time zone database is slow on a phone, and a catalog asks the same few questions for every offer
+ * (L2-052.2). The answers never change; the store is emptied when full so that a page left open cannot grow.
+ */
+function remembered<K, V>(work: (key: K) => V): (key: K) => V {
+  const known = new Map<K, V>();
+  return (key) => {
+    let value = known.get(key);
+    if (value === undefined) {
+      if (known.size >= 200) known.clear();
+      known.set(key, (value = work(key)));
+    }
+    return value;
+  };
+}
+
+const wallClock = remembered((instant: number) => {
   const part = Object.fromEntries(toronto.formatToParts(instant).map((p) => [p.type, p.value]));
   return { date: `${part['year']}-${part['month']}-${part['day']}`, utc: Date.UTC(+part['year'], +part['month'] - 1, +part['day'], +part['hour'], +part['minute'], +part['second']) };
-}
+});
 
 export const torontoDate = (instant: number): string => wallClock(instant).date;
 
 /** The UTC instant of a whole hour on a Toronto date, with that day's daylight saving offset. */
-export function torontoInstant(date: string, hour = 0): number {
-  const wanted = Date.parse(`${date}T00:00:00Z`) + hour * 3_600_000;
+export const torontoInstant = (date: string, hour = 0): number => instantAt(Date.parse(`${date}T00:00:00Z`) + hour * 3_600_000);
+
+const instantAt = remembered((wanted: number) => {
   const offset = (instant: number) => wallClock(instant).utc - instant;
   return wanted - offset(wanted - offset(wanted));
-}
+});
 
 const addDays = (date: string, days: number) => new Date(Date.parse(date) + days * DAY).toISOString().slice(0, 10);
 

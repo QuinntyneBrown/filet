@@ -40,6 +40,7 @@ test('L2-008.2 every unit price on the board is named in the chosen unit', async
   // "Cheapest per kg" on the lead card names the ranking, as in the mock; it is not a price.
   await expect(board.price(board.rows()).filter({ hasText: 'per kg' })).toHaveCount(0);
   await expect(board.rows().filter({ hasText: '/kg' })).toHaveCount(0);
+  await board.drawn();
   for (const row of await board.ranked().all()) await expect(board.price(row)).toContainText('per lb');
 });
 

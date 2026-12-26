@@ -23,6 +23,8 @@ Nothing is deployed and no DNS record is changed by this work.
 - **`tools/build/budgets.ts`** — sums compressed transfers by type and fails naming the budget.
 - **`tools/build/secrets.ts`** — scans repository and output for keys, tokens, passwords and private email addresses.
 - Lazy routes for comparator, shortlist, deal card and guide; `@defer (on viewport; prefetch on idle)` for the radar. After the first render the router preloads every lazy chunk, so loaded content stays reachable offline (`L2-046`). Preloading is excluded from the initial-load budget and does not block the hero.
+- The first render waits up to 100 ms for the preloaded catalog, so the catch is normally in the first paint; a slower catalog shows the loading skeletons (`L2-043`, `L2-052`).
+- The leaderboard is built after the catch: once the web fonts are in (or after 1.5 s), in separate tasks for the offers, the filter controls and every two rows, so that no task blocks a mid-range phone for long (`L2-052.2`). `data-drawn` marks a finished list. A request for the lapsed offers or the calculator made before then is kept until its target exists.
 
 ### Interfaces
 

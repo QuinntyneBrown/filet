@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, Injector, afterNextRender, afterRenderEffect, computed, inject, signal, viewChild } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { Hero } from '../hero/hero';
 import { Leaderboard } from '../leaderboard/leaderboard';
@@ -23,8 +23,9 @@ export class Home {
   private readonly injector = inject(Injector);
   private readonly region = viewChild.required<ElementRef<HTMLElement>>('region');
 
-  private readonly leaderboard = viewChild(Leaderboard);
-  private readonly calculator = viewChild(TruthCalculator);
+  // By reference name, not class: naming the classes here would put them back in the first download.
+  private readonly leaderboard = viewChild<Leaderboard>('board');
+  private readonly calculator = viewChild<TruthCalculator>('calculator');
 
   protected readonly state = this.repository.state;
   protected readonly dismissed = signal(false);
@@ -63,15 +64,33 @@ export class Home {
     return `Verified on ${summary.verified}: ${summary.current} offers current, ${summary.upcoming} starting soon, ${summary.expired} lapsed${stale}. ${summary.stores}.`;
   });
 
+  /** The hero is painted before the list it can ask for, so what was asked is kept until the list is there. */
+  private readonly lapsedWanted = signal(false);
+
   protected revealLapsed(): void {
-    this.leaderboard()?.revealLapsed();
+    this.lapsedWanted.set(true);
   }
 
+  /** The calculator is built when the browser is idle; a shopper who asks for it sooner gets it at once. */
+  protected readonly calculatorWanted = signal(false);
+
   protected checkSticker(): void {
-    this.calculator()?.focusPrice();
+    this.calculatorWanted.set(true);
   }
 
   constructor() {
+    afterRenderEffect(() => {
+      const leaderboard = this.leaderboard();
+      if (!leaderboard || !this.lapsedWanted()) return;
+      this.lapsedWanted.set(false);
+      leaderboard.revealLapsed();
+    });
+    afterRenderEffect(() => {
+      const calculator = this.calculator();
+      if (!calculator || !this.calculatorWanted()) return;
+      calculator.focusPrice();
+      this.calculatorWanted.set(false);
+    });
     afterNextRender(() => this.rendered.set(true));
   }
 

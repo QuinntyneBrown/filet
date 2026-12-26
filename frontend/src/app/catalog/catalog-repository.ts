@@ -11,15 +11,23 @@ export type CatalogState =
 /** After this long without an answer the load has failed (L2-046). */
 const TIMEOUT_MS = 10_000;
 
+/** How long the first render waits for a catalog that is already on its way (L2-052). */
+const FIRST_RENDER_MS = 100;
+
 /** Fetches this site's own catalog file and publishes what survived checking. */
 @Injectable({ providedIn: 'root' })
 export class CatalogRepository {
   private readonly current = signal<CatalogState>({ kind: 'loading' });
   readonly state = this.current.asReadonly();
 
-  constructor() {
-    void this.reload();
-  }
+  /**
+   * Resolves when the first answer is in, or soon after if it is slow. The catalog is preloaded, so it is usually
+   * there: the first paint then shows the catch itself, not a skeleton replaced a moment later in a second long task.
+   */
+  readonly soon: Promise<void> = Promise.race([
+    this.reload(),
+    new Promise<void>((done) => setTimeout(done, FIRST_RENDER_MS)),
+  ]);
 
   /** Asks again without reloading the page. */
   async reload(): Promise<void> {

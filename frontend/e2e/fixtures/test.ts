@@ -43,7 +43,15 @@ export const test = base.extend<{ guards: Guards }>({
 export async function axeViolations(page: Page): Promise<string[]> {
   // The whole page is brought into view for the scan: otherwise the sticky tab bar covers whatever happens to be
   // at the bottom edge and it is reported as a target that is too small.
+  // A scan of the whole page takes seconds when other browsers share the machine, so each one brings its own time.
+  test.setTimeout(test.info().timeout + 20_000);
   const viewport = page.viewportSize()!;
+  // With the catch on the page, the list and the calculator are still on their way. Either one arriving under the
+  // scan would change the height of the page.
+  if (await page.locator('app-hero').count()) {
+    await expect(page.locator('app-leaderboard > [data-drawn]')).toBeAttached();
+    await expect(page.locator('app-truth-calculator')).toBeAttached();
+  }
   await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, await page.evaluate(() => document.documentElement.scrollHeight)) });
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   await page.setViewportSize(viewport);

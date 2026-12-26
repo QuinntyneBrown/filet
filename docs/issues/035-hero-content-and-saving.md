@@ -1,6 +1,6 @@
 # 035 — Show the hero facts, saving and directions fast
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #034
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #034
 
 **Build step:** B07 Catch of the Week hero. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -72,16 +72,25 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
+
+**Blocking time (2026-12-26).** The perf case read the measures as soon as the network went quiet, often before the list was drawn, so it reported anything from 0 to about 610 ms. It now waits for the whole page and for a first contentful paint. That failed every run at 812 ms (360px) and 641 ms (1280px). The fix:
+
+- The first render waits up to 100 ms for the preloaded catalog, so the catch is in the first paint instead of replacing a skeleton in a second long task.
+- The list is built after the web fonts (or 1.5 s), in small tasks: the offers, the controls, then two rows at a time.
+- Toronto date answers are remembered, so each offer does not ask the time-zone database again.
+- "Show expired and stale offers" and "Check a sticker price" wait for their target if it is not built yet.
+
+After the fix `npm run test:perf` reported medians of 57 to 95 ms over four runs on this host.
 
 - Performance runs are median of 5 and separate from functional specs.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).

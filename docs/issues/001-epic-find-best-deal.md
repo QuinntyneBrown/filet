@@ -15,7 +15,7 @@ Value rank 1 of 14 in [journeys](../journeys.md).
 - [x] [#017 — Switch between light and dark themes](017-light-dark-theme.md) (B01, 1 day)
 - [x] [#018 — Add routes, the not-found page and release guards](018-routes-guards-budgets.md) (B01, 2 days)
 - [x] [#034 — Select the Catch of the Week](034-hero-selection.md) (B07, 3 days)
-- [ ] [#035 — Show the hero facts, saving and directions fast](035-hero-content-and-saving.md) (B07, 3 days)
+- [x] [#035 — Show the hero facts, saving and directions fast](035-hero-content-and-saving.md) (B07, 3 days)
 - [ ] [#036 — Count down and recalculate when a flyer lapses](036-countdown-and-live-recalculation.md) (B07, 2 days)
 - [ ] [#048 — Pass the keyboard, contrast and layout sweep](048-keyboard-and-visual-access.md) (B12, 3 days)
 - [ ] [#049 — Verify shots A to F and the release gate](049-canonical-shots-release-gate.md) (B12, 3 days)

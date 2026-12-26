@@ -16,10 +16,60 @@
         @if (deal.perKg) {
           <p class="slab__true"><span data-testid="hero-per-kg">{{ deal.perKg }}</span> per kg</p>
         }
-        <p class="slab__store" data-testid="hero-store">{{ deal.store }}</p>
-        @if (deal.alsoAt) {
-          <p class="slab__ties" data-testid="hero-also-at">Also at this price: {{ deal.alsoAt }}</p>
+        @if (deal.saving; as saving) {
+          <p class="slab__saving" data-testid="hero-saving"><strong>{{ saving.percent }}% below</strong> the Mississauga fresh fillet median of {{ saving.median }} ({{ saving.count }} offers)</p>
         }
+        <p class="slab__store" data-testid="hero-store">{{ deal.store }}</p>
+        <p class="slab__ties">
+          <span data-testid="hero-drive">{{ deal.drive }}</span>@if (deal.alsoAt) {<span>. </span><span data-testid="hero-also-at">Also at this price: {{ deal.alsoAt }}</span>}
+        </p>
+        <p class="slab__what" data-testid="hero-product">{{ deal.product }} · {{ deal.origin }}</p>
+        <ul class="slab__badges" data-testid="hero-badges">
+          @for (badge of deal.badges; track badge) {
+            <li class="badge">{{ badge }}</li>
+          }
+        </ul>
+        @if (deal.condition) {
+          <p class="slab__what">{{ deal.condition }}</p>
+        }
+        <div class="slab__go">
+          <a class="slab__dir" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Get directions to ' + deal.name + ' in Google Maps'">Get directions</a>
+          <p>
+            Verified {{ deal.verified }}<br />
+            @if (deal.sourceUrl; as url) {
+              <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Check the source for ' + deal.product + ' at ' + deal.name">Source</a>
+            } @else {
+              No source link
+            }
+          </p>
+        </div>
+      </div>
+      <div class="ticketfacts">
+        <dl class="facts" data-testid="hero-facts">
+          <div>
+            <dt>One serving</dt>
+            <dd>{{ deal.serving }}</dd>
+          </div>
+          <div>
+            <dt>From L5A 4E6</dt>
+            <dd>{{ deal.drive }}</dd>
+          </div>
+          <div>
+            <dt>Advertised</dt>
+            <dd>{{ deal.advertised }}</dd>
+          </div>
+        </dl>
+        <div class="ticketfacts__actions">
+          <a class="btn btn--primary" [href]="deal.directions.google" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Google Maps'">Google Maps</a>
+          <a class="btn" [href]="deal.directions.apple" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Apple Maps'">Apple Maps</a>
+        </div>
+        <p class="ticketfacts__source">
+          @if (deal.sourceUrl; as url) {
+            <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Verified on ' + deal.verifiedOn + ': source for ' + deal.product + ' at ' + deal.name">Verified on {{ deal.verifiedOn }} · Source</a>
+          } @else {
+            Verified on {{ deal.verifiedOn }} · No source link
+          }
+        </p>
       </div>
     </div>
   } @else if (lapsed(); as lapsed) {

@@ -4,6 +4,11 @@ import type { Locator, Page } from '@playwright/test';
 export class Leaderboard {
   constructor(private readonly page: Page) {}
 
+  /** The rows are drawn a few at a time after the catch (L2-052.2); this waits until every one is on the page. */
+  async drawn() {
+    await this.page.locator('[data-drawn]').waitFor({ state: 'attached' });
+  }
+
   root() {
     return this.page.getByRole('region', { name: 'Salmon price leaderboard' });
   }
@@ -58,6 +63,7 @@ export class Leaderboard {
 
   /** The numeric styling of every price, weight and distance on the board. */
   async numericStyles(): Promise<string[]> {
+    await this.drawn();
     const figures = this.page.locator('[data-testid="amount"], [data-testid="side"], [data-testid="detail"] p, .ledger__what, [data-testid="board-count"]');
     return figures.evaluateAll((all) => all.map((el) => getComputedStyle(el).fontVariantNumeric));
   }
@@ -85,6 +91,7 @@ export class Leaderboard {
 
   /** Every rank shown, with its price, in list order. */
   async ranking(): Promise<{ rank: number; price: number }[]> {
+    await this.drawn();
     const rows = await this.ranked().all();
     return Promise.all(
       rows.map(async (row) => ({
@@ -106,7 +113,7 @@ export class Leaderboard {
 
   /** The ids of every current offer shown, ranked first. */
   async currentIds(): Promise<string[]> {
-    await this.count().waitFor();
+    await this.drawn();
     const ids = (list: Locator) => list.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-offer')!));
     return [...(await ids(this.ranked())), ...(await ids(this.unranked()))];
   }
@@ -204,13 +211,13 @@ export class Leaderboard {
 
   /** The offer ids of the ranked list, top to bottom. */
   async rankedIds(): Promise<string[]> {
-    await this.ranked().first().waitFor();
+    await this.drawn();
     return this.ranked().evaluateAll((rows) => rows.map((row) => row.getAttribute('data-offer')!));
   }
 
   /** Every score shown, by offer id. */
   async scores(): Promise<Record<string, number>> {
-    await this.ranked().first().waitFor();
+    await this.drawn();
     return Object.fromEntries(
       await this.page.getByTestId('score').evaluateAll((all) => all.flatMap((el) => {
         const row = el.closest<HTMLElement>('[data-offer]')!;
