@@ -1,8 +1,9 @@
-# filet mocks: shots A to D
+# filet mocks: shots A to F
 
 Static HTML mocks of the shared shell, shot A (hero), shot B (leaderboard, unit switcher, filters,
-Il Taglio), shot C (store radar and dossier) and shot D (Truth Calculator, comparator, La Mia Lista and
-the deal card). They translate the locked Magic Patterns designs in project `4QKLgrmmqXcN9Q9euLSFvN`
+Il Taglio), shot C (store radar and dossier), shot D (Truth Calculator, comparator, La Mia Lista and
+the deal card), shot E (buyer's guide and price proof) and shot F (empty, loading, stale, offline, error
+and focus states, notifications and the 404 page). They translate the locked Magic Patterns designs in project `4QKLgrmmqXcN9Q9euLSFvN`
 (see [designs.md](../designs.md)) into BEM markup and the tokens in [assets/tokens.css](assets/tokens.css).
 
 ## How to open
@@ -26,9 +27,14 @@ for a theme and `?chrome=0` to hide the mock bar. Links between states work from
 | Deal card (`deal`) | `/deal/<offer id>` | One offer to share |
 | Copy this deal (`manual-copy`) | dialog over the deal card | The text to copy when sharing and the clipboard fail |
 
-No notification is listed. The locked designs put every toast and banner in the Notifications frame,
-which [designs.md](../designs.md) assigns to shot F, including `deal-lapsed` (L2-004.4) and
-`stale-banner` (L2-030.4). The stale-data banner does appear inside the `empty` states here.
+| Buyer's guide (`guide`) | `/guide` | Know your cut with current prices, species notes and what to ask |
+| Price proof (`price-source`) | dialog over the leaderboard | Where a price came from, its proof image and its caveats |
+| Not found (`not-found`) | any unknown address, store or offer | What is missing and one way back |
+| Toasts (`toast`) | over the home page | Short confirmations, refusals and notices |
+| Banners (`banner`) | under the header of the home page | Stale, offline, storage and data problems |
+
+The notifications are the ones drawn in the locked Notifications frame. The toasts and banners that the
+shot D frames draw inside their pages stay states of those pages.
 
 ## Data
 
@@ -68,6 +74,16 @@ Shots C and D use the same names as their locked frames, except:
 | `manual-copy` `default` | Deal card `manual-copy` |
 | `unit-lb`, `unit-100g` | The unit argument |
 
+Shots E and F use the names of their locked frames, except:
+
+| Mock state | Locked frame state or argument |
+|---|---|
+| Toast `info`, `success`, `warning`, `danger` | Notifications `list-removed`, `list-added`, `compare-full`, `list-full` |
+| Banner `info`, `warning` | Notifications `reset-banner`, `offline-banner` |
+| Other banners | Notifications `<state>-banner` |
+| Price proof `default` and other states | The Price source (`provenance`) frame's states |
+| Not found `default` | Not found `page` |
+
 The full inventory was checked against [designs.md](../designs.md): the 4 radar, 8 dossier, 7 calculator,
 7 compare, 6 La Mia Lista and 5 deal card frames each have a mock.
 
@@ -78,7 +94,6 @@ The full inventory was checked against [designs.md](../designs.md): the 4 radar,
 | `home` | no-results | The hero has no search or filter of its own; the no-match state is on the leaderboard. |
 | `home` | partial | The page reads one price catalogue, so it loads or fails as a whole. |
 | `home` | submitting | The sticker sum is worked out as you type; there is nothing to submit or wait for. |
-| `home` | offline | The Home frame's offline states are shot F mocks, not part of shots A and B. |
 | `home` | forbidden | There are no accounts or permissions. |
 | `home` | long | The hero shows one deal; the long list is the leaderboard default. |
 | `home` | edge | The longest real store names are shown by the christmas-day and boxing-day heroes. |
@@ -99,7 +114,7 @@ The full inventory was checked against [designs.md](../designs.md): the 4 radar,
 | `score` | busy | The explanation is read-only and calculated from data already in the page. |
 | `score` | invalid | The dialog has no inputs. |
 
-The reasons for the shot C and D screens are the `not_applicable` entries in
+The reasons for the shot C to F screens are the `not_applicable` entries in
 [manifest.json](manifest.json), one per screen and state.
 
 ## Coverage
@@ -110,33 +125,39 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 
 ### Pages
 
-| Screen | default | loading | empty | error | unit-lb | unit-100g | christmas-day | boxing-day | last-hour | counter-price | lapsed-shown | invalid | success | no-results | partial | submitting | offline | forbidden | long | edge | selected | read-only | sort-value | sort-drive | filtered | row-open | expired-shown | focus-rings | result-pack | result-yield | result-fillets | no-current-deal | two | one | full-refused | dropped-ids | expired-offer | removed-undo | expired-and-unlisted | full | storage-unavailable | copied | expired | Requirements |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Home: Catch of the Week (`home`) | [✅](pages/home/default.html) | [✅](pages/home/loading.html) | [✅](pages/home/empty.html) | [✅](pages/home/error.html) | [✅](pages/home/unit-lb.html) | [✅](pages/home/unit-100g.html) | [✅](pages/home/christmas-day.html) | [✅](pages/home/boxing-day.html) | [✅](pages/home/last-hour.html) | [✅](pages/home/counter-price.html) | [✅](pages/home/lapsed-shown.html) | [✅](pages/home/invalid.html) | [✅](pages/home/success.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-001`, `L2-002`, `L2-003`, `L2-004`, `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-030`, `L2-043`, `L2-046`, `L2-047` |
-| Salmon price leaderboard (`leaderboard`) | [✅](pages/leaderboard/default.html) | [✅](pages/leaderboard/loading.html) | [✅](pages/leaderboard/empty.html) | [✅](pages/leaderboard/error.html) | [✅](pages/leaderboard/unit-lb.html) | [✅](pages/leaderboard/unit-100g.html) |  |  |  |  |  | ➖ | ➖ | [✅](pages/leaderboard/no-results.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | [✅](pages/leaderboard/sort-value.html) | [✅](pages/leaderboard/sort-drive.html) | [✅](pages/leaderboard/filtered.html) | [✅](pages/leaderboard/row-open.html) | [✅](pages/leaderboard/expired-shown.html) | [✅](pages/leaderboard/focus-rings.html) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-005`, `L2-006`, `L2-008`, `L2-009`, `L2-012`, `L2-014`, `L2-015`, `L2-016`, `L2-017`, `L2-018`, `L2-030`, `L2-043`, `L2-044`, `L2-046`, `L2-047` |
-| Store radar (`radar`) | [✅](pages/radar/default.html) | [✅](pages/radar/loading.html) | ➖ | [✅](pages/radar/error.html) | [✅](pages/radar/unit-lb.html) | [✅](pages/radar/unit-100g.html) |  |  |  |  |  | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | [✅](pages/radar/focus-rings.html) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-007`, `L2-009`, `L2-019`, `L2-022`, `L2-023`, `L2-043`, `L2-046`, `L2-047` |
-| Truth Calculator (`calculator`) | [✅](pages/calculator/default.html) | ➖ | ➖ | ➖ | [✅](pages/calculator/unit-lb.html) | [✅](pages/calculator/unit-100g.html) |  |  |  |  |  | [✅](pages/calculator/invalid.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | [✅](pages/calculator/focus-rings.html) | [✅](pages/calculator/result-pack.html) | [✅](pages/calculator/result-yield.html) | [✅](pages/calculator/result-fillets.html) | [✅](pages/calculator/no-current-deal.html) |  |  |  |  |  |  |  |  |  |  |  | `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-047` |
-| Compare deals (`compare`) | [✅](pages/compare/default.html) | ➖ | [✅](pages/compare/empty.html) | ➖ | [✅](pages/compare/unit-lb.html) | [✅](pages/compare/unit-100g.html) |  |  |  |  |  | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  | [✅](pages/compare/two.html) | [✅](pages/compare/one.html) | [✅](pages/compare/full-refused.html) | [✅](pages/compare/dropped-ids.html) | [✅](pages/compare/expired-offer.html) |  |  |  |  |  |  | `L2-009`, `L2-024`, `L2-025`, `L2-041`, `L2-043`, `L2-047`, `L2-051` |
-| La Mia Lista (`lista`) | [✅](pages/lista/default.html) | ➖ | [✅](pages/lista/empty.html) | ➖ | [✅](pages/lista/unit-lb.html) | [✅](pages/lista/unit-100g.html) |  |  |  |  |  | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [✅](pages/lista/removed-undo.html) | [✅](pages/lista/expired-and-unlisted.html) | [✅](pages/lista/full.html) | [✅](pages/lista/storage-unavailable.html) |  |  | `L2-009`, `L2-026`, `L2-030`, `L2-040`, `L2-041`, `L2-047` |
-| Deal card (`deal`) | [✅](pages/deal/default.html) | [✅](pages/deal/loading.html) | ➖ | ➖ | [✅](pages/deal/unit-lb.html) | [✅](pages/deal/unit-100g.html) |  |  |  |  |  | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [✅](pages/deal/copied.html) | [✅](pages/deal/expired.html) | `L2-009`, `L2-027`, `L2-030`, `L2-043`, `L2-047` |
+| Screen | default | loading | empty | error | unit-lb | unit-100g | christmas-day | boxing-day | last-hour | counter-price | lapsed-shown | invalid | success | offline-at-load | offline-after-load | catalog-version-error | invalid-record | storage-unavailable | storage-reset | focus-rings | no-results | partial | submitting | forbidden | long | edge | selected | read-only | sort-value | sort-drive | filtered | row-open | expired-shown | offline | result-pack | result-yield | result-fillets | no-current-deal | two | one | full-refused | dropped-ids | expired-offer | removed-undo | expired-and-unlisted | full | copied | expired | stale | store | offer | Requirements |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Home: Catch of the Week (`home`) | [✅](pages/home/default.html) | [✅](pages/home/loading.html) | [✅](pages/home/empty.html) | [✅](pages/home/error.html) | [✅](pages/home/unit-lb.html) | [✅](pages/home/unit-100g.html) | [✅](pages/home/christmas-day.html) | [✅](pages/home/boxing-day.html) | [✅](pages/home/last-hour.html) | [✅](pages/home/counter-price.html) | [✅](pages/home/lapsed-shown.html) | [✅](pages/home/invalid.html) | [✅](pages/home/success.html) | [✅](pages/home/offline-at-load.html) | [✅](pages/home/offline-after-load.html) | [✅](pages/home/catalog-version-error.html) | [✅](pages/home/invalid-record.html) | [✅](pages/home/storage-unavailable.html) | [✅](pages/home/storage-reset.html) | [✅](pages/home/focus-rings.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-001`, `L2-002`, `L2-003`, `L2-004`, `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-030`, `L2-038`, `L2-040`, `L2-041`, `L2-043`, `L2-045`, `L2-046`, `L2-047` |
+| Salmon price leaderboard (`leaderboard`) | [✅](pages/leaderboard/default.html) | [✅](pages/leaderboard/loading.html) | [✅](pages/leaderboard/empty.html) | [✅](pages/leaderboard/error.html) | [✅](pages/leaderboard/unit-lb.html) | [✅](pages/leaderboard/unit-100g.html) |  |  |  |  |  | ➖ | ➖ |  |  |  |  |  |  | [✅](pages/leaderboard/focus-rings.html) | [✅](pages/leaderboard/no-results.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | [✅](pages/leaderboard/sort-value.html) | [✅](pages/leaderboard/sort-drive.html) | [✅](pages/leaderboard/filtered.html) | [✅](pages/leaderboard/row-open.html) | [✅](pages/leaderboard/expired-shown.html) | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-005`, `L2-006`, `L2-008`, `L2-009`, `L2-012`, `L2-014`, `L2-015`, `L2-016`, `L2-017`, `L2-018`, `L2-030`, `L2-043`, `L2-044`, `L2-046`, `L2-047` |
+| Store radar (`radar`) | [✅](pages/radar/default.html) | [✅](pages/radar/loading.html) | ➖ | [✅](pages/radar/error.html) | [✅](pages/radar/unit-lb.html) | [✅](pages/radar/unit-100g.html) |  |  |  |  |  | ➖ | ➖ |  |  |  |  |  |  | [✅](pages/radar/focus-rings.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-007`, `L2-009`, `L2-019`, `L2-022`, `L2-023`, `L2-043`, `L2-046`, `L2-047` |
+| Truth Calculator (`calculator`) | [✅](pages/calculator/default.html) | ➖ | ➖ | ➖ | [✅](pages/calculator/unit-lb.html) | [✅](pages/calculator/unit-100g.html) |  |  |  |  |  | [✅](pages/calculator/invalid.html) | ➖ |  |  |  |  |  |  | [✅](pages/calculator/focus-rings.html) | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | ➖ | [✅](pages/calculator/result-pack.html) | [✅](pages/calculator/result-yield.html) | [✅](pages/calculator/result-fillets.html) | [✅](pages/calculator/no-current-deal.html) |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-008`, `L2-009`, `L2-010`, `L2-011`, `L2-047` |
+| Compare deals (`compare`) | [✅](pages/compare/default.html) | ➖ | [✅](pages/compare/empty.html) | ➖ | [✅](pages/compare/unit-lb.html) | [✅](pages/compare/unit-100g.html) |  |  |  |  |  | ➖ | ➖ |  |  |  |  |  |  |  | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | ➖ |  |  |  |  | [✅](pages/compare/two.html) | [✅](pages/compare/one.html) | [✅](pages/compare/full-refused.html) | [✅](pages/compare/dropped-ids.html) | [✅](pages/compare/expired-offer.html) |  |  |  |  |  |  |  |  | `L2-009`, `L2-024`, `L2-025`, `L2-041`, `L2-043`, `L2-047`, `L2-051` |
+| La Mia Lista (`lista`) | [✅](pages/lista/default.html) | ➖ | [✅](pages/lista/empty.html) | ➖ | [✅](pages/lista/unit-lb.html) | [✅](pages/lista/unit-100g.html) |  |  |  |  |  | ➖ | ➖ |  |  |  |  | [✅](pages/lista/storage-unavailable.html) |  |  | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | ➖ |  |  |  |  |  |  |  |  |  | [✅](pages/lista/removed-undo.html) | [✅](pages/lista/expired-and-unlisted.html) | [✅](pages/lista/full.html) |  |  |  |  |  | `L2-009`, `L2-026`, `L2-030`, `L2-040`, `L2-041`, `L2-047` |
+| Deal card (`deal`) | [✅](pages/deal/default.html) | [✅](pages/deal/loading.html) | ➖ | ➖ | [✅](pages/deal/unit-lb.html) | [✅](pages/deal/unit-100g.html) |  |  |  |  |  | ➖ | ➖ |  |  |  |  |  |  |  | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | ➖ |  |  |  |  |  |  |  |  |  |  |  |  | [✅](pages/deal/copied.html) | [✅](pages/deal/expired.html) |  |  |  | `L2-009`, `L2-027`, `L2-030`, `L2-043`, `L2-047` |
+| Buyer's guide (`guide`) | [✅](pages/guide/default.html) | ➖ | ➖ | ➖ | [✅](pages/guide/unit-lb.html) | [✅](pages/guide/unit-100g.html) |  |  |  |  |  | ➖ | ➖ |  |  |  |  |  |  |  | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |  |  |  |  |  | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [✅](pages/guide/stale.html) |  |  | `L2-008`, `L2-009`, `L2-028`, `L2-030`, `L2-047`, `L2-049` |
+| Not found (`not-found`) | [✅](pages/not-found/default.html) | ➖ | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | ➖ |  |  |  |  |  |  |  |  |  | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | [✅](pages/not-found/store.html) | [✅](pages/not-found/offer.html) | `L2-020`, `L2-027`, `L2-037`, `L2-047` |
 
 ### Dialogs
 
-| Screen | default | busy | invalid | selected | no-matches | not-rated | starting-soon | no-price | expired | hours-not-published | closure-note | no-weekly-flyer | loading | error | empty | not-found | Requirements |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Filters (`filter-sheet`) | [✅](dialogs/filter-sheet/default.html) | ➖ | ➖ | [✅](dialogs/filter-sheet/selected.html) | [✅](dialogs/filter-sheet/no-matches.html) |  |  |  |  |  |  |  |  |  |  |  | `L2-016`, `L2-018`, `L2-044` |
-| How this is scored (`score`) | [✅](dialogs/score/default.html) | ➖ | ➖ |  |  | [✅](dialogs/score/not-rated.html) |  |  |  |  |  |  |  |  |  |  | `L2-012`, `L2-013`, `L2-014`, `L2-015` |
-| Store dossier (`dossier`) | [✅](dialogs/dossier/default.html) | ➖ | ➖ |  |  |  | [✅](dialogs/dossier/starting-soon.html) | [✅](dialogs/dossier/no-price.html) | [✅](dialogs/dossier/expired.html) | [✅](dialogs/dossier/hours-not-published.html) | [✅](dialogs/dossier/closure-note.html) | [✅](dialogs/dossier/no-weekly-flyer.html) | [✅](dialogs/dossier/loading.html) | ➖ | ➖ | ➖ | `L2-007`, `L2-020`, `L2-021`, `L2-022`, `L2-023`, `L2-030`, `L2-032`, `L2-043` |
-| Copy this deal (`manual-copy`) | [✅](dialogs/manual-copy/default.html) | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-027`, `L2-047` |
+| Screen | default | busy | invalid | selected | no-matches | not-rated | starting-soon | no-price | expired | hours-not-published | closure-note | no-weekly-flyer | loading | error | empty | not-found | no-proof-image | member-price | anomaly | Requirements |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Filters (`filter-sheet`) | [✅](dialogs/filter-sheet/default.html) | ➖ | ➖ | [✅](dialogs/filter-sheet/selected.html) | [✅](dialogs/filter-sheet/no-matches.html) |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-016`, `L2-018`, `L2-044` |
+| How this is scored (`score`) | [✅](dialogs/score/default.html) | ➖ | ➖ |  |  | [✅](dialogs/score/not-rated.html) |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-012`, `L2-013`, `L2-014`, `L2-015` |
+| Store dossier (`dossier`) | [✅](dialogs/dossier/default.html) | ➖ | ➖ |  |  |  | [✅](dialogs/dossier/starting-soon.html) | [✅](dialogs/dossier/no-price.html) | [✅](dialogs/dossier/expired.html) | [✅](dialogs/dossier/hours-not-published.html) | [✅](dialogs/dossier/closure-note.html) | [✅](dialogs/dossier/no-weekly-flyer.html) | [✅](dialogs/dossier/loading.html) | ➖ | ➖ | ➖ |  |  |  | `L2-007`, `L2-020`, `L2-021`, `L2-022`, `L2-023`, `L2-030`, `L2-032`, `L2-043` |
+| Copy this deal (`manual-copy`) | [✅](dialogs/manual-copy/default.html) | ➖ | ➖ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | `L2-027`, `L2-047` |
+| Where this price came from (`price-source`) | [✅](dialogs/price-source/default.html) | ➖ | ➖ |  |  |  |  |  | [✅](dialogs/price-source/expired.html) |  |  |  |  |  |  |  | [✅](dialogs/price-source/no-proof-image.html) | [✅](dialogs/price-source/member-price.html) | [✅](dialogs/price-source/anomaly.html) | `L2-006`, `L2-029`, `L2-030`, `L2-035`, `L2-047` |
+
+### Notifications
+
+| Screen | info | success | warning | danger | compare-added | copied | back-online | deal-lapsed | stacked | stale | storage | invalid-record | dropped-ids | Requirements |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Toasts (`toast`) | [✅](notifications/toast/info.html) | [✅](notifications/toast/success.html) | [✅](notifications/toast/warning.html) | [✅](notifications/toast/danger.html) | [✅](notifications/toast/compare-added.html) | [✅](notifications/toast/copied.html) | [✅](notifications/toast/back-online.html) | [✅](notifications/toast/deal-lapsed.html) | [✅](notifications/toast/stacked.html) |  |  |  |  | `L2-004`, `L2-024`, `L2-026`, `L2-027`, `L2-046`, `L2-047` |
+| Banners (`banner`) | [✅](notifications/banner/info.html) | ➖ | [✅](notifications/banner/warning.html) | ➖ |  |  |  |  |  | [✅](notifications/banner/stale.html) | [✅](notifications/banner/storage.html) | [✅](notifications/banner/invalid-record.html) | [✅](notifications/banner/dropped-ids.html) | `L2-024`, `L2-030`, `L2-040`, `L2-041`, `L2-045`, `L2-046`, `L2-047` |
 
 <!-- coverage:end -->
 
 ## Assumptions and limits
 
-- **Left to the other shots.** The radar and calculator sections under the home page, and the trust,
-  storage, offline and share states, are not mocked here. That includes the Home frame states
-  `offline-at-load`, `offline-after-load`, `catalog-version-error`, `invalid-record`,
-  `storage-unavailable`, `storage-reset` and `focus-rings`.
 - **What works on the static files:** the sort select and phone sort dock on the default, `sort-value`
   and `sort-drive` boards; the unit switch; theme; Filters; scores; the first row's "More";
   "Clear filters" and the removable chip; "Show expired"; Retry; and the sticker sum for `8.88` per lb
@@ -185,6 +206,22 @@ Legend: ✅ mock exists · ➖ not applicable (reason in manifest) · ❌ missin
 - The shot A and B pages still draw Compare, La Mia Lista and store names as inert controls. Joining them
   to these screens is left to the cross-screen review.
 
+### Shots E and F
+
+- **What works on the static files:** the navigation on the new pages; the guide's species links and unit
+  switch; the leaderboard's first "Proof" button in `row-open`, which opens the price proof; closing that
+  dialog by Escape, the close control or the backdrop, with focus kept inside; dismiss and Escape on
+  toasts and banners; the sticker sum on the offline and catalog-version pages for any price (Enter).
+- **Controls that show but do nothing:** the other "Proof" buttons on the older mocks, and store
+  names on the new pages' backdrops. Retry on the offline page, and the toasts' View, Compare and Undo, open
+  the matching page mock without changing any data. Source links are real.
+- **Notification behaviour:** the mocks do not time toasts out or queue them. `stacked` shows three.
+  While toasts are up the page reserves scroll room below the focused control, and a focused phone sort
+  dock comes in front of the toasts, so focus is never hidden (L2-047). Neither is drawn by the frame.
+- **Differences from the designs:** "Prices" stays marked on the home states and notifications, as
+  elsewhere; the Notifications frame draws only the hero behind each notification, the mocks draw the
+  whole home page; the price proof sits over the default leaderboard.
+
 ## Open questions
 
 - Should the built product mark "Prices" as current on the leaderboard, as these mocks do?
@@ -216,6 +253,12 @@ compared pixel by pixel with its locked frame. The only difference above 0.5% of
 calculator at 360 px, from the two differences listed above. The same checklist holds, with these notes:
 toasts sit in a polite live region and clear with Escape; the calculator has two inline messages tied to
 their fields and no submit step; the dossier and copy dialog trap focus and return it.
+
+For shots E and F (2026-12-26) every new state was rendered in both themes at 360, 768 and 1280 px and
+compared by eye, side by side, with its design render or locked frame. The one mismatch found, success
+toasts drawn without the good colours, was fixed; the differences that remain are listed above. The same
+checklist holds: the price proof is a labelled modal that traps and returns focus; toasts sit in a polite
+live region; the not-found and load-error pages each offer a way on.
 
 Keyboard, focus, dialog, sorting, sticker, countdown, calculator, sharing and failure-recovery behaviour is
 covered by the browser tests in [tools/mocks](../../tools/mocks/).

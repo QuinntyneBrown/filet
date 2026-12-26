@@ -14,6 +14,7 @@ export class LeaderboardPage extends MockPage {
     this.clearFilters = page.getByRole('link', { name: 'Clear filters' });
     this.removeCoho = page.getByRole('link', { name: 'Remove filter: Coho' });
     this.retry = page.getByRole('link', { name: 'Try again' });
+    this.proofButton = page.getByRole('link', { name: 'Proof', exact: true }).or(page.getByRole('button', { name: 'Proof', exact: true })).first();
     this.showExpired = page.getByRole('link', { name: /Show expired and stale offers/ });
     this.busy = page.locator('[aria-busy="true"]');
     this.status = page.getByRole('status');

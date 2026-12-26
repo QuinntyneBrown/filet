@@ -90,6 +90,10 @@
   --font-display: "Bodoni Moda", Georgia, serif;
   --font-ui: "Archivo", system-ui, sans-serif;
 
+  --font-size-23: 23px;
+  --size-240: 240px;
+  --size-250: 250px;
+  --color-proof-shadow: rgb(11 26 34 / 0.24);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

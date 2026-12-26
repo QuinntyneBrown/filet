@@ -180,6 +180,7 @@ html { scroll-padding: var(--size-80) 0; }
 .notice > svg { flex: 0 0 auto; margin-top: var(--size-2); }
 .notice__body { flex: 1 1 0%; }
 .notice--warn { background: var(--color-warn-bg); color: var(--color-warn); border-color: currentcolor; }
+.notice--good { background: var(--color-good-bg); color: var(--color-good); border-color: currentcolor; }
 .notice--danger { background: var(--color-danger-bg); color: var(--color-danger); border-color: currentcolor; }
 .app .notice a { color: inherit; }
 .notice .btn { border-color: currentcolor; }
@@ -415,9 +416,9 @@ html { scroll-padding: var(--size-80) 0; }
 .ledger__more[data-expanded="true"] > svg { transform: rotate(180deg); }
 /* Published logo and artwork come as one file per theme. */
 .header__mark { width: 100%; height: auto; }
-.header__mark--dark, .slab__ice-bed--dark, .slab__fish--dark, .closed__art--dark, .header__moon { display: none; }
-:root[data-theme="dark"] :is(.header__mark--light, .slab__ice-bed--light, .slab__fish--light, .closed__art--light, .header__sun) { display: none; }
-:root[data-theme="dark"] :is(.header__mark--dark, .slab__ice-bed--dark, .slab__fish--dark, .closed__art--dark, .header__moon) { display: block; }
+.header__mark--dark, .slab__ice-bed--dark, .slab__fish--dark, .closed__art--dark, .cuts__fish--dark, .header__moon { display: none; }
+:root[data-theme="dark"] :is(.header__mark--light, .slab__ice-bed--light, .slab__fish--light, .closed__art--light, .cuts__fish--light, .header__sun) { display: none; }
+:root[data-theme="dark"] :is(.header__mark--dark, .slab__ice-bed--dark, .slab__fish--dark, .closed__art--dark, .cuts__fish--dark, .header__moon) { display: block; }
 .scrim .dialog { overflow: hidden; }
 [data-chrome="off"] .mock-note--corner { display: none; }
 .skel--w64 { width: 64%; }
@@ -757,3 +758,85 @@ html { scroll-padding: var(--size-80) 0; }
 @media (width >= 768px) and (width <= 991px) { .app .toasts { bottom: var(--size-68); } }
 /* A toast that stays up must not hide the control being tabbed to. */
 @media (width >= 768px) { html:has(.toasts .notice) { scroll-padding-bottom: var(--size-150); } }
+@media (width < 768px) { html:has(.toasts .notice) { scroll-padding-bottom: calc(var(--size-184) + var(--size-150)); } }
+/* Stacked toasts are taller, and the last controls need room to scroll clear of them. */
+@media (width >= 768px) { html:has(.toasts .notice + .notice) { scroll-padding-bottom: var(--size-380); } }
+@media (width < 768px) { html:has(.toasts .notice + .notice) { scroll-padding-bottom: var(--size-480); } }
+/* A dock that has focus comes in front of the toasts, so they never hide its controls (L2-047). */
+.app .dock:focus-within { z-index: 75; }
+
+/* shot F: the Not found fish */
+.empty__fish { color: var(--color-salmon); }
+.empty__eye { fill: var(--color-ink); }
+.app .empty__title { font-size: clamp(var(--font-size-32), 6vw, var(--font-size-56)); }
+/* shot E, guide: the cut chart */
+.guidepage.region { padding-top: var(--space-5); }
+.app .guidepage__title { font-size: clamp(var(--font-size-36), 6vw, var(--size-64)); }
+.app .guidepage__lede { max-width: 62ch; color: var(--color-muted); }
+.cuts { margin: var(--space-4) 0 var(--space-5); background: var(--color-surface); border: var(--border-1) solid var(--color-line); border-radius: var(--radius-md) var(--radius-md) var(--radius-md) var(--space-7); overflow: hidden; }
+.cuts__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-4); padding: var(--space-3) var(--space-4); }
+.app .cuts__title { font-size: clamp(var(--font-size-24), 3vw, var(--font-size-32)); font-style: italic; }
+.app .cuts__lede { font-size: var(--font-size-13_5); color: var(--color-muted); }
+.cuts__fish { width: 100%; height: auto; max-height: var(--size-250); object-fit: contain; background: var(--color-ice); padding: var(--space-2) var(--space-3); border-block: var(--border-6) solid var(--color-skin); }
+.cuts__list { padding: 0 var(--space-4); }
+.cuts__item { display: grid; grid-template-columns: var(--size-26) minmax(0, 1fr) auto; column-gap: var(--space-2); align-items: start; padding: var(--space-2) 0; border-bottom: var(--border-1) solid var(--color-line); }
+.cuts__item:last-child { border-bottom: 0; }
+.cuts__no { grid-row: 1; width: var(--space-5); height: var(--space-5); border-radius: var(--radius-full); background: var(--color-ink); color: var(--color-ground); font-size: var(--font-size-13); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.app .cuts__name { display: flex; flex-direction: column; line-height: 1.3; }
+.cuts__cut { font-size: var(--font-size-16); }
+.cuts__what { font-size: var(--font-size-12_5); color: var(--color-muted); }
+.app .cuts__price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1; }
+.cuts__amount { font-family: var(--font-display); font-size: var(--font-size-28); font-weight: 800; font-variation-settings: "opsz" 6; font-variant-numeric: tabular-nums lining-nums; }
+.cuts__per { font-size: var(--font-size-12); color: var(--color-muted); }
+.app .cuts__price--none { font-size: var(--font-size-13_5); font-weight: 800; color: var(--color-danger); line-height: 1.3; }
+.app .cuts__src { grid-column: 2 / -1; font-size: var(--font-size-12_5); color: var(--color-muted); line-height: 1.4; }
+.app .cuts__src a { display: inline-block; min-height: var(--space-5); }
+@media (min-width: 1100px) {
+  .cuts__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; }
+  .cuts__item { grid-template-columns: var(--size-26) minmax(0, 1fr); grid-template-rows: var(--size-44) auto auto; border-bottom: 0; border-left: var(--border-1) solid var(--color-line); padding: var(--space-3); row-gap: var(--space-2); }
+  .cuts__item:first-child { border-left: 0; padding-left: var(--space-5); }
+  .app .cuts__price { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; align-items: baseline; gap: var(--space-2); min-height: var(--size-30); }
+  .cuts__amount { font-size: var(--font-size-32); }
+  .app .cuts__src { grid-column: 1 / -1; }
+}
+.guide { display: grid; gap: var(--space-6); margin-top: var(--space-4); }
+.guide__toc { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.guide__topic { max-width: 68ch; padding-block: var(--space-5); border-top: var(--border-1) solid var(--color-line); scroll-margin-top: var(--size-90); }
+.app .guide__topic h2 { margin-bottom: var(--space-3); }
+.app .guide__topic p { margin-bottom: var(--space-3); }
+.app .guide__topic .guide__note { font-size: var(--font-size-13_5); color: var(--color-muted); }
+.app .guide__topic .ask { display: flex; flex-direction: column; gap: var(--size-2); padding: 0 0 0 var(--space-3); border-left: var(--border-6) solid var(--color-salmon); margin-block: var(--space-3); }
+.ask__lead { font-size: var(--font-size-13); font-weight: 700; color: var(--color-salmon-text); }
+.ask__q { font-family: var(--font-display); font-optical-sizing: auto; font-variation-settings: "opsz" 18; font-style: italic; font-weight: 600; font-size: clamp(var(--font-size-19), 2.4vw, var(--font-size-27)); line-height: 1.2; max-width: 30ch; text-wrap: balance; }
+@media (min-width: 992px) {
+  .guide { grid-template-columns: var(--size-240) 1fr; align-items: start; }
+  .guide__toc { flex-direction: column; align-items: flex-start; position: sticky; top: var(--size-90); }
+}
+/* shot E, price source: the proof ticket */
+.proof { flex: 0 0 auto; filter: drop-shadow(0 var(--space-2) var(--size-14) var(--color-proof-shadow)); }
+.app .ticket--proof { padding-block: var(--size-7) var(--space-4); }
+.proof__stamp { display: flex; flex-direction: column; background: var(--color-flesh); color: var(--color-ink-fixed); border-bottom: var(--border-8) solid var(--color-skin); padding: var(--space-2) var(--space-4) var(--space-3); }
+.proof__when { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: var(--font-size-28); line-height: 1.15; }
+.proof__day { white-space: nowrap; }
+.proof__rule { font-size: var(--font-size-13); font-weight: 650; }
+.proof__stamp--lapsed { background: var(--color-danger-bg); color: var(--color-danger); border-bottom-color: var(--color-danger); }
+.app .proof__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); padding: var(--space-3) var(--space-4) 0; font-size: var(--font-size-14); font-weight: 650; }
+.proof__amount { font-family: var(--font-display); font-size: var(--font-size-56); font-weight: 800; line-height: 1.1; font-variation-settings: "opsz" 6; font-variant-numeric: tabular-nums lining-nums; }
+.proof__chain { padding: 0 var(--space-4); counter-reset: proof; }
+.proof__step { position: relative; counter-increment: proof; padding: var(--space-3) 0 var(--space-1) var(--size-36); border-top: var(--border-2) dashed var(--color-line-strong); margin-top: var(--space-2); }
+.proof__step::before { content: counter(proof); position: absolute; left: 0; top: var(--space-3); width: var(--space-5); height: var(--space-5); border-radius: var(--radius-full); background: var(--color-ink); color: var(--color-marble); font-size: var(--font-size-13); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.app .proof__step h3 { font-family: var(--font-ui); font-size: var(--font-size-14); font-weight: 750; line-height: var(--space-5); }
+.app .proof__step p { font-size: var(--font-size-15); }
+.app .proof__step .proof__note { font-size: var(--font-size-13); color: var(--color-muted); }
+.proof__links { display: flex; gap: var(--space-2); width: 100%; }
+.proof__links .btn { flex: 1 1 auto; min-height: var(--space-7); }
+@media (max-width: 767px) {
+  .proof__stamp { padding-block: var(--border-6) var(--space-2); }
+  .proof__when { font-size: var(--font-size-23); }
+  .app .proof__price { padding-top: var(--space-2); }
+  .proof__amount { font-size: var(--font-size-46); }
+  .proof__step { padding-top: var(--space-2); margin-top: var(--space-1); padding-bottom: 0; }
+  .proof__step::before { top: var(--space-2); }
+  .app .proof__step p { font-size: var(--font-size-14); line-height: 1.4; }
+  .app .ticket--proof { padding-bottom: var(--space-3); }
+}

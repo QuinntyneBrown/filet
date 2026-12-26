@@ -16,7 +16,11 @@
         "L2-010",
         "L2-011",
         "L2-030",
+        "L2-038",
+        "L2-040",
+        "L2-041",
         "L2-043",
+        "L2-045",
         "L2-046",
         "L2-047"
       ],
@@ -33,13 +37,19 @@
         "loading",
         "error",
         "invalid",
-        "success"
+        "success",
+        "offline-at-load",
+        "offline-after-load",
+        "catalog-version-error",
+        "invalid-record",
+        "storage-unavailable",
+        "storage-reset",
+        "focus-rings"
       ],
       "not_applicable": {
         "no-results": "The hero has no search or filter of its own; the no-match state is on the leaderboard.",
         "partial": "The page reads one price catalogue, so it loads or fails as a whole.",
         "submitting": "The sticker sum is worked out as you type; there is nothing to submit or wait for.",
-        "offline": "The Home frame's offline states are shot F mocks, not part of shots A and B.",
         "forbidden": "There are no accounts or permissions.",
         "long": "The hero shows one deal; the long list is the leaderboard default.",
         "edge": "The longest real store names are shown by the christmas-day and boxing-day heroes.",
@@ -378,6 +388,143 @@
       "not_applicable": {
         "busy": "The text is already in the page.",
         "invalid": "The field is read-only."
+      }
+    },
+    {
+      "id": "guide",
+      "kind": "page",
+      "title": "Buyer's guide",
+      "route": "/guide",
+      "requirements": [
+        "L2-008",
+        "L2-009",
+        "L2-028",
+        "L2-030",
+        "L2-047",
+        "L2-049"
+      ],
+      "states": [
+        "default",
+        "unit-lb",
+        "unit-100g",
+        "stale"
+      ],
+      "not_applicable": {
+        "loading": "The guide is copy in the page; the locked design draws no loading state.",
+        "empty": "The nine topics are always there.",
+        "error": "The guide needs no request. A failed catalogue is the Home load-error state.",
+        "offline": "The offline banner is the banner notification.",
+        "forbidden": "There are no accounts or permissions.",
+        "partial": "A cut without a current price says so in every state.",
+        "long": "The default state is the whole guide.",
+        "no-results": "There is nothing to search.",
+        "invalid": "Nothing is typed.",
+        "submitting": "Nothing is submitted.",
+        "success": "Reading is the whole flow.",
+        "edge": "The longest store name is in the default cut chart.",
+        "selected": "Nothing is selected.",
+        "read-only": "The whole page is read-only."
+      }
+    },
+    {
+      "id": "price-source",
+      "kind": "dialog",
+      "title": "Where this price came from",
+      "opens_from": "leaderboard",
+      "requirements": [
+        "L2-006",
+        "L2-029",
+        "L2-030",
+        "L2-035",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "no-proof-image",
+        "member-price",
+        "anomaly",
+        "expired"
+      ],
+      "not_applicable": {
+        "busy": "The proof is already in the page.",
+        "invalid": "The dialog has no inputs."
+      }
+    },
+    {
+      "id": "not-found",
+      "kind": "page",
+      "title": "Not found",
+      "route": "404 and unknown ids",
+      "requirements": [
+        "L2-020",
+        "L2-027",
+        "L2-037",
+        "L2-047"
+      ],
+      "states": [
+        "default",
+        "store",
+        "offer"
+      ],
+      "not_applicable": {
+        "loading": "The page is static.",
+        "empty": "It is itself the empty answer.",
+        "error": "It is itself the error answer.",
+        "offline": "The page needs no request.",
+        "forbidden": "There are no accounts or permissions."
+      }
+    },
+    {
+      "id": "toast",
+      "kind": "notification",
+      "title": "Toasts",
+      "opens_from": "home",
+      "requirements": [
+        "L2-004",
+        "L2-024",
+        "L2-026",
+        "L2-027",
+        "L2-046",
+        "L2-047"
+      ],
+      "states": [
+        "info",
+        "success",
+        "warning",
+        "danger",
+        "compare-added",
+        "copied",
+        "back-online",
+        "deal-lapsed",
+        "stacked"
+      ],
+      "not_applicable": {}
+    },
+    {
+      "id": "banner",
+      "kind": "notification",
+      "title": "Banners",
+      "opens_from": "home",
+      "requirements": [
+        "L2-024",
+        "L2-030",
+        "L2-040",
+        "L2-041",
+        "L2-045",
+        "L2-046",
+        "L2-047"
+      ],
+      "states": [
+        "info",
+        "warning",
+        "stale",
+        "storage",
+        "invalid-record",
+        "dropped-ids"
+      ],
+      "not_applicable": {
+        "success": "No banner reports success; coming back online is a toast.",
+        "danger": "A failure that stops prices replaces the page content (Home load-error), not a banner."
       }
     }
   ]

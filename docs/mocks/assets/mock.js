@@ -125,7 +125,7 @@
       if (close) location.href = carried(close.getAttribute('href'), from ? { focus: from } : {});
     }
     if (event.key === 'Tab') {
-      var items = Array.prototype.filter.call(dialog.querySelectorAll('a[href], button:not([disabled]), input, select, textarea'),
+      var items = Array.prototype.filter.call(dialog.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]'),
         function (el) { return el.getClientRects().length > 0; });
       var first = items[0];
       var last = items[items.length - 1];
@@ -153,8 +153,27 @@
     var price = sum.querySelector('input').value.trim();
     var valid = /^\d{1,4}(\.\d{1,2})?$/.test(price) && Number(price) > 0;
     if (!price) return;
+    // The offline and version pages have no result files, so the sum is worked out in place.
+    if (sum.getAttribute('data-sum') === 'live') return showSum(valid, Number(price));
     if (!valid) location.href = carried('invalid.html?focus=sticker');
     else if (price === '8.88' && sum.querySelector('select').value === 'lb') location.href = carried('success.html?focus=sticker');
+  });
+
+  function showSum(valid, price) {
+    var out = sum.querySelector('.closed__out');
+    sum.querySelector('input').setAttribute('aria-invalid', String(!valid));
+    var span = function (name, text) { var el = document.createElement('span'); el.className = name; el.textContent = text; return el; };
+    if (!valid) return out.replaceChildren(span('closed__hint', 'Use digits and a point, such as 8.88.'));
+    var kg = price / (sum.querySelector('select').value === 'lb' ? 0.45359237 : 0.1);
+    var money = function (x) { return '$' + (Math.round((x + 1e-9) * 100) / 100).toFixed(2); };
+    var detail = span('', 'per kg');
+    detail.append(document.createElement('br'), money(kg * 0.17) + ' for 170 g');
+    out.replaceChildren(span('closed__figure', money(kg)), detail);
+  }
+
+  // The focus frames force a ring to show it; the keyboard takes over on its first Tab.
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Tab') document.querySelectorAll('[data-state="focus"]').forEach(function (el) { el.removeAttribute('data-state'); });
   });
 
   // Notices and toasts that can be dismissed; Escape clears the toasts (L2-047).

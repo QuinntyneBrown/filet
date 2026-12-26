@@ -9,6 +9,7 @@ export class HomePage extends MockPage {
     this.showLapsed = page.getByRole('link', { name: /Show expired and stale offers/ }).first();
     this.sum = page.getByRole('form', { name: 'Show me the sticker.' });
     this.stickerPrice = this.sum.getByRole('textbox', { name: 'Sticker price $' });
+    this.storeDossier = this.hero.getByRole('button', { name: 'Store dossier' }).or(this.hero.getByRole('link', { name: 'Store dossier' }));
   }
   googleMaps(store = 'Loblaws') {
     return this.hero.getByRole('link', { name: `Directions to ${store} in Google Maps`, exact: true });
