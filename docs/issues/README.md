@@ -48,7 +48,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | Completed | J07 | 3 days | — |
 | [008](008-epic-check-flyer-math.md) | Check flyer math | Epic | Completed | J08 | 3 days | — |
 | [009](009-epic-judge-overall-value.md) | Judge overall value | Epic | Completed | J09 | 4 days | — |
-| [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Open | J10 | 4 days | — |
+| [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Completed | J10 | 4 days | — |
 | [011](011-epic-keep-a-shopping-list.md) | Keep a shopping list | Epic | Open | J11 | 3 days | — |
 | [012](012-epic-explore-store-radar.md) | Explore store radar | Epic | Completed | J12 | 3 days | — |
 | [013](013-epic-share-a-deal.md) | Share a deal | Epic | Open | J13 | 2 days | — |
@@ -79,7 +79,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [038](038-store-directions.md) | Label travel times and link directions | Slice | Completed | J06 | 2 days | #035, #037 |
 | [039](039-neighbourhood-radar.md) | Plot stores on the neighbourhood radar | Slice | Completed | J12 | 3 days | #037 |
 | [040](040-compare-selection.md) | Select up to three offers to compare | Slice | Completed | J10 | 2 days | #031, #037 |
-| [041](041-compare-content.md) | Compare offers on true cost and quality | Slice | Open | J10 | 2 days | #040 |
+| [041](041-compare-content.md) | Compare offers on true cost and quality | Slice | Completed | J10 | 2 days | #040 |
 | [042](042-la-mia-lista.md) | Keep a shopping ticket in La Mia Lista | Slice | Open | J11 | 3 days | #027, #037 |
 | [043](043-price-share-card.md) | Share a deal card | Slice | Open | J13 | 2 days | #042 |
 | [044](044-price-provenance.md) | Open the proof behind any price | Slice | Open | J04 | 2 days | #037, #041, #043 |

@@ -3,19 +3,24 @@ import { RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { COMPARE_LIMIT, CompareStore } from '../compare/compare-store';
 import { ComparisonTable, type Column } from '../comparison-table/comparison-table';
-import { pricePerKg, wholeCents } from '../domain/conversion';
+import { buildComparison, call, edibleServing, servingCents } from '../domain/compare';
+import { formatCad, inUnit, pricePerKg, wholeCents } from '../domain/conversion';
+import { scoreAll } from '../domain/il-taglio';
+import { isCurrent } from '../domain/offer-status';
 import { freshFillets } from '../domain/hero';
 import { listOffers, type Listed } from '../domain/leaderboard';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
-import { offerView } from '../offer-row/offer-view';
+import { capital, CUT_NAMES, FRESHNESS, HARVEST, kilometres, offerView, shortDate, SPECIES_NAMES } from '../offer-row/offer-view';
+import { Verdict, type Call } from '../verdict/verdict';
 import { TimeStore } from '../time/time-store';
+import { UNIT_NAMES } from '../units/unit-names';
 import { UnitStore } from '../units/unit-store';
 
 /** Two or three offers side by side (L2-024, L2-025). */
 @Component({
   selector: 'app-compare-page',
-  imports: [ComparisonTable, LoadError, LoadingSkeleton, RouterLink],
+  imports: [ComparisonTable, LoadError, LoadingSkeleton, RouterLink, Verdict],
   templateUrl: './compare-page.html',
   styleUrl: './compare-page.scss',
 })
@@ -45,11 +50,97 @@ export class ComparePage {
     return this.store.ids().map((id) => byId.get(id)).filter((entry): entry is Listed => !!entry);
   });
 
+  /** Scored over every offer, as on the leaderboard (L2-012). */
+  private readonly scores = computed(() => scoreAll(this.listed()));
+
+  private readonly views = computed(() => {
+    const unit = this.units.unit();
+    const scores = this.scores();
+    return this.chosen().map((entry) => ({ entry, view: offerView(entry, unit, scores.get(entry.offer.id)) }));
+  });
+
+  protected readonly unitName = computed(() => UNIT_NAMES[this.units.unit()].per.replace(/^per/, 'Per'));
+
   protected readonly columns = computed((): Column[] => {
     const unit = this.units.unit();
-    const views = this.chosen().map((entry) => offerView(entry, unit));
-    const shared = (name: string) => views.filter((view) => view.store === name).length > 1;
-    return views.map((view) => ({ ...view, heading: shared(view.store) && view.branch ? `${view.store}, ${view.branch}` : view.store }));
+    const views = this.views();
+    const { lowest, cheapestIds } = buildComparison(this.chosen());
+    const cents = (amount: bigint) => formatCad({ num: amount, den: 1n });
+    const unitCents = ({ offer }: Listed) => {
+      const perKg = pricePerKg(offer);
+      return perKg && wholeCents(inUnit(perKg, unit));
+    };
+    const units = views.flatMap(({ entry }) => unitCents(entry) ?? []);
+    const leastUnit = units.reduce((least, amount) => (amount < least ? amount : least), units[0]);
+    const shared = (name: string) => views.filter(({ view }) => view.store === name).length > 1;
+    return views.map(({ entry, view }): Column => {
+      const { offer, store, status } = entry;
+      const serving = servingCents(entry);
+      const inChosen = unitCents(entry);
+      const edible = edibleServing(entry);
+      const cheapest = cheapestIds.has(offer.id);
+      // A lowest price that does not apply, or is not confirmed, says so beside the mark.
+      const doubt = !isCurrent(status) ? status.kind : view.notRated && offer.verification === 'verified_with_anomaly_caveat' ? 'unconfirmed' : null;
+      const [validity, ...warnings] = view.badges;
+      return {
+        id: offer.id,
+        heading: shared(view.store) && view.branch ? `${view.store}, ${view.branch}` : view.store,
+        product: view.product,
+        status: isCurrent(status) ? null : validity,
+        notes: [...warnings.map((badge) => badge.text), view.condition, view.loyalty, view.packRange, offer.caveat].filter((note): note is string => !!note),
+        serving: serving === null ? null : {
+          amount: cents(serving),
+          cheapest,
+          // The salmon fill is kept for a lowest price that can be taken: an expired or unconfirmed one stays plain.
+          fill: cheapest && !doubt,
+          verdict: lowest === null ? null : cheapest ? ['Lowest', doubt].filter(Boolean).join(', ') : `+${cents(serving - lowest)}`,
+          perKg: view.weighed ? formatCad(pricePerKg(offer)!) : '',
+        },
+        unit: inChosen === null ? null : { amount: cents(inChosen), more: inChosen > leastUnit ? `${cents(inChosen - leastUnit)} more` : null },
+        species: SPECIES_NAMES[offer.species],
+        cut: capital(CUT_NAMES[offer.format]),
+        harvest: capital(offer.harvest),
+        state: capital(FRESHNESS[offer.freshness]),
+        origin: offer.origin ?? 'Not stated',
+        score: view.score === null ? `Not rated: ${view.notRated}` : String(view.score),
+        yield: offer.yield ? `about ${offer.yield.percent}% (estimate)` : 'Not published',
+        edible: edible ? formatCad(edible) : offer.format === 'whole_dressed' ? 'Not published' : 'Not a whole fish',
+        hasYield: !!offer.yield,
+        km: kilometres(store.drivingKm),
+        drive: `${store.driveMin.min}–${store.driveMin.max} min`,
+        validity: validity.text,
+        verifiedOn: view.verifiedOn,
+        sourceUrl: view.sourceUrl,
+        sourceLabel: view.sourceLabel,
+      };
+    });
+  });
+
+  /** Null until there are two offers to set against each other. */
+  protected readonly verdict = computed((): Call | 'none' | null => {
+    if (this.chosen().length < 2) return null;
+    const called = call(this.chosen());
+    if (!called) return 'none';
+    const { winner, next, cents, less } = called;
+    const of = (entry: Listed) => this.views().find((one) => one.entry === entry)!.view;
+    const [a, b] = [of(winner), of(next)];
+    const cut = (entry: Listed) => (entry.offer.format === 'whole_dressed' ? 'whole fish' : CUT_NAMES[entry.offer.format]);
+    const fish = (entry: Listed) => `${SPECIES_NAMES[entry.offer.species]} ${cut(entry)}`;
+    const other = a.store === b.store ? `the ${b.product}` : b.store;
+    const validity = winner.offer.window
+      ? `${a.badges[0].text.replace(/^Ends/, 'ends')}, verified ${shortDate(winner.offer.verifiedAt.slice(0, 10))}`
+      : a.badges[0].text.toLowerCase();
+    return {
+      store: a.store,
+      cut: cut(winner),
+      price: formatCad({ num: cents, den: 1n }),
+      why: [
+        less ? `a 170g serving, ${formatCad({ num: less, den: 1n })} under ${other}.` : `a 170g serving, the same as ${other}.`,
+        fish(winner) === fish(next) ? null : `Not like for like: ${fish(winner)} against ${fish(next)}.`,
+        `The ${a.store} price: ${validity}.`,
+        a.condition && `Condition: ${a.condition}.`,
+      ].filter(Boolean).join(' '),
+    };
   });
 
   /**

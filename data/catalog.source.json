@@ -2524,6 +2524,10 @@
       "verifiedAt": "2026-12-24T04:10:00-05:00",
       "sourceUrl": "https://www.nationsfreshfoods.ca/flyer?store=nations-mississauga",
       "proofImage": "screenshots/13-nations-mississauga-whole-salmon.png",
+      "yield": {
+        "percent": 62,
+        "sourceNote": "Research estimate (filet R01, 2026-12-24): about 62% fillet yield for a whole dressed salmon. No flyer or retailer page publishes it."
+      },
       "recordedNormalized": {
         "perLb": 4.79,
         "perKg": 10.56,

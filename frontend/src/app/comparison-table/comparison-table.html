@@ -10,10 +10,79 @@
   <tbody data-attribute="product">
     <tr>
       @for (column of columns(); track column.id) {
-        <td class="versus__product" [attr.data-column]="column.id">{{ column.product }}</td>
+        <td class="versus__product" [attr.data-column]="column.id">
+          {{ column.product }}
+          @if (column.status; as status) {
+            <span class="badge" [class]="'badge--' + status.tone">
+              @if (status.icon) {
+                <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" /></svg>
+              }
+              {{ status.text }}
+            </span>
+          }
+          @for (note of column.notes; track note) {
+            <span class="comparison__note">{{ note }}</span>
+          }
+        </td>
       }
     </tr>
   </tbody>
+  <tbody data-attribute="serving">
+    <tr>
+      <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">One 170g serving costs</th>
+    </tr>
+    <tr>
+      @for (column of columns(); track column.id) {
+        <td class="versus__serving" [class.versus__serving--low]="column.serving?.fill" [attr.data-column]="column.id">
+          @if (column.serving; as serving) {
+            <span class="versus__big">{{ serving.amount }}</span>
+            @if (serving.verdict) {
+              <span class="versus__verdict">
+                @if (serving.cheapest) {
+                  <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+                }
+                {{ serving.verdict }}
+              </span>
+            }
+            <span class="versus__sum"><span>{{ serving.perKg }}/kg</span>&ngsp;<span>× 0.170 kg</span></span>
+          } @else {
+            Not published
+          }
+        </td>
+      }
+    </tr>
+  </tbody>
+  <tbody data-attribute="unit">
+    <tr>
+      <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">{{ unitName() }}</th>
+    </tr>
+    <tr>
+      @for (column of columns(); track column.id) {
+        <td [attr.data-column]="column.id">
+          @if (column.unit; as unit) {
+            <span class="versus__unit">{{ unit.amount }}</span>
+            @if (unit.more) {
+              <span class="versus__gap">{{ unit.more }}</span>
+            }
+          } @else {
+            Not published
+          }
+        </td>
+      }
+    </tr>
+  </tbody>
+  @for (row of rows(); track row.key) {
+    <tbody [attr.data-attribute]="row.key">
+      <tr>
+        <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">{{ row.label }}</th>
+      </tr>
+      <tr>
+        @for (column of columns(); track column.id) {
+          <td [attr.data-column]="column.id">{{ column[row.key] }}@if (row.key === 'drive') {<span class="visually-hidden"> (estimate)</span>}</td>
+        }
+      </tr>
+    </tbody>
+  }
   <tbody data-attribute="proof">
     <tr>
       <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">Verified price and source</th>
@@ -22,6 +91,7 @@
       @for (column of columns(); track column.id) {
         <td class="versus__proof" [attr.data-column]="column.id">
           <span class="versus__note">
+            <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
             {{ column.verifiedOn }} ·
             @if (column.sourceUrl; as url) {
               <a [href]="url" [attr.aria-label]="column.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>

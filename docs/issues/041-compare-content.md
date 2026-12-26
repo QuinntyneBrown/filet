@@ -1,6 +1,6 @@
 # 041 — Compare offers on true cost and quality
 
-**Status:** Open · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days · **Depends on:** #040
+**Status:** Completed · **Type:** Slice · **Journey:** J10 · **Effort:** 2 days · **Depends on:** #040
 
 **Build step:** B09 Deal comparator. **Epic:** [010 — Compare deals side-by-side](010-epic-compare-deals-side-by-side.md)
 
@@ -61,18 +61,32 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 - Issue blockers: #040.
 - No external blocker known.
 
+## Evidence
+
+- **RED:** after #040 was built, `npm run build` then `npx playwright test compare-content responsive`: all 18 `compare-content` cases and both `L2-051.3` cases failed on the missing rows, marks, verdict and labels.
+- **GREEN:** `npx playwright test compare`: 36 passed (`compare-content.spec.ts`: L2-025.1 to .6 and L2-008.2; `compare-selection.spec.ts`, including a keyboard-only journey in both themes). `responsive.spec.ts`: L2-051.3 at 768 and 1199px.
+- **Unit tests:** `frontend/src/app/domain/compare.spec.ts`, written after the functions it covers.
+- **Regression:** `npm test` in parts, `npm run test:perf`, `test:budgets` and `test:secrets`.
+- **Mocks:** compared at 360, 768 and 1280px in both themes; the icons and title sizes that differed were fixed. "Proof" belongs to #044.
+
+## Built differently from the mocks and design
+
+- The 62% yield was not in the catalog. It is now recorded on the Nations whole salmon as a research estimate with no source URL, and shown as "about 62% (estimate)". The Truth Calculator still leaves its yield empty for that example: it fills in published yields only.
+- The drive row says "(estimate)" in its label, and each value says it again to screen readers.
+- Expired, stale and unconfirmed lowest prices are marked in words, without the salmon fill, as in the mock.
+
 ## Definition of done
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) — Compare `bP7CXDbUx3ti29dHufCKu4`
+- [x] 4. HTML mocks match the design (UI) — `pages/compare` already covers every state; unchanged
+- [x] 5. Design system updated (UI) — N/A — comparison table and verdict are already specified; no new component or token
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 

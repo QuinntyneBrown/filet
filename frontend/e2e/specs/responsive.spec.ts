@@ -5,6 +5,7 @@ import { Hero } from '../components/hero.component';
 import { Leaderboard } from '../components/leaderboard.component';
 import { MobileTabBar } from '../components/mobile-tab-bar.component';
 import { expect, test } from '../fixtures/test';
+import { ComparePage } from '../pages/compare.page';
 import { HomePage } from '../pages/home.page';
 
 for (const width of [1200, 1280, 1440]) {
@@ -61,3 +62,20 @@ test('L2-051.5 widening with the filter sheet open keeps it open with its focus'
   await expect(sheet.root()).toBeVisible();
   expect(await sheet.root().evaluate((d) => d.contains(document.activeElement))).toBe(true);
 });
+
+for (const width of [768, 1199]) {
+  test(`L2-051.3 at ${width}px the list has a second column and the comparator is a table`, async ({ page }) => {
+    const home = new HomePage(page);
+    const board = new Leaderboard(page);
+    const compare = new ComparePage(page);
+    await page.setViewportSize({ width, height: 800 });
+    await home.open();
+    await board.drawn();
+    await expect(board.side(board.ranked().first())).toBeVisible();
+    await compare.seed(['loblaws-fresh-atlantic-fillet-888', 'walmart-coho-side-897', 'adonis-fresh-atlantic-fillet-999']);
+    await compare.open();
+    await expect(compare.value('serving', 'walmart-coho-side-897')).toContainText('$3.36');
+    expect(new Set(await compare.lefts('serving')).size).toBe(3);
+    expect(await compare.overflowsSideways()).toBe(false);
+  });
+}

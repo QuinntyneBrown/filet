@@ -144,6 +144,7 @@ test('L2-024.5 a reload restores the selection', async ({ page }) => {
   await board.compare(ADONIS);
   await board.compare(LOBLAWS);
   await header.link('Compare (2)').click();
+  await expect(compare.stores()).toHaveText(['Marché Adonis', 'Loblaws']);
   await compare.reload();
   await expect(compare.stores()).toHaveText(['Marché Adonis', 'Loblaws']);
   await expect(compare.droppedNotice()).toHaveCount(0);
@@ -218,4 +219,33 @@ for (const theme of ['light', 'dark'] as const) {
       expect(await compare.overflowsSideways()).toBe(false);
     });
   }
+}
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`L2-024.1 by keyboard alone an offer is marked, refused at four and taken out, ${theme}`, async ({ page }) => {
+    const home = new HomePage(page);
+    const hero = new Hero(page);
+    const toasts = new Toasts(page);
+    const compare = new ComparePage(page);
+    await home.chooseTheme(theme);
+    await compare.seed([WALMART, ADONIS]);
+    await home.open();
+    await new Leaderboard(page).drawn();
+    await hero.compareButton().focus();
+    await page.keyboard.press('Space');
+    await expect(hero.compareButton()).toHaveAttribute('aria-pressed', 'true');
+    await expect(hero.compareButton()).toBeFocused();
+    await expect(toasts.added()).toBeVisible();
+    // A message with focus on it stays, however long the scan takes.
+    await toasts.compareLink().focus();
+    expect(await axeViolations(page)).toEqual([]);
+    await expect(toasts.compareLink()).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(compare.heading()).toBeFocused();
+    await compare.removeButton('Loblaws').press('Enter');
+    await expect(compare.stores()).toHaveCount(2);
+    await compare.suggestion('Loblaws').press('Enter');
+    await expect(compare.stores()).toHaveCount(3);
+    await expect(compare.removeButton('Loblaws')).not.toHaveCount(0);
+  });
 }

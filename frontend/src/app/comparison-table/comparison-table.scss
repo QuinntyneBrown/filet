@@ -1,4 +1,8 @@
-/* The table comes from the design system. */
+/* The table comes from the design system; only the notes under a product are added here. */
 :host {
+  display: block;
+}
+
+.comparison__note {
   display: block;
 }

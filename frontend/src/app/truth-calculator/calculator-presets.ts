@@ -44,7 +44,8 @@ export function calculatorPresets(catalog: Catalog, now: number): Preset[] {
       price: offer.price.toFixed(2),
       basis: offer.basis as Preset['basis'],
       grams: offer.basis === 'pack' ? String(offer.packageGrams!.min) : '',
-      yield: offer.yield ? String(offer.yield.percent) : '',
+      // Only a published yield is the store's to fill in; a research estimate is left to the shopper.
+      yield: offer.yield?.sourceUrl ? String(offer.yield.percent) : '',
       source: `Example from ${store}, ${provenance(offer, status)}.`,
       sourceUrl: offer.sourceUrl,
       sourceLabel: `Source for ${offer.productName} at ${store}`,

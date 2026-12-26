@@ -1,6 +1,6 @@
 # 010 — Compare deals side-by-side
 
-**Status:** In progress · **Type:** Epic · **Journey:** J10 · **Effort:** 4 days
+**Status:** Completed · **Type:** Epic · **Journey:** J10 · **Effort:** 4 days
 
 ## Goal
 
@@ -11,7 +11,7 @@ Value rank 10 of 14 in [journeys](../journeys.md).
 ## Issues
 
 - [x] [#040 — Select up to three offers to compare](040-compare-selection.md) (B09, 2 days)
-- [ ] [#041 — Compare offers on true cost and quality](041-compare-content.md) (B09, 2 days)
+- [x] [#041 — Compare offers on true cost and quality](041-compare-content.md) (B09, 2 days)
 
 ## Requirements
 

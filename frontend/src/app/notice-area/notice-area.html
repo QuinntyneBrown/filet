@@ -8,6 +8,7 @@
 }
 @if (dropped() && !droppedDismissed()) {
   <div class="notice notice--info banner" role="status">
+    <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>
     <div class="notice__body">
       <strong>{{ dropped() }} saved {{ dropped() === 1 ? 'offer is' : 'offers are' }} gone. </strong>
       {{ dropped() === 1 ? 'It is' : 'They are' }} no longer in the price list and {{ dropped() === 1 ? 'was' : 'were' }} removed from your comparison.

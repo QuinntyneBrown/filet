@@ -1,0 +1,9 @@
+<div class="verdict" data-testid="verdict">
+  @if (made(); as call) {
+    <p class="verdict__call">Take the <em>{{ call.store }}</em> {{ call.cut }}.</p>
+    <p class="verdict__why"><strong class="verdict__figure">{{ call.price }}</strong> {{ call.why }}</p>
+  } @else {
+    <p class="verdict__call">No call to make.</p>
+    <p class="verdict__why">It takes two current, confirmed prices.</p>
+  }
+</div>

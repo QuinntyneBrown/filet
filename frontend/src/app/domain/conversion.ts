@@ -50,6 +50,10 @@ export function unitPrices(offer: Priced): UnitPrices | null {
   return perKg && convert(perKg);
 }
 
+/** One exact $/kg as the price of the chosen unit, still exact. */
+export const inUnit = (perKg: Rational, unit: 'lb' | 'kg' | '100g'): Rational =>
+  unit === 'lb' ? times(perKg, LB.num, LB.den) : unit === '100g' ? times(perKg, 1n, 10n) : perKg;
+
 /** The four prices of one exact $/kg, each rounded once from it. */
 export function convert(perKg: Rational): UnitPrices {
   return {

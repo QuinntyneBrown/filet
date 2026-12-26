@@ -17,7 +17,7 @@ export const CUT_NAMES: Record<Format, string> = {
   sashimi_grade_fillet: 'sashimi-grade fillet', smoked_chunks: 'smoked chunks', smoked_cold: 'cold-smoked', whole_dressed: 'whole dressed',
 };
 
-const FRESHNESS: Record<Offer['freshness'], string> = {
+export const FRESHNESS: Record<Offer['freshness'], string> = {
   fresh: 'fresh', frozen: 'frozen', frozen_or_previously_frozen: 'frozen or previously frozen', smoked_chilled: 'smoked, chilled', smoked_frozen: 'smoked, frozen',
 };
 
@@ -30,7 +30,7 @@ export const NOT_RATED: Record<NotRated, string> = {
   'price anomaly': 'the online price is an unconfirmed anomaly',
 };
 
-const HARVEST: Record<Offer['harvest'], string> = { farmed: 'farmed', wild: 'wild', unspecified: 'Unspecified harvest' };
+export const HARVEST: Record<Offer['harvest'], string> = { farmed: 'farmed', wild: 'wild', unspecified: 'Unspecified harvest' };
 
 const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-CA', { ...options, timeZone: 'UTC' });
 const short = format({ month: 'short', day: 'numeric' });
@@ -42,7 +42,7 @@ export const longDate = (date: string) => long.format(Date.parse(date));
 export const kilometres = (km: number) => `${km.toFixed(2)} km`;
 
 const money = (dollars: number) => formatCad({ num: BigInt(Math.round(dollars * 100)), den: 1n });
-const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
+export const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
 
 /** "Metro (Iona Plaza / Mississauga Valley)" is a name and a branch. */
 export function storeName(store: Store): { name: string; branch: string } {

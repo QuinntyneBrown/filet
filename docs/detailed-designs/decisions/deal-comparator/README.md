@@ -19,7 +19,8 @@ A shopper selects offers from any list. The selection is remembered on the devic
 - **`CompareButtonComponent`** — toggle on each offer, with `aria-pressed`.
 - The count beside **Compare** in the header and tab bar serves as the compare bar.
 - **`ComparePageComponent`** — table with one column per offer and one row per attribute.
-- **`buildComparison(views)`** — pure function returning attribute rows and the set of cheapest ids.
+- **`buildComparison(entries)`**, **`call(entries)`**, **`servingCents`**, **`edibleServing`** (`domain/compare.ts`) — the lowest serving cost and who has it, the offer the verdict names, and the two costs.
+- **`VerdictComponent`**, **`ComparisonTableComponent`** — draw what the page has worked out.
 
 ### Interfaces
 
@@ -27,13 +28,14 @@ A shopper selects offers from any list. The selection is remembered on the devic
 |---|---|
 | `CompareStore.add(id)` | `'added' \| 'full' \| 'present'` |
 | `CompareStore.remove(id)`, `clear()`, `ids` | |
-| `buildComparison(views)` | `{rows; cheapestIds: Set<string>}`; equality on cent-rounded serving cost |
+| `buildComparison(entries)` | `{lowest; cheapestIds}`; equality on cent-rounded serving cost |
+| `call(entries)` | `{winner; next; cents; less}` or null with fewer than two current, confirmed, weighed offers |
 
 Below 768px each attribute is a row heading followed by the offers' values stacked, so no horizontal scroll occurs.
 
 ### Data
 
-Stored value: `filet.v1.compare` holding offer ids and a schema version. Edible cost is `serving cost ÷ (yield ÷ 100)` and is computed only when the offer has a sourced yield. The only figure, about 62% for the Nations whole salmon, is a research estimate; `sourceNote` says so, and no flyer is credited with it.
+Stored value: `filet.v1.compare` holding offer ids and a schema version. Edible cost is `serving cost ÷ (yield ÷ 100)` and is computed only when the offer has a sourced yield. The only figure, about 62% for the Nations whole salmon, is a research estimate; `sourceNote` says so, and no flyer is credited with it. The Truth Calculator fills in only yields that have a source URL.
 
 ### Failure handling
 
@@ -42,7 +44,8 @@ Stored value: `filet.v1.compare` holding offer ids and a schema version. Edible 
 | Fourth offer | "Compare up to 3 offers. Remove one first."; selection unchanged. |
 | One offer | Asks for at least one more. |
 | Stored id no longer listed | Dropped with a notice. |
-| Lapsed or upcoming offer | Column carries its label; "Not rated". |
+| Lapsed or upcoming offer | Column carries its label; "Not rated". A lowest price among them is marked in words, without the salmon fill. |
+| Catalog fails to load | Error and Retry; the selection is kept. |
 
 ### Security
 
