@@ -1,6 +1,12 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import { repoRoot } from '../../server.mjs';
 import { startFixtureServer, startRepoServer } from '../helpers/fixture-server.mjs';
 import { IssuesViewerPage } from '../pages/issues-viewer.page.mjs';
+
+const issuesDir = path.join(repoRoot, 'docs', 'issues');
+const readIssueFile = (name) => readFileSync(path.join(issuesDir, name), 'utf8');
 
 test.describe('IV-01: Tokens, BEM styling, filet branding, theming and responsiveness', () => {
   test('renders filet branding with zero 404/network errors, resolves design tokens, toggles light/dark themes, and has zero horizontal overflow at desktop and phone widths', async ({ page }) => {
@@ -73,7 +79,12 @@ test.describe('IV-05: Empty states and repository index-only state', () => {
   });
 
   test('renders repository docs/issues/README.md as Overview, excludes TEMPLATE.md, and recovers from empty status filter', async ({ page }) => {
-    const server = await startRepoServer();
+    const server = await startFixtureServer({
+      docs: {
+        'docs/issues/README.md': readIssueFile('README.md'),
+        'docs/issues/TEMPLATE.md': readIssueFile('TEMPLATE.md'),
+      },
+    });
     const viewer = new IssuesViewerPage(page);
     viewer.trackErrors();
 
@@ -91,6 +102,34 @@ test.describe('IV-05: Empty states and repository index-only state', () => {
       await expect(viewer.rail.emptyStateItem).toHaveText('No issues match the filters.');
       await viewer.rail.filterByStatus('All');
       await expect(viewer.rail.issueRows).toHaveCount(1);
+
+      expect(viewer.failedRequests).toEqual([]);
+      expect(viewer.pageErrors).toEqual([]);
+    } finally {
+      await server.close();
+    }
+  });
+});
+
+test.describe('IV-08: Repository backlog coverage', () => {
+  test('lists every numbered repository issue beside the Overview and plan, and counts only slices', async ({ page }) => {
+    const numbered = readdirSync(issuesDir).filter((name) => /^\d{3,}-.*\.md$/.test(name));
+    const slices = numbered.map(readIssueFile).filter((text) => !/\*\*Type:\*\* Epic/.test(text));
+    const done = slices.filter((text) => /\*\*Status:\*\* (Completed|Done|Closed)/.test(text));
+    const server = await startRepoServer();
+    const viewer = new IssuesViewerPage(page);
+    viewer.trackErrors();
+
+    try {
+      await viewer.goto(server.baseUrl);
+
+      expect(numbered.length).toBeGreaterThan(0);
+      // Every other Markdown file is listed too: the Overview and the implementation plan.
+      await expect(viewer.rail.issueRows).toHaveCount(numbered.length + 2);
+      await expect(viewer.rail.issueRowByTitle('Implementation plan')).toBeVisible();
+      await expect(viewer.rail.issueRowByTitle('Issues — filet')).toContainText('Overview');
+      await expect(viewer.rail.issueRowByTitle('NNN')).toHaveCount(0);
+      await expect(viewer.rail.statRow('Slices complete')).toContainText(`${done.length} / ${slices.length} (`);
 
       expect(viewer.failedRequests).toEqual([]);
       expect(viewer.pageErrors).toEqual([]);
