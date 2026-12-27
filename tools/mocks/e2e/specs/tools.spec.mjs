@@ -18,6 +18,8 @@ test('each worked example shows the sum the requirement states', async ({ page }
   await calc.reset.click();
   // Reset is a link to the empty state: typing must wait for that page, or it lands on the old one.
   await expect(calc.truePrice).toContainText('Your true price appears here');
+  // The text is in the page's own HTML; the script that answers the basis control has run only once it has loaded.
+  await page.waitForLoadState('load');
   await calc.basis.selectOption('fillets');
   await calc.price.fill('12.00');
   await calc.count.fill('2');
