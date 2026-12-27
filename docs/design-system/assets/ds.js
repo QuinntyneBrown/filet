@@ -105,6 +105,17 @@
     if (event.key === 't' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.target.matches('input, textarea, select')) apply(theme() === 'dark' ? 'light' : 'dark', true);
   });
 
+  // The shared navigation also serves the archived v1.0 component pages.
+  var chart = document.querySelector('.ds-nav a[href$="/cut-chart.html"]');
+  if (chart && !document.querySelector('.ds-nav a[href$="/chat-page.html"]')) {
+    var ask = document.createElement('a');
+    ask.href = new URL('chat-page.html', chart.href).href;
+    ask.textContent = 'Ask filet';
+    var item = document.createElement('li');
+    item.append(ask);
+    chart.parentElement.before(item);
+  }
+
   // On narrow screens collapse nav groups except the one holding the current page.
   if (matchMedia('(max-width: 63.99rem)').matches) {
     document.querySelectorAll('.ds-nav details').forEach(function (d) { d.open = false; });

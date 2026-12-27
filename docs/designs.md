@@ -436,6 +436,24 @@ Render links: **D** desktop 1280px, **P** phone 360px, light theme. Dark renders
 
 The manual-copy dialog is the `manual-copy` state of the deal card. No dialog here submits to a server, so none has a busy or failed state. filet has no destructive action, so there is no confirmation dialog: removing from La Mia Lista offers Undo. There are no accounts, so there are no sign-in or forbidden screens.
 
+### [Ask filet](https://www.magicpatterns.com/os/4QKLgrmmqXcN9Q9euLSFvN?file=mLNcEANoHwoy98sYsCrkhb) · 2026-12-27
+
+[Issue 062](issues/062-ask-filet.md) adds a fifth destination, Chat, to the shared navigation.
+The screen sits on Page 1 beside the existing design. It covers [L2-061](specs/L2.md#l2-061-ask-filet).
+The opening question takes centre stage. In conversation the illustration scales down into a speaker
+mark, leaving the price, source and follow-up together. After checking the first previews, we kept
+a wider gap below the italic descender and a single column for the offer at phone widths.
+
+| Controls | States |
+| --- | --- |
+| Opening and keyboard | `empty`, `focus`, `long` |
+| Local model and recovery | `checking`, `download`, `downloading`, `download-error`, `basic`, `thinking`, `error` |
+| Catalog | `loading`, `catalog-error`, `offline`, `no-results`, `expired`, `stale` |
+| Answers | `default`, `compare`, `fresh`, `guide`, `scope`, `unit-lb`, `unit-100g` |
+
+The design and [HTML states](mocks/pages/chat/empty.html) use the Dec 24 catalog. Coho prices
+are examples for that day. On Dec 27 the same question has no current coho match.
+
 ### Frames
 
 | Frame | Kind | ID |
@@ -457,6 +475,7 @@ The manual-copy dialog is the `manual-copy` state of the deal card. No dialog he
 | `Price source dialog` | screen | `uXuBhuZnak1DpPtnQLrAms` |
 | `Buyer's guide` | screen | `bbhFvNc4qgPM6j5pUPp6fm` |
 | `Not found` | screen | `uNk7aUny2Gjh314SPVZ1Wa` |
+| `Ask filet` | screen | `mLNcEANoHwoy98sYsCrkhb` |
 | `Notifications` | screen | `vcSfXNnjJyiyLsxDFdsuDe` |
 
 Shared code on the canvas: `shared/data.ts` (R01 offers and stores), `shared/logic.ts` (conversion, status, score, hero), `shared/app.tsx`, `shared/deals.tsx`, `shared/tools.tsx`. It is canvas code and must not be copied into the repository app.

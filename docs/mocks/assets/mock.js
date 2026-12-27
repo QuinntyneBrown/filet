@@ -79,6 +79,56 @@
     return url.href;
   }
 
+  // Bring older, individually archived mock pages into the five-link shell.
+  document.querySelectorAll('.header__nav, .tabbar').forEach(function (nav) {
+    if (nav.querySelector('a[href*="/chat/"]')) return;
+    var chat = document.createElement('a');
+    chat.href = '../../pages/chat/empty.html';
+    if (nav.classList.contains('tabbar')) {
+      chat.className = 'tabbar__link';
+      var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      var path = document.createElementNS(icon.namespaceURI, 'path');
+      path.setAttribute('d', 'M20 14a4 4 0 0 1-4 4H9l-5 4V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4ZM9 10h.1m3 0h.1m3 0h.1');
+      icon.setAttribute('width', '20');
+      icon.setAttribute('height', '20');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('fill', 'none');
+      icon.setAttribute('stroke', 'currentColor');
+      icon.setAttribute('stroke-width', '2');
+      icon.setAttribute('stroke-linecap', 'round');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.appendChild(path);
+      chat.appendChild(icon);
+    } else {
+      chat.className = 'header__link';
+    }
+    chat.append('Chat');
+    nav.appendChild(chat);
+  });
+
+  var composer = document.querySelector('[data-composer]');
+  if (composer) {
+    var question = composer.querySelector('textarea');
+    var send = composer.querySelector('button[type="submit"]');
+    question.addEventListener('input', function () {
+      if (send) send.disabled = !question.value.trim();
+    });
+    question.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && send && !send.disabled) {
+        event.preventDefault();
+        composer.requestSubmit();
+      }
+    });
+    composer.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!send || send.disabled) return;
+      var draft = question.value.toLowerCase();
+      var example = /compare/.test(draft) ? 'compare' : /sockeye|taste/.test(draft) ? 'guide'
+        : /fresh|fillet/.test(draft) ? 'fresh' : /coho|salmon/.test(draft) ? 'default' : 'scope';
+      location.href = carried(example + '.html');
+    });
+  }
+
   var themeControl = document.querySelector('[data-app-theme]');
   function nameTheme() {
     if (!themeControl) return;

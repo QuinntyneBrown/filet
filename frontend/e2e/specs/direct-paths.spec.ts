@@ -24,7 +24,7 @@ for (const scheme of ['light', 'dark'] as const) {
 
 test('L2-037.3 the built route copies answer directly', async ({ page }) => {
   const shell = new ShellPage(page);
-  for (const [path, heading] of [['/guide', 'At the fish counter'], ['/lista', 'La Mia Lista'], ['/compare', 'Compare deals'], ['/deal/loblaws-fresh-atlantic-fillet-888', 'Loblaws']]) {
+  for (const [path, heading] of [['/guide', 'At the fish counter'], ['/lista', 'La Mia Lista'], ['/compare', 'Compare deals'], ['/chat', 'Ask filet.'], ['/deal/loblaws-fresh-atlantic-fillet-888', 'Loblaws']]) {
     const response = await shell.open(path);
     expect(response?.status()).toBe(200);
     await expect(shell.heading()).toHaveText(heading);
@@ -36,7 +36,7 @@ test('L2-037.2 every route, every store and every offer renders its view when re
   test.setTimeout(300_000);
   const shell = new ShellPage(page);
   const views: [string, string | RegExp][] = [
-    ['/', 'Catch of the Week'], ['/guide', 'At the fish counter'], ['/lista', 'La Mia Lista'], ['/compare', 'Compare deals'],
+    ['/', 'Catch of the Week'], ['/guide', 'At the fish counter'], ['/lista', 'La Mia Lista'], ['/compare', 'Compare deals'], ['/chat', 'Ask filet.'],
     ...catalog.offers.map((offer: { id: string }): [string, RegExp] => [`/deal/${offer.id}`, /^(?!Offer not found$).+/]),
   ];
   for (const [path, heading] of views) {

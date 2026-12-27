@@ -39,7 +39,7 @@ writeFileSync(index, rest.replace('</head>', `${head}</head>`));
 copyFileSync(index, path.join(dist, '404.html'));
 // Every store and every offer has its own address, so a shared link answers directly (L2-020.3, L2-027).
 const { stores, offers }: Record<'stores' | 'offers', { id: string }[]> = JSON.parse(readFileSync(path.join(dist, 'data', catalog), 'utf8'));
-for (const route of ['guide', 'lista', 'compare', ...stores.map((store) => `store/${store.id}`), ...offers.map((offer) => `deal/${offer.id}`)]) {
+for (const route of ['guide', 'lista', 'compare', 'chat', ...stores.map((store) => `store/${store.id}`), ...offers.map((offer) => `deal/${offer.id}`)]) {
   mkdirSync(path.join(dist, route), { recursive: true });
   copyFileSync(index, path.join(dist, route, 'index.html'));
 }

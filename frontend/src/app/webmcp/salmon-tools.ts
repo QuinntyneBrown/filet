@@ -2,7 +2,7 @@ import { declareExperimentalWebMcpTool, inject } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { buildComparison } from '../domain/compare';
 import { unitPrices } from '../domain/conversion';
-import { CUT_CHOICES, CUT_GROUP } from '../domain/filters';
+import { CUT_CHOICES, CUT_GROUP, HARVEST_CHOICES, SPECIES_CHOICES, SPECIES_GROUP, STATE_CHOICES, statesOf } from '../domain/filters';
 import { board, listOffers, type Ranked } from '../domain/leaderboard';
 import { isCatalogStale } from '../domain/offer-status';
 import { offerView } from '../offer-row/offer-view';
@@ -25,7 +25,7 @@ function describe(entry: Ranked) {
   const { offer, store, status } = entry;
   const view = offerView(entry, 'kg');
   return {
-    offerId: offer.id, product: offer.productName, store: store.name, drivingKm: store.drivingKm,
+    offerId: offer.id, storeId: store.id, product: offer.productName, store: store.name, drivingKm: store.drivingKm,
     species: offer.speciesConfirmed ? offer.species : null, freshness: offer.freshness,
     currency: 'CAD', advertised: view.advertised, prices: unitPrices(offer),
     condition: view.condition, caveat: view.caveat, badges: view.badges.map(badge => badge.text),
@@ -44,18 +44,38 @@ function currentOffers() {
   return { status: 'ok', ranked, catalogStale: isCatalogStale(metadata.verifiedDate, offers, now) } as const;
 }
 
-function search(input: unknown) {
-  if (!fields(input, ['cut', 'maxKm', 'limit', 'offset'])) return invalid;
-  const { cut, maxKm, limit = 5, offset = 0 } = input;
+/** The same ordered page verifies IDs returned across the browser boundary. */
+export function searchPage(input: unknown) {
+  if (!fields(input, ['cut', 'species', 'harvest', 'state', 'storeId', 'order', 'maxKm', 'limit', 'offset'])) return invalid;
+  const { cut, species, harvest, state, storeId, order, maxKm, limit = 5, offset = 0 } = input;
   if (cut !== undefined && (typeof cut !== 'string' || !Object.hasOwn(CUT_CHOICES, cut))) return invalid;
+  if (species !== undefined && (typeof species !== 'string' || !Object.hasOwn(SPECIES_CHOICES, species))) return invalid;
+  if (harvest !== undefined && (typeof harvest !== 'string' || !Object.hasOwn(HARVEST_CHOICES, harvest))) return invalid;
+  if (state !== undefined && (typeof state !== 'string' || !Object.hasOwn(STATE_CHOICES, state))) return invalid;
+  if (storeId !== undefined && !isId(storeId)) return invalid;
+  if (order !== undefined && order !== 'price' && order !== 'drive') return invalid;
   if (maxKm !== undefined && (typeof maxKm !== 'number' || !Number.isFinite(maxKm) || maxKm < 0)) return invalid;
   if (typeof limit !== 'number' || !Number.isInteger(limit) || limit < 1 || limit > 10) return invalid;
   if (typeof offset !== 'number' || !Number.isSafeInteger(offset) || offset < 0) return invalid;
   const result = currentOffers();
   if (result.status !== 'ok') return result;
   const matches = result.ranked.filter(({ offer, store }) =>
-    (cut === undefined || CUT_GROUP[offer.format] === cut) && (maxKm === undefined || store.drivingKm <= maxKm));
-  return { status: 'ok', catalogStale: result.catalogStale, total: matches.length, offers: matches.slice(offset, offset + limit).map(describe) };
+    (species === undefined || (offer.speciesConfirmed && SPECIES_GROUP[offer.species] === species)) &&
+    (cut === undefined || CUT_GROUP[offer.format] === cut) &&
+    (harvest === undefined || offer.harvest === harvest) &&
+    (state === undefined || statesOf(offer).some(value => value === state)) &&
+    (storeId === undefined || store.id === storeId) &&
+    (maxKm === undefined || store.drivingKm <= maxKm));
+  // A stable sort keeps the cheaper offer first at a given driving distance.
+  if (order === 'drive') matches.sort((a, b) => a.store.drivingKm - b.store.drivingKm);
+  return { status: 'ok', catalogStale: result.catalogStale, total: matches.length, entries: matches.slice(offset, offset + limit) } as const;
+}
+
+function search(input: unknown) {
+  const page = searchPage(input);
+  if (!('entries' in page)) return page;
+  const { entries, ...summary } = page;
+  return { ...summary, offers: entries.map(describe) };
 }
 
 function compare(input: unknown) {
@@ -75,6 +95,9 @@ function compare(input: unknown) {
     cheapestIds: [...buildComparison(entries).cheapestIds],
   };
 }
+
+/** The on-page agent can call the same reads when the browser lacks a WebMCP consumer API. */
+export const salmonReads = { search_salmon_offers: search, compare_salmon_offers: compare };
 
 function save(input: unknown, signal: AbortSignal) {
   if (!fields(input, ['offerId']) || !isId(input['offerId'])) return invalid;
@@ -107,7 +130,12 @@ export function registerSalmonTools() {
     description: 'Find current ranked salmon near L5A 4E6, Mississauga, cheapest per kg first. CAD prices, 170 g servings, conditions and sources. Check catalogStale.',
     annotations: { readOnlyHint: true },
     inputSchema: schema({
+      species: { type: 'string', enum: Object.keys(SPECIES_CHOICES), description: 'Confirmed species group only.' },
+      harvest: { type: 'string', enum: Object.keys(HARVEST_CHOICES) },
+      state: { type: 'string', enum: Object.keys(STATE_CHOICES), description: 'Freshness or retailer label.' },
       cut: { type: 'string', enum: Object.keys(CUT_CHOICES), description: 'Fillet includes sides. Steak includes tails.' },
+      storeId: { type: 'string', minLength: 1, description: 'Limit results to a store from a previous search.' },
+      order: { type: 'string', enum: ['price', 'drive'], default: 'price' },
       maxKm: { type: 'number', minimum: 0, description: 'Maximum driving kilometres from L5A 4E6.' },
       offset: { type: 'integer', minimum: 0, default: 0, description: 'Skip this many matches to get the next page.' },
       limit: { type: 'integer', minimum: 1, maximum: 10, default: 5 },

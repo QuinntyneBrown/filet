@@ -55,7 +55,7 @@ Test file: `frontend/e2e/perf/interaction.perf.ts`, `docs/reviews/memory-profile
 | Criterion | Level | Arrange and act | Expected visible or observable outcome |
 |---|---|---|---|
 | `L2-053.1` | E2E | 200 offers, 4× CPU; switch unit, filter, sort, open drawer. | INP at most 200 ms. |
-| `L2-053.2` | E2E | Hold radar, comparator and guide chunks and images. | Hero renders. |
+| `L2-053.2` | E2E | Hold deferred content while the hero renders. Open Guide and Chat before idle, then in a separate run go offline after preloading. | Hero renders. Before idle, navigation loads the requested code. Once preloaded, both routes work without another script request. |
 | `L2-053.3` | Manual | Profile 10 minutes with countdown running. | Heap growth at most 5 MB; list not re-rendered per tick. |
 
 ### L2-054 — No accounts, secrets or privileged surface

@@ -1,0 +1,9 @@
+@startuml
+!include <C4/C4_Context>
+title Ask filet — system context
+Person(shopper, "Shopper", "Shops near L5A 4E6")
+System(site, "filet.to", "Answers from the local salmon catalog and guide")
+System_Ext(browser, "Browser", "On-device Gemini Nano and WebMCP when available")
+Rel(shopper, site, "Asks questions and checks evidence")
+Rel(site, browser, "Interprets text and requests read tools", "Local APIs")
+@enduml

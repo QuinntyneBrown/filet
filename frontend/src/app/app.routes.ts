@@ -10,5 +10,6 @@ export const routes: Routes = [
   { path: 'lista', loadComponent: () => import('./lista-page/lista-page').then((m) => m.ListaPage), title: 'La Mia Lista · filet' },
   { path: 'deal/:id', loadComponent: () => import('./deal-page/deal-page').then((m) => m.DealPage), title: 'Deal card · filet' },
   { path: 'guide', loadComponent: () => import('./guide-page/guide-page').then((m) => m.GuidePage), title: 'Guide · filet' },
+  { path: 'chat', loadComponent: () => import('./chat-page/chat-page').then((m) => m.ChatPage), title: 'Ask filet · filet' },
   { path: '**', component: NotFound, title: 'Page not found · filet' },
 ];

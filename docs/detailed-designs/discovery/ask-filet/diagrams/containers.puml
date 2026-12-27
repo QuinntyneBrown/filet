@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Container>
+title Ask filet — delivery and runtime
+Person(shopper, "Shopper")
+System_Boundary(filet, "filet.to") {
+  Container(ui, "Static web app", "Angular in the browser", "Keeps the conversation in memory")
+  Container(files, "Static host", "HTML, JavaScript, CSS, JSON", "Serves the site and versioned catalog")
+}
+System_Ext(local, "Browser services", "Local model and WebMCP")
+Rel(shopper, ui, "Asks about salmon")
+Rel(ui, files, "Loads assets and catalog", "HTTPS")
+Rel(ui, local, "Uses on-device capabilities", "Browser APIs")
+@enduml

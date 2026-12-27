@@ -1,0 +1,592 @@
+// Traces to: L2-061, L2-037, L2-060
+import { Connection } from '../components/connection.component';
+import { OfflineIndicator } from '../components/offline-indicator.component';
+import { HomePage } from '../pages/home.page';
+import { installPromptApi, watchQuestion } from '../fixtures/prompt-api';
+import { axeViolations, expect, test } from '../fixtures/test';
+import { WebMcpPage } from '../pages/webmcp.page';
+import { ChatPage } from '../pages/chat.page';
+
+test.use({ launchOptions: { args: ['--enable-experimental-web-platform-features', '--enable-blink-features=WebMCP,WebMCPTesting'] } });
+
+for (const width of [360, 1280]) {
+  test(`L2-061.1 Chat opens from navigation and reloads directly at ${width}px`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await expect(chat.header.link('Chat')).toBeVisible();
+    await chat.header.link('Chat').click();
+    await expect(chat.heading()).toBeFocused();
+    await expect(page).toHaveURL(/\/chat$/);
+    await expect(page).toHaveTitle('Ask filet · filet');
+    await page.reload();
+    await expect(chat.heading()).toHaveText('Ask filet.');
+    await expect(chat.header.link('Chat')).toHaveAttribute('aria-current', 'page');
+    await expect(chat.question()).toBeEditable();
+    await expect(chat.send()).toBeDisabled();
+    await expect(chat.status()).toContainText('Private on this device');
+    await expect(chat.action('Where’s the best coho for four?')).toBeVisible();
+    await expect(chat.action('Any fresh fillets within 5 km?')).toBeVisible();
+    await expect(chat.action('What does sockeye taste like?')).toBeVisible();
+    await expect(chat.conversation()).toBeEmpty();
+  });
+}
+
+// Traces to: L2-061.2
+test('L2-061.2 model download is optional, reports progress, stops and recovers', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'downloadable', downloads: ['stop', 'fail', 'finish'] });
+  await chat.open();
+  await expect(chat.status()).toContainText('Basic search');
+  await expect(chat.main()).toContainText('several GB');
+  await expect(chat.progress()).toHaveCount(0);
+  await chat.question().fill('What about coho?');
+  await chat.action('Download Gemini Nano').click();
+  await expect(chat.progress()).toHaveAttribute('value', '42');
+  await chat.action('Stop download').click();
+  await expect(chat.action('Download Gemini Nano')).toBeFocused();
+  await chat.action('Download Gemini Nano').click();
+  await expect(chat.alert()).toContainText('download');
+  await chat.action('Retry download').click();
+  await expect(chat.status()).toHaveText('Private on this device · Gemini Nano');
+  await expect(chat.question()).toHaveValue('What about coho?');
+  await expect(chat.question()).toBeFocused();
+});
+
+for (const availability of ['available', 'unavailable', 'missing'] as const) {
+  test(`L2-061.2 local mode when the Prompt API is ${availability}`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await installPromptApi(page, { availability });
+    await chat.open();
+    const mode = availability === 'available' ? 'Gemini Nano' : 'Basic search · Gemini Nano unavailable';
+    await expect(chat.status()).toHaveText('Private on this device · ' + mode);
+    await expect(chat.action('Download Gemini Nano')).toHaveCount(0);
+  });
+}
+
+const family = 'I have a family of 4, I love coho, where can I go to get the best price right now?';
+const squareOne = 'Walmart Supercentre (Square One)';
+
+// Traces to: L2-061.2, L2-061.3, L2-008, L2-009, L2-029
+for (const mode of ['nano', 'basic', 'no WebMCP'] as const) {
+  test(`L2-061.3 coho for four in ${mode} uses the verified price and rounds once`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    if (mode === 'no WebMCP') await new WebMcpPage(page).disable('missing');
+    await installPromptApi(page, { availability: mode === 'basic' ? 'missing' : 'available', replies: [{ species: 'coho', people: 4 }] });
+    await chat.open();
+    if (mode === 'basic') await chat.action('Where’s the best coho for four?').click();
+    else await chat.ask(family);
+    await expect(chat.storeLink(squareOne)).toHaveAttribute('href', '/store/walmart-sq1');
+    await expect(chat.conversation()).toContainText('Coho Salmon Side (#51217212)');
+    await expect(chat.conversation()).toContainText('4.94 km drive from L5A 4E6');
+    await expect(chat.conversation()).toContainText('$19.78/kg');
+    await expect(chat.conversation()).toContainText('170 g');
+    await expect(chat.conversation()).toContainText('680 g');
+    await expect(chat.conversation()).toContainText('$13.45 as bought');
+    await expect(chat.proof()).toContainText('Verified on Dec 24, 2026');
+    await expect(chat.proof()).toHaveAttribute('href', 'https://flipp.com/en-ca/mississauga-on/item/1060322689-walmart-flyer');
+    await expect(chat.conversation()).toContainText('Ends tonight');
+    await chat.units.choose('$/lb');
+    await expect(chat.conversation()).toContainText('$8.97/lb');
+    await chat.units.choose('$/100g');
+    await expect(chat.conversation()).toContainText('$1.98/100g');
+    await expect(chat.conversation()).toContainText('$13.45 as bought');
+    await chat.storeLink(squareOne).click();
+    await expect(chat.storeDrawer()).toContainText('100 City Centre Dr');
+  });
+}
+
+// Traces to: L2-061.3
+test('L2-061.3 the Prompt API can resolve an indirect question', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [{ species: 'coho', people: 4 }] });
+  await chat.open();
+  await chat.ask('Can I feed two couples on silver salmon?');
+  await expect(chat.storeLink(squareOne)).toBeVisible();
+  await expect(chat.conversation()).toContainText('$13.45 as bought');
+});
+
+// Traces to: L2-061.3, L2-061.8
+test('L2-061.3 unasked restrictions from the model cannot hide a matching offer', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, {
+    replies: [{ species: 'coho', people: 4, cut: 'fillet', state: 'fresh', harvest: 'wild' }],
+  });
+  await chat.open();
+  await chat.ask(family);
+  await expect(chat.storeLink(squareOne)).toBeVisible();
+  await expect(chat.conversation()).toContainText('$13.45 as bought');
+});
+
+// Traces to: L2-061.3, L2-061.4
+test('L2-061.3 the site name and the number of portions are not cut restrictions', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [{ cut: 'fillet', harvest: 'wild' }, { cut: 'portion', people: 4 }] });
+  await chat.open();
+  await chat.ask('Hey filet, where can I get wild coho?');
+  await expect(chat.latest()).toContainText('Longo');
+  await chat.action('New chat').click();
+  await chat.ask('How much for four portions of coho?');
+  await expect(chat.latest()).toContainText(squareOne);
+  await expect(chat.latest()).toContainText('$13.45 as bought');
+});
+
+// Traces to: L2-061.4, L2-060.3
+test('L2-061.4 a spoken radius and an indirect group size narrow the search', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [{ species: 'sockeye', people: 2, maxKm: 3 }] });
+  await chat.open();
+  await chat.ask('I’d like the best price for silver salmon for my partner and me within three kilometres');
+  await expect(chat.latest()).toContainText('Farm Boy (Port Credit)');
+  await expect(chat.latest()).toContainText('340 g');
+  await expect(chat.latest()).toContainText('$8.99');
+});
+
+test('L2-061.4 guide follow-ups keep the species even if Nano proposes a different topic', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [{ species: 'coho' }, { intent: 'guide', topic: 'atlantic' }] });
+  await chat.open();
+  await chat.ask('Where can I buy coho?');
+  await expect(chat.storeLink(squareOne)).toBeVisible();
+  await chat.ask('What does it taste like?');
+  await expect(chat.topic('Coho in the buyer’s guide')).toBeVisible();
+  await expect(chat.latest()).toContainText('clean finish');
+});
+
+// Traces to: L2-061.4, L2-061.5
+test('L2-061.4 asking to buy the guide species keeps that species even when none are on offer', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [{ intent: 'guide', topic: 'sockeye' }, { people: 2 }] });
+  await chat.open();
+  await chat.action('What does sockeye taste like?').click();
+  await expect(chat.latest()).toContainText('Firm and full-flavoured');
+  await chat.ask('Where can I buy some for my partner and me?');
+  await expect(chat.latest()).toContainText('couldn’t find a verified current sockeye price');
+  await expect(chat.latest()).toContainText('340 g');
+  await expect(chat.proof()).toHaveCount(0);
+});
+
+test('L2-061.4 relaxing a harvest preference keeps the species and number of people', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [{ species: 'coho', harvest: 'wild', people: 4 }, { harvest: 'any' }] });
+  await chat.open();
+  await chat.ask('Any wild coho for four?');
+  await expect(chat.latest()).toContainText('Longo');
+  await chat.ask('It doesn’t have to be wild. What’s cheapest?');
+  await expect(chat.latest()).toContainText(squareOne);
+  await expect(chat.latest()).toContainText('$13.45 as bought');
+});
+
+test('L2-061.4 Nano can interpret a mixed group and a request to spend less time in the car', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [{ species: 'coho', people: 4 }, { intent: 'closest' }] });
+  await chat.open();
+  await chat.ask('I want coho for two adults and two children. What’s my best option?');
+  await expect(chat.latest()).toContainText('$13.45 as bought');
+  await chat.ask('Can you cut down on the drive?');
+  await expect(chat.latest()).toContainText('Farm Boy (Port Credit)');
+  await expect(chat.latest()).toContainText('680 g');
+});
+
+test('L2-061.4 a short question about the best coho gets a price and a clear per-person comparison', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await chat.ask('What’s the best coho?');
+  await expect(chat.storeLink(squareOne)).toBeVisible();
+  await chat.action('Compare the top two').click();
+  await expect(chat.latest()).toContainText('170 g as bought · $3.36');
+  await expect(chat.latest()).toContainText('170 g as bought · $3.37');
+  await expect(chat.latest()).not.toContainText('for a 170g serving');
+});
+
+test('L2-061.4 the comparison and closest store keep the species and portions', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [
+    { species: 'coho', people: 4 }, { intent: 'compare' }, { intent: 'closest' }, { people: 2, maxKm: 4 },
+  ] });
+  await chat.open();
+  await chat.ask(family);
+  await expect(chat.action('Compare the top two')).toBeVisible();
+  await chat.action('Compare the top two').click();
+  await expect(chat.latest()).toContainText('Sobeys');
+  await expect(chat.latest()).toContainText('Outside Mississauga');
+  await expect(chat.latest()).toContainText('$19.82/kg');
+  await expect(chat.latest()).toContainText('$13.48');
+  await expect(chat.latest()).toContainText('$13.45');
+  await expect(chat.latest()).toContainText('Walmart Supercentre');
+  await chat.ask('Which one is closest?');
+  await expect(chat.latest()).toContainText('Farm Boy (Port Credit)');
+  await expect(chat.latest()).toContainText('2.89 km');
+  await expect(chat.latest()).toContainText('$17.97');
+  await chat.ask('Best price for two within 4 km?');
+  await expect(chat.latest()).toContainText('Metro (Iona Plaza / Mississauga Valley)');
+  await expect(chat.latest()).toContainText('340 g');
+  await expect(chat.latest()).toContainText('$7.49');
+  await expect(chat.replies()).toHaveCount(4);
+});
+
+test('L2-061.4 basic search refines a cut and species and keeps the driving radius', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'unavailable' });
+  await chat.open();
+  await chat.action('Any fresh fillets within 5 km?').click();
+  await expect(chat.conversation()).toContainText('Loblaws (Port Credit)');
+  await chat.ask('Coho instead');
+  await expect(chat.latest()).toContainText(squareOne);
+  await chat.ask('Atlantic steaks?');
+  await expect(chat.latest()).toContainText('Atlantic');
+  await expect(chat.latest()).toContainText('Steak');
+  await expect(chat.latest()).not.toContainText('Fresh Palace');
+});
+
+test('L2-061.4 guide answers link to the chosen topic and unrelated questions stay in scope', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: [{ intent: 'scope' }, { intent: 'guide', species: 'sockeye', topic: 'sockeye' }] });
+  await chat.open();
+  await chat.ask('What is the weather like?');
+  await expect(chat.conversation()).toContainText('I can help with local salmon prices');
+  await expect(chat.proof()).toHaveCount(0);
+  await chat.ask('What does sockeye taste like?');
+  await expect(chat.latest()).toContainText('Firm and full-flavoured');
+  await chat.topic('Sockeye in the buyer’s guide').click();
+  await expect(page).toHaveURL(/\/guide#sockeye$/);
+  await expect(chat.heading()).toHaveText('At the fish counter');
+});
+
+// Traces to: L2-061.3, L2-061.4, L2-035
+test('L2-061.4 a named store keeps member conditions, package price and source caveats', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await chat.ask('Compare Atlantic fillets at Longo’s');
+  await expect(chat.conversation()).toContainText('Thank You Rewards member price');
+  await expect(chat.latest()).toContainText('non-members pay $35.00');
+  await expect(chat.latest()).toContainText('$30.00');
+  await chat.ask('Any species, smoked at Oceans?');
+  await expect(chat.latest()).toContainText('Species not confirmed');
+  await expect(chat.latest()).toContainText('confirm it on the package');
+});
+
+// Traces to: L2-061.5, L2-030, L2-032
+test('L2-061.5 a lapsed species is broadened only by choice and keeps the group size', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(new Date('2026-12-27T12:00:00-05:00'));
+  await installPromptApi(page, { replies: [{ species: 'coho', people: 4 }, { species: 'any' }] });
+  await chat.open();
+  await chat.ask(family);
+  await expect(chat.latest()).toContainText('couldn’t find a verified current coho price');
+  await expect(chat.latest()).toContainText('680 g');
+  await expect(chat.proof()).toHaveCount(0);
+  await expect(chat.conversation()).not.toContainText('$19.78');
+  await chat.action('Try any species').click();
+  await expect(chat.latest()).toContainText('A1 Cash + Carry');
+  await expect(chat.latest()).toContainText('680 g');
+  await expect(chat.latest()).toContainText('$39.98');
+  await expect(chat.proof()).toHaveCount(1);
+});
+
+test('L2-061.5 a flyer lapses in an open chat and can be checked again', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await chat.ask(family);
+  await expect(chat.conversation()).toContainText('Ends tonight');
+  await page.clock.setFixedTime(new Date('2026-12-25T00:00:00-05:00'));
+  await expect(chat.latest()).toContainText('offer has expired');
+  await expect(chat.conversation()).not.toContainText('$19.78');
+  await expect(chat.storeLink(squareOne)).toHaveCount(0);
+  await chat.action('Check again').click();
+  await expect(chat.latest()).toContainText('couldn’t find a verified current coho price');
+  await expect(chat.action('Try any species')).toBeVisible();
+});
+
+test('L2-061.5 stale data never produces a recommendation', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(new Date('2027-01-01T12:00:00-05:00'));
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await chat.ask(family);
+  await expect(chat.latest()).toContainText('These prices need checking');
+  await expect(chat.proof()).toHaveCount(0);
+  await chat.topic('Open the buyer’s guide').click();
+  await expect(chat.heading()).toHaveText('At the fish counter');
+});
+
+// Traces to: L2-061.6
+test('L2-061.6 Enter sends one question, Shift+Enter adds a line and New chat clears context', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await chat.question().fill('   ');
+  await chat.question().press('Enter');
+  await expect(chat.send()).toBeDisabled();
+  await expect(chat.conversation()).toBeEmpty();
+  await chat.question().fill('Best coho');
+  await chat.typeLine('for four?');
+  await expect(chat.question()).toHaveValue('Best coho\nfor four?');
+  await chat.question().press('Enter');
+  await expect(chat.latest()).toContainText('$13.45');
+  await expect(chat.replies()).toHaveCount(1);
+  await expect(chat.question()).toBeFocused();
+  await chat.action('New chat').press('Enter');
+  await expect(chat.conversation()).toBeEmpty();
+  await expect(chat.question()).toHaveValue('');
+  await expect(chat.question()).toBeFocused();
+  await chat.action('Any fresh fillets within 5 km?').click();
+  await expect(chat.latest()).toContainText('Loblaws (Port Credit)');
+  await expect(chat.latest()).not.toContainText('680 g');
+});
+
+for (const cancel of ['Stop', 'Escape', 'New chat'] as const) {
+  test(`L2-061.6 ${cancel} discards a late response without duplicate sends`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await installPromptApi(page, { replies: ['hold', { species: 'atlantic', state: 'fresh', cut: 'fillet' }] });
+    await chat.open();
+    await chat.ask(family);
+    await expect(chat.action('Stop')).toBeVisible();
+    await expect(chat.question()).not.toBeEditable();
+    await chat.question().press('Enter');
+    if (cancel === 'Escape') await chat.question().press('Escape');
+    else await chat.action(cancel).click();
+    await expect(chat.question()).toHaveValue(cancel === 'New chat' ? '' : family);
+    await expect(chat.question()).toBeFocused();
+    await chat.releasePrompt();
+    await chat.ask('Fresh Atlantic fillets?');
+    await expect(chat.latest()).toContainText('Loblaws (Port Credit)');
+    await expect(chat.conversation()).not.toContainText('Walmart');
+    await expect(chat.replies()).toHaveCount(1);
+  });
+}
+
+// Traces to: L2-061.7, L2-043, L2-046
+test('L2-061.7 a draft survives a slow catalog and loaded prices still work offline', async ({ page }) => {
+  const chat = new ChatPage(page);
+  const connection = new Connection(page);
+  const release = await new HomePage(page).holdCatalog();
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await chat.question().fill(family);
+  await expect(chat.main()).toContainText('Loading local offers');
+  await expect(chat.send()).toBeDisabled();
+  release();
+  await expect(chat.send()).toBeEnabled();
+  await connection.ready();
+  await connection.goOffline();
+  await expect(new OfflineIndicator(page).banner()).toContainText('The prices already loaded still work.');
+  await chat.send().click();
+  await expect(chat.latest()).toContainText('$13.45');
+});
+
+test('L2-061.7 a catalog retry keeps the question and returns to the field', async ({ page, guards }) => {
+  const chat = new ChatPage(page);
+  const home = new HomePage(page);
+  guards.allowStatus.push(500);
+  guards.allowMessages.push('filet: the price catalog did not load');
+  await installPromptApi(page, { availability: 'missing' });
+  await home.failCatalog(500);
+  await chat.open();
+  await chat.question().fill(family);
+  await expect(chat.alert()).toContainText('catalog didn’t load');
+  await expect(chat.send()).toBeDisabled();
+  await home.restoreCatalog();
+  await chat.action('Retry catalog').click();
+  await expect(chat.question()).toBeFocused();
+  await expect(chat.question()).toHaveValue(family);
+  await chat.send().click();
+  await expect(chat.latest()).toContainText('$13.45');
+});
+
+for (const recovery of ['Try again', 'Use basic search'] as const) {
+  test(`L2-061.7 model failure restores the question for ${recovery}`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await installPromptApi(page, { replies: ['fail', { species: 'coho', people: 4 }] });
+    await chat.open();
+    await chat.ask(family);
+    await expect(chat.alert()).toContainText('Your question is still here');
+    await expect(chat.question()).toHaveValue(family);
+    await expect(chat.action(recovery)).toBeVisible();
+    await chat.action(recovery).click();
+    await expect(chat.alert()).toHaveCount(0);
+    await expect(chat.latest()).toContainText('$13.45');
+    await expect(chat.replies()).toHaveCount(1);
+    if (recovery === 'Use basic search') await expect(chat.status()).toContainText('Basic search');
+  });
+}
+
+for (const name of ['search_salmon_offers', 'compare_salmon_offers']) {
+  test(`L2-061.7 retry after a native ${name} failure uses the same question`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await installPromptApi(page, { availability: 'missing' });
+    await chat.open();
+    await chat.rejectNextRead(name);
+    const question = 'Compare coho for four';
+    await chat.ask(question);
+    await expect(chat.alert()).toContainText('Your question is still here');
+    await expect(chat.question()).toHaveValue(question);
+    await expect(chat.action('Try again')).toBeVisible();
+    await chat.action('Try again').click();
+    await expect(chat.latest()).toContainText('Sobeys');
+    await expect(chat.proof()).toHaveCount(2);
+  });
+}
+
+// Traces to: L2-061.8, L2-055, L2-056, L2-060
+test('L2-061.8 plain questions stay local and a model cannot nominate a write or a URL', async ({ page, guards }) => {
+  const chat = new ChatPage(page);
+  const marker = 'PRIVATECHAT701';
+  await watchQuestion(page, marker, guards.problems);
+  await installPromptApi(page, { replies: [
+    { intent: 'save_salmon_offer', url: 'https://example.org' }, { species: 'coho', people: 4 },
+  ] });
+  await chat.open();
+  const question = '<b>' + marker + '</b> ' + family;
+  await chat.ask(question);
+  await expect(chat.alert()).toContainText('Your question is still here');
+  await expect(chat.question()).toHaveValue(question);
+  await expect(chat.proof()).toHaveCount(0);
+  await chat.replaceNextResult('untrusted text');
+  await chat.action('Try again').click();
+  await expect(chat.conversation()).toContainText(question);
+  await expect(chat.latest()).toContainText('Coho Salmon Side');
+  await expect(chat.latest()).not.toContainText('Untrusted offer');
+  await expect(chat.proof()).toHaveAttribute('href', 'https://flipp.com/en-ca/mississauga-on/item/1060322689-walmart-flyer');
+  await expect(chat.proof()).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(chat.header.link('La Mia Lista')).toHaveText('La Mia Lista');
+  await expect(page).toHaveURL(/\/chat$/);
+  await chat.follow('Guide');
+  await chat.follow('Chat');
+  await expect(chat.question()).toHaveValue('');
+  await expect(chat.conversation()).toBeEmpty();
+});
+
+test('L2-061.8 leaving during inference releases the session even when a prompt hangs', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { replies: ['hold', { species: 'coho', people: 4 }] });
+  await chat.open();
+  await chat.ask(family);
+  await expect(chat.action('Stop')).toBeVisible();
+  await chat.follow('Guide');
+  await chat.follow('Chat');
+  await expect(chat.question()).toHaveValue('');
+  await chat.ask(family);
+  await expect(chat.latest()).toContainText('$13.45');
+});
+
+for (const change of ['wrong species', 'unknown id', 'wrong winner'] as const) {
+  test(`L2-061.8 unexpected WebMCP result (${change}) fails safely and can be retried`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await installPromptApi(page, { availability: 'missing' });
+    await chat.open();
+    await chat.replaceNextResult(change);
+    await chat.ask('Compare coho for four');
+    await expect(chat.alert()).toContainText('Your question is still here');
+    await expect(chat.proof()).toHaveCount(0);
+    await chat.action('Try again').click();
+    await expect(chat.latest()).toContainText('Walmart Supercentre has the lower cost');
+  });
+}
+
+test('L2-061.8 an unrelated WebMCP tool with the expected name is never used', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await chat.hideOwnReads();
+  await chat.ask(family);
+  await expect(chat.alert()).toContainText('Your question is still here');
+  await expect(chat.proof()).toHaveCount(0);
+  await expect(chat.header.link('La Mia Lista')).toHaveText('La Mia Lista');
+});
+
+// Traces to: L2-061.9, L2-047, L2-048, L2-049, L2-050, L2-051
+test('L2-061.9 a long pending question keeps Stop visible above mobile navigation', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await installPromptApi(page, { replies: ['hold'] });
+  await chat.open();
+  await chat.ask(family + ' ' + 'coho'.repeat(90));
+  await expect(chat.action('Stop')).toBeVisible();
+  await expect.poll(() => chat.uncovered(chat.action('Stop'))).toBe(true);
+  await chat.action('Stop').click();
+  await expect(chat.question()).toBeFocused();
+  await expect.poll(() => chat.uncovered(chat.question())).toBe(true);
+  expect(await chat.overflowsSideways()).toBe(false);
+});
+
+for (const width of [360, 768, 1280, 1440]) {
+  test.describe(`Chat at ${width}px`, () => {
+    test.use({ hasTouch: width < 992 });
+    for (const theme of ['light', 'dark'] as const) {
+      test(`L2-061.9 ${theme} conversation works with touch and keyboard`, async ({ page }) => {
+        const chat = new ChatPage(page);
+        await page.setViewportSize({ width, height: 800 });
+        await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+        await installPromptApi(page, { availability: 'missing' });
+        await chat.open();
+        await expect(chat.question()).toBeEditable();
+        expect(await chat.overflowsSideways()).toBe(false);
+        expect(await axeViolations(page)).toEqual([]);
+        const starter = chat.action('Where’s the best coho for four?');
+        if (width < 992) await starter.tap();
+        else await starter.press('Enter');
+        await expect(chat.storeLink(squareOne)).toBeVisible();
+        await expect(chat.question()).toBeFocused();
+        await expect.poll(() => chat.uncovered(chat.question())).toBe(true);
+        await chat.question().fill('Compare the top two');
+        await chat.question().press('Enter');
+        await expect(chat.latest()).toContainText('Sobeys');
+        await expect(chat.question()).toBeFocused();
+        await expect(chat.question()).toHaveCSS('outline-style', 'solid');
+        await expect.poll(() => chat.uncovered(chat.question())).toBe(true);
+        expect(await chat.overflowsSideways()).toBe(false);
+        expect(await axeViolations(page)).toEqual([]);
+        await chat.action('New chat').press('Enter');
+        await expect(chat.question()).toBeFocused();
+        await expect(chat.conversation()).toBeEmpty();
+      });
+    }
+  });
+}
+
+// Traces to: L2-061.6, L2-061.9
+test('L2-061.9 Send hands keyboard focus to Stop during a slow answer', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await installPromptApi(page, { replies: ['hold'] });
+  await chat.open();
+  await chat.question().fill(family);
+  await chat.question().press('Tab');
+  await expect(chat.send()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(chat.action('Stop')).toBeFocused();
+  await expect(chat.action('Stop')).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Escape');
+  await expect(chat.question()).toBeFocused();
+  await expect(chat.question()).toHaveValue(family);
+});
+
+// Traces to: L2-061.9
+test('L2-061.9 the last starter and the next short answer clear the sticky bars on a 360px phone', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.clock.setFixedTime(new Date('2026-12-27T12:00:00-05:00'));
+  await installPromptApi(page, { availability: 'downloadable' });
+  await chat.open();
+  await expect(chat.action('Download Gemini Nano')).toBeVisible();
+  await expect.poll(() => chat.uncovered(chat.action('What does sockeye taste like?'))).toBe(true);
+  await chat.ask(family);
+  await chat.action('Try any species').click();
+  await expect(chat.latest()).toContainText('A1 Cash + Carry');
+  await expect.poll(() => chat.uncovered(chat.summary())).toBe(true);
+  await expect.poll(() => chat.uncovered(chat.question())).toBe(true);
+});
+
+test('L2-061.9 the download action keeps keyboard focus on its stop control', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'downloadable', downloads: ['stop'] });
+  await chat.open();
+  await chat.action('Download Gemini Nano').press('Enter');
+  await expect(chat.action('Stop download')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(chat.action('Download Gemini Nano')).toBeFocused();
+});

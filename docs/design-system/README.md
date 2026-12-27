@@ -32,7 +32,7 @@ Example prices, stores and dates are copied from the mocks (release R01, dated 2
 | [Unit switcher (segmented control)](components/button-group.html) | Unit switcher | default, hover, focus, active, disabled, selected | pages/home/default, pages/home/unit-lb, pages/home/unit-100g |
 | [Chip](components/chip.html) | Filter, In force, Zero results, Dock | default, hover, focus, active, disabled, selected | dialogs/filter-sheet/default, dialogs/filter-sheet/selected, pages/leaderboard/filtered |
 | [Menu](components/menu.html) | Actions, Checkable | default, hover, focus, active, disabled, open | core set, unused in v1 |
-| [Text field](components/text-field.html) | Decimal, Invalid, Read-only | default, hover, focus, active, disabled, invalid, read-only | pages/calculator/result-pack, pages/calculator/invalid, dialogs/manual-copy/default |
+| [Text field](components/text-field.html) | Decimal, Invalid, Read-only | default, hover, focus, active, disabled, invalid, read-only | pages/calculator/result-pack, pages/calculator/invalid, dialogs/manual-copy/default, pages/chat/empty |
 | [Textarea](components/textarea.html) | Editable, Read-only | default, hover, focus, active, disabled, invalid, read-only | dialogs/manual-copy/default |
 | [Select](components/select.html) | Ribbon, Field | default, hover, focus, active, disabled, invalid | pages/leaderboard/default, pages/calculator/result-pack |
 | [Checkbox](components/checkbox.html) | Single, Group | default, hover, focus, active, disabled, checked, invalid | core set, unused in v1 |
@@ -47,7 +47,7 @@ Example prices, stores and dates are copied from the mocks (release R01, dated 2
 | [Pagination](components/pagination.html) | Numbered | default, hover, focus, active, disabled, current | core set, unused in v1 |
 | [Skip link](components/skip-link.html) | Skip to prices | static or container | pages/home/default |
 | [Footer](components/footer.html) | Site footer | static or container | pages/home/default |
-| [Tab bar](components/tab-bar.html) | Four tabs | default, hover, focus, active, disabled, current | pages/home/default |
+| [Tab bar](components/tab-bar.html) | Five tabs | default, hover, focus, active, disabled, current | pages/home/default |
 | [Filter ribbon and dock](components/dock.html) | Phone dock, Ribbon (768px and up) | default, hover, focus, active, disabled, pressed | pages/leaderboard/default, pages/home/default |
 | [Card](components/card.html) | Facts card, Plain (core), Tail corner, Selected (core) | static or container | pages/home/default, pages/calculator/default |
 | [Divider](components/divider.html) | Hairline, Ticket tear, Marble, Vertical | static or container | pages/home/default, pages/lista/default |
@@ -80,6 +80,7 @@ Example prices, stores and dates are copied from the mocks (release R01, dated 2
 | [Butcher ticket](components/butcher-ticket.html) | Butcher ticket, Lapsed and unlisted | default, hover, focus, active, disabled | pages/lista/default, pages/lista/removed-undo, pages/lista/expired-and-unlisted, pages/lista/full |
 | [Deal card](components/deal-card.html) | Deal card, Expired | default, hover, focus, active, disabled | pages/deal/default, pages/deal/copied, pages/deal/expired |
 | [Price proof ticket](components/price-proof.html) | Price proof ticket, Expired, Member price | static or container | dialogs/price-source/default, dialogs/price-source/expired, dialogs/price-source/member-price, dialogs/price-source/anomaly, dialogs/price-source/no-proof-image |
+| [Ask filet](components/chat-page.html) | Opening, conversation | model setup, basic search, thinking, price, comparison, guide, no match, expiry, error, retry | pages/chat/empty, pages/chat/default |
 | [Cut chart](components/cut-chart.html) | Cut chart | default, hover, focus, active, disabled | pages/guide/default |
 | [Lapsed counter card](components/lapsed-card.html) | Lapsed counter card | default, hover, focus, active, disabled | pages/home/empty, pages/home/lapsed-shown |
 | [Sticker sum](components/sticker-sum.html) | Sticker sum, Invalid, Worked out | default, hover, focus, active, disabled | pages/home/error, pages/home/success, pages/home/invalid |
@@ -107,6 +108,8 @@ Catalog entries not extracted, because no mock uses them and they are not in the
 - [`assets/components.css`](assets/components.css): the product stylesheet, also used by every mock.
 
 ## Changelog
+
+- 2026-12-27, v1.1. Added the Ask filet conversation, self-sizing composer, fifth navigation link, chat width and composer shadow. The speaking salmon is an original decoration shared by the opening screen and answers.
 
 - 2026-12-26, v1.0. `docs/mocks/assets/ui.css` moved to `assets/components.css`; token values moved to `tokens/tokens.css`; fonts moved to `assets/fonts/`. `docs/mocks/assets/tokens.css` now only imports the system tokens, for the generated mock gallery.
 - Renamed: `--space-5/6/7/8` to `--space-6/8/12/18` (number = multiples of 4; same pixels); `--radius-22/28/40/110` to `--radius-lg/xl/tail-card/tail-hero`. Values unchanged.
@@ -138,7 +141,9 @@ Catalog entries not extracted, because no mock uses them and they are not in the
 
 ## Verification
 
-Run on 2026-12-26.
+Issue 062, Dec 27, 2026. The 23 new states passed the mock checker and the 78 design pages (57 components and 8 patterns) passed the system checker, both with zero errors or warnings. The 79 contrast pairs passed in both themes. All 312 design page layouts at 360px and 1280px in light and dark fit without page overflow, broken images or browser errors.
+
+Original inventory on 2026-12-26.
 
 | Check | Result |
 |---|---|

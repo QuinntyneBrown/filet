@@ -10,4 +10,5 @@ export const NAVIGATION: readonly NavigationItem[] = [
   { path: '/compare', label: 'Compare', lang: null },
   { path: '/lista', label: 'La Mia Lista', lang: 'it' },
   { path: '/guide', label: 'Guide', lang: null },
+  { path: '/chat', label: 'Chat', lang: null },
 ];

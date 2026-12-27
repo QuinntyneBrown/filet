@@ -468,6 +468,12 @@
    "bg": "--color-flesh",
    "min": 3,
    "note": "focus ring on slab"
+  },
+  {
+   "fg": "--color-bg-canvas",
+   "bg": "--color-fg-default",
+   "min": 4.5,
+   "note": "send arrow on hover"
   }
  ]
 }

@@ -61,7 +61,7 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
-const ROUTES = ['/', '/compare', '/lista', '/guide', '/store/loblaws-port-credit', '/deal/loblaws-fresh-atlantic-fillet-888'];
+const ROUTES = ['/', '/compare', '/lista', '/guide', '/chat', '/store/loblaws-port-credit', '/deal/loblaws-fresh-atlantic-fillet-888'];
 const UNTIL_DEC_20 = { from: '2026-12-14', to: '2026-12-20' };
 
 // Traces to: L2-030

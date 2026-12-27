@@ -7,6 +7,7 @@ const LATER = [
   () => import('../lista-page/lista-page'),
   () => import('../deal-page/deal-page'),
   () => import('../guide-page/guide-page'),
+  () => import('../chat-page/chat-page'),
   () => import('../leaderboard/leaderboard'),
   () => import('../truth-calculator/truth-calculator'),
   () => import('../radar/radar'),

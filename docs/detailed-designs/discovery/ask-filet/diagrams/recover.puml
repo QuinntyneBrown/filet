@@ -1,0 +1,46 @@
+@startuml
+title Ask filet — Keeping a conversation current
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Shopper as shopper
+box "Frontend — filet" #E0F2FE
+  participant "ChatPage" as page
+  participant "TimeStore" as time
+end box
+box "Browser — on device" #D1FADF
+  participant "Local operation" as runtime
+end box
+alt Expiry
+  time -> page: Toronto day changed
+  page -> page: Check eligibility of previous offers
+  page --> shopper: Replace lapsed recommendation (L2-061.5)
+else Stop
+  shopper -> page: Stop (L2-061.6)
+  page -> runtime: Abort operation
+  page --> shopper: Restore draft and focus
+  runtime --> page: Ignore late result
+else Failed operation
+  runtime --> page: Failure
+  page --> shopper: Explain and keep draft (L2-061.7)
+  shopper -> page: Retry
+  page -> runtime: New operation with fresh signal
+  runtime --> page: Success
+  page --> shopper: Announce result (L2-061.9)
+else New chat or navigation
+  shopper -> page: Clear or leave
+  page -> runtime: Cancel and destroy session (L2-061.8)
+  page -> page: Drop draft, context and turns
+end
+@enduml

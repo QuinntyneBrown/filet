@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+title Ask filet — components
+Container_Boundary(front, "Angular app") {
+  Component(page, "ChatPage", "Signals", "Owns the conversation and composer")
+  Component(model, "LocalModel", "Prompt API", "Interprets questions with a constrained schema")
+  Component(reader, "SalmonReader", "WebMCP consumer", "Allows search and comparison")
+  Component(tools, "Salmon reads", "Angular WebMCP tools", "Filter and compare eligible offers")
+  Component(view, "Answer builder", "TypeScript", "Formats verified facts, guide copy and links")
+  Component(data, "Catalog and clock", "Angular services", "Current offer eligibility")
+}
+Rel(page, model, "Requests a plan")
+Rel(page, reader, "Sends validated constraints")
+Rel(reader, tools, "Reads via browser or local handlers")
+Rel(tools, data, "Checks current status")
+Rel(page, view, "Renders each turn")
+Rel(view, data, "Checks IDs and expiry")
+@enduml

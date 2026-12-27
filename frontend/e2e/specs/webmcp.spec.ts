@@ -127,3 +127,18 @@ test('L2-060.6 approval respects a full ticket', async ({ page }) => {
   expect(await app.decide(loblaws, true)).toMatchObject({ status: 'full' });
   await expect(new Header(page).link('La Mia Lista (30)')).toBeVisible();
 });
+
+// Traces to: L2-060.2, L2-061.3
+test('L2-061.3 WebMCP filters confirmed species and freshness before taking a page', async ({ page }) => {
+  const app = new WebMcpPage(page);
+  await app.open();
+  const result = await app.search({ species: 'coho', state: 'fresh', limit: 1 });
+  expect(result).toMatchObject({ status: 'ok', total: 2, offers: [{ offerId: 'walmart-coho-side-897' }] });
+  expect(await app.search({ species: 'coho', harvest: 'wild' })).toMatchObject({
+    status: 'ok', total: 1, offers: [{ offerId: 'longos-smoked-coho-200g-1299' }],
+  });
+  expect(await app.search({ species: 'coho', harvest: 'wild', state: 'fresh' })).toMatchObject({ status: 'ok', total: 0 });
+  for (const input of [{ species: 'constructor' }, { state: 'raw' }, { harvest: 'anything' }, { order: 'score' }, { storeId: ' ' }]) {
+    expect(await app.search(input)).toMatchObject({ status: 'invalid' });
+  }
+});

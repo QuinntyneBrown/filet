@@ -40,7 +40,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | # | Title | Type | Status | Journey | Effort | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
 | [001](001-epic-find-best-deal.md) | Find best deal | Epic | Completed | J01 | 23 days | — |
-| [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Completed | J02 | 14 days | — |
+| [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Completed | J02 | 17 days | — |
 | [003](003-epic-refresh-verified-prices.md) | Refresh verified prices | Epic | Completed | J03 | 3 days | — |
 | [004](004-epic-verify-a-price.md) | Verify a price | Epic | In Progress | J04 | 5.5 days | — |
 | [005](005-epic-switch-price-units.md) | Switch price units | Epic | Completed | J05 | 3 days | — |
@@ -100,3 +100,4 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [059](059-assert-every-criterion-clause.md) | Assert the clauses no test checked | Slice | Completed | J01 | 1 day | #058 |
 | [060](060-proof-crop-licence-decision.md) | Decide how retailer proof images are licensed | Slice | Open | J04 | 0.5 days | #059 |
 | [061](061-webmcp-salmon-tools.md) | Expose salmon offers through WebMCP | Slice | Completed | J02 | 2 days | #059 |
+| [062](062-ask-filet.md) | Ask filet about local salmon prices on device | Slice | Completed | J02 | 3 days | #061 |

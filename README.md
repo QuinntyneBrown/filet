@@ -27,7 +27,7 @@ Built from the `QuinntyneBrown/bozza` agent-ready repository template, `filet` c
 - **100% Pure Static Website (`filet.to`)** — Zero runtime backend server, zero database, and zero server-side secrets. All catalog data ships as versioned static JSON with deterministic client-side normalization (`$/lb`, `$/kg`, `$/100g`) and `localStorage` persistence for the shopper's shortlist and preferences.
 - **Editorial Craft & Accessibility** — Light and dark themes, responsive layouts across `360px` grocery-aisle mobile, `768px` tablet, and `1280px+` / `1440px+` desktop, `tabular-nums` alignment for every price, and WCAG 2.2 AA compliance.
 
-> **Current Project Stage (B01 — static app shell):** `frontend/` holds the Angular standalone + signals shell: branded header, navigation and footer, light and dark themes, the not-found page and release guards. It shows no prices yet; the catalog, leaderboard and other views are planned in [docs/issues/](docs/issues/README.md). Build with `npm ci && npm run build` (static output in `dist/`), serve it with `npm run serve`, and run every check with `npm test` (first run: `npx playwright install chromium`). Nothing is deployed.
+> **Ask filet** is available in the static app at `/chat`. Ask about salmon prices near L5A 4E6, compare offers, or estimate how much to buy for your family. [Try it locally](#ask-filet-on-this-device).
 
 ## Table of Contents
 
@@ -60,9 +60,9 @@ Built from the `QuinntyneBrown/bozza` agent-ready repository template, `filet` c
 - **Bundled Agent Skills & Verification Scripts:** 18 skill directories present in both [.agents/skills/](.agents/skills/) and [.claude/skills/](.claude/skills/) (originating from `QuinntyneBrown/bozza` / Tutti), including Python verification scripts for upcoming mocks, design system checks, contrast validation, and PlantUML rendering.
 - **Repository Hygiene & Licensing:** [.gitignore](.gitignore) excludes build outputs, caches, test reports, temporary captures, and local secrets; [LICENSE](LICENSE) provides MIT licensing.
 
-### Planned Features (`filet-v1` — Not Yet Implemented)
+### Original feature plan (`filet-v1`)
 
-None of the following product features or `frontend/` source code exist yet; they will be delivered sequentially through research, the 50-round design hill-climb, L1/L2 specs, HTML mocks, design system extraction, detailed designs, and ATDD vertical slices:
+The [issue index](docs/issues/README.md) tracks delivery of the original features and [the on-device chat](docs/issues/062-ask-filet.md).
 
 1. **Catch of the Week Hero Spotlight** — Today's #1 verified best salmon steal near `L5A 4E6` with normalized unit price, savings vs. the Mississauga median, cut & species badge, verified drive time, Ontario flyer expiry countdown, and one-tap directions.
 2. **Live Salmon Price Leaderboard** — Verified offers across local grocers and fishmongers near `L5A 4E6` (including No Frills, FreshCo, Food Basics, T&T Supermarket, Oceans Fresh Food Market, Highland Farms, Costco, Adonis, Fortinos, Loblaws, Farm Boy, Metro, Sobeys, Whole Foods Square One, Starsky, BTrust, Yuan Ming, and local Mississauga fishmongers).
@@ -80,7 +80,7 @@ None of the following product features or `frontend/` source code exist yet; the
 - **Zero Runtime Backend or Database:** No application server, database, live scraper daemon, or runtime API dependency. Every calculation (unit conversion, `'Il Taglio'` ranking, filtering, sorting, deal comparison, and flyer expiry evaluation) runs deterministically in the browser.
 - **Reproducible Static JSON Price Catalog *(Planned)*:** A versioned JSON catalog schema and verified Mississauga dataset will be bundled into the static build alongside a reproducible refresh/validation script that checks schema shape, `$/lb` ↔ `$/kg` ↔ `$/100g` conversions, `'Il Taglio'` math, `L5A 4E6` distance metadata, source URLs, and flyer expiry states.
 - **Client-Only Persistence *(Planned)*:** `'La Mia Lista'`, selected unit (`$/lb`, `$/kg`, `$/100g`), active light/dark theme, and comparison selections persist purely in `localStorage` with graceful fallback if storage is unavailable or corrupted.
-- **Frontend Engineering Constraints *(Planned in `frontend/`)*:**
+- **Frontend engineering constraints in `frontend/`**
   - Angular standalone components + Angular Signals (`signal`, `computed`, `linkedSignal`) with zero `NgModules`.
   - One folder per component with strictly separate `.ts`, `.html`, and `.scss` files.
   - Strict BEM CSS + semantic CSS custom property design tokens — **zero utility CSS frameworks** (no Tailwind CSS, UnoCSS, or Bootstrap utilities) anywhere in `frontend/`, `docs/mocks/`, or `docs/design-system/`.
@@ -114,21 +114,19 @@ Every hill-climb round, HTML mock, design-system check, and UI review covers the
 ### Required Today (Current Repository State)
 
 - **Git** (`2.30+` recommended) — cloning, diffing, and verifying repository state.
-- **Node.js** (LTS `20+`, `22+`, or `24+`) and **npm** (`10+`) — running the zero-dependency Issues Viewer (`npm run issues`) and the repository test suite (`npm test`).
+- **Node.js** and **npm** for the static app and its tests. The bundled Angular CLI supports Node `^22.22.3 || ^24.15.0 || >=26.0.0`. This project was tested on Node 24.22.
 - **Playwright Chromium** (installed via `npx playwright install chromium` after `npm ci`) — running the Issues Viewer Playwright POM E2E suite (`npm run test:issues-viewer:e2e`).
 - **Python 3** (`3.9+`) — verifying SVG brand assets, checking Markdown links, serving local static files (`python3 -m http.server`), and running bundled verification scripts in [.agents/skills/](.agents/skills/).
 - **GitHub CLI (`gh`)** *(optional)* — inspecting repository metadata.
 
-### Required for Upcoming Design and Implementation Phases *(Planned)*
+### Design and application tooling
 
-Once downstream phases add `frontend/`, static mocks, and the 50-round visual hill-climb, contributors will also need:
-
-- **Angular CLI** (via `npx @angular/cli` or global `ng`) for scaffolding and building `frontend/`.
+- **Angular CLI** is installed locally by `npm ci` for building the static site and its chat page.
 - **Magic Patterns MagicOS** access for conducting the 50-round visual design hill-climb in project `4QKLgrmmqXcN9Q9euLSFvN`.
 
 ## Setup and Quick Start
 
-The commands below have been verified in a clean environment against the current repository state (the `frontend/` Angular application has not been scaffolded yet).
+Run the setup commands from the repository root after cloning.
 
 ### 1. Clone the repository
 
@@ -139,7 +137,7 @@ cd filet
 
 ### 2. Install test dependencies and run the verified test suite
 
-Install the lockfile dependencies (`@playwright/test`) and run `npm test` (which executes the Node unit tests and Playwright POM E2E tests for [tools/issues-viewer/](tools/issues-viewer/), and the Node tests for [tools/logo-climb/](tools/logo-climb/)):
+Install the workspace dependencies and Chromium, then run the repository checks.
 
 ```sh
 npm ci
@@ -186,9 +184,20 @@ OK docs/assets/logo-dark.svg -8 -63 309.3528 72
 
 Start with [docs/project-brief.md](docs/project-brief.md), [AGENTS.md](AGENTS.md), [docs/designs.md](docs/designs.md), and [docs/design-hill-climb/README.md](docs/design-hill-climb/README.md) before authoring research, hill-climb rounds, specs, issues, or application code.
 
-> **Note on Frontend Setup:** Angular frontend commands (`ng serve`, `ng build`, frontend Playwright E2E, and static catalog validation) are **not yet available** because `frontend/` has not been scaffolded yet. Those commands will be added here once the Angular static application slice is created.
-
 ## Local Development
+
+### Ask filet on this device
+
+After installing dependencies, run the production build and local static preview from the repository root.
+
+```sh
+npm run build
+npm run serve
+```
+
+Open [Ask filet](http://127.0.0.1:4173/chat). Try “Where can I get the best coho price for four?” and then “Which store is closest?” The answer uses the catalog’s verification dates and the current Toronto date. An expired price drops out even in an open conversation.
+
+On a compatible device, Chrome’s [Prompt API](https://developer.chrome.com/docs/ai/prompt-api) interprets the question with Gemini Nano. Downloading the model is optional and can take several GB. The status below the field identifies the active mode. Basic search works without Nano. Where the browser exposes [WebMCP](https://developer.chrome.com/docs/ai/webmcp/imperative-api) discovery and execution, the page uses its own read-only search and comparison tools. Otherwise it calls the same local handlers directly. The conversation stays in memory until you leave the page or select **New chat**.
 
 ### Working Today: Issues Viewer, Static Asset Preview, and Agent Workflow
 
@@ -213,9 +222,9 @@ Start with [docs/project-brief.md](docs/project-brief.md), [AGENTS.md](AGENTS.md
 
 3. **Coding agent instructions:** Agents working in this repository automatically pick up [AGENTS.md](AGENTS.md) via [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md), and load phase-specific workflows from [.agents/skills/](.agents/skills/) and [.claude/skills/](.claude/skills/).
 
-### Planned: Application and Catalog Development *(After `frontend/` Scaffolding)*
+### Application and catalog development
 
-Once `frontend/` and the static catalog pipeline are implemented, local development will include:
+Use `npm run catalog:validate` to check the data behind chat answers. The following workflows use the same files.
 
 - Running the Angular standalone + signals dev server for `frontend/` with live light/dark theme switching and responsive verification at `360px`, `768px`, and `1280px+`.
 - Running the reproducible static JSON catalog refresh/validation script to verify Mississauga (`L5A 4E6`) store metadata, `$/lb` · `$/kg` · `$/100g` conversions, `'Il Taglio'` scores, source links, and flyer expiry flags.
@@ -227,7 +236,7 @@ Once `frontend/` and the static catalog pipeline are implemented, local developm
 
 Run these checks from the repository root to verify the Issues Viewer suite, documentation integrity, brand assets, skill directories, and ignore rules right now:
 
-1. **Repository test suite** (runs 8 Node unit tests and 6 Playwright POM E2E tests for [tools/issues-viewer/](tools/issues-viewer/), then the [logo hill-climb harness](docs/design-hill-climb/logo/README.md) tests in [tools/logo-climb/](tools/logo-climb/)):
+1. **Repository test suite** covers the catalog, production build, Angular unit tests, browser journeys including Ask filet, performance, Issues Viewer, logo and mocks.
 
    ```sh
    npm test
@@ -353,11 +362,11 @@ GitHub automatically switches between the two SVGs at the top of this README via
 | [docs/research/filet-v1/](docs/research/filet-v1/) | Present (`.gitkeep`) | Planned verified local Mississauga (`L5A 4E6`) grocer/fishmonger & pricing research |
 | [docs/issues/](docs/issues/) | Present | File-based numbered Markdown issues and epics ([README.md](docs/issues/README.md), [TEMPLATE.md](docs/issues/TEMPLATE.md)) |
 | [tools/issues-viewer/](tools/issues-viewer/) | Present | Zero-dependency local Issues Viewer (`npm run issues`) with unit and Playwright POM E2E tests |
-| `docs/specs/` | Planned | Traceable L1/L2 requirements (`L1.md`, `L2.md`) |
-| `docs/mocks/` | Planned | Pure HTML + strict BEM + token static mocks for all canonical shots and states |
-| `docs/design-system/` | Planned | Extracted design tokens (`tokens.css`, `tokens.json`, `contrast-pairs.json`) and component docs |
-| `docs/detailed-designs/` | Planned | Detailed software design documents and C4/sequence/class diagrams |
-| `frontend/` | Planned | Pure static Angular standalone + signals app, static JSON catalog, `CNAME` (`filet.to`), and Playwright POM E2E suite |
+| [docs/specs/](docs/specs/) | Present | Traceable L1/L2 requirements (`L1.md`, `L2.md`) |
+| [docs/mocks/](docs/mocks/) | Present | Pure HTML + strict BEM + token static mocks for all canonical shots and states |
+| [docs/design-system/](docs/design-system/) | Present | Extracted design tokens (`tokens.css`, `tokens.json`, `contrast-pairs.json`) and component docs |
+| [docs/detailed-designs/](docs/detailed-designs/) | Present | Detailed software design documents and C4/sequence/class diagrams |
+| [frontend/](frontend/) | Present | Pure static Angular standalone + signals app, static JSON catalog, `CNAME` (`filet.to`), and Playwright POM E2E suite |
 
 ## Documentation and Bundled Skills
 

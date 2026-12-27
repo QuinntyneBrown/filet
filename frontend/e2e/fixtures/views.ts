@@ -18,12 +18,14 @@ import { PriceSource } from '../components/price-source.component';
 import { Radar } from '../components/radar.component';
 import { SavedChoices } from '../components/saved-choices.component';
 import { ScoreDialog } from '../components/score-dialog.component';
+import { ChatPage } from '../pages/chat.page';
 import { ComparePage } from '../pages/compare.page';
 import { DealPage } from '../pages/deal.page';
 import { GuidePage } from '../pages/guide.page';
 import { HomePage } from '../pages/home.page';
 import { ListaPage } from '../pages/lista.page';
 import { NotFoundPage } from '../pages/not-found.page';
+import { installPromptApi } from './prompt-api';
 import { expect, type Guards } from './test';
 
 export const LOBLAWS = 'loblaws-fresh-atlantic-fillet-888';
@@ -332,6 +334,30 @@ export const VIEWS: View[] = [
       guards.allowStatus.push(404);
       await page.goto('/no-such-page');
       await expect(new NotFoundPage(page).heading()).toBeVisible();
+    },
+  },
+  // Traces to: L2-061.9
+  {
+    name: 'chat opening',
+    shot: 'B',
+    async go(page) {
+      await installPromptApi(page, { availability: 'downloadable' });
+      const chat = new ChatPage(page);
+      await chat.open();
+      await expect(chat.action('Download Gemini Nano')).toBeVisible();
+      await expect(chat.action('Where’s the best coho for four?')).toBeEnabled();
+    },
+  },
+  {
+    name: 'chat comparison',
+    shot: 'D',
+    async go(page) {
+      await installPromptApi(page, { availability: 'missing' });
+      const chat = new ChatPage(page);
+      await chat.open();
+      await chat.action('Where’s the best coho for four?').click();
+      await chat.action('Compare the top two').click();
+      await expect(chat.latest()).toContainText('Sobeys');
     },
   },
 ];

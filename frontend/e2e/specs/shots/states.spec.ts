@@ -11,9 +11,9 @@ const DESKTOP = { width: 1280, height: 800 };
 /** The states of the L2-057 table, by shot. */
 const TABLE = {
   A: ['catch of the week', 'no current deal'],
-  B: ['leaderboard', 'leaderboard per lb', 'leaderboard per 100g', 'filtered list', 'score explanation', 'filter sheet'],
+  B: ['leaderboard', 'leaderboard per lb', 'leaderboard per 100g', 'filtered list', 'score explanation', 'filter sheet', 'chat opening'],
   C: ['store radar', 'store dossier', 'unknown store'],
-  D: ['calculator result', 'calculator invalid', 'comparator', 'empty comparator', 'ticket', 'empty ticket', 'deal card'],
+  D: ['calculator result', 'calculator invalid', 'comparator', 'empty comparator', 'ticket', 'empty ticket', 'deal card', 'chat comparison'],
   E: ['guide', 'price proof', 'stale data', 'expired offers shown'],
   F: ['no matches', 'loading', 'load error', 'offline at load', 'offline after load', 'storage blocked', 'not found', 'focus ring'],
 };

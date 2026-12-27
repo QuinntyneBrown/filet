@@ -1,0 +1,47 @@
+@startuml
+title Ask filet — Opening and choosing a mode
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Shopper as shopper
+box "Frontend — filet" #E0F2FE
+  participant "ChatPage" as page
+  participant "LocalModel" as model
+end box
+box "Browser — on device" #D1FADF
+  participant "Prompt API" as api
+end box
+shopper -> page: Open /chat (L2-061.1)
+page -> model: Check availability
+model -> api: availability(English text)
+api --> model: Browser state
+alt Model ready
+  model --> page: Gemini Nano
+else Model downloadable
+  page --> shopper: Basic search and optional download
+  shopper -> page: Download (L2-061.2)
+  page -> model: Start with abort signal
+  model -> api: create with progress monitor
+  loop Until ready or stopped
+    api --> page: Progress
+  end
+  alt Cancelled or failed
+    page --> shopper: Basic search and retry
+  else Ready
+    page --> shopper: Gemini Nano
+  end
+else Unsupported
+  page --> shopper: Basic search
+end
+@enduml

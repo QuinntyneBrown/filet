@@ -22,7 +22,7 @@ test('L2-037.1 the output root holds CNAME, .nojekyll and 404.html', () => {
 
 // Traces to: L2-037
 test('L2-037.1 known routes have a copy of the application page', () => {
-  for (const route of ['guide', 'lista', 'compare']) {
+  for (const route of ['guide', 'lista', 'compare', 'chat']) {
     assert.ok(existsSync(inDist(`${route}/index.html`)), `${route}/index.html is missing`);
   }
 });

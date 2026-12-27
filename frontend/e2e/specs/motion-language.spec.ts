@@ -4,7 +4,7 @@ import { expect, test } from '../fixtures/test';
 import { VIEWS } from '../fixtures/views';
 import { ShellPage } from '../pages/shell.page';
 
-const routes = ['/', '/guide', '/lista', '/compare'];
+const routes = ['/', '/guide', '/lista', '/compare', '/chat'];
 
 test('L2-049.1 with reduced motion no view runs movement or looping animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -63,8 +63,47 @@ export class Connection {
     });
   }
 
+  /** Exercise a shopper who navigates while the browser is still busy. Network
+   * requests, navigation and rendering stay live. Only idle work is queued. */
+  holdIdleWork() {
+    return this.page.addInitScript(() => {
+      const schedule = window.requestIdleCallback;
+      const cancel = window.cancelIdleCallback;
+      const held = new Map<number, () => void>();
+      let id = 0;
+      window.requestIdleCallback = (task, options) => {
+        held.set(++id, () => window.requestIdleCallback(task, options));
+        return id;
+      };
+      window.cancelIdleCallback = handle => { held.delete(handle); };
+      window.addEventListener('release-idle-work', () => {
+        window.requestIdleCallback = schedule;
+        window.cancelIdleCallback = cancel;
+        for (const submit of held.values()) submit();
+      }, { once: true });
+    });
+  }
+
+  releaseIdleWork() {
+    return this.page.evaluate(() => window.dispatchEvent(new Event('release-idle-work')));
+  }
+
+  /** The guide's two illustrations are fetched on first view, even offline. */
+  watchOfflineRequests() {
+    const unexpected: string[] = [];
+    this.page.on('request', request => {
+      const path = new URL(request.url()).pathname;
+      if (path !== '/art/cuts-fish-light.svg' && path !== '/art/cuts-fish-dark.svg') unexpected.push(path);
+    });
+    return unexpected;
+  }
+
+  preloaded() {
+    return this.page.locator('html[data-offline-ready]');
+  }
+
   /** Resolves when the views a shopper has not opened yet are on the device. */
   async ready() {
-    await this.page.locator('html[data-offline-ready]').waitFor();
+    await this.preloaded().waitFor();
   }
 }

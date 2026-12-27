@@ -1,0 +1,58 @@
+@startuml
+title Ask filet — page ownership
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+ BackgroundColor #E0F2FE
+ BorderColor #344054
+}
+class ChatPage {
+ draft: Signal<string>
+ turns: Signal<Turn[]>
+ send(text: string): Promise<void>
+ stop(): void
+ reset(): void
+}
+class LocalModel {
+ availability(): Promise<Mode>
+ interpret(text: string, previous: Query, signal: AbortSignal): Promise<Plan>
+ download(signal: AbortSignal, report): Promise<void>
+}
+class SalmonReader {
+ read(query: Query, signal: AbortSignal): Promise<Result>
+}
+class Turn {
+ question: string
+ query: Query
+ result: Result
+}
+class Query {
+ intent: string
+ species: string
+ cut: string
+ state: string
+ harvest: string
+ people: number
+ maxKm: number
+ storeId: string
+ topic: string
+}
+class Result {
+ ids: string[]
+ total: number
+ stale: boolean
+ cheapestIds: string[]
+}
+ChatPage "1" *-- "0..*" Turn
+ChatPage *-- LocalModel
+ChatPage --> SalmonReader
+Turn *-- Query
+Turn *-- Result
+LocalModel ..> Plan
+ChatPage ..> Plan : check against question
+ChatPage ..> Query : keep accepted filters
+SalmonReader ..> Result
+@enduml

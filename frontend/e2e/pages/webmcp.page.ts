@@ -1,13 +1,6 @@
+import type {} from '@angular/core';
 import type { Page } from '@playwright/test';
 import { HomePage } from './home.page';
-
-interface Tool { name: string; annotations: { readOnlyHint?: boolean } }
-interface TestingDocument extends Document {
-  modelContext: {
-    getTools(): Promise<Tool[]>;
-    executeTool(tool: Tool, input: object): Promise<string>;
-  };
-}
 
 /** Chromium's experimental testing surface calls the registered tools in the real tab. */
 export class WebMcpPage {
@@ -30,14 +23,14 @@ export class WebMcpPage {
 
   discover() {
     return this.page.evaluate(async () => {
-      const tools = await (document as TestingDocument).modelContext.getTools();
+      const tools = await document.modelContext!.getTools();
       return tools.map(t => [t.name, !!t.annotations?.readOnlyHint]).sort();
     });
   }
 
   private call(name: string, input: object) {
     return this.page.evaluate(async ({ name, input }) => {
-      const context = (document as TestingDocument).modelContext;
+      const context = document.modelContext!;
       const tool = (await context.getTools()).find(t => t.name === name);
       if (!tool) return { status: 'missing', offers: [] };
       return JSON.parse(await context.executeTool(tool, input));

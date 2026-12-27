@@ -17,12 +17,12 @@ Nothing is deployed and no DNS record is changed by this work.
 ### Components
 
 - **Angular application builder** — production build of `frontend/` with no server rendering entry.
-- **`tools/build/postbuild.ts`** — writes route copies for `/guide`, `/lista`, `/compare`, every `store/<id>/` and every `deal/<id>/`, and `404.html`.
+- **`tools/build/postbuild.ts`** — writes route copies for `/guide`, `/lista`, `/compare`, `/chat`, every `store/<id>/` and every `deal/<id>/`, and `404.html`.
 - **`public/`** — `CNAME` (`filet.to`), `.nojekyll`, catalog, fonts, proof images and `theme-init.js`.
 - **`tools/build/serve.ts`** — test server with compression, `404.html` for unknown paths and no rewrite rule.
 - **`tools/build/budgets.ts`** — sums compressed transfers by type and fails naming the budget.
 - **`tools/build/secrets.ts`** — scans repository and output for keys, tokens, passwords and private email addresses.
-- Lazy routes for comparator, shortlist, deal card and guide; `@defer (on viewport; prefetch on idle)` for the radar. After the first render the router preloads every lazy chunk, so loaded content stays reachable offline (`L2-046`). Preloading is excluded from the initial-load budget and does not block the hero.
+- The comparator, shortlist, deal card, guide and chat are lazy routes. The radar uses viewport deferral. After page load, `prepareForOffline` schedules the lazy modules for idle time. A shopper can open Chat or Guide before that work starts. Once the modules have arrived, navigation works offline without another script request (L2-046.4, L2-053.2). Guide illustrations that have never been viewed still need a connection.
 - The first render waits up to 100 ms for the preloaded catalog, so the catch is normally in the first paint; a slower catalog shows the loading skeletons (`L2-043`, `L2-052`).
 - The leaderboard is built after the catch: once the web fonts are in (or after 1.5 s), in separate tasks for the offers, the filter controls and every two rows, so that no task blocks a mid-range phone for long (`L2-052.2`). `data-drawn` marks a finished list. A request for the lapsed offers or the calculator made before then is kept until its target exists.
 

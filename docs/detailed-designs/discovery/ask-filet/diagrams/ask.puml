@@ -1,0 +1,56 @@
+@startuml
+title Ask filet — Interpreting and answering a question
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+actor Shopper as shopper
+box "Frontend — filet" #E0F2FE
+  participant "ChatPage" as page
+  participant "LocalModel" as model
+  participant "SalmonReader" as reader
+  participant "Salmon reads" as tools
+end box
+box "Browser — on device" #D1FADF
+  participant "Prompt API" as api
+  participant "WebMCP" as web
+end box
+shopper -> page: Send a question
+alt Nano available
+  page -> model: Question and last accepted filters
+  model -> api: prompt with response constraint
+  api --> model: Proposed plan
+  model -> api: Destroy turn session
+  model --> page: Validated plan
+else Basic search
+  page -> page: Match local vocabulary
+end
+page -> page: Check intent and constraints against question (L2-061.8)
+alt Price or closest
+  page -> reader: Read with filters
+  alt Consumer API present
+    reader -> web: Discover own read-only tool
+    reader -> web: executeTool(search_salmon_offers)
+    web -> tools: Search current ranked offers
+    tools --> web: Matches or gap
+    web --> reader: Result
+  else Consumer API absent
+    reader -> tools: Same search handler
+    tools --> reader: Result
+  end
+  reader --> page: Verified IDs and status
+  page --> shopper: Offer and portion estimate, or gap (L2-061.3, .5)
+else Guide or out of scope
+  page --> shopper: Local guide topic or supported questions (L2-061.4)
+end
+@enduml

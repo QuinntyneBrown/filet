@@ -13,6 +13,7 @@ import { UnitSwitcher } from '../components/unit-switcher.component';
 import { UnpricedStores } from '../components/unpriced-stores.component';
 import { catalog } from '../fixtures/catalog';
 import { expect, test } from '../fixtures/test';
+import { ChatPage } from '../pages/chat.page';
 import { ComparePage } from '../pages/compare.page';
 import { DealPage } from '../pages/deal.page';
 import { GuidePage } from '../pages/guide.page';
@@ -218,13 +219,14 @@ test('L2-047.4 a removal from the ticket is said by a region that was already th
   await expect.poll(() => walk.said()).toEqual([{ polite: true, text: expect.stringContaining('Removed Loblaws from your list.') }]);
 });
 
-for (const route of ['/', '/guide', '/lista', '/compare', `/deal/${LOBLAWS}`]) {
+for (const route of ['/', '/guide', '/lista', '/compare', '/chat', `/deal/${LOBLAWS}`]) {
   test(`L2-047.1 Tab runs through ${route} in page order and comes round, held nowhere`, async ({ page }) => {
     test.setTimeout(180_000);
     await new ComparePage(page).seed([LOBLAWS, ADONIS]);
     await new ListaPage(page).seed([LOBLAWS]);
     await new ShellPage(page).open(route);
     if (route === '/') await new Leaderboard(page).drawn();
+    else if (route === '/chat') await expect(new ChatPage(page).action('Where’s the best coho for four?')).toBeEnabled();
     else await expect(page.getByRole('main').getByRole('link').first()).toBeVisible();
     const lap = await new FocusWalk(page).lap();
     expect(lap.returned, `after ${lap.stops} stops`).toBe(true);

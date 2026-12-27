@@ -264,6 +264,7 @@
   --layout-margin: var(--space-4);
   --layout-container-max: var(--size-1240);
   --layout-measure: 68ch;
+  --layout-chat-width: 680px;
   --layout-sidebar-width: var(--size-240);
   --layout-topbar-height: var(--size-68);
 
@@ -279,6 +280,7 @@
   --border-width-thick: var(--border-2);
 
   --shadow-1: none;
+  --shadow-composer: 0 8px 14px -10px var(--color-shadow);
   --shadow-2: 0 18px 48px var(--color-shadow);
   --shadow-3: var(--shadow-2);
   --shadow-4: var(--shadow-2);

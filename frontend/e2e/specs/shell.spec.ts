@@ -10,11 +10,11 @@ for (const width of [360, 768, 1280]) {
       await page.setViewportSize({ width, height: 800 });
       await page.emulateMedia({ colorScheme: scheme });
       const shell = new ShellPage(page);
-      for (const route of ['/', '/guide', '/lista', '/compare']) {
+      for (const route of ['/', '/guide', '/lista', '/compare', '/chat']) {
         await shell.open(route);
         await expect(shell.header.logo()).toBeVisible();
         await expect(shell.header.navigation()).toBeVisible();
-        for (const name of ['Prices', 'Compare', 'La Mia Lista', 'Guide']) await expect(shell.header.link(name)).toBeVisible();
+        for (const name of ['Prices', 'Compare', 'La Mia Lista', 'Guide', 'Chat']) await expect(shell.header.link(name)).toBeVisible();
         expect(await shell.overflowsSideways(), route).toBe(false);
         expect(await axeViolations(page), route).toEqual([]);
       }

@@ -8,7 +8,7 @@ export async function visitEverything(shell: ShellPage, notFound: NotFoundPage, 
   await expect(shell.heading()).toBeVisible();
   await shell.header.chooseOtherTheme();
   await visit();
-  for (const name of ['Compare', 'La Mia Lista', 'Guide', 'Prices']) {
+  for (const name of ['Compare', 'La Mia Lista', 'Guide', 'Chat', 'Prices']) {
     await shell.follow(name);
     await expect(shell.heading()).toBeVisible();
     await visit();

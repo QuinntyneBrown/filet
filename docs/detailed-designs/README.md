@@ -1,15 +1,16 @@
 # filet detailed designs
 
-Detailed software design for **filet** (`filet.to`, edition `filet-v1`), written against the [L2 requirements](../specs/L2.md) and [L1 requirements](../specs/L1.md). No application code exists yet, so every component named here is proposed. The build order by issue is in the [implementation plan](../issues/implementation-plan.md). [AGENTS.md](../../AGENTS.md) wins where a design disagrees with an engineering rule.
+Detailed software design for **filet** (`filet.to`, edition `filet-v1`), written against the [L2 requirements](../specs/L2.md) and [L1 requirements](../specs/L1.md). The build order by issue is in the [implementation plan](../issues/implementation-plan.md). [AGENTS.md](../../AGENTS.md) wins where a design disagrees with an engineering rule.
 
 ## Coverage
 
-60 of 60 L2 requirements and 268 of 268 acceptance criteria are designed.
+61 of 61 L2 requirements and 277 of 277 acceptance criteria are designed.
 
 ## Feature designs
 
 | Feature | L2 requirements | Acceptance tests |
 |---|---|---|
+| [Ask filet](discovery/ask-filet/README.md) | L2-061 | [9 scenarios](discovery/ask-filet/acceptance-tests.md) |
 | [WebMCP salmon tools](discovery/webmcp/README.md) | L2-060 | [6 scenarios](discovery/webmcp/acceptance-tests.md) |
 | [Catalog schema, validation and delivery](catalog/catalog-validation/README.md) | L2-031, L2-034, L2-035, L2-038, L2-045 | [21 scenarios](catalog/catalog-validation/acceptance-tests.md) |
 | [Flyer windows, staleness and Toronto time](catalog/offer-status/README.md) | L2-032, L2-033 | [9 scenarios](catalog/offer-status/acceptance-tests.md) |
@@ -55,6 +56,7 @@ The build machine turns a human-verified source file into the hashed catalog and
 | `/store/:id` | Home view with the store dossier open |
 | `/lista` | La Mia Lista |
 | `/compare` | Comparator |
+| `/chat` | Ask filet |
 | `/guide` | Buyer's guide |
 | `/deal/:id` | Deal card |
 | any other | Page not found |
@@ -67,6 +69,7 @@ The build machine turns a human-verified source file into the hashed catalog and
 | Current instant | `TimeStore` | no |
 | Joined offers, status, score | `OfferIndex` | no |
 | Unit, theme, comparison, shortlist | one store each, over `DeviceStorage` | `localStorage`, `filet.v1.*` |
+| Conversation, model session, draft | `ChatPage` | no |
 | Filters and sort | `LeaderboardStore` | no |
 
 ## Dependencies
@@ -205,3 +208,4 @@ frontend/e2e/
 | `L2-058` Code structure and ATDD traceability | `L1-018` | 4 | [delivery/verification](delivery/verification/README.md) |
 | `L2-059` Build and data diagnostics | `L1-018` | 3 | [platform/app-shell-theming](platform/app-shell-theming/README.md) |
 | `L2-060` WebMCP salmon tools | `L1-002` | 6 | [discovery/webmcp](discovery/webmcp/README.md) |
+| `L2-061` Ask filet | `L1-019` | 9 | [discovery/ask-filet](discovery/ask-filet/README.md) |
