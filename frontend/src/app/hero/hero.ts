@@ -102,6 +102,7 @@ export class Hero {
       end: offer.window?.to ?? null,
       expiresAt: hero.status.expiresAt,
       lastDay: hero.status.kind === 'endsToday',
+      checkedAt: Date.parse(offer.verifiedAt),
       directions: directionsUrls(store.address),
       verified: shortDate(verified),
       verifiedOn: longDate(verified),

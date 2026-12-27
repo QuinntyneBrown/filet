@@ -29,7 +29,7 @@
             <li class="badge">{{ badge }}</li>
           }
         </ul>
-        <app-countdown [end]="deal.end" [expiresAt]="deal.expiresAt" [lastDay]="deal.lastDay" [verified]="deal.verified" />
+        <app-countdown [end]="deal.end" [expiresAt]="deal.expiresAt" [lastDay]="deal.lastDay" [checkedAt]="deal.checkedAt" [verified]="deal.verified" />
         @if (deal.condition) {
           <p class="slab__what">{{ deal.condition }}</p>
         }
