@@ -7,3 +7,10 @@
     animation: none;
   }
 }
+
+// The loaded list sits closer to the rule on a phone, where its first row is raised.
+@media (width <= 767px) {
+  .skeleton__board {
+    padding-top: var(--space-4);
+  }
+}

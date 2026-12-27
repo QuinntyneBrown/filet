@@ -20,6 +20,26 @@ test('L2-043.2 the leaderboard replaces the skeletons without shifting the layou
   expect(seen.digitsWhileLoading).toEqual([]);
 });
 
+test('L2-043.1 the skeletons are labelled and spaced like the content that replaces them', async ({ page }) => {
+  const home = new HomePage(page);
+  const release = await home.holdCatalog();
+  await home.open();
+  await expect(home.skeletons().first()).toBeVisible();
+  const labels = await home.factLabels().allTextContents();
+  const gaps: number[] = [];
+  for (const width of [360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    gaps.push(await home.gapUnderRule());
+  }
+  release();
+  await expect(new Leaderboard(page).count()).toContainText('50');
+  await expect(home.factLabels()).toHaveText(labels);
+  for (const [i, width] of [360, 768, 1280].entries()) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await home.gapUnderRule(), `${width}px`).toBe(gaps[i]);
+  }
+});
+
 test('L2-043.4 while the list is on its way a sticker price can be checked, and the list still arrives', async ({ page }) => {
   const home = new HomePage(page);
   const sticker = new LoadError(page);

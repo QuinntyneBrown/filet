@@ -41,6 +41,18 @@ export class HomePage {
     return this.page.getByTestId('skeleton');
   }
 
+  /** The labels of the facts beside the catch: serving, distance and advertised price. */
+  factLabels() {
+    return this.page.getByRole('main').getByRole('term').filter({ hasText: /serving|From|Advertised/ });
+  }
+
+  /** The room between the marble rule under the catch and the heading of the list. */
+  async gapUnderRule() {
+    const rule = (await this.page.getByRole('main').locator('.marble').first().boundingBox())!;
+    const heading = (await this.page.getByRole('heading', { name: 'Salmon price leaderboard' }).boundingBox())!;
+    return Math.round(heading.y - rule.y - rule.height);
+  }
+
   summary() {
     return this.page.getByTestId('catalog-summary');
   }
