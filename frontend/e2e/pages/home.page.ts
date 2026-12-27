@@ -75,6 +75,15 @@ export class HomePage {
     return requests;
   }
 
+  /** Offered under the skeleton, for a shopper who cannot wait for the list. */
+  stickerShortcut() {
+    return this.page.getByRole('button', { name: 'Check a sticker price now' });
+  }
+
+  stickerField() {
+    return this.page.getByRole('textbox', { name: 'Sticker price $' });
+  }
+
   /** Keeps the catalog response waiting until the returned function is called. */
   async holdCatalog(): Promise<() => void> {
     let release!: () => void;

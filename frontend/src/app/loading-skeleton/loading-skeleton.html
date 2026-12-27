@@ -18,6 +18,14 @@
       <span class="skel skel--w64"></span>
       <span class="skel skel--w74"></span>
     </div>
+    @if (asked()) {
+      <app-sticker-sum />
+    } @else {
+      <div class="weigh__wait">
+        <p>Slow signal at the counter?</p>
+        <button class="btn" type="button" (click)="ask()">Check a sticker price now</button>
+      </div>
+    }
   </div>
   <div class="ticketfacts">
     <dl class="facts">

@@ -38,8 +38,9 @@ The ordered implementation issues, excluding epic containers. Build steps run on
 | 32 | B11 | [docs/issues/045-buyer-guide.md](045-buyer-guide.md) | J14 | 2 days | #039, #043, #044 |
 | 33 | B12 | [docs/issues/046-load-failure-and-offline.md](046-load-failure-and-offline.md) | J02 | 2 days | #034, #039, #044 |
 | 34 | B12 | [docs/issues/047-storage-resilience.md](047-storage-resilience.md) | J02 | 2 days | #042 |
-| 35 | B12 | [docs/issues/048-keyboard-and-visual-access.md](048-keyboard-and-visual-access.md) | J01 | 3 days | #045, #046, #047 |
+| 35 | B12 | [docs/issues/048-keyboard-and-visual-access.md](048-keyboard-and-visual-access.md) | J01 | 3 days | #045, #046, #047, #051 |
 | 36 | B12 | [docs/issues/049-canonical-shots-release-gate.md](049-canonical-shots-release-gate.md) | J01 | 3 days | #048 |
+| 37 | B12 | [docs/issues/051-sticker-check-while-loading.md](051-sticker-check-while-loading.md) | J02 | 1 day | #046 |
 
 ## Build steps
 
@@ -56,7 +57,7 @@ The ordered implementation issues, excluding epic containers. Build steps run on
 | B09 | Deal comparator | #040, #041 | 4 days |
 | B10 | La Mia Lista | #042, #043 | 5 days |
 | B11 | Buyer guide and verification | #044, #045 | 4 days |
-| B12 | Offline, error and focus states | #046, #047, #048, #049 | 10 days |
+| B12 | Offline, error and focus states | #046, #047, #048, #049, #051 | 11 days |
 
 ## Working rules
 
@@ -68,9 +69,9 @@ The ordered implementation issues, excluding epic containers. Build steps run on
 
 ## Coverage
 
-- Requirements: 59 of 59 L2 and 263 of 263 acceptance criteria are each assigned to exactly one issue.
-- Journeys: all 14 rows of [journeys](../journeys.md) have an epic, and each epic's slice effort equals the row's effort (71 days in total).
-- Order: 36 slices; every dependency points to an earlier row, so the graph has no cycle.
+- Requirements: 59 of 59 L2 and 264 of 264 acceptance criteria are each assigned to exactly one issue.
+- Journeys: all 14 rows of [journeys](../journeys.md) have an epic, and each epic's slice effort equals the row's effort (72 days in total).
+- Order: 37 slices; every dependency points to an earlier row, so the graph has no cycle.
 
 | Journey | Epic | Slices |
 |---|---|---|

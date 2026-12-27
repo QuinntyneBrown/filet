@@ -1,6 +1,6 @@
 # 002 — Compare local prices
 
-**Status:** Completed · **Type:** Epic · **Journey:** J02 · **Effort:** 11 days
+**Status:** Completed · **Type:** Epic · **Journey:** J02 · **Effort:** 12 days
 
 ## Goal
 
@@ -16,6 +16,7 @@ Value rank 2 of 14 in [journeys](../journeys.md).
 - [x] [#025 — Show full coverage and unpriced stores](025-coverage-and-unpriced.md) (B03, 2 days)
 - [x] [#046 — Recover from load failures and going offline](046-load-failure-and-offline.md) (B12, 2 days)
 - [x] [#047 — Work when device storage is blocked or full](047-storage-resilience.md) (B12, 2 days)
+- [x] [#051 — Check a sticker price while the list loads](051-sticker-check-while-loading.md) (B12, 1 day)
 
 ## Requirements
 
