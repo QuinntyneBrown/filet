@@ -1,6 +1,10 @@
 import type { Page } from '@playwright/test';
 import { Calculator } from '../components/calculator.component';
 import { Connection } from '../components/connection.component';
+import { StaleBanner } from '../components/banner.component';
+import { Directions } from '../components/directions.component';
+import { SkipLink } from '../components/skip-link.component';
+import { UnitSwitcher } from '../components/unit-switcher.component';
 import { Dossier, StoreNotFound } from '../components/dossier.component';
 import { FilterRibbon } from '../components/filter-ribbon.component';
 import { FilterSheet } from '../components/filter-sheet.component';
@@ -69,6 +73,37 @@ export const VIEWS: View[] = [
   },
   { name: 'leaderboard', shot: 'B', go: board },
   {
+    name: 'leaderboard per lb',
+    shot: 'B',
+    async go(page) {
+      await board(page);
+      await new UnitSwitcher(page).choose('$/lb');
+      await expect(new Leaderboard(page).price(new Leaderboard(page).ranked().first())).toContainText(/per lb/);
+    },
+  },
+  {
+    name: 'leaderboard per 100g',
+    shot: 'B',
+    async go(page) {
+      await board(page);
+      await new UnitSwitcher(page).choose('$/100g');
+      await expect(new Leaderboard(page).price(new Leaderboard(page).ranked().first())).toContainText(/per 100 ?g/);
+    },
+  },
+  {
+    name: 'filtered list',
+    shot: 'B',
+    async go(page) {
+      await board(page);
+      const viewport = page.viewportSize()!;
+      // The ribbon is the wide layout; a phone gets the same filtered list once the window is narrow again.
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await new FilterRibbon(page).choose('Species', 'Atlantic');
+      await expect(new FilterRibbon(page).chip('Atlantic')).toBeVisible();
+      await page.setViewportSize(viewport);
+    },
+  },
+  {
     name: 'score explanation',
     shot: 'B',
     async go(page) {
@@ -103,6 +138,7 @@ export const VIEWS: View[] = [
     async go(page) {
       await new Dossier(page).open('loblaws-port-credit');
       await expect(new Dossier(page).named('Loblaws')).toBeVisible();
+      await expect(new Directions(page).link('Google Maps')).toBeVisible();
     },
   },
   {
@@ -204,6 +240,25 @@ export const VIEWS: View[] = [
       await page.clock.setFixedTime(new Date('2027-01-10T12:00:00-05:00'));
       await new HomePage(page).open();
       await expect(new Hero(page).noDealMessage()).toBeVisible();
+      await expect(new StaleBanner(page).root()).toBeVisible();
+    },
+  },
+  {
+    name: 'expired offers shown',
+    shot: 'E',
+    async go(page) {
+      await board(page);
+      await new Leaderboard(page).showLapsed();
+      await expect(new Leaderboard(page).lapsed().first()).toContainText(/Expired|Stale/);
+    },
+  },
+  {
+    name: 'focus ring',
+    shot: 'F',
+    async go(page) {
+      await home(page);
+      await page.keyboard.press('Tab');
+      await expect(new SkipLink(page).link()).toBeFocused();
     },
   },
   {

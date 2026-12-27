@@ -138,3 +138,19 @@ test('L2-046.6 with no list, a typed sticker price is still turned into a price 
   }
   expect(await axeViolations(page)).toEqual([]);
 });
+
+test('L2-046.5 a radar that cannot be drawn says so in its place, and Try again draws it', async ({ page, guards }) => {
+  guards.allowNetworkFailure = true;
+  guards.allowMessages.push('dynamically imported module', 'ERR_FAILED');
+  const connection = new Connection(page);
+  const radar = new Radar(page);
+  await connection.failCode('app-radar');
+  await new HomePage(page).open();
+  await radar.root().scrollIntoViewIfNeeded();
+  await expect(radar.failure()).toContainText('The radar could not be drawn. Prices above are unaffected.');
+  await expect(new Hero(page).facts()).toBeVisible();
+  await connection.restoreCode();
+  await radar.tryAgain().click();
+  await expect(radar.markers().first()).toBeVisible();
+  await expect(radar.failure()).toHaveCount(0);
+});

@@ -1,6 +1,6 @@
 # 049 — Verify shots A to F and the release gate
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #048
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #048
 
 **Build step:** B12 Offline, error and focus states. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -76,14 +76,14 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated — N/A — no requirement changed; statuses updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) — N/A — no screen changed
+- [x] 4. HTML mocks match the design (UI) — N/A — no screen changed
+- [x] 5. Design system updated (UI) — N/A — no component changed
+- [x] 6. Detailed design written (exists; update it if the build differs) — N/A — the build matches the design
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -93,12 +93,17 @@ See [the definition of done](../definition-of-done.md).
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
 
-## Progress (2026-12-26) — open
+## Results (2026-12-27)
 
-Done:
+| Criterion | Test or record | RED | GREEN |
+|---|---|---|---|
+| `L2-057.1` | `shots/states.spec.ts` | The table check listed five states with no view: the list per lb and per 100 g, filtered list, expired offers shown, focus ring. | Every state at 360 and 1280px in both themes, plus 768px. |
+| `L2-057.2` | `shots/journeys.spec.ts` | Passed first time apart from a wrong list in the shot A test (earlier slices built the behaviour). | Six journeys. |
+| `L2-057.3` | `shots/structure.spec.ts` | A raw selector in `flyer-time.spec.ts`. | Passes. |
+| `L2-058.2` | `tools/build/tests/traceability.test.ts` | Failed on `L2-053.3`. | Passes. |
+| `L2-058.3` | [clean run](../reviews/clean-run.md) | N/A, manual. | Recorded there. |
+| `L2-058.4` | [slice reports](../reviews/slice-reports.md) | Five slices had no recorded failing run; reproduced there. | Reviewed. |
+| `L2-036.2`, `L2-059.2` | `diagnostics.spec.ts` | Passed first time (the console and request guard already ran on every test); a seeded warning is caught. | Every successful state, static server, clean console. |
+| `L2-050.2` | `tools/build/tests/brand.test.ts` | A removed render failed it. | Passes. |
 
-- `L2-057.3` (`frontend/e2e/specs/shots/structure.spec.ts`): failed on a raw selector in `flyer-time.spec.ts`, passes after moving it to the dossier object.
-- `L2-058.2` (`tools/build/tests/traceability.test.ts`): failed on `L2-053.3`, passes with its manual reason in `docs/reviews/manual-criteria.json`.
-- `L2-050.2` (`tools/build/tests/brand.test.ts`): passed first time; with one render removed it failed and named the file.
-
-Not done: `L2-057.1`, `.2`, `L2-058.3`, `.4`, `L2-036.2`, `L2-059.2`. Depends on #048.
+Commands: `npm run build`, `npx playwright test --config frontend/playwright.config.ts shots diagnostics`, then `npm test`.

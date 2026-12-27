@@ -1,1 +1,3 @@
-{ "L2-053.3": "Ten-minute memory profile, recorded in docs/reviews/memory-profile.md" }
+{ "L2-053.3": "Ten-minute memory profile, recorded in docs/reviews/memory-profile.md",
+  "L2-058.3": "A separate run of npm test on a clean tree, recorded in docs/reviews/clean-run.md, so no suite runs itself",
+  "L2-058.4": "Review of the slice reports, recorded in docs/reviews/slice-reports.md" }

@@ -40,6 +40,20 @@ export class Connection {
     });
   }
 
+  /** The code for one view fails to arrive until `restoreCode`. It is known by the element it draws. */
+  async failCode(element: string) {
+    await this.page.route('**/chunk-*.js', async (route) => {
+      const response = await route.fetch();
+      if ((await response.text()).includes(element)) await route.abort('failed');
+      else await route.fulfill({ response });
+    });
+  }
+
+  restoreCode() {
+    // Waits for the requests already being looked at, so none is left half answered.
+    return this.page.unrouteAll({ behavior: 'wait' });
+  }
+
   async restoreCatalog() {
     this.requests = 0;
     await this.page.unroute('**/data/catalog.*.json');

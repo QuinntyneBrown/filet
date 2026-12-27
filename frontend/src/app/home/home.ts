@@ -98,6 +98,13 @@ export class Home {
   /** The hero is painted before the list it can ask for, so what was asked is kept until the list is there. */
   private readonly lapsedWanted = signal(false);
 
+  /** A browser keeps a failed import, so only a fresh page can fetch the radar again (L2-046.5). */
+  protected reloadAtRadar(event: Event): void {
+    event.preventDefault();
+    history.replaceState(history.state, '', '/#radar');
+    location.reload();
+  }
+
   protected revealLapsed(): void {
     this.lapsedWanted.set(true);
   }

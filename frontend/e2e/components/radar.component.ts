@@ -8,6 +8,15 @@ export class Radar {
     return this.page.getByRole('region', { name: 'Store radar' });
   }
 
+  /** What stands in the radar's place when it could not be drawn. */
+  failure() {
+    return this.root().getByRole('alert');
+  }
+
+  tryAgain() {
+    return this.failure().getByRole('link', { name: 'Try again' });
+  }
+
   heading() {
     return this.page.getByRole('heading', { level: 2, name: 'Store radar' });
   }

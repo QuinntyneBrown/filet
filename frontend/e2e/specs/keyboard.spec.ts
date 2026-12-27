@@ -73,7 +73,7 @@ test('L2-047.6 a route change names the view in the title and focuses its headin
   await expect(shell.focusedHeading()).toHaveText('La Mia Lista');
 });
 
-const RINGED = ['catch of the week', 'leaderboard', 'store dossier', 'filter sheet', 'comparator', 'ticket', 'deal card', 'guide', 'price proof', 'score explanation', 'load error', 'no matches', 'not found'];
+const RINGED = ['catch of the week', 'leaderboard', 'store dossier', 'filter sheet', 'comparator', 'ticket', 'deal card', 'guide', 'price proof', 'score explanation', 'load error', 'no matches', 'loading', 'not found'];
 
 for (const view of VIEWS.filter((v) => RINGED.includes(v.name))) {
   for (const theme of ['light', 'dark'] as const) {
