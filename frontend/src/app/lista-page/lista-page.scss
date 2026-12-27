@@ -1,0 +1,9 @@
+/* The ticket comes from the design system. */
+:host {
+  display: block;
+}
+
+/* Inside the list the lines already carry the ticket's margin. */
+.ticket__line--gone {
+  margin-inline: 0;
+}

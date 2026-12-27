@@ -48,6 +48,11 @@ export class ComparePage {
       .evaluateAll((cells) => cells.map((cell) => Math.round(cell.getBoundingClientRect().left)));
   }
 
+  /** Everything in one offer's column. */
+  actions(id: string) {
+    return this.table().locator(`[data-column="${id}"]`);
+  }
+
   label(attribute: string) {
     return this.table().locator(`[data-attribute="${attribute}"] th`);
   }

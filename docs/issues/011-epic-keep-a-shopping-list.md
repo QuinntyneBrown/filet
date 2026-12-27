@@ -1,6 +1,6 @@
 # 011 — Keep a shopping list
 
-**Status:** Open · **Type:** Epic · **Journey:** J11 · **Effort:** 3 days
+**Status:** Completed · **Type:** Epic · **Journey:** J11 · **Effort:** 3 days
 
 ## Goal
 
@@ -10,7 +10,7 @@ Value rank 11 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#042 — Keep a shopping ticket in La Mia Lista](042-la-mia-lista.md) (B10, 3 days)
+- [x] [#042 — Keep a shopping ticket in La Mia Lista](042-la-mia-lista.md) (B10, 3 days)
 
 ## Requirements
 

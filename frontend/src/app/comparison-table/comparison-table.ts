@@ -31,8 +31,10 @@ export interface Column {
 type TextKey = 'species' | 'cut' | 'harvest' | 'state' | 'origin' | 'score' | 'yield' | 'edible' | 'km' | 'drive' | 'validity';
 interface Row { key: TextKey; label: string }
 
+import { SaveButton } from '../save-button/save-button';
 /** The offers head to head, one row per fact. */
 @Component({
+  imports: [SaveButton],
   selector: 'app-comparison-table',
   templateUrl: './comparison-table.html',
   styleUrl: './comparison-table.scss',

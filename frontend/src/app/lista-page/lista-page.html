@@ -1,0 +1,114 @@
+<section class="lista container region" aria-labelledby="view-title">
+  @switch (state().kind) {
+    @case ('loading') {
+      <h1 class="visually-hidden" id="view-title" tabindex="-1" lang="it">La Mia Lista</h1>
+      <div aria-busy="true"><app-loading-skeleton /></div>
+    }
+    @case ('error') {
+      <h1 class="visually-hidden" id="view-title" tabindex="-1" lang="it">La Mia Lista</h1>
+      <app-load-error [reason]="errorReason()" (retry)="retry()" />
+    }
+    @case ('ready') {
+      @if (removed()) {
+        <div class="lista__undo">
+          <div class="notice notice--info" role="status">
+            <div class="notice__body">Removed {{ removed() }} from your list.</div>
+            <button class="btn btn--sm" type="button" data-undo (click)="undo()">Undo</button>
+          </div>
+        </div>
+      }
+      <div class="ticketwrap">
+        <div class="ticket">
+          <div class="ticket__head">
+            <p class="ticket__shop"><span lang="it">filet, banco del pesce</span><span>L5A 4E6</span></p>
+            <div class="ticket__title">
+              <h1 id="view-title" tabindex="-1" lang="it">La Mia Lista</h1>
+              <p class="ticket__count" data-testid="lista-count"><strong class="ticket__figure">{{ count() }}</strong> of {{ limit }}</p>
+            </div>
+            <p class="ticket__lede">Your butcher ticket. It stays on this device.</p>
+          </div>
+          @if (lines().length) {
+            <ol class="ticket__lines" aria-label="Saved offers">
+              @for (line of lines(); track line.id; let i = $index) {
+                @if (line.offer; as offer) {
+                  <li class="ticket__line" [class.ticket__line--lapsed]="line.lapsed">
+                    <span class="ticket__no" aria-hidden="true">{{ i + 1 }}</span>
+                    <div class="ticket__item">
+                      <p class="ticket__main">
+                        <strong class="ticket__store" data-testid="ticket-store">{{ offer.store }}</strong>
+                        <span class="ticket__leader" aria-hidden="true"></span>
+                        <span class="ticket__price">{{ offer.amount }}</span>
+                      </p>
+                      <p class="ticket__what">
+                        <span>{{ offer.product }}</span>
+                        <span>{{ offer.weighed ? offer.per : 'as sold' }}</span>
+                      </p>
+                      @if (line.lapsed) {
+                        <p class="ticket__sum"><strong>Not a current price.</strong></p>
+                      }
+                      @if (line.sum; as sum) {
+                        <p class="ticket__sum" [class.ticket__sum--best]="line.cheapest">
+                          {{ sum.perKg }}/kg × 0.170 kg = <strong>{{ sum.serving }} a serving</strong>
+                          @if (line.cheapest) {
+                            <span class="ticket__flag">
+                              <svg aria-hidden="true" class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Lowest on your ticket
+                            </span>
+                          }
+                        </p>
+                      }
+                      @if (offer.condition) {
+                        <p class="ticket__sum">{{ offer.condition }}</p>
+                      }
+                      <p class="ticket__meta">
+                        <!-- On paper the status is plain; only a lapsed price and a warning are coloured. -->
+                        @for (badge of offer.badges; track badge.text; let status = $first) {
+                          <span class="badge" [class]="badge.tone === 'danger' || !status ? 'badge--' + badge.tone : ''">{{ badge.text }}</span>
+                        }
+                        <span class="ticket__note">
+                          <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+                          {{ offer.verifiedOn }} ·
+                          @if (offer.sourceUrl; as url) {
+                            <a [href]="url" [attr.aria-label]="offer.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+                          } @else {
+                            No source link
+                          }
+                        </span>
+                      </p>
+                      <p class="ticket__acts">
+                        <button class="btn btn--sm btn--quiet" type="button" [attr.data-remove]="line.id" [attr.aria-label]="'Remove ' + offer.store + ' from La Mia Lista'" (click)="remove(line.id, offer.store)">
+                          <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Remove
+                        </button>
+                      </p>
+                    </div>
+                  </li>
+                } @else {
+                  <li class="ticket__line ticket__line--gone">
+                    <div class="ticket__item">
+                      <strong>No longer listed</strong>
+                      <p class="ticket__note">A saved offer is not in the current price list.</p>
+                    </div>
+                    <button class="btn btn--sm btn--quiet" type="button" [attr.data-remove]="line.id" aria-label="Remove the offer no longer listed" (click)="remove(line.id, 'the unlisted offer')">Remove</button>
+                  </li>
+                }
+              }
+            </ol>
+            @if (stub(); as stub) {
+              <div class="ticket__stub" data-testid="ticket-stub">
+                <p class="ticket__stub-label">A 170g serving, cheapest to dearest on your ticket</p>
+                <p class="ticket__stub-sum">{{ stub.high }} − {{ stub.low }} = <strong>{{ stub.less }}</strong></p>
+                <p>less for a serving at {{ stub.cheapStore }} than at {{ stub.dearStore }}.@if (stub.cutsDiffer) { The cuts differ.}</p>
+              </div>
+            }
+            <p class="ticket__bye"><span lang="it">Grazie, a presto.</span> Confirm prices at the counter.</p>
+          } @else {
+            <div class="ticket__blank" data-testid="lista-empty">
+              <h2 class="ticket__subtitle">Your ticket is blank</h2>
+              <p>Use “Add to <span lang="it">La Mia Lista</span>” on any offer and it is written here.</p>
+              <a class="btn btn--primary" routerLink="/" fragment="leaderboard">Browse the leaderboard</a>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</section>

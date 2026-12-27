@@ -37,6 +37,9 @@ export class Home {
   /** An address ending in #radar asks for the store list before it has been scrolled to. */
   protected readonly radarWanted = signal(false);
 
+  /** An address ending in #leaderboard asks for the list rather than the catch. */
+  private readonly boardWanted = signal(false);
+
   private readonly route = inject(ActivatedRoute);
 
   /** The store named in the address, when it is a store's address. */
@@ -109,6 +112,7 @@ export class Home {
     const router = inject(Router);
     const wantsRadar = (url: string) => {
       if (url.endsWith('#radar')) this.radarWanted.set(true);
+      if (url.endsWith('#leaderboard')) this.boardWanted.set(true);
     };
     wantsRadar(router.url);
     router.events
@@ -120,6 +124,12 @@ export class Home {
       if (!radar || !this.radarWanted() || !this.leaderboard()?.complete()) return;
       this.radarWanted.set(false);
       radar.focusHeading();
+    });
+    afterRenderEffect(() => {
+      const board = this.leaderboard();
+      if (!board || !this.boardWanted() || !board.complete()) return;
+      this.boardWanted.set(false);
+      board.focusHeading();
     });
     afterRenderEffect(() => {
       const leaderboard = this.leaderboard();

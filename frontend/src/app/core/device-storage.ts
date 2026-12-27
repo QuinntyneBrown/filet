@@ -12,8 +12,25 @@ export class DeviceStorage {
   /** Keys whose stored content could not be read and was put back to its default on this visit. */
   readonly reset: Codec<unknown>[] = [];
 
+  private readonly watchers = new Map<string, () => void>();
+
   constructor() {
     for (const codec of CODECS) this.load(codec);
+    // Another tab changed a value: this one takes it up (L2-039.2). A null key means everything was cleared.
+    this.window?.addEventListener('storage', (event) => {
+      for (const codec of CODECS) {
+        if (event.key !== null && event.key !== codec.key) continue;
+        const value = event.newValue === null ? codec.fallback : decode(codec, event.newValue);
+        if (value === undefined) continue;
+        this.memory.set(codec.key, value);
+        this.watchers.get(codec.key)?.();
+      }
+    });
+  }
+
+  /** Called when another tab changes this value. */
+  watch(codec: Codec<unknown>, changed: () => void): void {
+    this.watchers.set(codec.key, changed);
   }
 
   read<T>(codec: Codec<T>): T {
@@ -48,8 +65,11 @@ export class DeviceStorage {
     if (value === undefined) {
       this.write(codec, codec.fallback);
       this.reset.push(codec);
-    } else {
+    } else if (JSON.stringify({ v: VERSION, value }) === raw) {
       this.memory.set(codec.key, value);
+    } else {
+      // Entries were left out: the store is rewritten without them, so the repair happens once.
+      this.write(codec, value);
     }
   }
 }

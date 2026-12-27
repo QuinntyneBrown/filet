@@ -1,6 +1,6 @@
 # 042 — Keep a shopping ticket in La Mia Lista
 
-**Status:** Open · **Type:** Slice · **Journey:** J11 · **Effort:** 3 days · **Depends on:** #027, #037
+**Status:** Completed · **Type:** Slice · **Journey:** J11 · **Effort:** 3 days · **Depends on:** #027, #037
 
 **Build step:** B10 La Mia Lista. **Epic:** [011 — Keep a shopping list](011-epic-keep-a-shopping-list.md)
 
@@ -69,17 +69,23 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated (every criterion in scope already had an issue; statuses updated)
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI): La Mia Lista and Notifications screens in the MagicOS project
+- [x] 4. HTML mocks match the design (UI): N/A — existing mocks used unchanged
+- [x] 5. Design system updated (UI): saved state of the save button recorded on the butcher-ticket page
+- [x] 6. Detailed design written (updated: the save button does not toggle)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Extends the `L2-008.2` unit spec to the ticket.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Evidence
+
+- RED (2026-12-26): `npx playwright test --config frontend/playwright.config.ts specs/lista.spec.ts specs/device-storage.spec.ts` — 16 of 16 failed on the missing control, ticket and tab sync. `npm run test --workspace frontend -- --watch=false` — 3 of 4 new codec cases failed; the fourth covers rejection of a non-list, which already worked.
+- GREEN: the same commands — 16 of 16 and 111 of 111 passed.
+- "Proof" on a ticket line belongs to #044 and is not built. "Deal card" comes with #043.

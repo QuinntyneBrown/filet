@@ -3,10 +3,11 @@ import { injectOpenDossier } from '../core/open-dossier';
 import { CompareButton } from '../compare-button/compare-button';
 import type { OfferView } from './offer-view';
 
+import { SaveButton } from '../save-button/save-button';
 /** One offer on the board. From 768px the advertised price and serving cost have their own column. */
 @Component({
   selector: 'li[app-offer-row]',
-  imports: [CompareButton],
+  imports: [SaveButton, CompareButton],
   templateUrl: './offer-row.html',
   styleUrl: './offer-row.scss',
   host: {

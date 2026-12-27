@@ -87,6 +87,7 @@
       <p>{{ offer().caveat }}</p>
     }
     <div class="deal__acts">
+      <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
       <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
     </div>
     <p class="ticketfacts__source">

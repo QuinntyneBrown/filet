@@ -1,0 +1,10 @@
+:host {
+  display: contents;
+}
+
+/* The saved state is filled, as well as worded and ticked, so it does not rest on colour alone. */
+.save--saved {
+  background: var(--color-action);
+  border-color: var(--color-action);
+  color: var(--color-on-action);
+}

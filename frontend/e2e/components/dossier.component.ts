@@ -93,6 +93,11 @@ export class Dossier {
     return this.root().locator('.dialog').boundingBox();
   }
 
+  /** One offer's card in the dossier. */
+  offer(id: string) {
+    return this.root().locator(`[data-offer="${id}"]`);
+  }
+
   compareButton(id: string) {
     return this.root().locator(`[data-offer="${id}"]`).getByRole('button', { name: /^Compare/ });
   }

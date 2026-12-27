@@ -65,6 +65,7 @@
           <a class="btn" [href]="deal.directions.apple" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Apple Maps'">Apple Maps</a>
         </div>
         <div class="ticketfacts__actions">
+          <app-save-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
           <app-compare-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
         </div>
         <p class="ticketfacts__source">

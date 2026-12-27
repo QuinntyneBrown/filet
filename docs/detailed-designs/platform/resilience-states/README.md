@@ -27,6 +27,7 @@ A shopper uses filet on a phone with weak signal and may block browser storage. 
 |---|---|
 | `DeviceStorage.read(key, codec)` | value or default |
 | `DeviceStorage.write(key, value)` | boolean; never throws |
+| `DeviceStorage.watch(key, changed)` | called when another tab changes the value |
 | `guarded(() => viewModel)` | `Signal<{ok; value} \| {ok: false}>` |
 | Catalog timeout | 10 s, by aborting the request |
 

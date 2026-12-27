@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, inject, input, output } from '@angular/core';
+import { Component, DestroyRef, ElementRef, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Toast as Message } from '../toasts/toast-store';
 
@@ -15,6 +15,9 @@ const LASTS_MS = 8000;
 export class Toast {
   readonly toast = input.required<Message>();
   readonly dismissed = output<void>();
+
+  /** The list's Italian name is marked as Italian wherever a message says it (L2-049). */
+  protected readonly parts = computed(() => this.toast().text.split(/(La Mia Lista)/).filter(Boolean));
 
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private timer: ReturnType<typeof setTimeout> | undefined;

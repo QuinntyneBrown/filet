@@ -31,16 +31,47 @@ export const themeCodec: Codec<Theme | null> = {
   decode: (value) => (value === 'light' || value === 'dark' || value === null ? value : undefined),
 };
 
-// Entries are checked by the views that own them (#040, #042).
-const list = (key: string, name: string): Codec<unknown[]> => ({
-  key,
-  name,
-  reset: 'it is empty',
-  fallback: [],
-  decode: (value) => (Array.isArray(value) ? value : undefined),
-});
+/** How many offers each list may hold (L2-024.2, L2-026.6). */
+export const COMPARE_LIMIT = 3;
+export const LISTA_LIMIT = 30;
 
-export const compareCodec = list('filet.v1.compare', 'comparison selection');
-export const listaCodec = list('filet.v1.lista', 'La Mia Lista');
+/** One saved offer: an id and when it was saved. Prices are never stored, so the ticket shows current facts. */
+export interface ListaEntry {
+  id: string;
+  addedAt: string;
+}
+
+const ID = /^[a-z0-9][a-z0-9-]{0,127}$/;
+const TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+
+export const isOfferId = (value: unknown): value is string => typeof value === 'string' && ID.test(value);
+
+function toEntry(value: unknown): ListaEntry | null {
+  if (!value || typeof value !== 'object' || !('id' in value) || !('addedAt' in value)) return null;
+  const { id, addedAt } = value;
+  return isOfferId(id) && typeof addedAt === 'string' && TIMESTAMP.test(addedAt) ? { id, addedAt } : null;
+}
+
+/** A list keeps its valid entries, each id once, up to its limit (L2-041.3). */
+function list<T>(key: string, name: string, limit: number, entry: (value: unknown) => T | null, id: (entry: T) => string): Codec<T[]> {
+  return {
+    key,
+    name,
+    reset: 'it is empty',
+    fallback: [],
+    decode: (value) => {
+      if (!Array.isArray(value)) return undefined;
+      const kept = new Map<string, T>();
+      for (const raw of value) {
+        const valid = entry(raw);
+        if (valid !== null && !kept.has(id(valid))) kept.set(id(valid), valid);
+      }
+      return [...kept.values()].slice(0, limit);
+    },
+  };
+}
+
+export const compareCodec = list('filet.v1.compare', 'comparison selection', COMPARE_LIMIT, (value) => (isOfferId(value) ? value : null), (id) => id);
+export const listaCodec = list('filet.v1.lista', 'La Mia Lista', LISTA_LIMIT, toEntry, (entry) => entry.id);
 
 export const CODECS: Codec<unknown>[] = [unitCodec, themeCodec, compareCodec, listaCodec];

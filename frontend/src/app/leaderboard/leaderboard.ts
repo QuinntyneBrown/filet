@@ -233,7 +233,7 @@ export class Leaderboard {
     afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>('.board__lapsed')?.focus(), { injector: this.injector });
   }
 
-  protected focusHeading(): void {
+  focusHeading(): void {
     afterNextRender(() => this.heading().nativeElement.focus(), { injector: this.injector });
   }
 

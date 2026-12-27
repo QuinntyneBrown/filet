@@ -1,16 +1,13 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
-import { compareCodec } from '../core/codecs';
+import { COMPARE_LIMIT, compareCodec } from '../core/codecs';
 import { DeviceStorage } from '../core/device-storage';
 import { ToastStore } from '../toasts/toast-store';
 
-export const COMPARE_LIMIT = 3;
+export { COMPARE_LIMIT };
 
 const REFUSED = 'Compare up to 3 offers. Remove one first.';
 const ADDED = 'Added to compare.';
-
-/** Stored text is untrusted: only ids are kept, each once, and no more than the limit (L2-041.3). */
-const clean = (stored: unknown[]) => [...new Set(stored.filter((id): id is string => typeof id === 'string'))];
 
 /** The offers marked for comparison, in the order they were marked. Only ids are held (L2-024). */
 @Injectable({ providedIn: 'root' })
@@ -18,7 +15,7 @@ export class CompareStore {
   private readonly storage = inject(DeviceStorage);
   private readonly toasts = inject(ToastStore);
   private readonly catalog = inject(CatalogRepository);
-  private readonly selected = signal(clean(this.storage.read(compareCodec)));
+  private readonly selected = signal<string[]>(this.storage.read(compareCodec));
 
   readonly ids = computed(() => this.selected().slice(0, COMPARE_LIMIT));
   readonly count = computed(() => this.ids().length);

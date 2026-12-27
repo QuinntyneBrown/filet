@@ -15,7 +15,7 @@ No account exists. The list stays in the browser, and a shared card carries only
 ### Components
 
 - **`ShortlistStore`** — ordered entries `{id, addedAt}` with a single-step undo, persisted through `DeviceStorage`.
-- **`SaveButtonComponent`** — toggle on each offer.
+- **`SaveButtonComponent`** — on each offer in the hero, leaderboard, dossier and comparator. Once saved it reads "Saved to La Mia Lista"; pressing it again says the offer is already there. Removal is on the ticket (`L2-026.1`).
 - **`ListaPageComponent`** — the ticket at `/lista`.
 - **`DealPageComponent`** — the card at `/deal/:id`.
 - **`ShareService`** — tries Web Share, then the clipboard, then a selectable text field.
