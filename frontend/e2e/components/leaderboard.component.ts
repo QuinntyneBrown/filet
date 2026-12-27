@@ -21,6 +21,12 @@ export class Leaderboard {
     return this.heading().evaluate((el) => getComputedStyle(el).fontSize);
   }
 
+  /** Whether the note on how many offers are held sits under the ranked list, not between the heading and it. */
+  async coverageFollowsList(): Promise<boolean> {
+    const note = await this.coverage().elementHandle();
+    return this.page.getByRole('list', { name: 'Offers', exact: true }).evaluate((list, note) => !!(list.compareDocumentPosition(note!) & Node.DOCUMENT_POSITION_FOLLOWING), note);
+  }
+
   coverage() {
     return this.page.getByTestId('catalog-summary');
   }

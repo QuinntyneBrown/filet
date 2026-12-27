@@ -1,5 +1,6 @@
 import { RouterLink } from '@angular/router';
 import { Component, computed, inject, input, output } from '@angular/core';
+import { injectOpenDossier } from '../core/open-dossier';
 import type { Catalog, Format, Offer, Store } from '../domain/catalog.ts';
 import { convert, unitPrices } from '../domain/conversion';
 import { directionsUrls } from '../domain/directions';
@@ -59,6 +60,8 @@ export class Hero {
   readonly revealLapsed = output<void>();
   readonly checkSticker = output<void>();
 
+  protected readonly openDossier = injectOpenDossier();
+
   private readonly time = inject(TimeStore);
   private readonly units = inject(UnitStore);
 
@@ -80,6 +83,7 @@ export class Hero {
     const others = [...new Set(alsoAt.filter((e) => e.store.id !== hero.store.id).map((e) => chainOf(e.store)))];
     return {
       id: offer.id,
+      storeId: store.id,
       price: this.price(hero),
       per: UNIT_NAMES[unit].per,
       unit,

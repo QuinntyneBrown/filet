@@ -7,3 +7,8 @@
 .deal__line {
   flex-basis: 100%;
 }
+
+/* The picture on a verified line stands clear of its words. */
+.icon--inline {
+  margin-inline-end: var(--space-1);
+}

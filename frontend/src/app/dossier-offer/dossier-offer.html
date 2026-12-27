@@ -29,8 +29,9 @@
   }
   <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
   <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
-  <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', offer().id]">Deal card<span class="visually-hidden">: {{ offer().product }} at {{ offer().store }}</span></a>
-  <span class="deal__note">
+  <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', offer().id]"><svg aria-hidden="true" class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" /></svg>Deal card<span class="visually-hidden">: {{ offer().product }} at {{ offer().store }}</span></a>
+  <span class="deal__note" data-testid="offer-verified">
+    <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
     {{ offer().verifiedOn }} ·
     @if (offer().sourceUrl; as url) {
       <a [href]="url" [attr.aria-label]="offer().sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>

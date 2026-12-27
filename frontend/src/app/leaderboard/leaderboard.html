@@ -10,7 +10,6 @@
       }
     </p>
   </div>
-  <p class="board__count" data-testid="catalog-summary">{{ coverage() }}</p>
   <div class="ribbon">
     <label class="ribbon__label">
       Sort by
@@ -78,6 +77,7 @@
         </ul>
       }
     }
+    <p class="board__count" data-testid="catalog-summary">{{ coverage() }}</p>
     @if (unpriced().length && complete()) {
       <app-unpriced-stores [stores]="unpriced()" />
     }

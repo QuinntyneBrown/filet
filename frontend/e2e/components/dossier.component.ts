@@ -56,6 +56,15 @@ export class Dossier {
     return this.root().locator('.deal__amount');
   }
 
+  /** The line on one offer that says when its price was checked. */
+  verifiedNote(offer: ReturnType<Dossier['offers']>) {
+    return offer.getByTestId('offer-verified');
+  }
+
+  pictures(element: ReturnType<Dossier['offers']>) {
+    return element.locator('svg');
+  }
+
   rank(offer: ReturnType<Dossier['offers']>) {
     return offer.getByTestId('rank');
   }

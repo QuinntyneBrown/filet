@@ -124,6 +124,32 @@ export class Hero {
       .evaluateAll((all) => Math.max(...all.map((p) => p.getBoundingClientRect().width / (parseFloat(getComputedStyle(p).fontSize) * 0.5))));
   }
 
+  storeDossier() {
+    return this.root().getByRole('button', { name: /^Store dossier/ });
+  }
+
+  /** The controls under the facts that should carry a picture as well as a word. */
+  compareControls() {
+    return [this.compareButton(), this.root().getByRole('link', { name: /^Deal card/ })];
+  }
+
+  /** The line that says when the price was checked. */
+  verifiedLine() {
+    return this.root().getByTestId('hero-verified');
+  }
+
+  /** Pixels between the picture on the verified line and the words after it. */
+  async pictureGap(): Promise<number> {
+    return this.verifiedLine()
+      .locator('svg')
+      .evaluate((svg) => parseFloat(getComputedStyle(svg).marginInlineEnd));
+  }
+
+  /** How many pictures a control or line carries. */
+  pictures(element: ReturnType<Hero['root']>) {
+    return element.locator('svg');
+  }
+
   compareButton() {
     return this.root().getByRole('button', { name: /^Compare/ });
   }

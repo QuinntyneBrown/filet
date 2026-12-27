@@ -65,11 +65,13 @@
           <a class="btn" [href]="deal.directions.apple" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + deal.name + ' in Apple Maps'">Apple Maps</a>
         </div>
         <div class="ticketfacts__actions">
+          <button class="btn btn--sm btn--quiet" type="button" (click)="openDossier(deal.storeId, $event)">Store dossier<span class="visually-hidden">: {{ deal.name }}</span></button>
           <app-save-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
           <app-compare-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
-          <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', deal.id]">Deal card<span class="visually-hidden">: {{ deal.product }} at {{ deal.name }}</span></a>
+          <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', deal.id]"><svg aria-hidden="true" class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" /></svg>Deal card<span class="visually-hidden">: {{ deal.product }} at {{ deal.name }}</span></a>
         </div>
-        <p class="ticketfacts__source">
+        <p class="ticketfacts__source" data-testid="hero-verified">
+          <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
           @if (deal.sourceUrl; as url) {
             <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Verified on ' + deal.verifiedOn + ': source for ' + deal.product + ' at ' + deal.name">Verified on {{ deal.verifiedOn }} · Source</a>
           } @else {
@@ -101,7 +103,7 @@
       }
       <div class="lapsed__acts">
         @if (lapsed.last; as last) {
-          <a class="btn btn--primary" [href]="last.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Ask at the counter: ' + last.name + ', directions in Google Maps'">Ask at the counter: {{ last.name }}</a>
+          <a class="btn btn--primary" [href]="last.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Ask at the counter: ' + last.name + ', directions in Google Maps'"><svg aria-hidden="true" class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Ask at the counter: {{ last.name }}</a>
         }
         <div class="lapsed__more">
           <button class="btn" type="button" (click)="checkSticker.emit()">Check a sticker price</button>
