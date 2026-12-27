@@ -1126,3 +1126,35 @@ html { scroll-padding: var(--size-80) 0; }
   .chat__answer { padding-top: var(--space-1); }
   .chat__input { font-size: var(--font-size-18); }
 }
+
+/* Production audit. Forced colours drop background fills, shadows and transparent edges, which left the chosen
+   unit, page, order and filter looking like the rest (L2-048.6). The system's own highlight marks them instead. */
+@media (forced-colors: active) {
+  .app .seg__opt[aria-checked="true"], .app a.seg__opt[aria-checked="true"],
+  .app .chip[aria-pressed="true"], .app a.chip[aria-current="true"],
+  .app .btn[aria-pressed="true"],
+  .app .dock__opt[aria-pressed="true"], .app a.dock__opt[aria-pressed="true"],
+  .app a.tabbar__link[aria-current="page"], .app .tabbar__link[aria-current="page"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+    outline-color: CanvasText;
+  }
+  .app .header__link:not([aria-current="page"]) { border-bottom-color: Canvas; }
+  .app .header__link[aria-current="page"] { border-bottom-color: Highlight; }
+}
+/* The ground is the system's here, whatever theme is stored, so the logo follows the system's. */
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  [data-theme][data-theme][data-theme] .header__mark--light { display: none; }
+  [data-theme][data-theme][data-theme] .header__mark--dark { display: block; }
+}
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  [data-theme][data-theme][data-theme] .header__mark--light { display: block; }
+  [data-theme][data-theme][data-theme] .header__mark--dark { display: none; }
+}
+/* A short window, such as a 1280 by 800 one zoomed to 200%, has no room for a header that stays as well as the
+   bars at the foot (L2-048.4). */
+@media (height <= 500px) {
+  .app .header { position: static; }
+}

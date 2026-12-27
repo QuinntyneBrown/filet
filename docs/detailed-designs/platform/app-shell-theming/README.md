@@ -97,3 +97,7 @@ The first paint already carries the stored or system theme.
 Each navigation names the view and moves focus to its heading.
 
 ![Sequence diagram: change route](diagrams/sequence-navigate.png)
+
+## Forced colours and short windows
+
+Traces to L2-048.7 and L2-048.8. Both are stylesheet rules in `docs/design-system/assets/components.css`, with no component change. Under `forced-colors: active` the chosen control takes `Highlight` and `HighlightText` with `forced-color-adjust: none`, because the browser drops the fill and shadow that mark it otherwise. The logo follows `prefers-color-scheme` there, since the ground is the system's whatever theme is stored. At `height <= 500px` the header is no longer sticky; the tab bar keeps navigation in reach. The filter dock stays sticky because its place in the document is after the whole list.

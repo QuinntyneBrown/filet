@@ -6,4 +6,8 @@ export class MobileTabBar {
   root() {
     return this.page.getByRole('navigation', { name: 'Main, mobile' });
   }
+
+  link(name: string) {
+    return this.root().getByRole('link', { name });
+  }
 }

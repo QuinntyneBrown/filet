@@ -103,3 +103,4 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [062](062-ask-filet.md) | Ask filet about local salmon prices on device | Slice | Completed | J02 | 3 days | #061 |
 | [063](063-refresh-catalog-2026-12-27-second-read.md) | Refresh the salmon prices on 2026-12-27 | Slice | Completed | n/a | 0.5 days | #062 |
 | [064](064-preload-app-script.md) | Ask for the application script before the theme script | Slice | Completed | J01 | 0.5 days | #063 |
+| [065](065-production-audit-display-modes.md) | Keep chosen controls and the page visible in forced colours and at 200% zoom | Slice | Completed | J01 | 0.5 days | #064 |
