@@ -590,3 +590,185 @@ test('L2-061.9 the download action keeps keyboard focus on its stop control', as
   await page.keyboard.press('Enter');
   await expect(chat.action('Download Gemini Nano')).toBeFocused();
 });
+
+const dec27 = new Date('2026-12-27T12:00:00-05:00');
+
+/** Each question is asked in the same conversation and every answer must contain the words beside it. */
+async function converse(chat: ChatPage, turns: [question: string, ...expected: string[]][]) {
+  for (const [i, [question, ...expected]] of turns.entries()) {
+    await chat.ask(question);
+    await expect(chat.replies()).toHaveCount(i + 1);
+    for (const words of expected) await expect(chat.latest(), question).toContainText(words);
+    await expect(chat.question()).toBeEditable();
+  }
+}
+
+// Traces to: L2-061.10, L2-061.11
+test('L2-061.11 a single portion of coho is one serving when no portion packs are sold', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['Where can I buy Coho single portion for the best price now', squareOne, '$19.78/kg', 'One 170 g serving costs about $3.36 as bought'],
+    ['what about for 2 people', squareOne, '340 g', '$6.72'],
+    ['and 3?', squareOne, '510 g'],
+    ['How much for 1 kg?', '1 kg costs about $19.78 as bought'],
+    ['and 2 lbs', '2 lb costs about $17.94 as bought'],
+  ]);
+});
+
+for (const mode of ['basic', 'nano'] as const) {
+  test(`L2-061.11 a single portion on Dec 27 leads from the coho gap to a portion pack in ${mode}`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await page.clock.setFixedTime(dec27);
+    await installPromptApi(page, mode === 'basic' ? { availability: 'missing' }
+      : { replies: [{ species: 'coho', cut: 'portion', people: 1 }, { species: 'any' }] });
+    await chat.open();
+    await chat.ask('Where can I buy Coho single portion for the best price now');
+    await expect(chat.latest()).toContainText('couldn’t find a verified current coho price near L5A 4E6');
+    await expect(chat.latest()).toContainText('ended Dec 24');
+    await expect(chat.proof()).toHaveCount(0);
+    await chat.action('Try any species').click();
+    await expect(chat.latest()).toContainText('for portions');
+    await expect(chat.latest()).toContainText('per 113g pack');
+  });
+}
+
+// Traces to: L2-061.10
+test('L2-061.10 replies name every constraint and a gap offers one that helps', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['organic salmon near Port Credit', 'can’t filter by “organic”', 'not from Port Credit'],
+    ['Any fresh Atlantic fillets within 10 km?', 'fresh Atlantic fillets within 10 km'],
+    ['Does Costco have salmon?', 'couldn’t find a verified current price for salmon at Costco Wholesale'],
+  ]);
+  await chat.action('Try any store').click();
+  await expect(chat.latest()).toContainText('A1 Cash + Carry');
+});
+
+// Traces to: L2-061.11
+test('L2-061.11 a price limit is checked against the lowest price', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await chat.ask('Where can I buy salmon?');
+  await chat.ask('smoked salmon under $10');
+  await expect(chat.latest()).toContainText('sells a pack within $10.00');
+  await expect(chat.latest()).toContainText('per 150g');
+  await chat.ask('Where is it?');
+  await expect(chat.latest()).toContainText('Farm Boy is at 175 Lakeshore Rd W');
+  await chat.ask('Where can I buy salmon?');
+  await chat.ask('under $10 a pound');
+  await expect(chat.latest()).toContainText('Yes');
+  await expect(chat.latest()).toContainText('/lb');
+  await chat.ask('under $2 a pound');
+  await expect(chat.latest()).toContainText('Nothing current is under $2.00/lb');
+  await expect(chat.latest()).not.toContainText('servings');
+});
+
+// Traces to: L2-061.12
+test('L2-061.12 follow-ups describe the offer shown without another search', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['Where can I buy coho for a dinner party of 8?', squareOne, '1360 g'],
+    ['Which store?', '100 City Centre Dr'],
+    ['How far is it?', '100 City Centre Dr', '4.94 km'],
+    ['is it open now?', 'Mon-Sun 7:00 AM - 11:00 PM', 'can’t tell'],
+    ['When does the sale end?', 'Dec 24'],
+    ['Is it fresh?', 'Coho Salmon Side', 'Unspecified harvest'],
+    ['How do you know?', 'Verified on Dec 24, 2026'],
+    ['Where did you get that price?', 'Verified on Dec 24, 2026'],
+    ['anything cheaper?', 'still the lowest'],
+    ['Is there anything closer?', 'Farm Boy (Port Credit)'],
+    ['Is Costco open?', 'Costco Wholesale', 'Mon-Fri 9:00 AM - 8:30 PM'],
+    ['Where is it?', '1570 Dundas St E'],
+  ]);
+  await expect(chat.latest().getByRole('link', { name: 'Costco Wholesale' })).toHaveAttribute('href', '/store/costco-dundas-e');
+});
+
+// Traces to: L2-061.13
+test('L2-061.13 two species or stores are compared side by side and a missing one is named', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['Which is cheaper, coho or Atlantic?', 'lower cost', squareOne],
+    ['Which is cheaper, wild or farmed?', 'lower cost'],
+    ['Is coho steak or fillet cheaper?', 'no verified current price for coho steaks', 'coho fillets'],
+    ['Compare Metro and Farm Boy for coho', 'Metro (Iona Plaza / Mississauga Valley)', 'Farm Boy (Port Credit)'],
+  ]);
+  await expect(chat.latest().getByRole('link', { name: /Verified on/ })).toHaveCount(2);
+  await chat.ask('Which is closer?');
+  await expect(chat.latest()).toContainText('Farm Boy is the shortest drive, at 2.89 km');
+  await chat.ask('the first one');
+  await expect(chat.latest()).toContainText('Metro is at 1585 Mississauga Valley Blvd');
+  await chat.ask('What’s the difference between coho and Atlantic?');
+  await expect(chat.topic('Coho in the buyer’s guide')).toBeVisible();
+  await expect(chat.topic('Atlantic in the buyer’s guide')).toBeVisible();
+  await page.clock.setFixedTime(dec27);
+  await chat.ask('Coho or Atlantic, which is cheaper?');
+  await expect(chat.latest()).toContainText('no verified current price for coho');
+  await expect(chat.latest()).toContainText('Atlantic');
+});
+
+// Traces to: L2-061.14
+test('L2-061.14 small talk, cooking and other foods get a short reply and keep the search', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['hey filet', 'Hello'],
+    ['Hi', 'Hello'],
+    ['Best deal right now?', 'lowest salmon price'],
+    ['Where can I buy coho?', squareOne],
+    ['thanks!', 'You’re welcome'],
+    ['no', 'Anything else?'],
+    ['Is wild better than farmed?', 'can’t tell you which is better'],
+    ['What is lox?', 'Cold-smoked salmon is silky'],
+    ['How do I thaw it?', 'Thaw fish in the fridge'],
+    ['How do I cook it?', 'Health Canada', '70°C'],
+    ['Is salmon healthy?', 'can’t judge that'],
+    ['Do you have tuna?', 'only check salmon'],
+    ['What is the weather like?', 'I can help with local salmon prices'],
+    ['which is closest?', 'Farm Boy (Port Credit)', 'coho'],
+    ['Where can I buy salmon at Giant Tiger?', 'don’t check Giant Tiger'],
+  ]);
+});
+
+test('L2-061.14 a fresh question starts over, a fragment does not, and yes accepts the next step', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['best price for sockeye', 'sockeye'],
+    ['what does it taste like?', 'Firm and full-flavoured'],
+    ['where can I buy it?', 'sockeye'],
+    ['yes', 'A1 Cash + Carry'],
+    ['and smoked?', 'smoked salmon'],
+    ['at Metro', 'At Metro, this is', 'smoked salmon'],
+    ['any store', 'smoked salmon'],
+    ['frozen fillets', 'includes frozen packs'],
+    ['Where is the cheapest salmon?', 'A1 Cash + Carry', 'lowest salmon price'],
+  ]);
+});
+
+// Traces to: L2-061.8, L2-061.10
+test('L2-061.10 a salmon question is answered even when Nano calls it out of scope', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await installPromptApi(page, { replies: [{ intent: 'scope' }, { intent: 'scope' }, { intent: 'guide' }, { intent: 'scope' }] });
+  await chat.open();
+  await converse(chat, [
+    ['Does Costco have salmon?', 'couldn’t find a verified current price for salmon at Costco Wholesale'],
+    ['what about Food Basics', 'At Food Basics & Pharmacy'],
+    ['any Atlantic at Superstore', 'At Real Canadian Superstore'],
+    ['Will it rain tomorrow night in Paris', 'only recommend prices that are current'],
+  ]);
+});

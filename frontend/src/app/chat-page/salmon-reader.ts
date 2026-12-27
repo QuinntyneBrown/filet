@@ -1,5 +1,6 @@
 import { Injector, inject, runInInjectionContext } from '@angular/core';
 import { buildComparison } from '../domain/compare';
+import type { Ranked } from '../domain/leaderboard';
 import { salmonReads, searchPage } from '../webmcp/salmon-tools';
 import type { Query } from './query';
 
@@ -8,6 +9,10 @@ export interface Result {
   stale: boolean;
   total: number;
   cheapestIds?: string[];
+  /** Nothing in the asked cut was current, so any cut was searched. */
+  relaxed?: boolean;
+  /** Which sides of a comparison have no current offer. */
+  missing?: number[];
 }
 
 /** No model-selected code, URLs or arbitrary arguments cross this boundary. */
@@ -30,31 +35,55 @@ export class SalmonReader {
     return typeof response === 'string' ? JSON.parse(response) : response;
   }
 
-  async read(query: Query, signal: AbortSignal): Promise<Result> {
-    const { intent, people, topic, ...filters } = query;
-    if (intent === 'guide' || intent === 'scope') return { ids: [], stale: false, total: 0 };
-    const input = { ...filters, limit: 2, order: intent === 'closest' ? 'drive' : 'price' };
+  /** Validate membership, ordering and freshness before forwarding any IDs to another tool. */
+  private async search(wanted: object, signal: AbortSignal) {
+    const input = Object.fromEntries(Object.entries(wanted).filter(([, value]) => value !== undefined));
     const found = await this.call('search_salmon_offers', input, signal);
     signal.throwIfAborted();
     const ids = offerIds(found);
-    // Validate membership, ordering and freshness before forwarding any IDs to another tool.
     const expected = runInInjectionContext(this.injector, () => searchPage(input));
     if (!('entries' in expected) || expected.total !== found.total || expected.catalogStale !== found.catalogStale
       || expected.entries.length !== ids.length || expected.entries.some((entry, i) => entry.offer.id !== ids[i])) {
       throw new Error('Invalid search result');
     }
-    if (intent !== 'compare' || ids.length < 2 || found.catalogStale) {
-      return { ids: ids.slice(0, 1), stale: found.catalogStale, total: found.total };
+    return { ids, entries: expected.entries, total: expected.total, stale: expected.catalogStale };
+  }
+
+  /** `shown` holds the offers of the last answer, which a question about “it” describes again. */
+  async read(query: Query, signal: AbortSignal, shown: string[] = []): Promise<Result> {
+    const { intent, species, cut, harvest, state, storeId, maxKm, sides, single } = query;
+    if (intent === 'guide' || intent === 'scope') return { ids: [], stale: false, total: 0 };
+    if (intent === 'detail') return { ids: query.aboutStore ? [] : query.pick === undefined ? shown : shown.slice(query.pick, query.pick + 1), stale: false, total: 0 };
+    const filters = { species, cut, harvest, state, storeId, maxKm };
+    if (sides) {
+      const found = [];
+      for (const side of sides) found.push(await this.search({ ...filters, ...side, limit: 1, order: 'price' }, signal));
+      const entries = found.flatMap(page => page.entries);
+      const missing = found.flatMap((page, i) => page.entries.length ? [] : [i]);
+      return { ...await this.compare(entries, found[0].stale, signal), missing, total: entries.length };
     }
+    const input = { ...filters, limit: 2, order: intent === 'closest' ? 'drive' : 'price' };
+    let found = await this.search(single ? { ...input, cut: 'portion' } : input, signal);
+    // Frozen packs are filed by pack, whatever the cut inside, so “frozen fillets” has to look past the cut.
+    const relaxed = !found.total && (!!single || (state === 'frozen' && (cut === 'fillet' || cut === 'portion')));
+    if (relaxed) found = await this.search({ ...input, cut: undefined }, signal);
+    const { ids, stale, total } = found;
+    if (intent !== 'compare') return { ids: ids.slice(0, 1), stale, total, relaxed };
+    return { ...await this.compare(found.entries, stale, signal), total, relaxed };
+  }
+
+  private async compare(entries: Ranked[], stale: boolean, signal: AbortSignal): Promise<Omit<Result, 'total'>> {
+    const ids = entries.map(entry => entry.offer.id);
+    if (ids.length < 2 || stale) return { ids: ids.slice(0, 1), stale };
     const comparison = await this.call('compare_salmon_offers', { offerIds: ids }, signal);
     const compared = offerIds(comparison);
     const cheapest = comparison.cheapestIds;
-    const { cheapestIds } = buildComparison(expected.entries);
+    const { cheapestIds } = buildComparison(entries);
     if (compared.length !== ids.length || compared.some((id, i) => ids[i] !== id)
       || !Array.isArray(cheapest) || cheapest.length !== cheapestIds.size || ![...cheapestIds].every(id => cheapest.includes(id))) {
       throw new Error('Invalid comparison');
     }
-    return { ids, stale: comparison.catalogStale, total: found.total, cheapestIds: cheapest };
+    return { ids, stale: comparison.catalogStale, cheapestIds: cheapest };
   }
 }
 

@@ -7,6 +7,7 @@ import { UnitStore } from '../units/unit-store';
 import { answers, type Turn } from './answer';
 import { SalmonReader } from './salmon-reader';
 import { shoppingQuery } from './query';
+import { accepts } from './talk';
 import { LocalModel, type Mode } from './local-model';
 
 @Component({
@@ -75,8 +76,16 @@ export class ChatPage {
       const previous = this.turns().at(-1)?.query;
       const plan = this.mode() === 'nano' ? await this.model.interpret(question, previous, signal) : undefined;
       step = 'search';
-      const query = shoppingQuery(question, state.catalog.stores, previous, plan);
-      const result = await this.reader.read(query, signal);
+      // Guide answers and small talk leave the last offer or gap in view.
+      const index = this.turns().map(({ query }) => query.intent !== 'guide' && query.intent !== 'scope').lastIndexOf(true);
+      const last = this.turns()[index] as Turn | undefined;
+      const latest = this.conversation().at(index < 0 ? this.turns().length : index);
+      // The card on screen can be a pack within a price limit instead of the search result.
+      const shown = latest?.cards.length ? latest.cards.map(card => card.id) : last?.result.ids ?? [];
+      const storeId = state.catalog.offers.find(offer => offer.id === shown[0])?.storeId ?? last?.query.aboutStore ?? last?.query.storeId;
+      const asked = (latest?.next && accepts(question, latest.missing) && latest.next) || question;
+      const query = shoppingQuery(asked, state.catalog.stores, previous, asked === question ? plan : undefined, { storeId, offers: !!shown.length });
+      const result = await this.reader.read(query, signal, shown);
       if (!signal.aborted) this.turns.update(turns => [...turns, { question, query, result }]);
     } catch {
       if (!signal.aborted) {

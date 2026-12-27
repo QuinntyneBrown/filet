@@ -2,8 +2,11 @@ import { declareExperimentalWebMcpTool, inject } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { buildComparison } from '../domain/compare';
 import { unitPrices } from '../domain/conversion';
-import { CUT_CHOICES, CUT_GROUP, HARVEST_CHOICES, SPECIES_CHOICES, SPECIES_GROUP, STATE_CHOICES, statesOf } from '../domain/filters';
-import { board, listOffers, type Ranked } from '../domain/leaderboard';
+import {
+  CUT_CHOICES, CUT_GROUP, HARVEST_CHOICES, SPECIES_CHOICES, SPECIES_GROUP, STATE_CHOICES, statesOf,
+  type CutChoice, type Harvest, type SpeciesChoice, type State,
+} from '../domain/filters';
+import { board, listOffers, type Listed, type Ranked } from '../domain/leaderboard';
 import { isCatalogStale } from '../domain/offer-status';
 import { offerView } from '../offer-row/offer-view';
 import { ShortlistStore } from '../shortlist/shortlist-store';
@@ -44,6 +47,20 @@ function currentOffers() {
   return { status: 'ok', ranked, catalogStale: isCatalogStale(metadata.verifiedDate, offers, now) } as const;
 }
 
+export interface SearchFilters {
+  species?: SpeciesChoice; cut?: CutChoice; harvest?: Harvest; state?: State; storeId?: string; maxKm?: number;
+}
+
+/** A named species must be confirmed. */
+export function fits({ offer, store }: Listed, { species, cut, harvest, state, storeId, maxKm }: SearchFilters): boolean {
+  return (species === undefined || (offer.speciesConfirmed && SPECIES_GROUP[offer.species] === species)) &&
+    (cut === undefined || CUT_GROUP[offer.format] === cut) &&
+    (harvest === undefined || offer.harvest === harvest) &&
+    (state === undefined || statesOf(offer).some(value => value === state)) &&
+    (storeId === undefined || store.id === storeId) &&
+    (maxKm === undefined || store.drivingKm <= maxKm);
+}
+
 /** The same ordered page verifies IDs returned across the browser boundary. */
 export function searchPage(input: unknown) {
   if (!fields(input, ['cut', 'species', 'harvest', 'state', 'storeId', 'order', 'maxKm', 'limit', 'offset'])) return invalid;
@@ -59,13 +76,8 @@ export function searchPage(input: unknown) {
   if (typeof offset !== 'number' || !Number.isSafeInteger(offset) || offset < 0) return invalid;
   const result = currentOffers();
   if (result.status !== 'ok') return result;
-  const matches = result.ranked.filter(({ offer, store }) =>
-    (species === undefined || (offer.speciesConfirmed && SPECIES_GROUP[offer.species] === species)) &&
-    (cut === undefined || CUT_GROUP[offer.format] === cut) &&
-    (harvest === undefined || offer.harvest === harvest) &&
-    (state === undefined || statesOf(offer).some(value => value === state)) &&
-    (storeId === undefined || store.id === storeId) &&
-    (maxKm === undefined || store.drivingKm <= maxKm));
+  const filters = { species, cut, harvest, state, storeId, maxKm } as SearchFilters;
+  const matches = result.ranked.filter(entry => fits(entry, filters));
   // A stable sort keeps the cheaper offer first at a given driving distance.
   if (order === 'drive') matches.sort((a, b) => a.store.drivingKm - b.store.drivingKm);
   return { status: 'ok', catalogStale: result.catalogStale, total: matches.length, entries: matches.slice(offset, offset + limit) } as const;

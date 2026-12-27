@@ -20,6 +20,14 @@ Each price question calls `search_salmon_offers`. Its optional species, cut, fre
 
 The page checks `TimeStore.asOf` when rendering saved turns. An answer that has expired loses its recommendation and offers another check. A stale catalog gives a warning. A search with no current coho returns a gap and an explicit choice to widen the search. The guide uses the existing `TOPICS` and links back to its section.
 
+**Everyday language.** `query.ts` turns words into constraints and `talk.ts` recognises the turns that need no search. Prices and weights are read and removed before counting people, so “1 kg” is a weight and “under $10 a pound” is a limit. “Single portion” first searches portion packs. If none are current, the reader repeats the search without the cut and the answer prices one 170 g serving. A complete new question about salmon drops the previous product and store, while a fragment such as “and frozen?” keeps them.
+
+A `detail` turn reuses the offer IDs of the last answer, or a store the shopper names. It reads address, distance, published hours, end date and fish facts from the catalog. Expiry is still checked when it renders. Two or three named species or stores become `sides`. The reader searches each side once and compares the winners. Small talk, cooking advice and foods outside the catalog use fixed replies, with safety advice taken from the guide’s sourced statements. These turns carry the constraints forward.
+
+`answer.ts` names the constraints in each lead. For a gap it tries lifting each constraint against the current board and offers the first that finds a price. An affirmative such as “yes” accepts that offer. Requests the catalog cannot meet, such as “organic”, delivery or a distance from somewhere other than L5A 4E6, are named at the start of the reply.
+
+Nano’s suggested operation yields to the words. It cannot put a salmon question out of scope, or turn “what about two” into a comparison.
+
 **Recovery and privacy.** A request has one abort signal. Stop restores the draft and discards late work. Retry starts a new request. The catalog can reload independently. Loaded data and a locally available model or basic search work offline. The draft is limited to 500 characters, has no form name and is excluded from URLs, telemetry, logs and device storage. The template interpolates plain text. The model session ends on completion, failure, Stop or navigation, even if a prompt never settles. Leaving the page also clears the conversation.
 
 ## Requirements
@@ -28,7 +36,7 @@ The page checks `TimeStore.asOf` when rendering saved turns. An answer that has 
 | --- | --- | --- |
 | `L2-061` | `L1-019` | The chat shall answer local salmon questions on this device using Gemini Nano through the Prompt API and the read-only filet WebMCP tools. |
 
-The [nine scenarios](acceptance-tests.md) cover the new requirement. Direct paths also exercise L2-037.2 and the two tools exercise L2-060.
+The [fourteen scenarios](acceptance-tests.md) cover the requirement. Direct paths also exercise L2-037.2 and the two tools exercise L2-060.
 
 ## Diagrams
 

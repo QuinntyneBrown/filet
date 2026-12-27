@@ -23,32 +23,40 @@
             <ng-container *ngTemplateOutlet="fish" />
             <div class="chat__answer" role="group" aria-label="filet answer">
               <p>{{ turn.lead }}
-                @if (turn.grams && turn.cards.length === 1) {
+                @if (turn.weight && turn.cards.length === 1) {
+                  {{ turn.weight }} costs about <strong>{{ turn.cards[0].estimate }}</strong> as bought.
+                } @else if (turn.grams && turn.cards.length === 1) {
                   @if (turn.grams === turn.serving) {
                     One {{ turn.serving }}&nbsp;g serving costs about
                   } @else {
                     {{ turn.servings }} at {{ turn.serving }}&nbsp;g each come to {{ turn.grams }}&nbsp;g, about
                   }
                   <strong>{{ turn.cards[0].estimate }}</strong> as bought.
-                } @else if (turn.missing && turn.grams) {
+                } @else if (turn.missing && turn.grams > turn.serving && !turn.weight) {
                   Allow {{ turn.grams }}&nbsp;g as bought at {{ turn.serving }}&nbsp;g per person.
                 }
               </p>
-              @if (turn.topic; as topic) {
+              @for (topic of turn.topics; track topic.id) {
                 <a class="chat__link" routerLink="/guide" [fragment]="topic.id">
                   {{ topic.heading }} in the buyer’s guide <ng-container *ngTemplateOutlet="arrow" />
                 </a>
+              }
+              @if (turn.advice; as advice) {
+                <a class="chat__link" [href]="advice.url" target="_blank" rel="noopener noreferrer">{{ advice.name }} ↗</a>
+              }
+              @if (turn.place; as place) {
+                <a class="chat__link" [routerLink]="['/store', place.id]">{{ place.name }}</a>
               }
               @for (card of turn.cards; track card.id) {
                 <div class="chat__offer">
                   <div class="chat__headline">
                     <a class="chat__store" [routerLink]="['/store', card.storeId]">{{ card.name }}</a>
-                    <strong class="chat__price">{{ card.amount }}<span class="chat__per">/{{ units.unit() }}</span></strong>
+                    <strong class="chat__price">{{ card.amount }}<span class="chat__per">/{{ card.unit }}</span></strong>
                   </div>
                   <p>{{ card.product }}</p>
                   <p class="chat__detail">{{ card.distance }} drive from L5A 4E6</p>
                   @if (turn.cards.length > 1) {
-                    <p>{{ turn.servings }}, {{ turn.grams || turn.serving }}&nbsp;g as bought · <strong>{{ card.estimate }}</strong></p>
+                    <p>@if (!turn.weight) {{{ turn.servings }}, }{{ turn.grams || turn.serving }}&nbsp;g as bought · <strong>{{ card.estimate }}</strong></p>
                   }
                   @if (card.packagePrice) { <p>{{ card.packagePrice }}</p> }
                   @if (card.condition) { <p>{{ card.condition }}</p> }
