@@ -1,7 +1,7 @@
 | ID | Name | Description | Completion % | Effort (days) | Epic |
 |---|---|---|---|---|---|
 | J01 | Find best deal | See today's best fresh fillet; includes shared app foundation. | 100% | 23 | [001](issues/001-epic-find-best-deal.md) |
-| J02 | Compare local prices | Scan ranked salmon offers across nearby stores and unpriced gaps. Search, compare and approve a saved offer through a browser assistant. Ask filet about prices and portions on device. | 95% | 19 | [002](issues/002-epic-compare-local-prices.md) |
+| J02 | Compare local prices | Scan ranked salmon offers across nearby stores and unpriced gaps. Search, compare and approve a saved offer through a browser assistant. Ask filet about prices and portions on device. | 100% | 19 | [002](issues/002-epic-compare-local-prices.md) |
 | J03 | Refresh verified prices | Maintainer rebuilds and validates the catalog so deals stay current. | 100% | 3 | [003](issues/003-epic-refresh-verified-prices.md) |
 | J04 | Verify a price | Check source, verification date, proof and stale or expired warnings. | 100% | 5.5 | [004](issues/004-epic-verify-a-price.md) |
 | J05 | Switch price units | See every price per pound, kilogram or 100 g. | 100% | 3 | [005](issues/005-epic-switch-price-units.md) |

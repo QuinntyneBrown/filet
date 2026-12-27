@@ -59,8 +59,11 @@ describe('the boundary between Nano and the salmon tools', () => {
   it('L2-061.12, .14 facts, sides and small talk never reach the next question', () => {
     const previous: Query = { intent: 'compare', people: 4, sides: [{ species: 'coho' }, { species: 'atlantic' }], limit: { dollars: 5 }, unit: 'lb', cheaper: true };
     expect(shoppingQuery('hey filet', [])).toEqual({ intent: 'scope', social: 'hello' });
-    expect(shoppingQuery('thanks', [], previous)).toEqual({ intent: 'scope', people: 4, social: 'thanks' });
-    expect(shoppingQuery('is it open?', [], previous, undefined, { storeId: 'metro-iona', offers: true })).toEqual({ intent: 'detail', people: 4, about: 'hours' });
-    expect(shoppingQuery('and smoked?', [], previous)).toEqual({ intent: 'price', people: 4, cut: 'smoked', state: 'smoked' });
+    expect(shoppingQuery('thanks', [], previous)).toEqual({ intent: 'scope', people: 4, social: 'thanks', limit: { dollars: 5 } });
+    expect(shoppingQuery('is it open?', [], previous, undefined, { storeId: 'metro-iona', offers: true })).toEqual({ intent: 'detail', people: 4, about: 'hours', limit: { dollars: 5 } });
+    // A price limit is a constraint, so it stays until the shopper changes it or starts over.
+    expect(shoppingQuery('and smoked?', [], previous)).toEqual({ intent: 'price', people: 4, cut: 'smoked', state: 'smoked', limit: { dollars: 5 } });
+    expect(shoppingQuery('any price', [], previous).limit).toBeUndefined();
+    expect(shoppingQuery('Where can I buy salmon?', [], previous).limit).toBeUndefined();
   });
 });

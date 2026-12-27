@@ -772,3 +772,136 @@ test('L2-061.10 a salmon question is answered even when Nano calls it out of sco
     ['Will it rain tomorrow night in Paris', 'only recommend prices that are current'],
   ]);
 });
+
+// Traces to: L2-061.10, L2-061.11
+test('L2-061.11 ordinary words for a group, an amount and a budget are understood', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['Dinner for 8', '1360 g'],
+    ['Feeding 2 adults and 3 kids', '850 g', 'sold only as a whole pack'],
+    ['plus my mom', '1020 g'],
+    ['150 grams per person for 4 people', '600 g costs about'],
+    ['Dinner for 6', '1020 g'],
+    ['what’s the total', '1020 g'],
+    ['Quarter pound of lox', '0.25 lb costs about'],
+    ['were is it', 'Metro is at 1585 Mississauga Valley Blvd'],
+    ['chum salmon', 'can’t filter by “chum”'],
+  ]);
+  await chat.ask('I have $25');
+  await expect(chat.latest()).toContainText('$25.00');
+  await expect(chat.latest()).not.toContainText('5 lb Case');
+  await chat.ask('fresh only, for 4 people');
+  await expect(chat.latest()).toContainText('That amount of fresh salmon is within $25.00 at');
+  // One small pack is under $6, but four people need several.
+  await chat.ask('I have $6 for 4 people');
+  await expect(chat.latest()).toContainText('Nothing current is under $6.00 for that amount. Marché Adonis has the lowest price I found for fresh salmon');
+  // The lowest price per kilogram is a $39.98 case, which $15 does not buy.
+  await chat.ask('Where can I buy salmon for 2 people, max $15?');
+  await expect(chat.latest()).toContainText('within $15.00 at');
+  await expect(chat.latest()).not.toContainText('5 lb Case');
+  await chat.ask('I have $2 for 4 people');
+  await expect(chat.latest()).toContainText('Nothing current is under $2.00 for that amount');
+  await chat.ask('closest salmon under $5 a kg');
+  await expect(chat.latest()).toContainText('is the closest match');
+  await expect(chat.latest()).toContainText('over $5.00/kg');
+});
+
+// Traces to: L2-061.12
+test('L2-061.12 a follow-up stays with the store and the comparison on screen', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['Is Nations open today?', 'Nations Fresh Foods lists its hours as'],
+    ['how long by car', '16–21 minutes'],
+    ['is no frills open tomorrow', 'No Frills lists its hours as'],
+    ['Closest store with fresh salmon', 'Metro is the closest match'],
+    ['for 3', 'Metro is the closest match', '510 g'],
+    ['how fresh is it', 'can’t tell when it arrived'],
+    ['any freshness', 'A1 Cash + Carry'],
+    ['when does the price end', 'runs through Dec 31'],
+    ['Metro vs Farm Boy', 'Metro has the lower cost'],
+    ['for two people', 'Metro has the lower cost', '340 g'],
+    ['Wild or farmed?', 'can price either'],
+    ['which is cheaper', 'lower cost'],
+    ['Who has the cheapest salmon right now?', 'A1 Cash + Carry'],
+    ['and the second cheapest', 'Food Basics & Pharmacy is next'],
+    ['how far is that', 'Food Basics & Pharmacy is at'],
+    ['more', 'is next'],
+    ['What does Loblaws have?', 'At Loblaws'],
+    ['cheaper anywhere else', 'A1 Cash + Carry has the lowest'],
+    ['anything under $12 a pound?', 'within $12.00/lb'],
+    ['fresh', 'for fresh salmon', '/lb'],
+    ['within 1 km', 'couldn’t find'],
+    ['anywhere', 'for fresh salmon', '/lb'],
+    ['What does Loblaws have?', 'At Loblaws'],
+    ['what about Farm Boy', 'At Farm Boy'],
+    ['which is cheaper', 'lower cost', 'Loblaws', 'Farm Boy'],
+    ['Is there something closer than A1?', 'Food Basics & Pharmacy is the closest match'],
+    ['address', '2550 Hurontario St'],
+    ['how much for 2', 'Food Basics & Pharmacy is the closest match', '340 g'],
+    ['What does Loblaws have?', 'At Loblaws, this is the lowest'],
+    ['are they cheaper than Metro', 'has the lower cost', 'Loblaws', 'Metro'],
+    ['Can I take the bus to the cheapest store?', 'A1 Cash + Carry is at', 'By transit'],
+  ]);
+});
+
+// Traces to: L2-061.14
+test('L2-061.14 questions about filet, taste, freshness and dates get a direct reply', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await installPromptApi(page, { availability: 'missing' });
+  await chat.open();
+  await converse(chat, [
+    ['how far', 'Name a store'],
+    ['Can you deliver?', 'don’t sell or deliver'],
+    ['Are you an AI?', 'on this device'],
+    ['Is the price still good?', 'the date it was checked'],
+    ['Can I eat smoked salmon while pregnant?', 'Health Canada', 'avoid refrigerated hot- and cold-smoked fish'],
+    ['What’s a normal portion size?', '170 g'],
+    ['I don’t like Atlantic', 'I have current prices for'],
+    ['Do you check No Frills?', 'at Vito\'s No Frills'],
+    ['what about Giant Tiger', 'don’t check Giant Tiger', 'A1 Cash + Carry'],
+    ['Is this chat private?', 'stays on this device'],
+    ['Is frozen salmon good?', 'can’t judge that'],
+    ['Do I need to buy the whole pack?', 'for the whole pack'],
+    ['What do you recommend?', 'lowest salmon price'],
+    ['how do you know the prices', 'I read flyers and retailer pages'],
+    ['ok cool', 'Anything else?'],
+    ['How do I know if salmon is fresh?', 'firm flesh that springs back'],
+    ['Which salmon is the mildest?', 'Rich, mild and forgiving'],
+    ['Best salmon for a BBQ', 'Rich, mild and forgiving'],
+    ['What does pink salmon taste like?', 'doesn’t cover pink or Pacific'],
+    ['What is sockeye?', 'Firm and full-flavoured'],
+    ['how does it compare to coho', 'Sockeye:', 'Coho:'],
+    ['can I buy either', 'no verified current price for sockeye or coho'],
+    ['What ends soonest?', 'Dec 29'],
+    ['really none?', 'only show a price that I could verify'],
+    ['Can I freeze salmon?', 'or freeze it'],
+    ['how long', 'two to three days'],
+    ['and cooked', 'don’t have sourced advice'],
+  ]);
+});
+
+// Traces to: L2-061.4, L2-061.8
+test('L2-061.8 a suggestion from Nano never outweighs the plain words', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await installPromptApi(page, { replies: [
+    { people: 6 }, { intent: 'guide', topic: 'sockeye' }, { intent: 'price', state: 'fresh' }, { intent: 'closest', maxKm: 5 },
+    { intent: 'closest' }, { intent: 'compare', harvest: 'wild' },
+  ] });
+  await chat.open();
+  await converse(chat, [
+    ['Feeding 2 adults and 3 kids', '850 g'],
+    ['Keta salmon', 'can’t filter by “Keta”'],
+    ['fresh salmon under $30 a pound', 'within $30.00/lb'],
+    ['within 5 km', 'Real Canadian Superstore has the lowest price I found for fresh salmon within 5 km'],
+    ['what about Metro', 'At Metro, this is the lowest price'],
+    ['the wild one', 'couldn’t find a verified current price for fresh wild salmon at Metro'],
+  ]);
+});

@@ -1,6 +1,6 @@
 # 002 — Compare local prices
 
-**Status:** In Progress · **Type:** Epic · **Journey:** J02 · **Effort:** 19 days
+**Status:** Completed · **Type:** Epic · **Journey:** J02 · **Effort:** 19 days
 
 ## Goal
 
@@ -20,7 +20,7 @@ Value rank 2 of 14 in [journeys](../journeys.md).
 - [x] [#061 — Expose salmon offers through WebMCP](061-webmcp-salmon-tools.md) (2 days)
 - [x] [#062 — Ask filet about local salmon prices on device](062-ask-filet.md) (3 days)
 - [x] [#066 — Answer everyday questions and follow-ups in Ask filet](066-everyday-chat-questions.md) (1 day)
-- [ ] [#067 — Answer groups, budgets and store follow-ups in Ask filet](067-chat-follow-up-questions.md) (1 day)
+- [x] [#067 — Answer groups, budgets and store follow-ups in Ask filet](067-chat-follow-up-questions.md) (1 day)
 
 ## Requirements
 

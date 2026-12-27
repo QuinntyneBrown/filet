@@ -23,6 +23,8 @@ function offerCard(entry: Ranked, unit: Unit, grams: number) {
   const { num, den } = pricePerKg(entry.offer)!;
   const view = offerView(entry, unit);
   return {
+    /** The amount asked about costs less than the pack it comes in. */
+    whole: entry.offer.basis === 'pack' && Number(num) * grams < entry.offer.price * 100_000 * Number(den),
     ...view,
     unit,
     warnings: view.badges.slice(1),
@@ -90,8 +92,11 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, chosen: U
     const detail = intent === 'detail';
     const grams = detail ? 0 : weight?.grams ?? serving * people;
     const found = result.ids.map(id => byId.get(id)).filter((entry): entry is Ranked => !!entry);
-    const pack = found.length === result.ids.length ? packWithin(query, found[0], ranked, query.unit ?? chosen) : undefined;
-    const entries = pack ? [pack] : found;
+    const all = found.length === result.ids.length;
+    const pack = all ? packWithin(query, found[0], ranked, query.unit ?? chosen) : undefined;
+    const bought = all && query.intent === 'price' ? withinBudget(query, found[0], ranked, grams) : undefined;
+    const best = bought ?? pack;
+    const entries = best ? [best] : found;
     const store = stores.find(({ id }) => id === query.aboutStore);
     const shopping = intent !== 'guide' && intent !== 'scope' && !store;
     const stale = shopping && (catalogStale || result.stale);
@@ -109,9 +114,10 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, chosen: U
       : detail ? entries.map(entry => describeOffer(entry, query.about!)).join(' ')
       : advice ? `${advice.source.name.split(':')[0]}: ${advice.text}`
       : query.social ? smallTalk(query, catalog, ranked)
-      : intent === 'guide' ? topics.map(topic => topics.length > 1 ? `${topic.heading}: ${topic.intro}` : topic.intro).join(' ') || SCOPE
-      : intent === 'scope' ? SCOPE
-      : caution(query) + (pack ? `Yes. ${storeName(pack.store).name} sells a pack within $${query.limit!.dollars.toFixed(2)}.` : introduction(query, result, cards, stores, lapsed));
+      : intent === 'guide' ? topics.map(topic => topics.length > 1 ? `${topic.heading}: ${topic.intro}` : topic.intro).join(' ') || (query.species ? `The buyer’s guide doesn’t cover ${speciesName(query.species)} salmon. I can look for a price.` : SCOPE)
+      : intent === 'scope' ? `${SCOPE} ${TRY}`
+      : caution(query) + (bought ? budgetLead(query, bought, grams, stores) : pack && !bought ? `Yes. ${storeName(pack.store).name} sells a pack within $${query.limit!.dollars.toFixed(2)}.` : introduction(query, result, cards, stores, lapsed))
+        + (query.directions && entries[0] ? ` ${describeStore(entries[0].store, 'where')}` : '');
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing ? query.sides ? 'Try any salmon' : wayForward(query, ranked) : null;
     const servings = people > 1 ? `${portionCount(people)} servings` : 'One serving';
@@ -125,7 +131,8 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, chosen: U
 }
 
 /** What the shopper asked for that the search could not use. */
-const caution = ({ unchecked, unfiltered, elsewhere, delivery }: Query) => [
+const caution = ({ unchecked, unfiltered, elsewhere, delivery, walking }: Query) => [
+  walking && 'I measure drives, not walks.',
   delivery && 'I don’t track delivery, only prices in store.',
   unchecked && `I don’t check ${unchecked}.`,
   elsewhere && `I measure from L5A 4E6, not from ${elsewhere}.`,
@@ -135,14 +142,36 @@ const caution = ({ unchecked, unfiltered, elsewhere, delivery }: Query) => [
 /** “Under $10” may mean a whole pack, even when nothing is that low by weight. */
 function packWithin(query: Query, first: Ranked | undefined, ranked: Ranked[], unit: Unit): Ranked | undefined {
   const { limit } = query;
-  if (!limit || limit.per || query.weight || query.people || !first) return undefined;
+  if (!limit || limit.per || limit.budget || query.weight || query.people || !first) return undefined;
   if (Number(offerView(first, unit).amount.replace(/[$,]/g, '')) <= limit.dollars) return undefined;
   return ranked.find(entry => entry.offer.basis === 'pack' && entry.offer.price <= limit.dollars && fits(entry, query));
 }
 
+/** The lowest price the shopper can pay in full. A pack has to be bought whole. */
+function withinBudget(query: Query, first: Ranked | undefined, ranked: Ranked[], grams: number): Ranked | undefined {
+  const { limit } = query;
+  if (!limit || limit.per || !first || !(limit.budget || grams)) return undefined;
+  return ranked.find(({ offer, ...entry }) => fits({ offer, ...entry }, query) && (offer.basis === 'pack' ? offer.price * Math.max(1, Math.ceil(grams / offer.packageGrams!.min)) <= limit.dollars
+    : !grams || Number(pricePerKg(offer)!.num) / Number(pricePerKg(offer)!.den) * grams / 1000 <= limit.dollars * 100));
+}
+
+function budgetLead(query: Query, { offer, store }: Ranked, grams: number, stores: Store[]): string {
+  const { limit } = query;
+  const { name } = storeName(store);
+  const cap = `$${limit!.dollars.toFixed(2)}`;
+  // A cheaper pack may have been passed over, so this never claims the lowest price.
+  if (grams) return `Yes. That amount of ${wanted({ ...query, storeId: undefined }, stores)} is within ${cap} at ${name}.`;
+  if (offer.basis === 'pack') return `Yes. ${name} sells a pack within ${cap}.`;
+  const { num, den } = pricePerKg(offer)!;
+  return `${cap} buys about ${Math.floor(limit!.dollars * 100_000 * Number(den) / Number(num) / 10) * 10} g at ${name}.`;
+}
+
 const SCOPE = 'I can help with local salmon prices, portions and the buyer’s guide.';
+const TRY = 'Try “Where’s the cheapest fresh fillet?”';
 
 const list = (items: string[]) => items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+
+const ATLANTIC = TOPICS.find(({ id }) => id === 'atlantic')!;
 
 function smallTalk({ social, topics }: Query, catalog: Catalog, ranked: Ranked[]): string {
   switch (social) {
@@ -170,7 +199,27 @@ function smallTalk({ social, topics }: Query, catalog: Catalog, ranked: Ranked[]
       return `I have current prices for ${list(all.filter(species => current.has(species)).map(speciesName)) || 'no named species'}.`
         + (without.length ? ` I have none for ${list(without)}.` : '');
     }
-    default: return `${SCOPE} Try “Where’s the cheapest fresh fillet?”`;
+    case 'bot': return 'I’m filet’s salmon helper, software that runs on this device. I answer from prices that filet has checked.';
+    case 'order': return 'I don’t sell or deliver salmon, or contact stores. I show what nearby stores charge, so ask the store directly.';
+    case 'taste': return `I can’t rank them by taste. The guide says this of Atlantic: “${ATLANTIC.intro}”`;
+    case 'fresh': return `Look for ${ATLANTIC.lookFor} Ask: “${ATLANTIC.ask}”`;
+    case 'either': return 'I can’t tell you which is better, but I can price either. Ask which is cheaper.';
+    case 'which': return 'Which store? Name a store, or ask for the cheapest or closest salmon first.';
+    case 'serving': return 'I count 170 g as bought for one serving. Portion packs vary, and each offer shows its weight.';
+    case 'english': return 'I only understand English. Ask me where to buy salmon near L5A 4E6.';
+    case 'cuts': return 'Fillets, steaks, portions, whole fish, smoked salmon and frozen packs. Name one to see the lowest price.';
+    case 'tax': return 'I show each price as the store advertises it and don’t work out tax.';
+    case 'private': return 'This chat stays on this device. I measure from L5A 4E6 and don’t read your location.';
+    case 'pack': return 'A pack price is for the whole pack, and the offer shows its weight. Ask for a single portion to see the smallest.';
+    case 'cooked': return 'I don’t have sourced advice on keeping cooked fish. For raw fish, ask how long it keeps.';
+    case 'ending': {
+      const dated = ranked.filter(({ offer }) => offer.window).sort((a, b) => a.offer.window!.to.localeCompare(b.offer.window!.to));
+      if (!dated.length) return 'None of my current prices has a published end date.';
+      const { to } = dated[0].offer.window!;
+      const names = [...new Set(dated.filter(({ offer }) => offer.window!.to === to).map(({ store }) => storeName(store).name))];
+      return `The next prices to end run through ${shortDate(to)}, at ${list(names)}. Name a store to see its price.`;
+    }
+    default: return `${SCOPE} ${TRY}`;
   }
 }
 
@@ -179,7 +228,7 @@ const minutes = ({ min, max }: { min: number; max: number }) => min === max ? `$
 function describeStore(store: Store, about: About): string {
   const { name } = storeName(store);
   if (about === 'hours') {
-    return (store.hours ? `${name} lists its hours as ${store.hours}.` : `I don’t have published hours for ${name}.`)
+    return (store.hours ? `${name} lists its hours as ${store.hours.replace(/\s*\(verified[^)]*\)/i, '')}.` : `I don’t have published hours for ${name}.`)
       + ` I can’t tell whether it is open right now, and holiday hours can differ. Call ${store.phone} to check.`;
   }
   return `${name} is at ${store.address}. It is a ${kilometres(store.drivingKm)} drive from L5A 4E6, about ${minutes(store.driveMin)} minutes.`
@@ -196,6 +245,7 @@ function describeOffer(entry: Ranked, about: About): string {
       ? `${name}’s price runs through ${shortDate(offer.window.to)}.`
       : `${name}’s is a counter price with no published end date. I treat it as current for 7 days after checking.`;
     case 'kind': return `${name} sells it as ${offer.productName}. ${view.facts}.`;
+    case 'age': return `${name} sells it as ${offer.productName}. I can’t tell when it arrived, so ask: “${ATLANTIC.ask}”`;
     case 'proof': return `${view.verifiedOn}. The link below shows where I saw ${name}’s price. Confirm it at the counter.`;
     default: return describeStore(store, about);
   }
@@ -220,16 +270,21 @@ function introduction(query: Query, result: Result, cards: Card[], stores: Store
   }
   const [first] = cards;
   const best = lowest(query, stores, relaxed);
+  const near = query.intent === 'closest' ? `${first.store} is the closest match for ${narrowed(query, relaxed) ? wanted(query, stores, relaxed) : simple(query)}.` : undefined;
   if (query.limit) {
     const { dollars, per } = query.limit;
     // Without a unit, a limit is for the amount asked about, or else the unit on screen.
-    const total = !per && (query.weight || query.people);
+    const total = !per && (query.weight || query.people || query.limit.budget);
     const price = Number((total ? first.estimate : first.amount).replace(/[$,]/g, ''));
     const cap = `$${dollars.toFixed(2)}${total ? '' : `/${first.unit}`}`;
-    return price <= dollars ? `Yes. ${first.store} has ${best}, within ${cap}.` : `Nothing current is under ${cap}. ${first.store} has ${best}.`;
+    const amount = total ? ' for that amount' : '';
+    if (near) return `${near} Its price is ${price <= dollars ? 'within' : 'over'} ${cap}${amount}.`;
+    const found = leader(first, query, stores, relaxed);
+    return price <= dollars ? `Yes. ${found.slice(0, -1)}, within ${cap}.` : `Nothing current is under ${cap}${amount}. ${found}`;
   }
-  if (query.intent === 'closest') return `${first.store} is the closest match for ${narrowed(query, relaxed) ? wanted(query, stores, relaxed) : simple(query)}.`;
+  if (near) return near;
   if (query.intent === 'compare') {
+    if (query.skip !== undefined && cards.length > 1) return `${cards[1].store === cards[0].store ? cards[1].product : cards[1].store} is next, at ${cards[1].amount}/${cards[1].unit}.`;
     return cards.length < 2 ? `I found just one current match for ${wanted(query, stores, relaxed)}.` : verdict(result, cards);
   }
   if (query.cheaper) return `Nothing cheaper. That’s still ${best}${query.storeId ? '' : `, at ${first.store}`}.`;

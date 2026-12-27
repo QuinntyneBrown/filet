@@ -62,7 +62,7 @@ export class SalmonReader {
       const missing = found.flatMap((page, i) => page.entries.length ? [] : [i]);
       return { ...await this.compare(entries, found[0].stale, signal), missing, total: entries.length };
     }
-    const input = { ...filters, limit: 2, order: intent === 'closest' ? 'drive' : 'price' };
+    const input = { ...filters, limit: 2, offset: query.skip, order: intent === 'closest' ? 'drive' : 'price' };
     let found = await this.search(single ? { ...input, cut: 'portion' } : input, signal);
     // Frozen packs are filed by pack, whatever the cut inside, so “frozen fillets” has to look past the cut.
     const relaxed = !found.total && (!!single || (state === 'frozen' && (cut === 'fillet' || cut === 'portion')));

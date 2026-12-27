@@ -26,7 +26,9 @@ A `detail` turn reuses the offer IDs of the last answer, or a store the shopper 
 
 `answer.ts` names the constraints in each lead. For a gap it tries lifting each constraint against the current board and offers the first that finds a price. An affirmative such as “yes” accepts that offer. Requests the catalog cannot meet, such as “organic”, delivery or a distance from somewhere other than L5A 4E6, are named at the start of the reply.
 
-Nano’s suggested operation yields to the words. It cannot put a salmon question out of scope, or turn “what about two” into a comparison.
+Nano’s suggested operation yields to the words. It cannot put a salmon question out of scope. A comparison, the closest store or a guide answer needs words that ask for one, and named groups such as “2 adults and 3 kids” are added up here rather than by the model.
+
+Some follow-ups need to know what came before. `limit` carries like any other constraint. `near` keeps the closest store as the subject. `rival` holds the store or species priced just before, so “which is cheaper?” compares the two. `skip` pages through the ranked offers for “the next one”. A `budget` limit picks the lowest offer the shopper can pay for in full, so a pack that costs more than the budget is passed over.
 
 **Recovery and privacy.** A request has one abort signal. Stop restores the draft and discards late work. Retry starts a new request. The catalog can reload independently. Loaded data and a locally available model or basic search work offline. The draft is limited to 500 characters, has no form name and is excluded from URLs, telemetry, logs and device storage. The template interpolates plain text. The model session ends on completion, failure, Stop or navigation, even if a prompt never settles. Leaving the page also clears the conversation.
 
@@ -36,7 +38,7 @@ Nano’s suggested operation yields to the words. It cannot put a salmon questio
 | --- | --- | --- |
 | `L2-061` | `L1-019` | The chat shall answer local salmon questions on this device using Gemini Nano through the Prompt API and the read-only filet WebMCP tools. |
 
-The [fourteen scenarios](acceptance-tests.md) cover the requirement. Direct paths also exercise L2-037.2 and the two tools exercise L2-060.
+The [scenarios](acceptance-tests.md) cover the requirement. Direct paths also exercise L2-037.2 and the two tools exercise L2-060.
 
 ## Diagrams
 

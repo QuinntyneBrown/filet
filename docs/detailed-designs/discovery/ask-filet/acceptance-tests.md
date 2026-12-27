@@ -18,3 +18,7 @@ The browser suite uses the static Angular build with the recorded Dec 24 catalog
 | L2-061.12 | A shown offer or a named store | Ask how far, whether it is open, when it ends, whether it is fresh and how it was checked | Catalog facts for the same offer with no new search |
 | L2-061.13 | Dec 24 and Dec 27 | Ask whether coho or Atlantic is cheaper, compare two stores, or ask the difference | One offer for each side, a named gap, or both guide topics |
 | L2-061.14 | A conversation about coho | Say hello or thanks, ask about cooking, tuna or an unchecked store, then ask for the closest | A short reply, a sourced statement, and coho still in effect |
+| L2-061.8 | Dec 27, Nano returning a wrong operation or group size | Ask for 2 adults and 3 kids, chum salmon, or “what about Metro” | The words decide: five servings, a stated limit of the filter, and Metro’s own price |
+| L2-061.11 | Dec 27 | Ask for dinner for 8, a quarter pound, or say “I have $25” | The right amount, and only offers that the budget covers in full |
+| L2-061.12 | Dec 27 | Ask whether a named store is open, for the second cheapest, or what the closest store would cost | Its published hours, the next offer, and the same store |
+| L2-061.14 | Dec 27 | Ask about pregnancy, portion size, privacy or whether frozen salmon is good | Health Canada’s advice with its source, or a short direct reply |

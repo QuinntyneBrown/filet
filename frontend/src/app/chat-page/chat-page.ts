@@ -81,7 +81,9 @@ export class ChatPage {
       const last = this.turns()[index] as Turn | undefined;
       const latest = this.conversation().at(index < 0 ? this.turns().length : index);
       // The card on screen can be a pack within a price limit instead of the search result.
-      const shown = latest?.cards.length ? latest.cards.map(card => card.id) : last?.result.ids ?? [];
+      const cards = latest?.cards.map(card => card.id) ?? [];
+      // After “the second cheapest”, “it” is the second one.
+      const shown = cards.length ? cards.slice(last?.query.skip === undefined ? 0 : -1) : last?.result.ids ?? [];
       const storeId = state.catalog.offers.find(offer => offer.id === shown[0])?.storeId ?? last?.query.aboutStore ?? last?.query.storeId;
       const asked = (latest?.next && accepts(question, latest.missing) && latest.next) || question;
       const query = shoppingQuery(asked, state.catalog.stores, previous, asked === question ? plan : undefined, { storeId, offers: !!shown.length });

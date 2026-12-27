@@ -12,6 +12,9 @@ export type Side = { species: SpeciesChoice } | { storeId: string } | { harvest:
 
 export interface Weight { grams: number; label: string }
 
+/** A budget is money to spend, so it stays until a new question. */
+export interface Limit { dollars: number; per?: Unit; budget?: boolean }
+
 export interface Query {
   intent: 'price' | 'closest' | 'compare' | 'guide' | 'scope' | 'detail';
   species?: SpeciesChoice;
@@ -32,7 +35,7 @@ export interface Query {
   social?: Social;
   sides?: Side[];
   topics?: string[];
-  limit?: { dollars: number; per?: Unit };
+  limit?: Limit;
   /** The unit the shopper asked in. */
   unit?: Unit;
   /** A store the shopper named that filet does not check. */
@@ -46,6 +49,15 @@ export interface Query {
   unfiltered?: string;
   elsewhere?: string;
   delivery?: boolean;
+  walking?: boolean;
+  /** Offers already shown, when the shopper asks for the next one. */
+  skip?: number;
+  /** The store or species priced just before this one, for “which is cheaper?”. */
+  rival?: Side;
+  /** The closest store is still the subject while the shopper asks about it. */
+  near?: boolean;
+  /** Also say how to reach the store that the search finds. */
+  directions?: boolean;
 }
 
 /** What the last answer showed, for “there” and “it”. */
@@ -110,7 +122,7 @@ const value = (word: string) => Number(word) || Math.max(0, numbers.indexOf(word
 const UNIT = '(kgs?|kilos?|kilograms?|lbs?|pounds?|100 ?g|grams?|g|oz|ounces?)';
 const GRAMS = { kg: 1000, lb: 453.59237, g: 1, oz: 28.349523125 };
 const unitOf = (word: string) => word.startsWith('k') ? 'kg' : word.startsWith('l') || word.startsWith('p') ? 'lb' : word.startsWith('o') ? 'oz' : 'g';
-const amount = `(\\d+(?:\\.\\d+)?|half an?|an?|${numbers.slice(1).join('|')})`;
+const amount = `(\\d+(?:\\.\\d+)?|half(?: an?)?|(?:an? )?quarter(?: of an?)?|an?|${numbers.slice(1).join('|')})`;
 const weighed = new RegExp(`(?<![$\\d.])\\b${amount} ?${UNIT}\\b(?: of)?`);
 const priced = new RegExp(`\\$ ?(\\d+(?:\\.\\d+)?)|\\b(\\d+(?:\\.\\d+)?) ?(?:dollars|bucks)\\b`);
 const perUnit = new RegExp(`(?:\\/|\\bper |\\ban? |\\bby the )\\s*${UNIT}\\b`);
@@ -128,14 +140,15 @@ function measures(text: string) {
     words = words.replace(per[0], ' ');
   }
   if (price) {
-    if (/\b(under|below|less than|cheaper than|max(imum)?|at most|up to|budget|for|only have|within)\b/.test(words)) {
+    if (/\b(under|below|less than|cheaper than|max(imum)?|at most|up to|budget|for|have|got|spend|within)\b/.test(words)) {
       query.limit = { dollars: Number(price[1] ?? price[2]), per: query.unit };
+      if (!query.unit && /\b(have|got|spend|budget)\b|\bwhat (can|could|will) .*\b(get|buy)\b/.test(words)) query.limit.budget = true;
     }
     words = words.replace(price[0], ' ');
   }
   const weight = words.match(weighed);
   if (weight) {
-    const count = weight[1].startsWith('half') ? 0.5 : /^an?$/.test(weight[1]) ? 1 : value(weight[1]);
+    const count = weight[1].startsWith('half') ? 0.5 : weight[1].includes('quarter') ? 0.25 : /^an?$/.test(weight[1]) ? 1 : value(weight[1]);
     const unit = unitOf(weight[2]);
     const grams = Math.round(count * GRAMS[unit]);
     if (grams > 0 && grams <= 50_000) query.weight = { grams, label: `${count} ${unit}` };
@@ -143,7 +156,7 @@ function measures(text: string) {
   }
   return { words: words.replace(/\s+/g, ' ').trim(), ...query };
 }
-const diners = new RegExp('\\b(?:family of|group of|party of|table of|for|feed|serves?)\\s+' + quantity + '\\b(?!\\s*(?:km|kilomet))');
+const diners = new RegExp('\\b(?:family of|we are|group of|party of|table of|for|feed|serves?)\\s+' + quantity + '\\b(?!\\s*(?:km|kilomet))');
 const guests = new RegExp('\\b' + quantity + '\\s+(people|adults?|servings?|portions?|diners?|couples?|children|kids?)\\b', 'g');
 const countedPortions = new RegExp('\\b' + quantity + '\\s+portions?\\b', 'g');
 
@@ -155,7 +168,7 @@ export function portionCount(people: number): string {
 function peopleIn(words: string, suggested?: number): number | undefined {
   const groups = [...words.matchAll(guests)];
   // A single mention of "two" in "two adults and two children" isn't the total.
-  if (groups.length > 1 && suggested) return suggested;
+  if (groups.length > 1 && suggested && groups.some(([, , group]) => !/^(adult|child|kid|couple)/.test(group))) return suggested;
   const count = words.match(diners)?.[1];
   const total = groups.length
     ? groups.reduce((sum, [, n, group]) => sum + value(n) * (group.startsWith('couple') ? 2 : 1), 0)
@@ -169,7 +182,7 @@ function peopleIn(words: string, suggested?: number): number | undefined {
 const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/[^a-z0-9&]+/g, ' ').trim();
 const TRADE = /(?: (?:supermarket|market|supercentre|wholesale|foodmart|fine foods|fresh foods|fresh food|waterfront seafood|fish store|cash carry|& pharmacy))+$/;
 const NICKNAMES: Record<string, string> = {
-  superstore: 'rcss-mavis', rcss: 'rcss-mavis', nofrills: 'nofrills-vitos', tnt: 'tnt-central-pkwy', 't & t': 'tnt-central-pkwy', a1: 'a1-kennedy',
+  superstore: 'rcss-mavis', 'no frills': 'nofrills-vitos', rcss: 'rcss-mavis', nofrills: 'nofrills-vitos', tnt: 'tnt-central-pkwy', 't & t': 'tnt-central-pkwy', a1: 'a1-kennedy',
   'food world': 'foodworldplus-matheson', adonis: 'adonis-eglinton',
 };
 
@@ -191,7 +204,7 @@ function namedStores(text: string, stores: Store[]): string[] {
 const NOT_STORES = /^(L5A|Mississauga|Square One|Port Credit|Cooksville|Oakville|Toronto|Ontario|Canada|Christmas|New Year|Boxing|Costco|Atlantic|Coho|King|Chinook|Sockeye|Steelhead|Pacific|Pink|Salmon|Wild|Farmed|Fresh|Frozen|Smoked|I|The|A)\b/i;
 /** A capitalised name after “at” or “does” that no store answers to. */
 function uncheckedStore(text: string): string | undefined {
-  const name = text.match(/\b(?:at|from|does|do|is)\s+([A-Z][\w'’&]*(?:\s+[A-Z][\w'’&]*)*)/)?.[1];
+  const name = text.match(/\b(?:at|from|does|do|is|about|check)\s+([A-Z][\w'’&]*(?:\s+[A-Z][\w'’&]*)*)/)?.[1];
   return name && name.length > 2 && !NOT_STORES.test(name) ? name : undefined;
 }
 
@@ -203,7 +216,7 @@ const speciesTerms: Record<SpeciesChoice, RegExp> = {
 };
 const cutTerms: Record<CutChoice, RegExp> = {
   fillet: /\b(fillets?|filets?|sides?)\b/, steak: /\b(steaks?|tails?)\b/, portion: /\bportions?\b/,
-  whole: /\bwhole\b(?! foods)/, smoked: /\b(smoked|lox)\b/, frozen: /\bfrozen (packs?|prepared)\b/,
+  whole: /\bwhole\b(?! (?:foods|pack|package|case|box|bag|thing|family|week))/, smoked: /\b(smoked|lox)\b/, frozen: /\bfrozen (packs?|prepared)\b/,
 };
 const stateTerms: Record<State, RegExp> = {
   fresh: /\bfresh(est|er)?\b(?! palace)/, frozen: /\bfrozen\b/, smoked: /\b(smoked|lox)\b/, sashimi: /\b(sashimi|sushi)\b/,
@@ -216,10 +229,13 @@ function mentioned<T extends string>(words: string, terms: Record<T, RegExp>, su
 }
 
 const BARE_COUNT = new RegExp(`^(?:(?:and|ok|so|what|how|about|if|make|it|for|we|are|were|there|just)[\\s'’]*(?:re|s)?\\s*)*\\b${quantity}(?: of us)?[\\s?.!]*$`);
-const UNFILTERED = /\b(organic|skinless|skin[- ]on|boneless|bone[- ]in|scottish|norwegian|canadian|chilean|irish|value pack|family pack|marinated|sliced|halal|kosher|sustainable|bulk|canned|tinned|burgers?|patties|roe|caviar|jerky|poke|heads?|bones|cakes?|spread|dip)\b/;
+const UNFILTERED = /\b(brands?|chum|keta|organic|skinless|skin[- ]on|boneless|bone[- ]in|scottish|norwegian|canadian|chilean|irish|value pack|family pack|marinated|sliced|halal|kosher|sustainable|bulk|canned|tinned|burgers?|patties|roe|caviar|jerky|poke|heads?|bones|cakes?|spread|dip|(?:small|smaller|big|bigger|large|larger) (?:packs?|packages?))\b/;
 const ELSEWHERE = /\b(?:near|in|around|close to|by) (square one|port credit|oakville|toronto|brampton|streetsville|erin mills|meadowvale|clarkson|etobicoke|milton|burlington)\b/;
 
 const MISSPELT: [RegExp, string][] = [
+  [/\b(spec[ei]+s|spieces|specis)\b/g, 'species'], [/\bche+a?pe?st\b/g, 'cheapest'], [/\bsalmone\b/g, 'salmon'], [/\b(?:an?|one) (?:full|whole) (pound|lb|kilo|kg)\b/g, '1 $1'],
+  [/\b(?:were|wher) (is|can|do)\b/g, 'where $1'], [/\b(frsh|fersh|freash)\b/g, 'fresh'], [/\bfor (to|too)\b(?! (?:much|go))/g, 'for two'],
+  [/\b(?:an? |one )?(pound|lb|kilo|kg) and a half\b/g, '1.5 $1'],
   [/\b(sal?mm?[aoe]?[nm]|sammon|slamon|salomon|salmons)\b/g, 'salmon'], [/\b(cohoe|cojo|choho|cohos?o)\b/g, 'coho'],
   [/\b(altantic|atlantc|atlanic|atalantic)\b/g, 'atlantic'], [/\b(sokeye|sockey|sock eye)\b/g, 'sockeye'],
 ];
@@ -232,6 +248,8 @@ const OPPOSITE: [RegExp, string][] = [
 
 const COUPLE = /\b(wife|husband|partner|girlfriend|boyfriend|spouse|mom|mum|dad|friend) and (me|i|myself)\b|\b(me|i|myself) and (my|a) \w+\b|\bcouple\b/;
 
+const ONE_MORE = /^(and|plus|with) (my|our|the|a|another) (wife|husband|partner|mom|mum|mother|dad|father|sister|brother|friend|son|daughter|baby|neighbou?r|boss|guest)\b/;
+
 function speciesIn(words: string): SpeciesChoice[] {
   return (Object.keys(speciesTerms) as SpeciesChoice[])
     .map(species => ({ species, at: words.search(speciesTerms[species]) }))
@@ -241,18 +259,27 @@ function speciesIn(words: string): SpeciesChoice[] {
 /** Everything that carries from one turn to the next. */
 function carried(previous?: Query): Partial<Query> {
   const { species, cut, harvest, state, maxKm, people, storeId, weight, single } = previous ?? {};
-  const kept = { species, cut, harvest, state, maxKm, people, storeId, weight, single };
+  const limit = previous?.limit;
+  const near = previous?.intent === 'closest' || previous?.near || undefined;
+  const kept = { species, cut, harvest, state, maxKm, people, storeId, weight, single, limit, near };
   return Object.fromEntries(Object.entries(kept).filter(([, value]) => value !== undefined));
 }
 
 export function shoppingQuery(text: string, stores: Store[], previous?: Query, plan?: Plan, shown: Shown = { offers: false }): Query {
-  let said = text.toLowerCase().replace(/^(?:(?:hi|hey|hello|ask)[\s,]+)?filet(?:\.to)?\b[,:!]?/, '').trim();
+  let said = text.toLowerCase().replace(/^(?:(?:hi|hey|hello|ask)[\s,]+)?filet(?:\.to)?\b[,:!]?/, '').trim()
+    .replace(/^(?:hi|hey|hello)(?: there)?[,.!]+\s+(?=\w)/, '');
   for (const [wrong, right] of MISSPELT) said = said.replace(wrong, right);
   for (const [not, instead] of OPPOSITE) said = said.replace(not, instead);
-  const { words, limit, unit, weight } = measures(said);
+  const read = measures(said);
+  const { words, limit, unit } = read;
   const allSpecies = speciesIn(words);
   const named = mentioned(words, speciesTerms, plan?.species);
   const called = namedStores(words, stores);
+  // In “anything closer than A1?”, A1 is what to beat, not where to look.
+  const beat = /\b(anything|something|anyone|anywhere|any|else)\b.*\b(cheaper|closer|nearer) than\b/.test(words) && called.length === 1;
+  if (beat) called.pop();
+  // “Are they cheaper than Metro?” sets the store on screen beside Metro.
+  if (called.length === 1 && shown.storeId && shown.storeId !== called[0] && /^(so |and )?(is|are) (it|they|that|this)\b.*\bthan\b/.test(words)) called.unshift(shown.storeId);
   const store = called[0] ?? (/(?<!\bget )\bthere[\s?.!]*$|\b(that store|same store|that place)\b|\bdo they (have|sell|carry)\b/.test(words) && !(previous?.intent === 'guide') ? shown.storeId : undefined);
   const single = /\b(single|one|1|individual) portions?\b/.test(words);
   // “And 3?” changes the number of people once there is something to serve.
@@ -260,7 +287,10 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const counted = bare ? value(bare) || undefined : peopleIn(words, plan?.people) ?? (COUPLE.test(words) ? 2 : undefined);
   // “And our two kids” joins the people already counted.
   const joining = /^(and|plus|with) (my|our|the|another)?\b.*\b(kids?|children|guests?|friends?|adults?|people)\b/.test(words);
-  const people = weight ? undefined : counted && joining && previous?.people ? Math.min(99, previous.people + counted) : counted;
+  const each = read.weight && counted && /\b(per|each|a) (person|head)\b|\beach\b/.test(words);
+  const weight = each ? { grams: read.weight!.grams * counted, label: `${read.weight!.grams * counted} g` } : read.weight;
+  const oneMore = !counted && previous?.people && ONE_MORE.test(words);
+  const people = weight ? undefined : oneMore ? Math.min(99, previous.people! + 1) : counted && joining && previous?.people ? Math.min(99, previous.people + counted) : counted;
   const radius = words.match(/\b(\d+(?:\.\d+)?|[a-z]+)\s*(?:km|kilomet(?:er|re)s?)\b/)?.[1];
   const cut = mentioned(words.replace(countedPortions, '').replace(/\b(single|individual) portions?\b|\bper portion\b/g, ''), cutTerms, plan?.cut);
   const state = mentioned(words, stateTerms, plan?.state);
@@ -268,13 +298,26 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const salmon = /\bsalmon\b/.test(words);
   const query: Query = { ...carried(previous), intent: 'scope' };
 
-  const talk = social(said, salmon || !!named);
-  const buying = /\b(expensive|pricey|too much|deliver|delivery|delivered|price|prices|priced|cost|costs|buy|shop|shopping|deals?|cheap|cheaper|cheapest|best|bargain|offers?|sale|sales|flyers?|specials?|sells?|sold|stock|carry|carries|how much|purchase|pick up|get)\b/.test(words) || !!limit;
-  const differs = /\b(differences?|different|better|healthier|tastier)\b/.test(words) && !/\bbetter (price|deal|offer)\b/.test(words);
-  if (!talk && /^(but )?why\b/.test(words) && !shown.offers && previous) return { ...query, social: 'gap' };
+  const aboutWhat = about(words, called.length > 0);
+  // “Is No Frills open tomorrow?” is about the store, and “what kind is it?” about the offer.
+  const factual = (called.length > 0 && aboutWhat === 'hours') || (shown.offers && aboutWhat === 'kind' && /\b(it|that|this)\b/.test(words));
+  // “How long?” goes on from the storage advice.
+  const talk = factual ? undefined : previous?.social === 'store' && /^(for )?how long[\s?.!]*$/.test(words) ? 'store' : social(said, salmon || !!named);
+  const buying = /\b(expensive|pricey|too much|totals?|deliver|delivery|delivered|price|prices|priced|cost|costs|buy|shop|shopping|deals?|cheap|cheaper|cheapest|best|bargain|offers?|sale|sales|flyers?|specials?|sells?|sold|stock|carry|carries|how much|purchase|pick up|get)\b/.test(words) || !!limit;
+  const differs = /\b(differences?|different|better|healthier|tastier)\b/.test(words) && !/\bbetter (price|deal|offer)\b|\b(price|cost)\b/.test(words);
+  if (!talk && (/^(but )?why\b/.test(words) || /^(really|seriously|nothing|none)\b/.test(words)) && !shown.offers && previous) return { ...query, social: 'gap' };
   const reply = talk && !(buying && (talk === 'kinds' || talk === 'store' || talk === 'harvest' || (talk === 'cook' && /\b(price|cheap|cheaper|cheapest|cost|buy|deals?|where)\b/.test(words) && !/\bhow (do|to|should|long)\b/.test(words))));
+  if (aboutWhat === 'why' && called.length) return { ...query, social: 'rank' };
+  // “I don’t like Atlantic” leaves the other species with a current price.
+  if (named && /\b(don['’]?t (like|want|eat)|hate|except|besides|other than|anything but)\b/.test(words)) {
+    delete query.species;
+    return { ...query, social: 'kinds' };
+  }
   if (reply) {
     query.social = talk;
+    if (talk === 'taste' || talk === 'fresh') query.topics = ['atlantic'];
+    // “Which is cheaper?” can follow.
+    if (talk === 'harvest') query.sides = [{ harvest: 'wild' }, { harvest: 'farmed' }];
     if (named && talk !== 'harvest') query.species = named;
     if (cut && talk === 'cook') query.cut = cut;
     if (talk === 'ask') query.topics = [query.species ?? 'atlantic'];
@@ -284,8 +327,9 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const picked = shown.offers ? words.match(/^(?:the )?(first|second|third|1st|2nd|3rd)(?: one)?[\s?.!]*$/)?.[1] : undefined;
   if (picked) return { ...query, intent: 'detail', about: 'where', pick: '123'.indexOf(picked[0]) >= 0 ? Number(picked[0]) - 1 : ['first', 'second', 'third'].indexOf(picked) };
 
-  const aboutWhat = about(words, called.length > 0);
-  if (aboutWhat && (called.length || shown.offers || shown.storeId) && !(named && buying) && !/\b(which|what|any) (stores?|shops?|places?) (?!is (it|that|this)\b)\w/.test(words)) {
+  // “How far is the closest?” needs a search before it can be answered.
+  const reach = aboutWhat === 'where' && !called.length && /\b(closest|nearest|cheapest)\b/.test(words);
+  if (aboutWhat && !reach && (called.length || shown.offers || shown.storeId) && !(named && buying) && !/\b(which|what|any) (stores?|shops?|places?) (?!is (it|that|this)\b)\w/.test(words)) {
     query.intent = 'detail';
     query.about = aboutWhat;
     // A named store is described itself. “It” is the offer last shown, or the store of a gap.
@@ -295,37 +339,66 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
     // Offer facts at a named store need its offer, so fall through to a search there.
     delete query.about;
     delete query.aboutStore;
+  } else if (aboutWhat && !reach && !salmon && !named && !shown.offers && !shown.storeId && aboutWhat !== 'why'
+    && aboutWhat !== 'kind' && aboutWhat !== 'age' && (!buying || aboutWhat === 'ends' || aboutWhat === 'proof')) {
+    return { ...query, social: aboutWhat === 'where' || aboutWhat === 'hours' ? 'which' : 'sources' };
   }
+  const flyerDay = /\bwhen will\b.*\b(there|they|you|have|get|some|back)\b/.test(words) || (/^(so |and )?when[\s?.!]*$/.test(words) && !shown.offers);
+  if (flyerDay && previous) return { ...query, social: 'flyers' };
 
   const unfiltered = words.match(UNFILTERED)?.[1];
   const elsewhere = words.match(ELSEWHERE)?.[1];
-  const bestDeal = /^what['’]?s (good|on sale|cheap)( right)?( now| today| this week)?[\s?.!]*$|^(so )?(what['’]?s |what is |where['’]?s |where is |show me )?(the |your )?(best|cheapest|lowest) (deals?|prices?|offers?|one)( near me| around here)?( right)?( now| today| this week)?[\s?.!]*$/.test(words);
-  const supported = bestDeal || unfiltered || elsewhere || named || cut || state || harvest || store || single || salmon || limit || /\b(species|fish|seafood)\b/.test(words);
+  const bestDeal = /\b(surprise me|(what|which one) (do|would|should) (you|i) (recommend|suggest|buy|get)|(what|any) (recommendations?|suggestions?)|recommend (something|one)|(don['’]?t know|not sure) what to (buy|get))\b/.test(words) || /^what['’]?s (good|on|on sale|cheap|available)( right)?( now| today| this week)?[\s?.!]*$|^(so )?(what['’]?s |what is |where['’]?s |where is |show me )?(the |your )?(best|cheapest|lowest) (deals?|prices?|offers?|one)( near me| around here)?( right)?( now| today| this week)?[\s?.!]*$/.test(words);
+  const another = !/\bcheaper\b/.test(words) && /\b(any others?|what else|who else|other options?|another|alternatives?|second (best|cheapest)|next (best|cheapest)|more options|^(show me )?(some )?more( please| offers| deals)?[\s?.!]*$|(anywhere|somewhere|anyone) else|runner[- ]up)\b/.test(words);
+  // “Dinner for 8” is a request for salmon here.
+  const meal = people && /\b(dinner|lunch|supper|brunch|party|feed|feeding|meal|guests)\b/.test(words);
+  const walking = /\bwalk(ing)?\b/.test(words);
+  const amount = (weight || people) && (buying || /\b(portions?|servings?|please|need|want)\b/.test(words));
+  const place = /\b(cheapest|closest|nearest) (store|shop|place|one|option)\b/.test(words);
+  const widen = /^(ok )?(anywhere|any price)( else| is fine| works)?[\s?.!]*$/.test(words) || /\b(no distance limit|remove the radius|other fish)\b/.test(words) || /\b(any|all) (kinds?|types?|salmon|stores?|cuts?|species|distance|freshness|harvest)\b/.test(words);
+  const unknown = !store && /\b(about|check|at)\b/i.test(text) ? uncheckedStore(text) : undefined;
+  const complaint = /\btoo (far|expensive|pricey|much)\b/.test(words);
+  const deals = /\bany (good )?(deals?|specials?|offers?|sales?)\b/.test(words);
+  const group = people && /\bof us\b|\bwe are\b|\bper person\b/.test(words) || (weight && /\bfor\b/.test(words));
+  const supported = bestDeal || widen || beat || unknown || complaint || deals || group || amount || place || meal || reach || walking || another || /\bcompare\b.*\b(cheapest|best|top|lowest)\b/.test(words) || unfiltered || elsewhere || named || cut || state || harvest || store || single || salmon || limit || /\b(species|fish|seafood)\b/.test(words);
   const taste = /^(so )?is (coho|chinook|king|sockeye|atlantic|steelhead|pink)( salmon)? (a |really |actually )*(kind of |type of )?(salmon|trout|fish)\b/.test(words) || /\b(taste|tastes|flavou?r|texture|tell me about)\b/.test(words)
     || /\bwhat(?:['’]s| is| are) (?:an? |the )?(?:coho|silver|king|chinook|sockeye|atlantic|steelhead|pink|sashimi|smoked|lox|whole|frozen)\b(?: (?:grade|dressed|packs?))*(?: salmon)?[?.! ]*$/.test(words);
-  const another = /\b(what else|who else|other options?|another|alternatives?|second (best|cheapest)|next (best|cheapest)|more options|(anywhere|somewhere|anyone) else|runner[- ]up)\b/.test(words);
-  const widen = /\b(no distance limit|remove the radius|other fish)\b/.test(words) || /\b(any|all) (kinds?|types?|salmon|stores?|cuts?|species|distance|freshness|harvest)\b/.test(words);
-  const range = /\bwhat( salmon)? (do|does|else do|else does) (they|it|that store)\b/.test(words) || /\bwhat (do|does) .* (have|sell|carry)\b/.test(words);
+  const range = /^what['’]?s (on|available)\b/.test(words) || /\bwhat( salmon)? (do|does|else do|else does) (they|it|that store)\b/.test(words) || /\bwhat (do|does) .* (have|sell|carry)\b/.test(words);
   const followUp = previous && (range || people || radius || weight || unit || widen || another || buying
-    || /^(which (store|one)|closest|cheapest)\b|\bwhere\b/.test(words) || /\b(closer|closest|nearest|nearer|compare|again|instead|more|those|them)\b/.test(words));
+    || /^(show me|which (store|one)|closest|cheapest|near me|nearby)\b|^(for |just )?(tonight|today|now|this week|this weekend)\b|\bwhere\b/.test(words) || /\b(closer|closest|nearest|nearer|compare|again|instead|more|those|them|either)\b/.test(words));
   const shopping = supported || followUp;
   // Nano sometimes calls “Does Costco have salmon?” off topic. The shopper's own words settle it.
-  // “What about two?” is a number of people, not a comparison.
+  // A comparison, the shortest drive or a guide answer needs words that ask for one.
   const overruled = plan && shopping && (plan.intent === 'scope'
-    || (plan.intent === 'compare' && (!!bare || /^(and|what about|how about)\b/.test(words)))
+    || plan.intent === 'closest'
+    || (plan.intent === 'compare' && (!!bare || !/\b(compare|versus|vs|or|than|which|both|two|difference|against|side by side)\b/.test(words) || /^(and|what about|how about)\b/.test(words)))
+    || (plan.intent === 'guide' && !/\b(what|how|which|why|tell|describe|explain|about|is|are|does|difference)\b/.test(words))
     || (plan.intent === 'guide' && !!(store || people || radius || weight || limit)));
   query.intent = plan && !overruled ? plan.intent : shopping ? 'price' : 'scope';
 
-  if (/\b(compare|versus|vs|top two)\b/.test(words) && (supported || previous) && !differs || (another && previous)) query.intent = 'compare';
-  else if (/\b(closest|nearest|closer|nearer|shortest drive|(by|in order of) distance)\b|\bstores? near(by| me)\b/.test(words) && (supported || previous || /\b(stores?|shops?|place)\b/.test(words))) query.intent = 'closest';
+  const guided = previous?.intent === 'guide' && !!named && !buying && /\b(compare[ds]?|different|difference|versus|vs)\b/.test(words);
+  if (!guided && /\b(compare|versus|vs|top two)\b/.test(words) && (supported || previous) && !differs || (another && previous)) query.intent = 'compare';
+  else if (/\bwalk(ing)?\b|\btoo far\b|^(near me|nearby)\b|\b(closest|nearest|closer|nearer|close (?:to me|by|to home)|shortest drive|(by|in order of) distance)\b|\bstores? near(by| me)\b/.test(words) && (supported || previous || /\b(stores?|shops?|place)\b/.test(words))) query.intent = 'closest';
   else if (previous?.intent === 'guide' && !buying && /^(so )?(is|are|does|do) (it|they|that)\b/.test(words)) query.intent = 'guide';
   else if (previous?.intent === 'guide' && named && !buying && /^(and|what about|how about|or)\b/.test(words)) query.intent = 'guide';
+  else if (guided) query.intent = 'guide';
   else if ((taste || differs) && (!buying || differs) && (supported || (previous && /\b(it|that|this)\b/.test(words)))) query.intent = 'guide';
   else if ((buying || widen || unit || weight) && (supported || people || followUp)) query.intent = 'price';
 
+  // The closest store stays the answer while the shopper asks what it would cost.
+  if (query.near && query.intent === 'price' && !salmon && !named && !cut && !state && !harvest && !store && !limit && !widen && !radius
+    && !/\b(cheap\w*|best|lowest)\b/.test(words) && (people || weight || unit || /\b(how much|cost|price|totals?)\b/.test(words))) query.intent = 'closest';
   if (words === 'check again') query.intent = 'price';
   if (query.intent === 'scope') return query;
   if (query.intent === 'guide') {
+    const cutsAsked = (['fillet', 'steak', 'portion'] as const).filter(key => cutTerms[key].test(words));
+    if (differs && cutsAsked.length > 1) return { ...query, intent: 'scope', social: 'either', sides: cutsAsked.map(value => ({ cut: value })) };
+    const before = previous?.intent === 'guide' ? previous.topic ?? previous.species : undefined;
+    if (named && before && before !== named && allSpecies.length === 1 && /\b(compare[ds]?|different|difference|versus|vs)\b/.test(words)) {
+      query.topics = [before, named].filter(id => TOPICS.some(topic => topic.id === id));
+      delete query.species;
+      return query;
+    }
     if (allSpecies.length > 1) {
       query.topics = allSpecies.filter(id => TOPICS.some(topic => topic.id === id));
       delete query.species;
@@ -337,20 +410,31 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
     return query;
   }
 
-  if (!store && /\b(at|from|does|do|is)\b/i.test(text)) query.unchecked = uncheckedStore(text);
+  if (!store && !beat && /\b(at|from|does|do|is|about|check)\b/i.test(text)) query.unchecked = uncheckedStore(text);
+  // The store asked about before is not where to look for this one.
+  if (query.unchecked) delete query.storeId;
   // Keep the shopper's own capitals, as in “Scottish”.
   if (unfiltered) query.unfiltered = text.match(new RegExp(unfiltered, 'i'))?.[0] ?? unfiltered;
   if (elsewhere) query.elsewhere = elsewhere.replace(/\b[a-z]/g, letter => letter.toUpperCase());
+  if (walking) query.walking = true;
+  if (reach) query.directions = true;
+  if (another && previous) query.skip = previous.skip === undefined ? 0 : previous.skip + 1;
   if (limit) query.limit = limit;
   if (unit) query.unit = unit;
+  else if (query.limit?.per) query.unit = query.limit.per;
+  if (/\bany price\b/.test(words)) delete query.limit;
   if (/\b(cheaper|expensive|pricey|too much)\b/.test(words) && previous) query.cheaper = true;
   if (/\bdeliver(y|ed|s)?\b/.test(words)) query.delivery = true;
 
   // “Where is the cheapest salmon?” is a new question. “And frozen?” is not.
   const fresh = salmon && !named && !/\b(it|that|those|them|instead)\b/.test(words);
-  if (fresh) delete query.species;
+  if (fresh) {
+    delete query.species;
+    if (!limit) delete query.limit;
+  }
   if (range) {
-    for (const key of ['species', 'cut', 'state', 'harvest', 'single'] as const) delete query[key];
+    for (const key of ['species', 'cut', 'state', 'harvest', 'single', 'limit'] as const) delete query[key];
+    if (!unit) delete query.unit;
   }
   if (fresh && (buying || /\b(have|has|find|any)\b/.test(words)) && query.intent === 'price' && !cut && !state && !harvest && !single) {
     for (const key of ['cut', 'state', 'harvest', 'single'] as const) delete query[key];
@@ -386,13 +470,15 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
     if (km >= 0) query.maxKm = km;
     else if (plan?.maxKm) query.maxKm = plan.maxKm;
   }
-  if (/\b(any distance|no distance limit|remove the radius)\b/.test(words)) delete query.maxKm;
+  if (/\b(any distance|no distance limit|remove the radius)\b|^(ok )?anywhere\b/.test(words)) delete query.maxKm;
   if (store) {
     query.storeId = store;
     // A store has one distance. An earlier radius would only hide it.
     if (!radius) delete query.maxKm;
   }
-  if (/\b(any|all|other|another|different) stores?\b|\b(anywhere|somewhere) else\b/.test(words)) delete query.storeId;
+  if (/\b(any|all|other|another|different) stores?\b|\b(anywhere|somewhere) else\b|^(ok )?anywhere\b/.test(words)
+    // “Cheapest” after a store with no price, and “closest” anywhere, look at every store.
+    || (!store && (query.intent === 'closest' || (!shown.offers && /^(ok |and )?(the )?cheapest( one)?[\s?.!]*$/.test(words))))) delete query.storeId;
   if (cut) {
     query.cut = cut;
     delete query.single;
@@ -435,8 +521,11 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const bothCuts = cuts.length > 1 && /\b(or|vs|versus|compare|than)\b/.test(words);
   const states = (['fresh', 'frozen', 'smoked', 'sashimi'] as const).filter(key => stateTerms[key].test(words));
   const bothStates = states.length > 1 && /\b(or|vs|versus|compare|than)\b/.test(words);
-  // “Which is closer?” still means the two things just set side by side.
-  const again = !named && !cut && !state && !harvest && !called.length && /\b(which|them|those|these|again)\b/.test(words)
+  // “Which is closer?” and “for two people” still mean the things just set side by side.
+  const resized = previous?.sides && (people || weight) && !salmon && !another;
+  const rivals = !previous?.sides && previous?.rival && /\bwhich( one)?( is|['’]?s)? (cheaper|closer|nearer|better value)\b|\bcompare (them|those|the two)\b/.test(words)
+    ? [previous.rival, 'storeId' in previous.rival ? { storeId: previous.storeId! } : { species: previous.species! }] : undefined;
+  const again = rivals ? rivals : resized && !named && !cut && !state && !harvest && !called.length ? previous.sides : !named && !cut && !state && !harvest && !called.length && (/\b(which|them|those|these|again|either|difference)\b/.test(words) || /^(ok |and )?(the )?(closest|nearest|cheapest)( one)?[\s?.!]*$/.test(words))
     ? previous?.sides ?? previous?.topics?.map(id => ({ species: id as SpeciesChoice })) : undefined;
   if (again?.length && query.intent === 'closest') query.nearer = true;
   const sides: Side[] = again ? again : bothHarvests ? [{ harvest: 'wild' }, { harvest: 'farmed' }] : allSpecies.length > 1 ? allSpecies.map(species => ({ species }))
@@ -457,5 +546,12 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
     else if (allSpecies.length > 1) delete query.species;
     else delete query.storeId;
   }
+  if (query.intent !== 'closest') delete query.near;
+  if (!query.sides && query.intent === 'price') {
+    if (store && previous?.storeId && previous.storeId !== query.storeId) query.rival = { storeId: previous.storeId };
+    else if (named && previous?.species && previous.species !== named) query.rival = { species: previous.species };
+  }
+  // “Nothing cheaper” is only true of the same search.
+  if (query.cheaper && (/^which\b/.test(words) || (['species', 'cut', 'state', 'harvest', 'storeId', 'maxKm'] as const).some(key => query[key] !== previous?.[key]))) delete query.cheaper;
   return query;
 }
