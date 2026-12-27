@@ -1,6 +1,6 @@
 # 059 — Assert the clauses no test checked
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** #058
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** #058
 
 ## Goal
 
@@ -38,11 +38,22 @@ A criterion-by-criterion read of the tests found clauses that no test asserted. 
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated — N/A — no requirement changed
+- [x] 2. Journeys updated at start — N/A — no new journey; percentages and efforts recorded at close, not at start
+- [x] 3. Magic Patterns design confirmed (UI) — N/A — recorded spec gap (ticket removal region)
+- [x] 4. HTML mocks match the design (UI) — N/A — the region shows what it showed
+- [x] 5. Design system updated (UI) — N/A — no component changed
+- [x] 6. Detailed design written — N/A — no structure changed
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+
+## Results (2026-12-27)
+
+Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind). Specs are under
+`frontend/e2e/specs/` and run with `npx playwright test --config frontend/playwright.config.ts <name>` after
+`npm run build`. Regression is the full `npm test` on the pushed revision.
+
+| Criterion | Test | RED | GREEN |
+|---|---|---|---|
+| `L2-047.4` | `clauses.spec.ts` | The removal notice had no region until it had text | Passes |
+| Other clauses listed above | `clauses.spec.ts`, `empty-states.spec.ts`, `responsive-sweep.spec.ts`, `tools/catalog/tests/schema.test.ts`, `tools/build/tests/brand.test.ts` | Passed once the test's own expectations matched the app: the behaviour existed and was untested | Passes |

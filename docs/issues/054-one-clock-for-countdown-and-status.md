@@ -1,6 +1,6 @@
 # 054 — Judge the countdown and stale prices by the same clock
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 0.5 days · **Depends on:** #053
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 0.5 days · **Depends on:** #053
 
 ## Goal
 
@@ -31,11 +31,23 @@ A device clock set behind the price check cannot lengthen a countdown, and the s
 
 See [the definition of done](../definition-of-done.md). Mark steps that don't apply as N/A, with the reason.
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated — N/A — no requirement changed; `L2-033` is now Implemented
+- [x] 2. Journeys updated at start — N/A — no new journey; percentages and efforts recorded at close, not at start
+- [x] 3. Magic Patterns design confirmed (UI) — N/A — no screen changed
+- [x] 4. HTML mocks match the design (UI) — N/A — no screen changed
+- [x] 5. Design system updated (UI) — N/A — no component changed
+- [x] 6. Detailed design written — N/A — no structure changed
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+
+## Results (2026-12-27)
+
+Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind). Specs are under
+`frontend/e2e/specs/` and run with `npx playwright test --config frontend/playwright.config.ts <name>` after
+`npm run build`. Regression is the full `npm test` on the pushed revision.
+
+| Criterion | Test | RED | GREEN |
+|---|---|---|---|
+| `L2-032.5` | `same-clock.spec.ts` | "108 h 0 min left" for a price with 19 h 50 min | Passes |
+| `L2-033.2` | same | Passed first time: the behaviour existed, only the labelled test was missing | Passes |
+| `L2-001.6`, `L2-044.3` | same | Passed first time, same reason | Passes |

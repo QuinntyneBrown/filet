@@ -91,6 +91,20 @@ The sheet shows the light and dark champion with its stacked and mark versions, 
 | E | 🔒 Buyer's guide `bbhFvNc4qgPM6j5pUPp6fm`: both; Price source `uXuBhuZnak1DpPtnQLrAms`: all 5; the expired states of Home and Leaderboard | `e-*`, `e-source-*` |
 | F | 🔒 Home: `no-current-deal`, `loading`, `load-error`, `offline-at-load`, `offline-after-load`, `catalog-version-error`, `invalid-record`, `storage-unavailable`, `storage-reset`, `focus-rings`; Leaderboard: `no-matches`, `loading`, `no-current-offers`, `section-error`, `focus-rings`; Store radar: `loading`, `section-error`, `focus-rings`; Not found `uNk7aUny2Gjh314SPVZ1Wa`: all 3; Notifications `vcSfXNnjJyiyLsxDFdsuDe`: all 15 | `f-*` |
 
+## Recorded spec gaps (2026-12-27)
+
+The specs require these and the locked frames do not show them. The app follows the specs, using existing components;
+the frames and mocks are unchanged (issues 055 to 059).
+
+| Where | Added | Requirement |
+| --- | --- | --- |
+| Radar, no-match suggestions, lapsed catch, calculator, compare suggestions, ticket stub | The member condition beside a price | L2-035.4 |
+| Store filter and chip, suggestions, score dialog, verdict, ticket stub | "Outside Mississauga" | L2-005.4 |
+| Lapsed catch | Verification date and Proof control | L2-029.1 |
+| La Mia Lista lines | Compare control; serving sum worked from the chosen unit | L2-024.1, L2-008.2 |
+| Comparator score row | The score opens "How this is scored" | L2-015.3 |
+| Store dossier counter note | A raw-fish claim attributed to the retailer, with its source | L2-028.3 |
+
 ## Baseline design (hill-climb round 0)
 
 Built 2026-12-24 to 25 in the project above from the R01 offers verified on 2026-12-24. It is the starting champion for the 50-round hill climb.

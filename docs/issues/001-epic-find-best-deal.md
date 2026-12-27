@@ -1,6 +1,6 @@
 # 001 — Find best deal
 
-**Status:** Completed · **Type:** Epic · **Journey:** J01 · **Effort:** 21 days
+**Status:** Completed · **Type:** Epic · **Journey:** J01 · **Effort:** 23 days
 
 ## Goal
 
@@ -19,6 +19,9 @@ Value rank 1 of 14 in [journeys](../journeys.md).
 - [x] [#036 — Count down and recalculate when a flyer lapses](036-countdown-and-live-recalculation.md) (B07, 2 days)
 - [x] [#048 — Pass the keyboard, contrast and layout sweep](048-keyboard-and-visual-access.md) (B12, 3 days)
 - [x] [#049 — Verify shots A to F and the release gate](049-canonical-shots-release-gate.md) (B12, 3 days)
+- [x] [#054 — Judge the countdown and stale prices by the same clock](054-one-clock-for-countdown-and-status.md) (0.5 days)
+- [x] [#058 — Run every suite and count every chunk in npm test](058-release-gate-runs-every-suite.md) (0.5 days)
+- [x] [#059 — Assert the clauses no test checked](059-assert-every-criterion-clause.md) (1 day)
 
 ## Requirements
 

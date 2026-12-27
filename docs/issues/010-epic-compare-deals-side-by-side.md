@@ -1,6 +1,6 @@
 # 010 — Compare deals side-by-side
 
-**Status:** Completed · **Type:** Epic · **Journey:** J10 · **Effort:** 4 days
+**Status:** Completed · **Type:** Epic · **Journey:** J10 · **Effort:** 5 days
 
 ## Goal
 
@@ -12,6 +12,7 @@ Value rank 10 of 14 in [journeys](../journeys.md).
 
 - [x] [#040 — Select up to three offers to compare](040-compare-selection.md) (B09, 2 days)
 - [x] [#041 — Compare offers on true cost and quality](041-compare-content.md) (B09, 2 days)
+- [x] [#056 — Compare from La Mia Lista and explain compared scores](056-compare-from-the-list-and-explain-scores.md) (1 day)
 
 ## Requirements
 

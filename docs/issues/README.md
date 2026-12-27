@@ -39,20 +39,20 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 
 | # | Title | Type | Status | Journey | Effort | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
-| [001](001-epic-find-best-deal.md) | Find best deal | Epic | Completed | J01 | 21 days | — |
+| [001](001-epic-find-best-deal.md) | Find best deal | Epic | Completed | J01 | 23 days | — |
 | [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Completed | J02 | 12 days | — |
 | [003](003-epic-refresh-verified-prices.md) | Refresh verified prices | Epic | Completed | J03 | 3 days | — |
-| [004](004-epic-verify-a-price.md) | Verify a price | Epic | Completed | J04 | 4 days | — |
+| [004](004-epic-verify-a-price.md) | Verify a price | Epic | In Progress | J04 | 5.5 days | — |
 | [005](005-epic-switch-price-units.md) | Switch price units | Epic | Completed | J05 | 3 days | — |
 | [006](006-epic-get-to-the-store.md) | Get to the store | Epic | Completed | J06 | 5 days | — |
 | [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | Completed | J07 | 3 days | — |
 | [008](008-epic-check-flyer-math.md) | Check flyer math | Epic | Completed | J08 | 3 days | — |
 | [009](009-epic-judge-overall-value.md) | Judge overall value | Epic | Completed | J09 | 4 days | — |
-| [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Completed | J10 | 4 days | — |
+| [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Completed | J10 | 5 days | — |
 | [011](011-epic-keep-a-shopping-list.md) | Keep a shopping list | Epic | Completed | J11 | 3 days | — |
 | [012](012-epic-explore-store-radar.md) | Explore store radar | Epic | Completed | J12 | 3 days | — |
 | [013](013-epic-share-a-deal.md) | Share a deal | Epic | Completed | J13 | 2 days | — |
-| [014](014-epic-learn-to-buy-salmon.md) | Learn to buy salmon | Epic | Completed | J14 | 2 days | — |
+| [014](014-epic-learn-to-buy-salmon.md) | Learn to buy salmon | Epic | Completed | J14 | 2.5 days | — |
 | [015](015-static-angular-app.md) | Scaffold the static Angular app and production build | Slice | Completed | J01 | 2 days | None |
 | [016](016-shell-brand-tokens.md) | Build the branded shell from the design tokens | Slice | Completed | J01 | 2 days | #015 |
 | [017](017-light-dark-theme.md) | Switch between light and dark themes | Slice | Completed | J01 | 1 day | #016 |
@@ -92,3 +92,10 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [051](051-sticker-check-while-loading.md) | Check a sticker price while the list loads | Slice | Completed | J02 | 1 day | #046 |
 | [052](052-refresh-catalog-2026-12-27.md) | Refresh the salmon prices on 2026-12-27 | Slice | Completed | n/a | 0.5 days | #049 |
 | [053](053-champion-parity.md) | Compare the real app with the champions | Slice | Completed | J01 | 0.5 days | #049 |
+| [054](054-one-clock-for-countdown-and-status.md) | Judge the countdown and stale prices by the same clock | Slice | Completed | J01 | 0.5 days | #053 |
+| [055](055-context-beside-every-price.md) | Say the condition, area and verification date wherever a price shows | Slice | Completed | J04 | 1 day | #054 |
+| [056](056-compare-from-the-list-and-explain-scores.md) | Compare from La Mia Lista and explain compared scores | Slice | Completed | J10 | 1 day | #055 |
+| [057](057-announce-sort-mark-italian-attribute-claims.md) | Announce sorting, mark Italian and attribute a retailer claim | Slice | Completed | J14 | 0.5 days | #056 |
+| [058](058-release-gate-runs-every-suite.md) | Run every suite and count every chunk in npm test | Slice | Completed | J01 | 0.5 days | #057 |
+| [059](059-assert-every-criterion-clause.md) | Assert the clauses no test checked | Slice | Completed | J01 | 1 day | #058 |
+| [060](060-proof-crop-licence-decision.md) | Decide how retailer proof images are licensed | Slice | Open | J04 | 0.5 days | #059 |

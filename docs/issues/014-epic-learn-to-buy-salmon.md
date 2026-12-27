@@ -1,6 +1,6 @@
 # 014 — Learn to buy salmon
 
-**Status:** Completed · **Type:** Epic · **Journey:** J14 · **Effort:** 2 days
+**Status:** Completed · **Type:** Epic · **Journey:** J14 · **Effort:** 2.5 days
 
 ## Goal
 
@@ -11,6 +11,7 @@ Value rank 14 of 14 in [journeys](../journeys.md).
 ## Issues
 
 - [x] [#045 — Publish the buyer's guide](045-buyer-guide.md) (B11, 2 days)
+- [x] [#057 — Announce sorting, mark Italian and attribute a retailer claim](057-announce-sort-mark-italian-attribute-claims.md) (0.5 days)
 
 ## Requirements
 
