@@ -1,0 +1,114 @@
+[
+  [
+    "01-tonights-catch",
+    "Tonight’s",
+    "catch",
+    "frontend/src/app/domain/hero.ts",
+    21,
+    26
+  ],
+  [
+    "02-read-the-board",
+    "Read the",
+    "board",
+    "frontend/src/app/domain/leaderboard.ts",
+    47,
+    52
+  ],
+  [
+    "03-fresh-figures",
+    "Fresh",
+    "figures",
+    "tools/catalog/build.ts",
+    10,
+    16
+  ],
+  [
+    "04-show-the-proof",
+    "Show the",
+    "proof",
+    "frontend/src/app/domain/offer-status.ts",
+    61,
+    65
+  ],
+  [
+    "05-pound-for-pound",
+    "Pound for",
+    "pound",
+    "frontend/src/app/domain/conversion.ts",
+    58,
+    65
+  ],
+  [
+    "06-plan-the-trip",
+    "Plan the",
+    "trip",
+    "frontend/src/app/domain/directions.ts",
+    5,
+    10
+  ],
+  [
+    "07-narrow-the-field",
+    "Narrow the",
+    "field",
+    "frontend/src/app/domain/filters.ts",
+    55,
+    63
+  ],
+  [
+    "08-inside-the-tray",
+    "Inside the",
+    "tray",
+    "frontend/src/app/domain/calculator.ts",
+    20,
+    24
+  ],
+  [
+    "09-beyond-the-price",
+    "Beyond the",
+    "price",
+    "frontend/src/app/domain/il-taglio.ts",
+    97,
+    101
+  ],
+  [
+    "10-side-by-side",
+    "Side by",
+    "side",
+    "frontend/src/app/domain/compare.ts",
+    27,
+    32
+  ],
+  [
+    "11-la-mia-lista",
+    "La Mia",
+    "Lista",
+    "frontend/src/app/shortlist/shortlist-store.ts",
+    71,
+    76
+  ],
+  [
+    "12-on-the-radar",
+    "On the",
+    "radar",
+    "frontend/src/app/domain/geo.ts",
+    27,
+    30
+  ],
+  [
+    "13-pass-it-along",
+    "Pass it",
+    "along",
+    "frontend/src/app/share/share-service.ts",
+    24,
+    29
+  ],
+  [
+    "14-at-the-counter",
+    "At the",
+    "counter",
+    "frontend/src/app/guide-page/guide.content.ts",
+    58,
+    61
+  ]
+]

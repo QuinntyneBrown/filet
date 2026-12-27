@@ -1,0 +1,30 @@
+:root {
+  background: #10252e;
+  color: #fff2dd;
+  font: 600 1rem system-ui;
+}
+body {
+  margin: 0;
+}
+section {
+  margin: auto;
+  width: min(100vw, 166vh);
+  position: relative;
+}
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 2vw;
+  padding: 1rem;
+}
+a {
+  color: inherit;
+}
+a[aria-current] {
+  color: #fa795d;
+}
