@@ -45,7 +45,7 @@ test('L2-032.6 an upcoming offer is listed only as starting soon, with no rank a
   const soon = dossier.offers('Starting soon').filter({ hasText: '113-122g' });
   await expect(soon).toContainText('Starts Dec 26');
   await expect(soon).toContainText('Not rated: the flyer has not started');
-  await expect(soon.getByTestId('rank')).toHaveCount(0);
+  await expect(dossier.rank(soon)).toHaveCount(0);
   await expect(dossier.section('Salmon offers here')).not.toContainText('Boxing Week)');
   await expect(dossier.offers('Salmon offers here').filter({ hasText: '113-122g' })).toHaveCount(0);
 });

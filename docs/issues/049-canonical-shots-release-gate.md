@@ -92,3 +92,13 @@ See [the definition of done](../definition-of-done.md).
 - Deployment and DNS are out of scope (`L2-037.4`).
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Progress (2026-12-26) — open
+
+Done:
+
+- `L2-057.3` (`frontend/e2e/specs/shots/structure.spec.ts`): failed on a raw selector in `flyer-time.spec.ts`, passes after moving it to the dossier object.
+- `L2-058.2` (`tools/build/tests/traceability.test.ts`): failed on `L2-053.3`, passes with its manual reason in `docs/reviews/manual-criteria.json`.
+- `L2-050.2` (`tools/build/tests/brand.test.ts`): passed first time; with one render removed it failed and named the file.
+
+Not done: `L2-057.1`, `.2`, `L2-058.3`, `.4`, `L2-036.2`, `L2-059.2`. Depends on #048.

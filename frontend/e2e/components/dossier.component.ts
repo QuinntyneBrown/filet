@@ -51,6 +51,15 @@ export class Dossier {
     return this.root().getByTestId('store-note');
   }
 
+  /** Every price figure in the drawer. */
+  amounts() {
+    return this.root().locator('.deal__amount');
+  }
+
+  rank(offer: ReturnType<Dossier['offers']>) {
+    return offer.getByTestId('rank');
+  }
+
   async close() {
     await this.closeButton().click();
   }

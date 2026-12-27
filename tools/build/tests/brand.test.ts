@@ -55,3 +55,30 @@ test('L2-050.1 shipped logos and icons are the recorded originals, byte for byte
     assert.ok(readFileSync(path.join(frontend, 'public/brand', file)).equals(original), `${file} differs from docs/assets`);
   }
 });
+
+// Traces to: L2-050
+test('L2-050.2 rounds 01 to 50 are recorded in full and every shot has its champion renders', () => {
+  const climb = path.join(root, 'docs/design-hill-climb');
+  const fields: [string, RegExp][] = [
+    ['critique', /^## .*Critique/m],
+    ['change', /^## .*Change/m],
+    ['MagicOS reference', /magicpatterns\.com\/os\/4QKLgrmmqXcN9Q9euLSFvN/],
+    ['scores', /^## .*Scores/m],
+    ['keep or revert verdict', /^## .*Verdict/m],
+  ];
+  const missing = Array.from({ length: 50 }, (_, i) => `round-${String(i + 1).padStart(2, '0')}.md`).flatMap((name) => {
+    const file = path.join(climb, 'iterations', name);
+    if (!existsSync(file)) return [`${name} is missing`];
+    const text = read(file);
+    return fields.filter(([, pattern]) => !pattern.test(text)).map(([field]) => `${name} has no ${field}`);
+  });
+  for (const shot of ['a', 'b', 'c', 'd-calculator', 'd-compare', 'd-lista', 'e', 'f-no-matches', 'f-loading', 'f-stale', 'f-load-error', 'f-focus']) {
+    for (const width of [1280, 360]) {
+      for (const theme of ['light', 'dark']) {
+        const render = `${shot}-${width}-${theme}.jpg`;
+        if (!existsSync(path.join(climb, 'renders', render))) missing.push(`${render} is missing`);
+      }
+    }
+  }
+  assert.deepEqual(missing, []);
+});

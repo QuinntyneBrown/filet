@@ -68,7 +68,7 @@ test('L2-021.3 a store without a verified price shows the audit note and no pric
   await expect(dossier.section('Salmon offers here')).toContainText('No verified price');
   await expect(dossier.section('Salmon offers here')).toContainText(freshco.auditNote);
   await expect(dossier.offers('Salmon offers here')).toHaveCount(0);
-  await expect(dossier.root().locator('.deal__amount')).toHaveCount(0);
+  await expect(dossier.amounts()).toHaveCount(0);
 });
 
 test('L2-021.4 unpublished hours say so and nothing is guessed', async ({ page }) => {
