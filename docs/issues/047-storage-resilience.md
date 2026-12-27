@@ -1,6 +1,6 @@
 # 047 — Work when device storage is blocked or full
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days · **Depends on:** #042
+**Status:** Completed · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days · **Depends on:** #042
 
 **Build step:** B12 Offline, error and focus states. **Epic:** [002 — Compare local prices](002-epic-compare-local-prices.md)
 
@@ -61,16 +61,23 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated  — N/A: L2-039 and L2-040 already cover it
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) — existing mocks and frames cover the states; no new design needed
+- [x] 4. HTML mocks match the design (UI) — N/A: mocks already exist
+- [x] 5. Design system updated (UI) — N/A: no new component style or token
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Result (2026-12-26)
+
+- RED against the previous production code: `L2-040.1`, `.2` and `.3` failed because no notice appeared.
+- `L2-039.1` is an audit and passed unchanged; with a seeded extra key (`filet.v1.sort`) it failed and named the key.
+- GREEN: `npx playwright test --config frontend/playwright.config.ts specs/storage specs/device-storage`.
+- The storage log line and notice shipped with #046, whose `L2-059.3` needs them.
