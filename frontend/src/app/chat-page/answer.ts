@@ -127,6 +127,7 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, chosen: U
       : intent === 'guide' ? topics.map(topic => topics.length > 1 ? `${topic.heading}: ${topic.intro}` : topic.intro).join(' ') || (query.species ? `The buyer’s guide doesn’t cover ${speciesName(query.species)} salmon. I can look for a price.` : SCOPE)
       : intent === 'scope' ? `${SCOPE} ${TRY}`
       : caution(query) + (bought ? budgetLead(query, bought, grams, stores) : pack && !bought ? `Yes. ${storeName(pack.store).name} sells a pack within $${query.limit!.dollars.toFixed(2)}.` : introduction(result.packs ? { ...query, state: 'frozen' } : query, result, cards, stores, lapsed))
+        + (query.fact && entries[0] ? ` ${describeOffer(entries[0], query.fact)}` : '')
         + (query.directions && entries[0] ? ` ${describeStore(entries[0].store, 'where')}` : '');
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing ? query.sides ? 'Try any salmon' : wayForward(query, ranked) : null;
@@ -222,6 +223,8 @@ function smallTalk({ social, topics }: Query, catalog: Catalog, ranked: Ranked[]
     case 'tax': return 'I show each price as the store advertises it and don’t work out tax.';
     case 'private': return 'This chat stays on this device. I measure from L5A 4E6 and don’t read your location.';
     case 'pack': return 'A pack price is for the whole pack, and the offer shows its weight. Ask for a single portion to see the smallest.';
+    case 'keepFrozen': return 'I don’t have sourced advice on keeping frozen salmon. Follow the date and directions on the pack.';
+    case 'kitchen': return 'I don’t have recipes or kitchen steps. I can find the price, the store and how much to buy.';
     case 'keepSmoked': return 'I don’t have sourced advice on keeping smoked salmon. Follow the date and directions on the pack.';
     case 'cooked': return 'I don’t have sourced advice on keeping cooked fish. For raw fish, ask how long it keeps.';
     case 'ending': {
@@ -271,7 +274,7 @@ function introduction(query: Query, result: Result, cards: Card[], stores: Store
     const gap = absent.length ? `I have no verified current price for ${absent.join(' or ')}. ` : '';
     const present = sides.find((_, i) => !result.missing?.includes(i));
     if (cards.length < 2) return gap + (cards.length ? leader(cards[0], { ...query, ...present }, stores) : '');
-    return gap + (query.nearer ? nearest(cards) : verdict(result, cards));
+    return gap + (query.nearer ? nearest(cards) : verdict(result, cards, query.margin));
   }
   // Past the last offer is the end of the list, not a missing price.
   if (query.skip !== undefined && result.total && cards.length < 2) return `That’s every current price I have for ${wanted(query, stores, relaxed)}.`;
@@ -305,7 +308,7 @@ function introduction(query: Query, result: Result, cards: Card[], stores: Store
   if (near) return near;
   if (query.intent === 'compare') {
     if (query.nearer && cards.length > 1) return nearest(cards);
-    return cards.length < 2 ? `I found just one current match for ${wanted(query, stores, relaxed)}.` : verdict(result, cards);
+    return cards.length < 2 ? `I found just one current match for ${wanted(query, stores, relaxed)}.` : verdict(result, cards, query.margin);
   }
   if (query.cheaper) return `Nothing cheaper. That’s still ${best}${query.storeId ? '' : `, at ${first.store}`}.`;
   if (result.packs) return `I found no ${wanted({ ...query, state: undefined }, stores)}${query.storeId ? '' : ' at the counter'}. ${leader(first, query, stores, relaxed)}`;
@@ -324,10 +327,15 @@ function nearest(cards: Card[]): string {
   return `${near.store} is the shortest drive, at ${near.distance}.`;
 }
 
-function verdict({ cheapestIds = [] }: Result, cards: Card[]): string {
+function verdict({ cheapestIds = [] }: Result, cards: Card[], margin = false): string {
   if (cheapestIds.length === cards.length) return 'These offers cost the same per 170 g serving, to the nearest cent.';
   // Two offers from one store are told apart by product.
   const byProduct = new Set(cards.map(card => card.store)).size < cards.length;
   const winners = cards.filter(card => cheapestIds.includes(card.id)).map(card => byProduct ? card.product : card.store);
+  if (margin && cards.length === 2) {
+    // The two estimates are on screen, so the difference is taken from what the shopper can see.
+    const [low, high] = cards.map(card => Number(card.estimate.replace(/[$,]/g, ''))).sort((x, y) => x - y);
+    return `${winners[0]} costs $${(high - low).toFixed(2)} less for the amount shown.`;
+  }
   return `${list(winners)} ${winners.length > 1 ? 'share' : 'has'} the ${cards.length > 2 ? 'lowest' : 'lower'} cost per 170 g serving.`;
 }

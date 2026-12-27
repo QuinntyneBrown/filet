@@ -33,3 +33,9 @@ The browser suite uses the static Angular build with the recorded Dec 24 catalog
 | L2-061.14 | Dec 27 | Ask about frozen salmon, then “cheapest”; ask how fresh differs from frozen, then “which is cheaper” | The lowest frozen price; the two compared |
 | L2-061.14 | Dec 27 | Ask how long smoked salmon lasts | No raw fish advice; a pointer to the pack |
 | L2-061.13 | Dec 27 | Compare two stores, then “for smoked salmon” | The same two stores, for smoked salmon |
+| L2-061.14 | Dec 27 | Ask how to store fresh salmon, store frozen salmon, or which sauce to use | Health Canada’s advice for raw fish; no sourced advice for frozen; no recipes |
+| L2-061.13 | Dec 27 | Compare two stores, then “by how much” | The difference between the two costs shown |
+| L2-061.12 | Dec 27 | Ask for coho, then “whatever is cheapest then”; ask when a price was checked | The lowest price for any species; the date it was verified |
+| L2-061.11 | Dec 27 | Ask for “two salmon steaks” or “kg to lb” | Two servings; the price per pound |
+| L2-061.12 | Dec 27 | Open with “the second cheapest salmon”, or ask for a cheaper store than Metro | The second offer; the lowest price anywhere |
+| L2-061.12 | Dec 27 | Ask when A1’s price ends | Its price and its end date |

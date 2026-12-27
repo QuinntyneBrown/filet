@@ -1143,3 +1143,54 @@ test('L2-061.12 “nothing cheaper” is never said of the closest store', async
     ['How much for 2 single portions?', 'lowest price I found for portions. Two servings'],
   ]);
 });
+
+// Traces to: L2-061.14
+test('L2-061.14 storage and kitchen questions never get a price', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Cheapest fresh salmon', 'lowest price I found for fresh salmon'],
+    ['How do I store fresh salmon?', 'Cook raw fish within two to three days'],
+    ['Should I freeze salmon portions?', 'Cook raw fish within two to three days'],
+    ['How do I store frozen salmon?', 'don’t have sourced advice on keeping frozen salmon'],
+    ['Can I refreeze salmon?', 'don’t have sourced advice on keeping frozen salmon'],
+    ['What sauce goes with salmon?', 'don’t have recipes'],
+    ['How do I prepare salmon?', '70°C'],
+    ['for 2 people', 'lowest price I found for fresh salmon. Two servings'],
+  ]);
+  await chat.open();
+  await converse(chat, [
+    ['Which store has frozen salmon?', 'lowest price I found for frozen salmon'],
+    ['What do stores charge for fresh salmon?', 'lowest price I found for fresh salmon'],
+  ]);
+});
+
+const PLAIN: [string, [string, string][]][] = [
+  ['a gap can lead to whatever is cheapest', [['Where could I pick up some coho?', 'coho'], ['whatever is cheapest then', 'has the lowest salmon price'], ['is it far', 'km drive from L5A 4E6'], ['thanks a bunch', 'You’re welcome']]],
+  ['whatever is cheapest still means one portion', [['Where can I buy Coho single portion for the best price now', 'coho'], ['whatever is cheapest then', 'lowest price I found for portions']]],
+  ['cooked fish never gets advice for raw fish', [['How do I store cooked salmon?', 'don’t have sourced advice on keeping cooked fish'], ['How long does cooked salmon last?', 'don’t have sourced advice on keeping cooked fish'], ['Can I freeze cooked salmon?', 'don’t have sourced advice on keeping cooked fish'], ['How do I know when salmon is cooked?', '70°C']]],
+  ['a comparison gives the difference', [['Is Metro cheaper than Loblaws?', 'lower cost per 170 g serving'], ['by how much', 'less for the amount shown'], ['which is closer', 'Metro is the shortest drive']]],
+  ['any more moves on', [['Show me fresh fillets', 'lowest price I found for fresh fillets'], ['any more', 'is next, at']]],
+  ['a question about the check is not about the end date', [['Cheapest salmon', 'lowest salmon price'], ['when was this price checked', 'Verified on'], ['How sure are you about the prices?', 'Each price carries the date it was checked'], ['ok bye', 'Ciao']]],
+  ['a serving size needs no search', [['How many grams per person?', 'I count 170 g']]],
+  ['a number of steaks is a number to serve', [['Two salmon steaks', 'lowest price I found for steaks. Two servings'], ['hrs', 'lists its hours as']]],
+  ['wild or farmed is not a price gap', [['Is coho wild?', 'doesn’t cover wild and farmed'], ['where can I get it', 'verified current coho price']]],
+  ['health is not judged', [['Which salmon is the healthiest?', 'I can’t judge that']]],
+  ['the best way to store it is advice', [['What’s the best way to store salmon?', 'Cook raw fish within two to three days']]],
+  ['the second cheapest can come first', [['What is the second cheapest salmon?', 'is next, at'], ['what is the next one', 'is next, at']]],
+  ['a cheaper store than Metro is not Metro', [['Is there a cheaper store than Metro?', 'A1 Cash + Carry has the lowest salmon price']]],
+  ['a store’s price keeps the fact asked for', [['When does the A1 price end?', 'price runs through'], ['how much for 2', 'Two servings']]],
+  ['a store with no price is not kept', [['Do you check Costco?', 'at Costco'], ['cheapest salmon', 'A1 Cash + Carry has the lowest salmon price']]],
+  ['two of them and the packs they take', [['What does a salmon portion cost?', 'lowest price I found for portions'], ['two of them', 'lowest price I found for portions. Two servings'], ['how many packs', 'whole packs']]],
+  ['one word and a unit are enough', [['cheapest', 'lowest salmon price'], ['kg to lb', '/lb']]],
+];
+for (const [title, turns] of PLAIN) {
+  // Traces to: L2-061.11, L2-061.12, L2-061.13, L2-061.14
+  test(`L2-061.14 plain words: ${title}`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await page.clock.setFixedTime(dec27);
+    await chat.open();
+    await converse(chat, turns);
+  });
+}
