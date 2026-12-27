@@ -39,3 +39,6 @@ The browser suite uses the static Angular build with the recorded Dec 24 catalog
 | L2-061.11 | Dec 27 | Ask for “two salmon steaks” or “kg to lb” | Two servings; the price per pound |
 | L2-061.12 | Dec 27 | Open with “the second cheapest salmon”, or ask for a cheaper store than Metro | The second offer; the lowest price anywhere |
 | L2-061.12 | Dec 27 | Ask when A1’s price ends | Its price and its end date |
+| L2-061.12 | Dec 27 | After an offer, say “others”, “not Metro”, “is it close”, “valid until” or “is that the cheapest” | The next offer; the next offer; the drive; the end date; that nothing is cheaper |
+| L2-061.11 | Dec 27 | After an offer for 2, say “x4”, then “double it”; say “for a family” | Four servings, then eight; a question about how many |
+| L2-061.14 | Dec 27 | With a smoked pack on screen, ask “how do I freeze it” | No raw fish advice; a pointer to the pack |

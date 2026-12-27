@@ -13,6 +13,10 @@ export interface Result {
   relaxed?: boolean;
   /** Only frozen packs were left to search, though the shopper did not ask for frozen. */
   packs?: boolean;
+  /** Where the first offer from a store not yet shown starts. */
+  moved?: Pick<Query, 'intent' | 'skip'>;
+  /** No store beyond those already shown has a current offer. */
+  alone?: boolean;
   /** Which sides of a comparison have no current offer. */
   missing?: number[];
 }
@@ -65,20 +69,46 @@ export class SalmonReader {
       return { ...await this.compare(entries, found[0].stale, signal), missing, total: entries.length };
     }
     const input = { ...filters, limit: 2, offset: query.skip, order: intent === 'closest' ? 'drive' : 'price' };
-    let found = await this.search(single ? { ...input, cut: 'portion' } : input, signal);
+    let used: object = single ? { ...input, cut: 'portion' } : input;
+    let found = await this.search(used, signal);
     // Frozen packs are filed by pack, whatever the cut inside, so “frozen fillets” has to look past the cut.
     let relaxed = !found.total && (!!single || (state === 'frozen' && (cut === 'fillet' || cut === 'portion')));
-    if (relaxed) found = await this.search({ ...input, cut: undefined }, signal);
+    if (relaxed) found = await this.search(used = { ...input, cut: undefined }, signal);
     // The same goes for “wild fillets”, where the only ones on sale may be in a frozen pack.
     let packs = false;
     if (!found.total && !relaxed && !state && (cut === 'fillet' || cut === 'portion')) {
-      const frozen = await this.search({ ...input, cut: undefined, state: 'frozen' }, signal);
+      const inPacks = { ...input, cut: undefined, state: 'frozen' };
+      const frozen = await this.search(inPacks, signal);
       packs = relaxed = frozen.total > 0;
-      if (packs) found = frozen;
+      if (packs) {
+        found = frozen;
+        used = inPacks;
+      }
+    }
+    if (query.away && !found.stale) {
+      const named = query.away === true ? undefined : query.away;
+      const next = await this.otherStore(used, named ? -1 : query.skip ?? 0, named, signal);
+      if (next === undefined) return { ids: shown.slice(-1), stale: false, total: found.total, relaxed, packs, alone: true, moved: { intent: 'price', skip: undefined } };
+      if (!next) return { ids: found.ids.slice(0, 1), stale: false, total: found.total, relaxed, packs, moved: { intent: 'price', skip: undefined } };
+      const page = await this.search({ ...used, offset: next - 1 }, signal);
+      return { ...await this.compare(page.entries, page.stale, signal), total: page.total, relaxed, packs, moved: { intent: 'compare', skip: next - 1 } };
     }
     const { ids, stale, total } = found;
     if (intent !== 'compare') return { ids: ids.slice(0, 1), stale, total, relaxed, packs };
     return { ...await this.compare(found.entries, stale, signal), total, relaxed, packs };
+  }
+
+  /** The place of the first offer after `at` from a store that the offers up to `at` did not name. */
+  private async otherStore(filters: object, at: number, named: string | undefined, signal: AbortSignal): Promise<number | undefined> {
+    const seen = new Set(named ? [named] : []);
+    for (let offset = 0; ; offset += 10) {
+      const { entries, total } = await this.search({ ...filters, limit: 10, offset }, signal);
+      for (const [i, { store }] of entries.entries()) {
+        if (offset + i <= at) seen.add(store.id);
+        else if (!seen.has(store.id)) return offset + i;
+      }
+      if (offset + 10 >= total) return undefined;
+    }
   }
 
   private async compare(entries: Ranked[], stale: boolean, signal: AbortSignal): Promise<Omit<Result, 'total'>> {

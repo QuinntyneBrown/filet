@@ -5,6 +5,7 @@ import {
 } from '../domain/filters';
 import { TOPICS } from '../guide-page/guide.content';
 import type { Unit } from '../units/unit-store';
+import { plainly } from './follow-ups';
 import { about, social, type About, type Social } from './talk';
 
 /** One of two or three things to set side by side. */
@@ -54,6 +55,8 @@ export interface Query {
   walking?: boolean;
   /** Offers already shown, when the shopper asks for the next one. */
   skip?: number;
+  /** Move past every offer from the stores already shown, or from the store the shopper had named. */
+  away?: true | string;
   /** The store or species priced just before this one, for “which is cheaper?”. */
   rival?: Side;
   /** The closest store is still the subject while the shopper asks about it. */
@@ -65,7 +68,7 @@ export interface Query {
 }
 
 /** What the last answer showed, for “there” and “it”. */
-export interface Shown { storeId?: string; offers: boolean; /** The last answer was a portion pack for one. */ portion?: boolean }
+export interface Shown { storeId?: string; offers: boolean; /** The last answer was a portion pack for one. */ portion?: boolean; /** The last search found no current price. */ gap?: boolean; /** How the offer on screen is sold. */ state?: State }
 
 type Preference = 'species' | 'cut' | 'state' | 'harvest';
 export type Plan = Pick<Query, 'intent' | 'people' | 'maxKm' | 'topic'> & {
@@ -278,11 +281,41 @@ function carried(previous?: Query): Partial<Query> {
   return Object.fromEntries(Object.entries(kept).filter(([, value]) => value !== undefined));
 }
 
+// A question that names its own subject. Words such as “it”, “there” or “another” point back, and so does a comparison with no other side.
+const OPENS = /^(?:where|which|who|what|how (?:much|far)|is|are|do|does|can|could|i|we|show|find|get|compare|cheap(?:est)?|closest|nearest|best|lowest)\b/;
+const POINTS_BACK = /^(?:and|or|but|ok|okay|so|only|just|what about|how about)\b|\b(?:it|its|that|those|these|them|they|instead|else|other|others|another|next|too|again|one|ones)\b|(?<!^(?:is|are) )\bthere\b/;
+function complete(text: string, stores: Store[]): boolean {
+  const words = text.toLowerCase().trim().replace(/^(?:hi|hey|hello|good (?:morning|afternoon|evening))(?: there)?[,.!\s]+/, '');
+  const length = words.split(/\s+/).length;
+  if (length < 3 || POINTS_BACK.test(words) || (/\b(?:cheaper|closer|nearer)\b/.test(words) && !/\b(?:than|or)\b/.test(words))) return false;
+  if (/\bsalmon\b/.test(words)) return OPENS.test(words) || length > 3;
+  if (!OPENS.test(words)) return false;
+  return speciesIn(words).length > 0 || (['fillet', 'steak', 'portion'] as const).some(cut => cutTerms[cut].test(words))
+    || /\b(?:deals?|on sale|specials?)\b/.test(words) || /^what (?:can|could|will|would)\b.*\b(?:get|buy)\b.*\$ ?\d/.test(words) || (/^(?:can you |could you )?compare\b/.test(words) && namedStores(words, stores).length > 1);
+}
+
+/** A complete question starts a new search for as many people as before. Anything shorter builds on the last answer. */
 export function shoppingQuery(text: string, stores: Store[], previous?: Query, plan?: Plan, shown: Shown = { offers: false }): Query {
+  if (previous && complete(text, stores)) {
+    const { people, weight } = previous;
+    const anew = understand(text, stores, { intent: 'price', ...(people && { people }), ...(weight && { weight }) }, plan, shown);
+    if (['price', 'closest', 'compare'].includes(anew.intent)) {
+      // “Under $20” is for a pack, or for the people named beside it, not for those in an earlier question.
+      return anew.limit && !anew.limit.per ? understand(text, stores, { intent: 'price' }, plan, shown) : anew;
+    }
+  }
+  return understand(text, stores, previous, plan, shown);
+}
+
+function understand(text: string, stores: Store[], previous: Query | undefined, plan: Plan | undefined, shown: Shown): Query {
   let said = text.toLowerCase().replace(/^(?:(?:hi|hey|hello|ask)[\s,]+)?filet(?:\.to)?\b[,:!]?/, '').trim()
     .replace(/^(?:hi|hey|hello)(?: there)?[,.!]+\s+(?=\w)/, '');
   for (const [wrong, right] of MISSPELT) said = said.replace(wrong, right);
   for (const [not, instead] of OPPOSITE) said = said.replace(not, instead);
+  said = plainly(said, previous, shown);
+  // “Not Metro” moves on from Metro.
+  if (shown.offers && /^(not|anywhere but|except|besides|other than) /.test(said) && namedStores(said, stores)[0] === shown.storeId) said = 'another store';
+  if (previous && said === 'start over') return { intent: 'scope', social: 'restart' };
   const read = measures(said);
   const { words, limit, unit } = read;
   const allSpecies = speciesIn(words);
@@ -321,13 +354,18 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   // “How long is that good for?” under a price is about the price. “How long is it good for?” is about the fish.
   const factual = (called.length > 0 && aboutWhat === 'hours') || (shown.offers && previous?.intent !== 'scope' && /^(and )?how long is (that|this) (price |deal )?good\b/.test(words)) || (shown.offers && previous?.intent !== 'guide' && aboutWhat === 'kind' && /\b(it|that|this)\b/.test(words));
   // “How long?” goes on from the storage advice.
-  const talk = factual ? undefined : previous?.intent === 'guide' && /^(so )?(is|are) (it|they|that) .*\b(wild|farmed|farm[- ]raised)\b/.test(words) ? 'raised'
+  const chat = factual ? undefined : previous?.intent === 'guide' && /^(so )?(is|are) (it|they|that) .*\b(wild|farmed|farm[- ]raised)\b/.test(words) ? 'raised'
     : previous?.social === 'store' && /^(for )?how long[\s?.!]*$/.test(words) ? 'store' : social(said, salmon || !!named);
+  // “How do I freeze it?” is about the pack on screen, and raw fish advice does not fit every pack.
+  const kept = shown.offers ? shown.state : shown.gap ? previous?.state : undefined;
+  const talk = chat === 'store' && !state && /\b(it|this|that|them|these)\b/.test(words)
+    ? kept === 'smoked' ? 'keepSmoked' : kept === 'frozen' ? 'keepFrozen' : chat : chat;
   const buying = /\b(expensive|pricey|too much|totals?|deliver|delivery|delivered|price|prices|priced|cost|costs|buy|shop|shopping|deals?|cheap|cheaper|cheapest|best|bargain|offers?|sale|sales|flyers?|specials?|sells?|sold|stock|carry|carries|how much|how many pack(?:et|age)?s|purchase|pick up|get|for less)\b/.test(words) || !!limit;
   const differs = /\b(differences?|different|better|healthier|tastier)\b/.test(words) && !/\bbetter (price|deal|offer)\b|\b(price|cost)\b/.test(words);
   if (!talk && (/^(but )?why\b/.test(words) || /^(really|seriously|nothing|none)\b/.test(words)) && !shown.offers && previous) return { ...query, social: 'gap' };
   const offered = talk === 'kinds' && !called.length && /\b(can i (buy|get)|do you (sell|carry|have))\b/.test(words);
-  const reply = talk && !(buying && ((talk === 'kinds' && !offered) || (talk === 'store' && !/\b(way to|how (do|should|can) i) (store|keep|freeze)\b/.test(words)) || talk === 'harvest' || (talk === 'cook' && /\b(price|cheap|cheaper|cheapest|cost|buy|deals?|where)\b/.test(words) && !/\bhow (do|to|should|long)\b/.test(words))));
+  const priced = talk === 'harvest' && /^(can you |please )?compare\b/.test(words) && !differs;
+  const reply = talk && !priced && !(buying && ((talk === 'kinds' && !offered) || (talk === 'store' && !/\b(way to|how (do|should|can) i) (store|keep|freeze)\b/.test(words)) || talk === 'harvest' || (talk === 'cook' && /\b(price|cheap|cheaper|cheapest|cost|buy|deals?|where)\b/.test(words) && !/\bhow (do|to|should|long)\b/.test(words))));
   if (aboutWhat === 'why' && called.length) return { ...query, social: 'rank', aboutStore: called[0] };
   // “I don’t like Atlantic” leaves the other species with a current price.
   if (named && /\b(don['’]?t (like|want|eat)|hate|except|besides|other than|anything but)\b/.test(words)) {
@@ -428,7 +466,8 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   // The top two stay side by side while the shopper asks about them.
   if (previous?.intent === 'compare' && !previous.sides && !salmon && !named && !cut && !state && !harvest && !store && !limit && !widen && !radius && !another) {
     if (/\bwhich\b.*\b(closer|nearer)\b/.test(words)) Object.assign(query, { intent: 'compare', nearer: true });
-    else if ((people || weight) && previous.skip === undefined) query.intent = 'compare';
+    // After “next”, the amount is for the offer just named.
+    else if (people || weight || (unit && previous.skip !== undefined)) Object.assign(query, { intent: 'compare', skip: previous.skip });
   }
   if (words === 'check again') query.intent = 'price';
   if (query.intent === 'scope') return query;
@@ -469,26 +508,35 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   if (reach) query.directions = true;
   // Facts and small talk in between keep the place in the list.
   if (moving) query.skip = second || previous?.skip === undefined ? 0 : previous.skip + 1;
-  else if (!query.nearer) delete query.skip;
+  else if (!query.nearer && !(previous?.intent === 'compare' && query.intent === 'compare' && (people || weight || unit))) delete query.skip;
+  if (moving && said === 'another store') query.away = previous?.storeId ?? true;
   if (limit) query.limit = limit;
   if (unit) query.unit = unit;
   else if (query.limit?.per) query.unit = query.limit.per;
   if (/\bany price\b/.test(words)) delete query.limit;
-  if (/\b(cheaper|expensive|pricey|too much)\b/.test(words) && previous) query.cheaper = true;
+  if (/\b(cheaper|expensive|pricey|too much)\b/.test(words) && previous) {
+    query.cheaper = true;
+    // Cheaper than a named store’s price means looking at the others too.
+    if (!store && previous.storeId) delete query.storeId;
+  }
   if (/\bdeliver(y|ed|s)?\b/.test(words)) query.delivery = true;
 
   // “Where is the cheapest salmon?” is a new question. “And frozen?” is not.
   const fresh = salmon && !named && !/\b(it|that|those|them|instead)\b/.test(words);
   if (fresh) {
     delete query.species;
-    if (!limit) delete query.limit;
+    // “Fresh salmon” after “I have $25” still has $25 to spend.
+    if (!limit && (buying || words.split(' ').length > 3)) delete query.limit;
   }
   if (range) {
     for (const key of ['species', 'cut', 'state', 'harvest', 'single', 'limit'] as const) delete query[key];
     if (!unit) delete query.unit;
   }
-  if (fresh && (buying || /\b(have|has|find|any)\b/.test(words)) && query.intent === 'price' && !cut && !state && !harvest && !single) {
-    for (const key of ['cut', 'state', 'harvest', 'single'] as const) delete query[key];
+  // A complete question keeps only what it names. “Wild” from an earlier one would hide the smoked salmon on sale.
+  if (fresh && (buying || /\b(have|has|find|any|compare)\b/.test(words)) && (query.intent === 'price' || query.intent === 'compare') && !another) {
+    if (!cut && !single) for (const key of ['cut', 'single'] as const) delete query[key];
+    if (!state) delete query.state;
+    if (!harvest) delete query.harvest;
   }
   if (!store && buying && /\b(where|which store|what store|who has|near me)\b/.test(words)) delete query.storeId;
 
@@ -585,7 +633,9 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
   const margin = !!previous?.sides && /^(ok |and |so )?(by )?how much( (cheaper|less|more|closer|of a difference))?[\s?.!]*$/.test(words) && /\b(by|cheaper|less|more|difference)\b/.test(words);
   const rivals = !previous?.sides && previous?.rival && /\bwhich( one)?( is|['’]?s)? (cheaper|closer|nearer|better value)\b|\bcompare (them|those|the two)\b/.test(words)
     ? [previous.rival, 'storeId' in previous.rival ? { storeId: previous.storeId! } : { species: previous.species! }] : undefined;
-  const again = rivals ? rivals : margin ? previous?.sides : refined ? previous?.sides : resized && !named && !cut && !state && !harvest && !called.length ? previous.sides : !named && !cut && !state && !harvest && !called.length && (/\b(which|them|those|these|again|either|difference)\b/.test(words) || /^(ok |and )?(the )?(closest|nearest|cheapest)( one)?[\s?.!]*$/.test(words))
+  // “Per lb”, “total” and “say that again” repeat the comparison.
+  const repeated = !!previous?.sides && !salmon && !another && (unit && words.split(' ').length < 5 || /^(ok |and |so )?(how much (is|are|for) (it|that|they)|how much each|(the )?totals?( price)?|how much (would|will|do) (i|we) pay)[\s?.!]*$/.test(words));
+  const again = rivals ? rivals : repeated && !named && !called.length ? previous?.sides : margin ? previous?.sides : refined ? previous?.sides : resized && !named && !cut && !state && !harvest && !called.length ? previous.sides : !named && !cut && !state && !harvest && !called.length && (/\b(which|them|those|these|again|either|difference)\b/.test(words) || /^(ok |and )?(the )?(closest|nearest|cheapest)( one)?[\s?.!]*$/.test(words))
     ? previous?.sides ?? previous?.topics?.map(id => ({ species: id as SpeciesChoice })) : undefined;
   const sides: Side[] = again ? again : bothHarvests ? [{ harvest: 'wild' }, { harvest: 'farmed' }] : allSpecies.length > 1 ? allSpecies.map(species => ({ species }))
     : bothStates ? states.map(value => ({ state: value }))
@@ -613,6 +663,6 @@ export function shoppingQuery(text: string, stores: Store[], previous?: Query, p
     else if (named && previous?.species && previous.species !== named) query.rival = { species: previous.species };
   }
   // “Nothing cheaper” is only true of the same search, and never of the closest store.
-  if (query.cheaper && (previous?.intent === 'closest' || previous?.near || /^which\b/.test(words) || (['species', 'cut', 'state', 'harvest', 'storeId', 'maxKm'] as const).some(key => query[key] !== previous?.[key]))) delete query.cheaper;
+  if (query.cheaper && (previous?.sides || previous?.intent === 'closest' || previous?.near || /^which\b/.test(words) || (['species', 'cut', 'state', 'harvest', 'storeId', 'maxKm'] as const).some(key => query[key] !== previous?.[key]))) delete query.cheaper;
   return query;
 }

@@ -4,7 +4,7 @@ import { AT_HOME, TOPICS } from '../guide-page/guide.content';
 
 export type About = 'why' | 'where' | 'hours' | 'ends' | 'kind' | 'proof' | 'age';
 export type Social = 'hello' | 'thanks' | 'bye' | 'help' | 'cook' | 'store' | 'raw' | 'harvest' | 'other' | 'ok' | 'thaw' | 'when' | 'ask' | 'gap' | 'judge' | 'rank' | 'score' | 'units' | 'open' | 'flyers' | 'sources' | 'kinds' | 'stores'
-  | 'bot' | 'order' | 'taste' | 'fresh' | 'either' | 'ending' | 'which' | 'cooked' | 'cuts' | 'tax' | 'private' | 'pack' | 'atRisk' | 'smokedRisk' | 'serving' | 'english' | 'raised' | 'keepSmoked' | 'keepFrozen' | 'kitchen';
+  | 'bot' | 'order' | 'taste' | 'fresh' | 'either' | 'ending' | 'which' | 'cooked' | 'cuts' | 'tax' | 'private' | 'pack' | 'atRisk' | 'smokedRisk' | 'serving' | 'english' | 'raised' | 'keepSmoked' | 'keepFrozen' | 'kitchen' | 'restart' | 'howMany';
 
 const only = (words: string) => new RegExp(`^(?:${words})(?: (?:filet|there|so much|very much|a lot|a bunch|a million|for (?:your|the|all your) help|again|then))*[\\s.!?,]*$`);
 const SMALL_TALK: [Social, RegExp][] = [
@@ -20,6 +20,7 @@ const TOPICAL: [Social, RegExp][] = [
   ['keepFrozen', /\brefreez|\bfreez\w* (it |salmon |fish )?again\b|\bhow long\b.*\bfreezer\b|^(?=.*\bfrozen\b)(?!.*\b(price|sale|deal)\b).*\b(how long (does|do|will|can|is)|(do|does|should|can|to) (i |you )?(store|keep)|storing)\b/],
   ['smokedRisk', /^(?=.*\b(pregnant|pregnancy|immune)\b).*\b(smoked|lox)\b/],
   ['atRisk', /\b(pregnant|pregnancy|immune)\b/],
+  ['howMany', /^how many people$/],
   ['serving', /\bhow many (people|servings|portions)\b.*\b(feed|feeds|serve|serves|make|makes|is|in)\b|\bhow (much|many)( salmon| fish| grams?| g| ounces?| oz)? (do i need |should i (buy|get) )?(per|for (each|one)|for a) person\b|\b(portion|serving) size\b|\bhow (big|much) is (a|one) (portion|serving)\b/],
   ['english', /\bspeak (french|italian|spanish|english|\w+ese|punjabi|hindi|polish|arabic|urdu)\b/],
   ['ending', /^(?!.*\b(it|that|this price|this deal|time|date|day|when|did|has)\b).*\b(what|which|any|anything|deals?|sales?|prices?)\b.*\b(ends?|ending|expires?|expiring)\b|^anything (good )?(until|till)\b/],
@@ -88,7 +89,7 @@ export function about(words: string, subject: boolean): About | undefined {
   return undefined;
 }
 
-const OTHERWISE = /^(so |ok )?(show me |find me |got )?(any |what )?(alternatives?|(something|anything|what) else( is there| do you have| can i (get|buy))?|other options?|(any )?other (fish|salmon|species|kinds?)|(is there |do you have )?(anything|something) (similar|like (it|that))|else)( then| please)?[\s?.!]*$/i;
+const OTHERWISE = /^(so |ok )?(show me |find me |got )?(any |what )?(alternatives?|(something|anything|what) else( is there| is available| available| do you have| have you got| can i (get|buy))?|(the )?others|other options?|(any )?other (fish|salmon|species|kinds?)|(is there |do you have )?(anything|something) (similar|like (it|that))|else)( then| please)?[\s?.!]*$/i;
 const YES = /^(yes|yeah|yep|yup|sure|please|yes please|go ahead|do it|let['’]s do it|sounds good|ok do it)[\s.!]*$/i;
 /** A plain yes accepts the step the last answer offered. After a gap, so does asking for something else. */
 export const accepts = (text: string, gap: boolean) => YES.test(text.trim()) || (gap && OTHERWISE.test(text.trim()));

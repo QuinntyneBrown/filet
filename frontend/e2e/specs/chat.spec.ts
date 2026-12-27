@@ -1194,3 +1194,161 @@ for (const [title, turns] of PLAIN) {
     await converse(chat, turns);
   });
 }
+
+// One reply is expected of every phrase in a group.
+const SHORT: [string, RegExp, string[]][] = [
+  ['the next offer', /is next, at/, ['what is second', 'what comes next', 'what else is there', 'others', 'other stores', 'where else can I get it', 'show more', 'keep going', 'a different store', 'skip that one', 'not Metro']],
+  ['whether it is the lowest', /Nothing cheaper/, ['is that the cheapest', 'is this the lowest', 'can you do better', 'lower']],
+  ['the way there', /km drive from L5A 4E6, about/, ['is it close', 'how close is it', 'how many km', 'how long does it take', 'map', 'what street', 'store name', 'what’s their number', 'can I walk there']],
+  ['the hours', /lists its hours as/, ['when do they shut', 'is it open tomorrow', 'open tomorrow?']],
+  ['the end date', /price runs through|no published end date/, ['valid until', 'expiry', 'is the price current']],
+  ['the pack', /sells it as/, ['what country', 'what size is it', 'how many in a pack']],
+  ['a question for the store', /ask the store directly/, ['can I reserve it', 'do they take credit cards', 'is there parking', 'can they slice it']],
+  ['no judgement', /can’t judge that/, ['would you recommend it', 'is it safe']],
+  ['no raw fish advice for a smoked pack', /don’t have sourced advice on keeping smoked salmon/, ['how do I freeze it', 'how long does it keep']],
+  ['a short word back', /Anything else\?|How many people\?|New chat|Verified on/, ['lovely', 'that’s wrong', 'for a family', 'double it', 'start over']],
+];
+for (const [reply, expected, asked] of SHORT) {
+  // Traces to: L2-061.11, L2-061.12, L2-061.14
+  test(`L2-061.12 short follow-ups give ${reply}`, async ({ page }) => {
+    const chat = new ChatPage(page);
+    await page.clock.setFixedTime(dec27);
+    for (const question of asked) {
+      await chat.open();
+      await chat.ask('Cheapest smoked salmon');
+      await expect(chat.latest()).toContainText('lowest price I found for smoked salmon');
+      await chat.ask(question);
+      await expect(chat.replies(), question).toHaveCount(2);
+      await expect(chat.latest(), question).toContainText(expected);
+    }
+  });
+}
+
+// Traces to: L2-061.11
+test('L2-061.11 an amount can be multiplied, and a budget is kept', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Fresh salmon for 2 people', 'Two servings'],
+    ['x4', 'Four servings'],
+    ['double it', 'Eight servings'],
+    ['How much is 500 g of fresh salmon?', '500 g costs'],
+    ['double it', '1000 g costs'],
+  ]);
+  await chat.open();
+  await converse(chat, [['I have $25', '$25.00'], ['fresh salmon', '$25.00']]);
+});
+
+// Traces to: L2-061.11, L2-061.12
+test('L2-061.12 short follow-ups keep a comparison and a price gap', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  const after = async (opener: string, opened: string, asked: [string, string][]) => {
+    for (const [question, expected] of asked) {
+      await chat.open();
+      await converse(chat, [[opener, opened], [question, expected]]);
+    }
+  };
+  await after('Compare Metro and Loblaws for fresh salmon', 'lower cost per 170 g serving', [
+    ['is that the cheapest', 'has the lowest price I found for fresh salmon'],
+    ['per lb', 'lower cost per 170 g serving'],
+    ['say that again', 'lower cost per 170 g serving'],
+    ['total', 'lower cost per 170 g serving'],
+  ]);
+  const gap = 'verified current steelhead price';
+  await after('Where can I buy steelhead', gap, [
+    ['other stores', gap], ['keep going', gap], ['can you do better', gap], ['what', gap], ['valid until', gap], ['that’s wrong', gap],
+    ['others', 'has the lowest salmon price'], ['what else have you got', 'has the lowest salmon price'],
+    ['map', 'Which store?'], ['when do they shut', 'Which store?'], ['is it open tomorrow', 'Which store?'], ['double it', 'How many people?'], ['is it safe', 'can’t judge that'],
+  ]);
+});
+
+// Traces to: L2-061.12
+test('L2-061.12 a different store is never the store on screen', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  // Food Basics has the two lowest wild prices, so the next offer is not a different store.
+  for (const words of ['a different store', 'other stores', 'who else has it', 'not Food Basics']) {
+    await chat.open();
+    await converse(chat, [
+      ['Cheapest wild salmon', 'Food Basics & Pharmacy has the lowest price'],
+      [words, 'Metro is next, at'],
+      ['address', 'Metro is at'],
+    ]);
+  }
+  await chat.open();
+  await converse(chat, [
+    ['Does Loblaws have portions?', 'At Loblaws'],
+    ['who else has it', 'Real Canadian Superstore has the lowest price I found for portions'],
+    ['Where can I buy salmon steaks?', 'Angelo'],
+    ['another store', 'No other store I check has a current price for steaks'],
+  ]);
+});
+
+// Traces to: L2-061.11, L2-061.12
+test('L2-061.12 cheaper looks past the named store, and an amount stays with the offer shown', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['How much are portions at Loblaws?', 'At Loblaws'],
+    ['is there a cheaper one', 'Real Canadian Superstore has the lowest price I found for portions'],
+  ]);
+  await chat.open();
+  await converse(chat, [
+    ['Cheapest smoked salmon', 'Metro has the lowest price'],
+    ['skip that one', 'Marché Adonis is next, at'],
+    ['for 2 people', 'Marché Adonis is next, at'],
+    ['how far', 'Marché Adonis is at'],
+  ]);
+  await chat.open();
+  await converse(chat, [['Compare wild and farmed salmon', 'lower cost per 170 g serving'], ['by how much', 'less for the amount shown']]);
+});
+
+// Traces to: L2-061.11, L2-061.14
+test('L2-061.11 a complete question late in a long chat starts a new search', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Cheapest wild salmon', 'lowest price I found for wild salmon'],
+    ['for 2 people', 'Two servings'],
+    ['Compare Metro and Loblaws for fresh salmon', 'lower cost per 170 g serving'],
+    ['Cheapest wild salmon', 'lowest price I found for wild salmon'],
+    ['Cheapest smoked salmon', 'Metro has the lowest price I found for smoked salmon', 'Two servings'],
+    ['Where can I buy salmon steaks?', 'lowest price I found for steaks'],
+    ['Cheapest frozen salmon', 'lowest price I found for frozen salmon'],
+  ]);
+  await chat.open();
+  await converse(chat, [
+    ['Is there smoked coho?', 'couldn’t find a verified current price for smoked coho'],
+    ['how do I freeze it', 'don’t have sourced advice on keeping smoked salmon'],
+  ]);
+});
+
+// Traces to: L2-061.11
+test('L2-061.11 a complete question leaves an earlier store, cut and freshness behind', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Does Metro have fresh portions?', 'At Metro'],
+    ['How much are the cheapest fillets?', 'lowest price I found for fillets'],
+    ['fresh', 'lowest price I found for fresh fillets'],
+    ['What’s the best deal at Loblaws?', 'At Loblaws, this is the lowest salmon price I found'],
+    ['Where is sockeye on sale?', 'verified current sockeye price near L5A 4E6'],
+    ['Cheapest frozen salmon', 'lowest price I found for frozen salmon'],
+    ['Closest store with salmon', 'is the closest match for salmon'],
+    ['fresh', 'is the closest match for fresh salmon'],
+    ['What’s on sale this week?', 'has the lowest salmon price I found'],
+    // Advice in between keeps the search, and so does a short follow-up.
+    ['Cheapest fresh fillets', 'lowest price I found for fresh fillets'],
+    ['How do I cook salmon?', 'internal temperature'],
+    ['for 4 people', 'lowest price I found for fresh fillets. Four servings'],
+    ['Can I feed 4 people salmon for $20?', 'That amount of salmon is within $20.00', 'Four servings'],
+    ['What can I get for $12?', '$12.00 buys about'],
+    ['Cheapest smoked fillets', 'smoked'],
+    ['Can you compare Metro and Loblaws?', 'lower cost per 170 g serving'],
+  ]);
+});

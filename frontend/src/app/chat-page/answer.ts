@@ -223,6 +223,8 @@ function smallTalk({ social, topics }: Query, catalog: Catalog, ranked: Ranked[]
     case 'tax': return 'I show each price as the store advertises it and don’t work out tax.';
     case 'private': return 'This chat stays on this device. I measure from L5A 4E6 and don’t read your location.';
     case 'pack': return 'A pack price is for the whole pack, and the offer shows its weight. Ask for a single portion to see the smallest.';
+    case 'restart': return 'Ask a new question, or choose New chat to clear this one.';
+    case 'howMany': return 'How many people? Say “for 4” and I’ll work out how much to buy.';
     case 'keepFrozen': return 'I don’t have sourced advice on keeping frozen salmon. Follow the date and directions on the pack.';
     case 'kitchen': return 'I don’t have recipes or kitchen steps. I can find the price, the store and how much to buy.';
     case 'keepSmoked': return 'I don’t have sourced advice on keeping smoked salmon. Follow the date and directions on the pack.';
@@ -276,6 +278,7 @@ function introduction(query: Query, result: Result, cards: Card[], stores: Store
     if (cards.length < 2) return gap + (cards.length ? leader(cards[0], { ...query, ...present }, stores) : '');
     return gap + (query.nearer ? nearest(cards) : verdict(result, cards, query.margin));
   }
+  if (result.alone) return `No other store I check has a current price for ${wanted({ ...query, storeId: undefined }, stores, relaxed)}.`;
   // Past the last offer is the end of the list, not a missing price.
   if (query.skip !== undefined && result.total && cards.length < 2) return `That’s every current price I have for ${wanted(query, stores, relaxed)}.`;
   if (!cards.length) {

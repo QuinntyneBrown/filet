@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { TimeStore } from '../time/time-store';
 import { UnitStore } from '../units/unit-store';
+import { statesOf } from '../domain/filters';
 import { answers, type Turn } from './answer';
 import { SalmonReader } from './salmon-reader';
 import { shoppingQuery } from './query';
@@ -84,13 +85,14 @@ export class ChatPage {
       const cards = latest?.cards.map(card => card.id) ?? [];
       // After “the second cheapest”, “it” is the second one.
       const shown = cards.length ? cards.slice(last?.query.skip === undefined ? 0 : -1) : last?.result.ids ?? [];
-      const storeId = state.catalog.offers.find(offer => offer.id === shown[0])?.storeId ?? last?.query.aboutStore ?? last?.query.storeId ?? previous?.aboutStore;
+      const offer = state.catalog.offers.find(({ id }) => id === shown[0]);
+      const storeId = offer?.storeId ?? last?.query.aboutStore ?? last?.query.storeId ?? previous?.aboutStore;
       const asked = (latest?.next && accepts(question, latest.missing) && latest.next) || question;
       const query = shoppingQuery(asked, state.catalog.stores, previous, asked === question ? plan : undefined, {
-        storeId, offers: !!shown.length, portion: !!last?.query.single && !last.result.relaxed && !!last.result.ids.length,
+        storeId, offers: !!shown.length, gap: !!last && !shown.length && !last.query.aboutStore, state: offer && statesOf(offer)[0], portion: !!last?.query.single && !last.result.relaxed && !!last.result.ids.length,
       });
       const result = await this.reader.read(query, signal, shown);
-      if (!signal.aborted) this.turns.update(turns => [...turns, { question, query, result }]);
+      if (!signal.aborted) this.turns.update(turns => [...turns, { question, query: { ...query, ...result.moved }, result }]);
     } catch {
       if (!signal.aborted) {
         this.failure.set(step);
