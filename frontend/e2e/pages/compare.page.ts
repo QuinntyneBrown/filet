@@ -62,6 +62,11 @@ export class ComparePage {
     return this.value('score', id).getByRole('button', { name: /how this is scored|why/i });
   }
 
+  /** The words marked Italian in an attribute's label. */
+  labelItalian(attribute: string) {
+    return this.label(attribute).locator('[lang="it"]');
+  }
+
   cheapestIcon(id: string) {
     return this.value('serving', id).locator('svg');
   }

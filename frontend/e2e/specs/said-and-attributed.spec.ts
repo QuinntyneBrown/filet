@@ -27,11 +27,11 @@ test('L2-049.3 Il Taglio is marked Italian in the comparison and on the leading 
   const board = new Leaderboard(page);
   await compare.seed(['loblaws-fresh-atlantic-fillet-888', 'adonis-fresh-atlantic-fillet-999']);
   await compare.open();
-  await expect(compare.label('score').locator('[lang="it"]')).toHaveText('Il Taglio');
+  await expect(compare.labelItalian('score')).toHaveText('Il Taglio');
   await new HomePage(page).open();
   await board.drawn();
   await new FilterRibbon(page).sortBy('Highest Il Taglio');
-  await expect(board.lead().locator('[lang="it"]')).toHaveText('Il Taglio');
+  await expect(board.leadItalian()).toHaveText('Il Taglio');
 });
 
 test("L2-028.3 a retailer's raw-fish claim in a dossier is attributed to the retailer and links to its source", async ({ page }) => {

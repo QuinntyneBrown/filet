@@ -177,6 +177,11 @@ export class Leaderboard {
     return this.root().locator('.ledger__lead');
   }
 
+  /** The words marked Italian in the line over the first row. */
+  leadItalian() {
+    return this.lead().locator('[lang="it"]');
+  }
+
   proof(row: Locator) {
     return row.getByRole('button', { name: /^Proof/ });
   }
