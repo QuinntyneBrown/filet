@@ -29,6 +29,7 @@
   }
   <app-save-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
   <app-compare-button [offerId]="offer().id" [subject]="offer().product + ' at ' + offer().store" />
+  <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', offer().id]">Deal card<span class="visually-hidden">: {{ offer().product }} at {{ offer().store }}</span></a>
   <span class="deal__note">
     {{ offer().verifiedOn }} ·
     @if (offer().sourceUrl; as url) {

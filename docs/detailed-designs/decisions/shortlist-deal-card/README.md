@@ -19,7 +19,10 @@ No account exists. The list stays in the browser, and a shared card carries only
 - **`ListaPageComponent`** — the ticket at `/lista`.
 - **`DealPageComponent`** — the card at `/deal/:id`.
 - **`ShareService`** — tries Web Share, then the clipboard, then a selectable text field.
-- **`buildShareData(view, unit)`** — pure function for title, text and URL.
+- **`buildShareData(offer, url)`** — pure function for title, text and URL; validity is given in dates.
+- **`ManualCopyComponent`** — the dialog holding the selected text.
+
+The build writes a `deal/<id>/index.html` for every offer, so a shared link answers directly.
 
 ### Interfaces
 

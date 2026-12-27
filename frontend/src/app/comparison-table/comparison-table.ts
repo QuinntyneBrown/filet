@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, computed, input, output } from '@angular/core';
 import type { Badge } from '../offer-row/offer-view';
 
@@ -34,7 +35,7 @@ interface Row { key: TextKey; label: string }
 import { SaveButton } from '../save-button/save-button';
 /** The offers head to head, one row per fact. */
 @Component({
-  imports: [SaveButton],
+  imports: [RouterLink, SaveButton],
   selector: 'app-comparison-table',
   templateUrl: './comparison-table.html',
   styleUrl: './comparison-table.scss',

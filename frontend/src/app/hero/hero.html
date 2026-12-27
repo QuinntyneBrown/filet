@@ -67,6 +67,7 @@
         <div class="ticketfacts__actions">
           <app-save-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
           <app-compare-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
+          <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', deal.id]">Deal card<span class="visually-hidden">: {{ deal.product }} at {{ deal.name }}</span></a>
         </div>
         <p class="ticketfacts__source">
           @if (deal.sourceUrl; as url) {

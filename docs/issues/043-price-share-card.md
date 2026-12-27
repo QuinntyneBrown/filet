@@ -1,6 +1,6 @@
 # 043 — Share a deal card
 
-**Status:** Open · **Type:** Slice · **Journey:** J13 · **Effort:** 2 days · **Depends on:** #042
+**Status:** Completed · **Type:** Slice · **Journey:** J13 · **Effort:** 2 days · **Depends on:** #042
 
 **Build step:** B10 La Mia Lista. **Epic:** [013 — Share a deal](013-epic-share-a-deal.md)
 
@@ -67,16 +67,23 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated (every criterion in scope already had an issue; statuses updated)
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI): Deal card, Not found and Notifications screens in the MagicOS project
+- [x] 4. HTML mocks match the design (UI): N/A — existing mocks used unchanged
+- [x] 5. Design system updated (UI): N/A — only documented components are used
+- [x] 6. Detailed design written (updated to match the build)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Evidence
+
+- RED (2026-12-26): `npx playwright test --config frontend/playwright.config.ts specs/deal-card specs/content-security specs/direct-paths` — 17 failed: no card, share control, not-found view or `/deal` path. The 7 that passed cover earlier behaviour (L2-056.1, .3, .4, the unknown path) and the discarding of hostile stored ids, which #042 delivered.
+- GREEN: the same specs with `specs/lista` — 39 of 39 passed.
+- The share text gives the validity in dates, not "Ends tonight", because a message may be read later; it adds a member condition or price anomaly when the offer has one.
+- "Proof" on the card belongs to #044 and is not built.

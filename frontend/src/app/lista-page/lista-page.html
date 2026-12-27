@@ -44,7 +44,7 @@
                         <span>{{ offer.weighed ? offer.per : 'as sold' }}</span>
                       </p>
                       @if (line.lapsed) {
-                        <p class="ticket__sum"><strong>Not a current price.</strong></p>
+                        <span class="visually-hidden">Not a current price.</span>
                       }
                       @if (line.sum; as sum) {
                         <p class="ticket__sum" [class.ticket__sum--best]="line.cheapest">
@@ -62,7 +62,12 @@
                       <p class="ticket__meta">
                         <!-- On paper the status is plain; only a lapsed price and a warning are coloured. -->
                         @for (badge of offer.badges; track badge.text; let status = $first) {
-                          <span class="badge" [class]="badge.tone === 'danger' || !status ? 'badge--' + badge.tone : ''">{{ badge.text }}</span>
+                          <span class="badge" [class]="badge.tone === 'danger' || !status ? 'badge--' + badge.tone : ''">
+                            @if (badge.icon) {
+                              <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 7v5m0 3v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                            }
+                            {{ badge.text }}
+                          </span>
                         }
                         <span class="ticket__note">
                           <svg aria-hidden="true" class="icon icon--inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
@@ -75,6 +80,7 @@
                         </span>
                       </p>
                       <p class="ticket__acts">
+                        <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', line.id]">Deal card<span class="visually-hidden">: {{ offer.product }} at {{ offer.store }}</span></a>
                         <button class="btn btn--sm btn--quiet" type="button" [attr.data-remove]="line.id" [attr.aria-label]="'Remove ' + offer.store + ' from La Mia Lista'" (click)="remove(line.id, offer.store)">
                           <svg aria-hidden="true" class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>Remove
                         </button>

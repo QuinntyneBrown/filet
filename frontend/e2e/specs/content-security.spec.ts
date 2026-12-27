@@ -1,6 +1,8 @@
 // Traces to: L2-056
 import { Leaderboard } from '../components/leaderboard.component';
 import { expect, test } from '../fixtures/test';
+import { DealPage } from '../pages/deal.page';
+import { ListaPage } from '../pages/lista.page';
 import { visitEverything } from '../fixtures/journeys';
 import { HomePage } from '../pages/home.page';
 import { NotFoundPage } from '../pages/not-found.page';
@@ -57,3 +59,37 @@ for (const url of ['javascript:alert(1)', 'http://example.com/flyer']) {
     expect(await board.links().evaluateAll((all) => all.filter((a) => !(a as HTMLAnchorElement).protocol.startsWith('https')).length)).toBe(0);
   });
 }
+
+const HOSTILE = ['%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E', '__proto__', 'constructor', '%2E%2E%2F%2E%2E%2Fetc', 'javascript%3Aalert(1)'];
+
+test('L2-056.2 hostile card addresses show "Offer not found" and run nothing', async ({ page, guards }) => {
+  guards.allowStatus.push(404);
+  const deal = new DealPage(page);
+  const dialogs: string[] = [];
+  page.on('dialog', (dialog) => {
+    dialogs.push(dialog.message());
+    void dialog.dismiss();
+  });
+  for (const id of HOSTILE) {
+    await deal.open(id);
+    await expect(deal.notFound()).toBeVisible();
+  }
+  expect(dialogs).toEqual([]);
+});
+
+test('L2-056.2 hostile stored ids are discarded and the ticket works', async ({ page }) => {
+  const lista = new ListaPage(page);
+  const dialogs: string[] = [];
+  page.on('dialog', (dialog) => {
+    dialogs.push(dialog.message());
+    void dialog.dismiss();
+  });
+  await lista.seed(['<img src=x onerror=alert(1)>', '__proto__', 'javascript:alert(1)', OFFER]);
+  await lista.open();
+  await expect(lista.items()).toHaveCount(1);
+  expect(await lista.stored()).toEqual([OFFER]);
+  await lista.remove('Fresh Palace Supermarket');
+  await lista.undo();
+  await expect(lista.items()).toHaveCount(1);
+  expect(dialogs).toEqual([]);
+});

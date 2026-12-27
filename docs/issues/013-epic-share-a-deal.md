@@ -1,6 +1,6 @@
 # 013 — Share a deal
 
-**Status:** Open · **Type:** Epic · **Journey:** J13 · **Effort:** 2 days
+**Status:** Completed · **Type:** Epic · **Journey:** J13 · **Effort:** 2 days
 
 ## Goal
 
@@ -10,7 +10,7 @@ Value rank 13 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#043 — Share a deal card](043-price-share-card.md) (B10, 2 days)
+- [x] [#043 — Share a deal card](043-price-share-card.md) (B10, 2 days)
 
 ## Requirements
 

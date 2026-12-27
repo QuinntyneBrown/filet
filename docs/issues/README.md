@@ -51,7 +51,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [010](010-epic-compare-deals-side-by-side.md) | Compare deals side-by-side | Epic | Completed | J10 | 4 days | — |
 | [011](011-epic-keep-a-shopping-list.md) | Keep a shopping list | Epic | Completed | J11 | 3 days | — |
 | [012](012-epic-explore-store-radar.md) | Explore store radar | Epic | Completed | J12 | 3 days | — |
-| [013](013-epic-share-a-deal.md) | Share a deal | Epic | Open | J13 | 2 days | — |
+| [013](013-epic-share-a-deal.md) | Share a deal | Epic | Completed | J13 | 2 days | — |
 | [014](014-epic-learn-to-buy-salmon.md) | Learn to buy salmon | Epic | Open | J14 | 2 days | — |
 | [015](015-static-angular-app.md) | Scaffold the static Angular app and production build | Slice | Completed | J01 | 2 days | None |
 | [016](016-shell-brand-tokens.md) | Build the branded shell from the design tokens | Slice | Completed | J01 | 2 days | #015 |
@@ -81,7 +81,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [040](040-compare-selection.md) | Select up to three offers to compare | Slice | Completed | J10 | 2 days | #031, #037 |
 | [041](041-compare-content.md) | Compare offers on true cost and quality | Slice | Completed | J10 | 2 days | #040 |
 | [042](042-la-mia-lista.md) | Keep a shopping ticket in La Mia Lista | Slice | Completed | J11 | 3 days | #027, #037 |
-| [043](043-price-share-card.md) | Share a deal card | Slice | Open | J13 | 2 days | #042 |
+| [043](043-price-share-card.md) | Share a deal card | Slice | Completed | J13 | 2 days | #042 |
 | [044](044-price-provenance.md) | Open the proof behind any price | Slice | Open | J04 | 2 days | #037, #041, #043 |
 | [045](045-buyer-guide.md) | Publish the buyer's guide | Slice | Open | J14 | 2 days | #039, #043, #044 |
 | [046](046-load-failure-and-offline.md) | Recover from load failures and going offline | Slice | Open | J02 | 2 days | #034, #039, #044 |

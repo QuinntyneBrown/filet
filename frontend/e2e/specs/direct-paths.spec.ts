@@ -23,7 +23,7 @@ for (const scheme of ['light', 'dark'] as const) {
 
 test('L2-037.3 the built route copies answer directly', async ({ page }) => {
   const shell = new ShellPage(page);
-  for (const [path, heading] of [['/guide', "Buyer's guide"], ['/lista', 'La Mia Lista'], ['/compare', 'Compare deals']]) {
+  for (const [path, heading] of [['/guide', "Buyer's guide"], ['/lista', 'La Mia Lista'], ['/compare', 'Compare deals'], ['/deal/loblaws-fresh-atlantic-fillet-888', 'Loblaws']]) {
     const response = await shell.open(path);
     expect(response?.status()).toBe(200);
     await expect(shell.heading()).toHaveText(heading);

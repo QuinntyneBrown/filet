@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, computed, inject, input, output } from '@angular/core';
 import type { Catalog, Format, Offer, Store } from '../domain/catalog.ts';
 import { convert, unitPrices } from '../domain/conversion';
@@ -46,7 +47,7 @@ import { SaveButton } from '../save-button/save-button';
 /** The Catch of the Week: the best fresh fillet deal today, or plainly that there is none (L2-001). */
 @Component({
   selector: 'app-hero',
-  imports: [SaveButton, CompareButton, Countdown],
+  imports: [RouterLink, SaveButton, CompareButton, Countdown],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

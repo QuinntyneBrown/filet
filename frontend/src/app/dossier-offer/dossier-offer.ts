@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, input, output } from '@angular/core';
 import { CompareButton } from '../compare-button/compare-button';
 import type { OfferView } from '../offer-row/offer-view';
@@ -6,7 +7,7 @@ import { SaveButton } from '../save-button/save-button';
 /** One offer in a store's dossier: the store is already named, so the product leads. */
 @Component({
   selector: 'li[app-dossier-offer]',
-  imports: [SaveButton, CompareButton],
+  imports: [RouterLink, SaveButton, CompareButton],
   templateUrl: './dossier-offer.html',
   styleUrl: './dossier-offer.scss',
   host: {
