@@ -57,6 +57,11 @@ export class ComparePage {
     return this.table().locator(`[data-attribute="${attribute}"] th`);
   }
 
+  /** Opens "How this is scored" from one offer's score. */
+  explainScore(id: string) {
+    return this.value('score', id).getByRole('button', { name: /how this is scored|why/i });
+  }
+
   cheapestIcon(id: string) {
     return this.value('serving', id).locator('svg');
   }

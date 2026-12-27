@@ -29,7 +29,7 @@
         @if (verdict(); as verdict) {
           <app-verdict [call]="verdict" />
         }
-        <app-comparison-table [columns]="columns()" [unitName]="unitName()" (removed)="remove($event)" />
+        <app-comparison-table [columns]="columns()" [unitName]="unitName()" (removed)="remove($event)" (explained)="explaining.set($event)" />
         <button class="btn cmp__clear" type="button" (click)="clear()">Clear comparison</button>
       }
       @if (suggestions().length) {
@@ -43,5 +43,8 @@
         </div>
       }
     }
+  }
+  @if (subject(); as subject) {
+    <app-score-dialog [subject]="subject" (closed)="closeExplanation()" />
   }
 </section>

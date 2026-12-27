@@ -78,7 +78,7 @@
       </tr>
       <tr>
         @for (column of columns(); track column.id) {
-          <td [attr.data-column]="column.id">{{ column[row.key] }}@if (row.key === 'drive') {<span class="visually-hidden"> (estimate)</span>}</td>
+          <td [attr.data-column]="column.id">@if (row.key === 'score') {<button class="btn btn--sm btn--quiet" type="button" aria-haspopup="dialog" [attr.aria-label]="column.score + ', how this is scored: ' + column.product + ' at ' + column.heading" (click)="explain($event, column.id)">{{ column.score }}</button>} @else {{{ column[row.key] }}}@if (row.key === 'drive') {<span class="visually-hidden"> (estimate)</span>}</td>
         }
       </tr>
     </tbody>

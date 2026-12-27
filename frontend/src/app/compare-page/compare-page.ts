@@ -1,3 +1,4 @@
+import { ScoreDialog } from '../score-dialog/score-dialog';
 import { Component, ElementRef, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CatalogRepository } from '../catalog/catalog-repository';
@@ -20,7 +21,7 @@ import { UnitStore } from '../units/unit-store';
 /** Two or three offers side by side (L2-024, L2-025). */
 @Component({
   selector: 'app-compare-page',
-  imports: [ComparisonTable, LoadError, LoadingSkeleton, RouterLink, Verdict],
+  imports: [ScoreDialog, ComparisonTable, LoadError, LoadingSkeleton, RouterLink, Verdict],
   templateUrl: './compare-page.html',
   styleUrl: './compare-page.scss',
 })
@@ -39,6 +40,13 @@ export class ComparePage {
     return state.kind === 'error' ? state.reason : 'load';
   });
   protected readonly announcement = signal('');
+
+  protected readonly explaining = signal<{ id: string; opener: HTMLElement } | null>(null);
+  protected readonly subject = computed(() => {
+    const id = this.explaining()?.id;
+    const entry = this.chosen().find((one) => one.offer.id === id);
+    return entry ? { entry, score: this.scores().get(entry.offer.id) } : null;
+  });
 
   private readonly listed = computed(() => {
     const state = this.state();
@@ -163,6 +171,12 @@ export class ComparePage {
         return { id: entry.offer.id, text: [`+ ${view.store}, ${view.amount}/${unit}`, view.condition].filter(Boolean).join(' · ') };
       });
   });
+
+  protected closeExplanation(): void {
+    const opener = this.explaining()?.opener;
+    this.explaining.set(null);
+    opener?.focus();
+  }
 
   protected remove(id: string): void {
     const at = this.store.ids().indexOf(id);

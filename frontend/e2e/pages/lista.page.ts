@@ -89,6 +89,15 @@ export class ListaPage {
     return this.page.getByRole('link', { name: 'Browse the leaderboard' });
   }
 
+  compareButton(store: string) {
+    return this.item(store).getByRole('button', { name: /^Compare/ });
+  }
+
+  /** The worked serving cost under a saved offer. */
+  sum(store: string) {
+    return this.item(store).getByTestId('ticket-sum');
+  }
+
   dealCardLink(store: string) {
     return this.item(store).getByRole('link', { name: /^Deal card/ });
   }

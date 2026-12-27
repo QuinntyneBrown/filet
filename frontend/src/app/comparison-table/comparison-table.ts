@@ -46,6 +46,11 @@ export class ComparisonTable {
   /** "Per kg", in the chosen unit. */
   readonly unitName = input.required<string>();
   readonly removed = output<string>();
+  readonly explained = output<{ id: string; opener: HTMLElement }>();
+
+  protected explain(event: Event, id: string): void {
+    this.explained.emit({ id, opener: event.currentTarget as HTMLElement });
+  }
 
   /** The rows of plain text. Edible cost is only a row when some offer has a sourced yield. */
   protected readonly rows = computed((): Row[] => [

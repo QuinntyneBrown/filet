@@ -13,13 +13,14 @@ import { ShortlistStore } from '../shortlist/shortlist-store';
 import { TimeStore } from '../time/time-store';
 import { UnitStore } from '../units/unit-store';
 import { ProofButton } from '../proof-button/proof-button';
+import { CompareButton } from '../compare-button/compare-button';
 
 const dollars = (cents: bigint) => formatCad({ num: cents, den: 1n });
 
 /** La Mia Lista as a butcher ticket (L2-026). */
 @Component({
   selector: 'app-lista-page',
-  imports: [ProofButton, LoadError, LoadingSkeleton, RouterLink],
+  imports: [CompareButton, ProofButton, LoadError, LoadingSkeleton, RouterLink],
   templateUrl: './lista-page.html',
   styleUrl: './lista-page.scss',
 })
@@ -64,7 +65,8 @@ export class ListaPage {
         id,
         offer: offerView(entry, unit),
         lapsed: !isCurrent(entry.status),
-        sum: units && { perKg: units.perKg, serving: units.perServing },
+        // The sum is worked from the unit chosen, and names it (L2-008.2).
+        sum: units && { perKg: unit === 'kg' ? units.perKg : null, at: `${offerView(entry, unit).amount}/${unit}`, serving: units.perServing },
         cheapest: !!low && costs.some((cost) => cost.entry === entry && cost.cents === low.cents),
       };
     });
