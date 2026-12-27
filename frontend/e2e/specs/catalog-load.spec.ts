@@ -5,6 +5,7 @@ import { HomePage } from '../pages/home.page';
 test.describe('loading state', () => {
   test('L2-043.1 skeletons show, the region is busy and loading is announced', async ({ page }) => {
     const home = new HomePage(page);
+    await home.waitForeverForCatalog();
     const release = await home.holdCatalog();
     await home.open();
     await expect(home.status()).toHaveText('Loading verified prices');
@@ -18,11 +19,13 @@ test.describe('loading state', () => {
     await expect(home.busyRegions()).toHaveCount(0);
   });
 
-  // One short test per theme: the response is held, so each must finish inside the app's load time limit.
+  // The response is held, so the app's load time limit is switched off (L2-046.1 covers it): scans on a busy machine
+  // outlast it.
   for (const theme of ['light', 'dark'] as const) {
     test(`L2-043.1 the ${theme} skeletons are accessible and fit 360px and 1280px`, async ({ page }) => {
       const home = new HomePage(page);
       await home.chooseTheme(theme);
+      await home.waitForeverForCatalog();
       await home.holdCatalog();
       await home.open();
       for (const width of [360, 1280]) {
@@ -37,6 +40,7 @@ test.describe('loading state', () => {
   test('L2-043.3 skeletons do not animate with reduced motion', async ({ page }) => {
     const home = new HomePage(page);
     await home.reduceMotion();
+    await home.waitForeverForCatalog();
     const release = await home.holdCatalog();
     await home.open();
     await expect(home.skeletons().first()).toBeVisible();
