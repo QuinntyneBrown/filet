@@ -21,27 +21,19 @@ Tab-bar icons are from Lucide, copyright Lucide Contributors, ISC licence: permi
 distribute for any purpose with or without fee, provided the copyright notice and this permission notice appear in
 all copies. Parts derived from Feather are MIT, copyright Cole Bemis.
 
-## Proof crops (#044)
+## Proof crops (#044, removed by #060)
 
-These are not filet artwork. Each is a crop of a research screenshot (`docs/research/filet-v1/r01-l5a-salmon-market/screenshots/`) holding only the words a retailer or flyer service printed: product name, price and, where shown, the dates. No logo, photograph, illustration or flyer art is included (manual review of every crop, 2026-12-26). They are shown only as evidence of the price. The four `angelos-` crops were retaken on 2026-12-27 from angeloswaterfront.ca itself and hold only the product name and price text. Whether such crops satisfy `L2-029`, or full screenshots get a recorded exception, is still an open product-owner decision.
-
-- `adonis-fresh-atlantic-fillet-999.png`
-- `angelos-smoked-atlantic-pieces-2699.png`
-- `angelos-smoked-atlantic-slices-13.png`
-- `angelos-sushi-grade-atlantic-2799.png`
-- `angelos-wild-smoked-sockeye-1899.png`
-- `farmboy-coho-fillet-1199.png`
-- `foodbasics-fresh-atlantic-fillet-898.png`
-- `loblaws-fresh-atlantic-fillet-888.png`
-- `longos-canadian-atlantic-side-1299.png`
-- `metro-fresh-atlantic-valuepack-999.png`
-- `rcss-fresh-atlantic-fillet-888.png`
-- `starsky-fresh-atlantic-fillet-1299.png`
-- `tnt-atlantic-steak-898-expired-dec21.png`
+The site ships no retailer or flyer-service image. The 13 crops of research screenshots that #044 added were neither
+filet's own nor licensed, so #060 removed them and their `proofImage` fields on 2026-12-27. Every offer keeps its
+source link, the printed wording the catalog records and the date it was checked, and its proof reads "No proof image".
+The research screenshots stay in `docs/research/`, which is not part of the site. An image may be added again once this
+review records it as original or licensed; `L2-050.1` is checked against the built site by
+`tools/build/tests/originality.test.ts`.
 
 ## Cut chart art (#045)
 
 Original filet drawings of a salmon marked with its cuts, made for this project in the mock set and design system.
 
-- `cuts-fish-light.svg`
-- `cuts-fish-dark.svg`
+| Asset | Kind | Source | Verdict |
+|---|---|---|---|
+| `cuts-fish-light.svg`, `cuts-fish-dark.svg` | Cut chart | filet mocks and design system | Original |

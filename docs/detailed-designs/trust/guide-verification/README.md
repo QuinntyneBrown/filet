@@ -32,7 +32,7 @@ The guide is original copy. It states nothing about food safety without a named 
 
 ### Data
 
-Provenance fields come from the offer. Proof images are crops of the research screenshots that show the price text without retailer logos or artwork, because `L2-050` forbids those. They are kept in `public/proof/` and load only when the disclosure opens. An offer whose screenshot cannot be cropped that way has no `proofImage`. Whether unbranded crops satisfy `L2-029`, or full screenshots get a recorded exception, is an open product-owner decision. Guide content is compiled into the lazy chunk. Safety statements each carry their named source (Health Canada, or the retailer for its own claim) in `guide.content.ts`.
+Provenance fields come from the offer. The catalog holds no proof image: the crops of research screenshots it once named were neither original nor licensed, as `L2-050` requires, and [#060](../../../issues/060-proof-crop-licence-decision.md) removed them. An offer with a `proofImage` shows it from `public/proof/`, loading only when the dialog opens; an image is added only once the originality review records its licence. Guide content is compiled into the lazy chunk. Safety statements each carry their named source (Health Canada, or the retailer for its own claim) in `guide.content.ts`.
 
 ### Failure handling
 

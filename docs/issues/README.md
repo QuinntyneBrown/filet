@@ -42,7 +42,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [001](001-epic-find-best-deal.md) | Find best deal | Epic | Completed | J01 | 23 days | — |
 | [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Completed | J02 | 17 days | — |
 | [003](003-epic-refresh-verified-prices.md) | Refresh verified prices | Epic | Completed | J03 | 3 days | — |
-| [004](004-epic-verify-a-price.md) | Verify a price | Epic | In Progress | J04 | 5.5 days | — |
+| [004](004-epic-verify-a-price.md) | Verify a price | Epic | Completed | J04 | 5.5 days | — |
 | [005](005-epic-switch-price-units.md) | Switch price units | Epic | Completed | J05 | 3 days | — |
 | [006](006-epic-get-to-the-store.md) | Get to the store | Epic | Completed | J06 | 5 days | — |
 | [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | Completed | J07 | 3 days | — |
@@ -98,7 +98,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [057](057-announce-sort-mark-italian-attribute-claims.md) | Announce sorting, mark Italian and attribute a retailer claim | Slice | Completed | J14 | 0.5 days | #056 |
 | [058](058-release-gate-runs-every-suite.md) | Run every suite and count every chunk in npm test | Slice | Completed | J01 | 0.5 days | #057 |
 | [059](059-assert-every-criterion-clause.md) | Assert the clauses no test checked | Slice | Completed | J01 | 1 day | #058 |
-| [060](060-proof-crop-licence-decision.md) | Decide how retailer proof images are licensed | Slice | Open | J04 | 0.5 days | #059 |
+| [060](060-proof-crop-licence-decision.md) | Decide how retailer proof images are licensed | Slice | Completed | J04 | 0.5 days | #059 |
 | [061](061-webmcp-salmon-tools.md) | Expose salmon offers through WebMCP | Slice | Completed | J02 | 2 days | #059 |
 | [062](062-ask-filet.md) | Ask filet about local salmon prices on device | Slice | Completed | J02 | 3 days | #061 |
 | [063](063-refresh-catalog-2026-12-27-second-read.md) | Refresh the salmon prices on 2026-12-27 | Slice | Completed | n/a | 0.5 days | #062 |

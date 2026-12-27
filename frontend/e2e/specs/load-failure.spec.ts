@@ -3,7 +3,7 @@ import { Connection } from '../components/connection.component';
 import { Hero } from '../components/hero.component';
 import { LoadError } from '../components/load-error.component';
 import { OfflineIndicator } from '../components/offline-indicator.component';
-import { PriceSource } from '../components/price-source.component';
+import { PriceSource, STAND_IN_PROOF } from '../components/price-source.component';
 import { Radar } from '../components/radar.component';
 import { SectionError } from '../components/section-error.component';
 import { catalog } from '../fixtures/catalog';
@@ -70,6 +70,10 @@ test('L2-046.4 loaded prices stay usable offline, with an indicator, in every vi
   const compare = new ComparePage(page);
   await lista.seed([LOBLAWS]);
   await compare.seed([LOBLAWS, 'adonis-fresh-atlantic-fillet-999']);
+  // A proof image the browser has not fetched yet, for the hero's proof to fail to load offline.
+  await new HomePage(page).serveCatalog((served) => {
+    served.offers.forEach((offer: any) => (offer.proofImage = STAND_IN_PROOF));
+  });
   await shell.open('/');
   await expect(new Hero(page).facts()).toBeVisible();
   await connection.ready();

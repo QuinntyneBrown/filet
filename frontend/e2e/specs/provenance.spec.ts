@@ -1,7 +1,7 @@
 // Traces to: L2-029
 import { Dossier } from '../components/dossier.component';
 import { Leaderboard } from '../components/leaderboard.component';
-import { PriceSource } from '../components/price-source.component';
+import { PriceSource, STAND_IN_PROOF } from '../components/price-source.component';
 import { catalog } from '../fixtures/catalog';
 import { axeViolations, expect, test } from '../fixtures/test';
 import { DealPage } from '../pages/deal.page';
@@ -10,6 +10,10 @@ import { ShellPage } from '../pages/shell.page';
 
 const LOBLAWS = 'loblaws-fresh-atlantic-fillet-888';
 const NO_PROOF = 'sobeys-fresh-atlantic-family-1499';
+const holdProof = (home: HomePage) =>
+  home.serveCatalog((served) => {
+    served.offers.find((offer: any) => offer.id === LOBLAWS).proofImage = STAND_IN_PROOF;
+  });
 const source = (id: string) => catalog.offers.find((offer: { id: string }) => offer.id === id).sourceUrl;
 
 // Traces to: L2-029
@@ -61,11 +65,26 @@ test('L2-029.1 the catch leads to its proof', async ({ page }) => {
   await expect(proof.dialog()).toHaveCount(0);
 });
 
+// Traces to: L2-050, L2-029
+test('L2-050.1 no offer shows a retailer crop, and its source stays one activation away', async ({ page }) => {
+  const home = new HomePage(page);
+  const board = new Leaderboard(page);
+  const proof = new PriceSource(page);
+  await home.open();
+  await board.drawn();
+  await proof.openFrom(board.offer(LOBLAWS));
+  await expect(proof.dialog()).toContainText('No proof image');
+  await expect(proof.image()).toHaveCount(0);
+  await expect(proof.sourceLink()).toHaveAttribute('href', source(LOBLAWS));
+});
+
 // Traces to: L2-029
 test('L2-029.2 the proof image is shown where one is held, and its absence is said where not', async ({ page }) => {
   const home = new HomePage(page);
   const board = new Leaderboard(page);
   const proof = new PriceSource(page);
+  await holdProof(home);
+  await proof.serveImages();
   await home.open();
   await board.drawn();
   await proof.openFrom(board.offer(LOBLAWS));
@@ -83,6 +102,7 @@ test('L2-029.2 a proof image that cannot load is said to be unavailable and the 
   const home = new HomePage(page);
   const board = new Leaderboard(page);
   const proof = new PriceSource(page);
+  await holdProof(home);
   await proof.failImages();
   await home.open();
   await board.drawn();
@@ -124,10 +144,13 @@ for (const theme of ['light', 'dark'] as const) {
     const home = new HomePage(page);
     const board = new Leaderboard(page);
     const proof = new PriceSource(page);
+    await holdProof(home);
+    await proof.serveImages();
     await home.chooseTheme(theme);
     await home.open();
     await board.drawn();
     await proof.openFrom(board.offer(LOBLAWS));
+    await expect.poll(() => proof.imageLoaded()).toBe(true);
     for (const width of [360, 768, 1280]) {
       await home.resize(width);
       expect(await axeViolations(page)).toEqual([]);
