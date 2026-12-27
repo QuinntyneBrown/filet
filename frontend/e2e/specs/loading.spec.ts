@@ -22,6 +22,7 @@ test('L2-043.2 the leaderboard replaces the skeletons without shifting the layou
 
 test('L2-043.1 the skeletons are labelled and spaced like the content that replaces them', async ({ page }) => {
   const home = new HomePage(page);
+  await home.waitForeverForCatalog();
   const release = await home.holdCatalog();
   await home.open();
   await expect(home.skeletons().first()).toBeVisible();
@@ -43,6 +44,7 @@ test('L2-043.1 the skeletons are labelled and spaced like the content that repla
 test('L2-043.4 while the list is on its way a sticker price can be checked, and the list still arrives', async ({ page }) => {
   const home = new HomePage(page);
   const sticker = new LoadError(page);
+  await home.waitForeverForCatalog();
   const release = await home.holdCatalog();
   await home.open();
   await home.stickerShortcut().click();

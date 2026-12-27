@@ -278,6 +278,7 @@ export const VIEWS: View[] = [
     name: 'loading',
     shot: 'F',
     async go(page) {
+      await new HomePage(page).waitForeverForCatalog();
       await new HomePage(page).holdCatalog();
       await page.goto('/', { waitUntil: 'domcontentloaded' });
       await expect(new HomePage(page).skeletons().first()).toBeVisible();

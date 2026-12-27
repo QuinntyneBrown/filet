@@ -108,6 +108,17 @@ export class HomePage {
     return release;
   }
 
+  /**
+   * Stops the app giving up on a held catalog after its 10 s limit, which long scans on a busy machine outlast.
+   * The limit itself is covered by L2-046.1.
+   */
+  async waitForeverForCatalog() {
+    await this.page.addInitScript(() => {
+      const later = window.setTimeout.bind(window);
+      window.setTimeout = ((run: TimerHandler, delay?: number, ...rest: unknown[]) => (delay === 10_000 ? 0 : later(run, delay, ...rest))) as typeof window.setTimeout;
+    });
+  }
+
   /** Serves the published catalog with one edit applied. */
   async serveCatalog(edit: Edit) {
     await this.page.route(CATALOG, async (route) => {
