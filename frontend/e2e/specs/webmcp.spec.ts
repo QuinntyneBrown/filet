@@ -49,6 +49,19 @@ test('L2-060.2 ranked search gives prices, evidence and honest empty results', a
   expect(await app.search({ maxKm: 0 })).toMatchObject({ status: 'ok', total: 0, offers: [] });
 });
 
+test('L2-060.7 the highest price comes first when asked, under the same filters and paging', async ({ page }) => {
+  const app = new WebMcpPage(page);
+  await app.open();
+  const all = await app.search({ order: 'price-high', limit: 2 });
+  expect(all.total).toBe(47);
+  expect(all.offers.map((offer: { prices: { perKg: string } }) => offer.prices.perKg)).toEqual(['$100.00', '$72.73']);
+  const next = await app.search({ order: 'price-high', limit: 1, offset: 2 });
+  expect(next.offers[0].prices.perKg).toBe('$67.90');
+  const coho = await app.search({ order: 'price-high', species: 'coho', limit: 1 });
+  expect(coho.total).toBe(5);
+  expect(coho.offers[0].prices.perKg).toBe('$64.95');
+});
+
 test('L2-060.3 comparison preserves all lowest serving costs and leaves the list untouched', async ({ page }) => {
   const app = new WebMcpPage(page);
   await app.open();

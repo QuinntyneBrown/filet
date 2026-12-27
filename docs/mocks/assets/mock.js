@@ -176,7 +176,7 @@
     if (text === 'Compare') return 'notifications/toast/compare-added.html';
     if (text === 'Store dossier' || is('ledger__store banco__store deal__store radar__item')) return dossier(name);
     if (is('ledger__more')) return 'pages/leaderboard/row-open.html';
-    if (is('dock__opt')) return 'pages/leaderboard/' + ({ 'Il Taglio': 'sort-value', Closest: 'sort-drive' }[text] || 'default') + '.html';
+    if (is('dock__opt')) return 'pages/leaderboard/' + ({ Priciest: 'sort-high', 'Il Taglio': 'sort-value', Closest: 'sort-drive' }[text] || 'default') + '.html';
     if (/from comparison$/.test(name)) return 'pages/compare/' + ({ 3: 'two', 2: 'one' }[document.querySelectorAll('[aria-label$="from comparison"]').length] || 'empty') + '.html';
     if (/from La Mia Lista$/.test(name)) return 'pages/lista/removed-undo.html';
     if (/^\+ /.test(text)) return 'pages/compare/' + (document.querySelector('[aria-label$="from comparison"]') ? 'two' : 'one') + '.html';

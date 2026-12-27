@@ -16,6 +16,7 @@
       Sort by
       <select (change)="sortBy($event)">
         <option value="price" [selected]="sort() === 'price'">Lowest $/kg</option>
+        <option value="price-high" [selected]="sort() === 'price-high'">Highest $/kg</option>
         <option value="value" lang="it" [selected]="sort() === 'value'">Highest Il Taglio</option>
         <option value="drive" [selected]="sort() === 'drive'">Closest drive</option>
       </select>

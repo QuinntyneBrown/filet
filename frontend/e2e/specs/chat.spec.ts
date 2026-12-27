@@ -1352,3 +1352,74 @@ test('L2-061.11 a complete question leaves an earlier store, cut and freshness b
     ['Can you compare Metro and Loblaws?', 'lower cost per 170 g serving'],
   ]);
 });
+
+// Traces to: L2-061.15
+test('L2-061.15 the most expensive salmon is the highest current price, and next moves down', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Where do I get the most expensive Salmon?', "Angelo's Waterfront Seafood Market has the highest salmon price I found", '$72.73/kg'],
+    ['next', 'Starsky Fine Foods is next, at $67.90/kg'],
+    ['next', 'is next, at $61.71/kg'],
+    ['another store', 'Farm Boy is next, at $59.93/kg'],
+    ['most expensive wild salmon', 'Metro has the highest price I found for wild salmon', '$35.28/kg'],
+    ['for 2 people', 'highest price I found for wild salmon', 'Two servings'],
+    ['is that the most expensive', 'Nothing higher. That’s still the highest price I found for wild salmon, at Metro'],
+    ['cheapest', 'lowest price I found for wild salmon'],
+  ]);
+  for (const question of ['What’s the highest price?', 'Priciest salmon', 'Which store is the most expensive?', 'what is the highest salmon price right now', 'the most I could pay for salmon', 'show me expensive salmon']) {
+    await chat.open();
+    await converse(chat, [[question, 'has the highest salmon price I found', '$72.73/kg']]);
+  }
+});
+
+// Traces to: L2-061.15
+test('L2-061.15 the shopper can turn the order round, name a limit or ask for both ends', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Cheapest salmon', 'has the lowest salmon price I found'],
+    ['what is the most expensive', 'has the highest salmon price I found', '$72.73/kg'],
+    ['Compare the top two', "Angelo's Waterfront Seafood Market has the higher cost per 170 g serving"],
+    ['too expensive', 'has the lowest salmon price I found', '$17.63/kg'],
+    ['anything more expensive', 'is next, at $21.41/kg'],
+    ['Most expensive salmon at Metro', 'At Metro, this is the highest salmon price I found', '$44.16/kg'],
+    ['Most expensive salmon under $40/kg', 'Yes. Real Canadian Superstore has the highest salmon price I found, within $40.00/kg', '$39.82/kg'],
+    ['Cheapest and most expensive salmon', "Prices run from $17.63/kg at A1 Cash + Carry to $72.73/kg at Angelo's Waterfront Seafood Market"],
+    ['sort salmon from highest to lowest', 'has the highest salmon price I found', 'sort the price list by “Highest $/kg”'],
+    ['sort from lowest to highest', 'has the lowest salmon price I found', 'sort the price list by “Lowest $/kg”'],
+  ]);
+});
+
+// Traces to: L2-061.13, L2-061.15
+test('L2-061.15 which is more expensive names the side that costs more', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Which is more expensive, wild or farmed?', 'has the higher cost per 170 g serving'],
+    ['which is cheaper', 'has the lower cost per 170 g serving'],
+    ['Is Metro more expensive than Loblaws for fresh salmon?', 'Loblaws has the higher cost per 170 g serving'],
+    ['less expensive than that', 'has the lowest'],
+    ['Highest quality salmon', 'can’t judge that'],
+  ]);
+});
+
+// Traces to: L2-061.15
+test('L2-061.15 a limit, a store or a plain sort shapes the highest price', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Most expensive fillet under $30/kg', 'Yes. Starsky Fine Foods has the highest price I found for fillets, within $30.00/kg'],
+    ['next', 'Marché Adonis is next, at $24.23/kg'],
+    ['Most expensive salmon under $15/kg', 'Nothing current is under $15.00/kg', 'A1 Cash + Carry has the lowest salmon price I found'],
+    ['price range at Metro', 'Prices at Metro run from $35.28/kg to $44.16/kg'],
+    ['Highest rated salmon', 'can’t judge that'],
+    ['what sort of salmon is cheapest', 'lowest salmon price I found'],
+  ]);
+  await chat.open();
+  await converse(chat, [['sort by price', 'has the lowest salmon price I found', 'sort the price list by “Lowest $/kg”'], ['max price $20', 'Yes. A1 Cash + Carry has the lowest salmon price I found, within $20.00/kg'], ['pricey salmon', 'has the highest salmon price I found']]);
+});

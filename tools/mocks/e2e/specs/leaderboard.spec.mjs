@@ -154,6 +154,23 @@ test('the phone dock sorts by closest drive and back to cheapest', async ({ page
   await expect(board.rows.first()).toContainText('Fresh Palace');
 });
 
+// Traces to: L2-017
+test('sorting by highest price puts the most expensive offer first, by ribbon and by dock', async ({ page }) => {
+  const board = new LeaderboardPage(page);
+  await board.goto();
+  await board.sortSelect.focus();
+  await board.sortSelect.selectOption({ label: 'Highest $/kg' });
+  await expect(board.sortSelect).toHaveValue('price-high');
+  await expect(board.rows.first()).toContainText('Highest per kg');
+  await expect(board.rows.first()).toContainText('$100.00');
+  await expect(board.rows).toHaveCount(50);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await board.goto();
+  await board.sortOption('Priciest').press('Enter');
+  await expect(board.sortOption('Priciest')).toHaveAttribute('aria-pressed', 'true');
+  await expect(board.rows.first()).toContainText('$100.00');
+});
+
 // Traces to: L2-044
 test('clearing filters moves focus to the results heading', async ({ page }) => {
   const board = new LeaderboardPage(page);

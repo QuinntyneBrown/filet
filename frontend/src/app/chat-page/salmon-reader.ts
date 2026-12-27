@@ -61,14 +61,18 @@ export class SalmonReader {
     if (intent === 'guide' || intent === 'scope') return { ids: [], stale: false, total: 0 };
     if (intent === 'detail') return { ids: query.aboutStore ? [] : query.pick === undefined ? shown : shown.slice(query.pick, query.pick + 1), stale: false, total: 0 };
     const filters = { species, cut, harvest, state, storeId, maxKm };
+    const byPrice = query.highest ? 'price-high' : 'price';
     if (sides) {
       const found = [];
-      for (const side of sides) found.push(await this.search({ ...filters, ...side, limit: 1, order: 'price' }, signal));
-      const entries = found.flatMap(page => page.entries);
+      for (const side of sides) found.push(await this.search({ ...filters, limit: 1, order: byPrice, ...side }, signal));
+      // One offer can be both the lowest and the highest.
+      const entries = [...new Map(found.flatMap(page => page.entries).map(entry => [entry.offer.id, entry])).values()];
       const missing = found.flatMap((page, i) => page.entries.length ? [] : [i]);
       return { ...await this.compare(entries, found[0].stale, signal), missing, total: entries.length };
     }
-    const input = { ...filters, limit: 2, offset: query.skip, order: intent === 'closest' ? 'drive' : 'price' };
+    // Below a limit the list starts partway down, so the next offer is the one after what is on screen.
+    const skip = query.highest && query.limit && query.skip !== undefined ? await this.placeOf(shown.at(-1), { ...filters, order: byPrice }, signal) ?? query.skip : query.skip;
+    const input = { ...filters, limit: 2, offset: skip, order: intent === 'closest' ? 'drive' : byPrice };
     let used: object = single ? { ...input, cut: 'portion' } : input;
     let found = await this.search(used, signal);
     // Frozen packs are filed by pack, whatever the cut inside, so “frozen fillets” has to look past the cut.
@@ -87,7 +91,7 @@ export class SalmonReader {
     }
     if (query.away && !found.stale) {
       const named = query.away === true ? undefined : query.away;
-      const next = await this.otherStore(used, named ? -1 : query.skip ?? 0, named, signal);
+      const next = await this.otherStore(used, named ? -1 : skip ?? 0, named, signal);
       if (next === undefined) return { ids: shown.slice(-1), stale: false, total: found.total, relaxed, packs, alone: true, moved: { intent: 'price', skip: undefined } };
       if (!next) return { ids: found.ids.slice(0, 1), stale: false, total: found.total, relaxed, packs, moved: { intent: 'price', skip: undefined } };
       const page = await this.search({ ...used, offset: next - 1 }, signal);
@@ -96,6 +100,16 @@ export class SalmonReader {
     const { ids, stale, total } = found;
     if (intent !== 'compare') return { ids: ids.slice(0, 1), stale, total, relaxed, packs };
     return { ...await this.compare(found.entries, stale, signal), total, relaxed, packs };
+  }
+
+  /** How far down the list an offer is. */
+  private async placeOf(id: string | undefined, filters: object, signal: AbortSignal): Promise<number | undefined> {
+    for (let offset = 0; id; offset += 10) {
+      const { ids, total } = await this.search({ ...filters, limit: 10, offset }, signal);
+      if (ids.includes(id)) return offset + ids.indexOf(id);
+      if (offset + 10 >= total) break;
+    }
+    return undefined;
   }
 
   /** The place of the first offer after `at` from a store that the offers up to `at` did not name. */

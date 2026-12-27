@@ -10,24 +10,33 @@ skinparam class {
   BackgroundColor #F9FAFB
 }
 title Class structure — Salmon price leaderboard, filters and sorting
-class Filters { +species: Set<SpeciesGroup>
+class Filters {
+ +species: Set<SpeciesGroup>
  +cut: Set<CutGroup>
  +harvest: Harvest
  +state: StateGroup
  +maxKm: number | null
- +stores: Set<string> }
-enum SortKey { price
+ +stores: Set<string>
+}
+enum SortKey {
+ price
+ price_high
  value
- drive }
-class LeaderboardStore { +filters: Signal<Filters>
+ drive
+}
+class LeaderboardStore {
+ +filters: Signal<Filters>
  +sort: Signal<SortKey>
  +showLapsed: Signal<boolean>
  +ranked: Signal<Row[]>
  +unranked: Signal<Row[]>
  +unpriced: Signal<UnpricedStore[]>
- +clear(): void }
-class Row { +rank: number | null
- +view: OfferView }
+ +clear(): void
+}
+class Row {
+ +rank: number | null
+ +view: OfferView
+}
 LeaderboardStore --> Filters
 LeaderboardStore --> SortKey
 LeaderboardStore o-- Row

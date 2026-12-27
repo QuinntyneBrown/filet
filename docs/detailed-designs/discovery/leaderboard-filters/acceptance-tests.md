@@ -71,6 +71,7 @@ Test file: `frontend/e2e/specs/sorting.spec.ts`, `frontend/src/app/domain/sort.s
 | `L2-017.2` | E2E | Closest drive. | km never decreases; equal km ordered by `$/kg`. |
 | `L2-017.3` | E2E | Filter, then change sort. | Same set of rows. |
 | `L2-017.4` | E2E | Price sort in `$/lb` and `$/100g`. | Same order as `$/kg`. |
+| `L2-017.5` | Unit, E2E | Highest `$/kg`, from the ribbon and from the dock at 360px. | `$/kg` never increases; ties share a rank, closer store first; the first row says “Highest per kg”; all four sorts show in full and a three-digit price stays clear of the store name. |
 
 ### L2-018 — Filter ribbon usability
 

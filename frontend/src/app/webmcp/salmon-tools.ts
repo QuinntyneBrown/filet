@@ -7,6 +7,7 @@ import {
   type CutChoice, type Harvest, type SpeciesChoice, type State,
 } from '../domain/filters';
 import { board, listOffers, type Listed, type Ranked } from '../domain/leaderboard';
+import { highestFirst } from '../domain/sort';
 import { isCatalogStale } from '../domain/offer-status';
 import { offerView } from '../offer-row/offer-view';
 import { ShortlistStore } from '../shortlist/shortlist-store';
@@ -70,14 +71,15 @@ export function searchPage(input: unknown) {
   if (harvest !== undefined && (typeof harvest !== 'string' || !Object.hasOwn(HARVEST_CHOICES, harvest))) return invalid;
   if (state !== undefined && (typeof state !== 'string' || !Object.hasOwn(STATE_CHOICES, state))) return invalid;
   if (storeId !== undefined && !isId(storeId)) return invalid;
-  if (order !== undefined && order !== 'price' && order !== 'drive') return invalid;
+  if (order !== undefined && order !== 'price' && order !== 'price-high' && order !== 'drive') return invalid;
   if (maxKm !== undefined && (typeof maxKm !== 'number' || !Number.isFinite(maxKm) || maxKm < 0)) return invalid;
   if (typeof limit !== 'number' || !Number.isInteger(limit) || limit < 1 || limit > 10) return invalid;
   if (typeof offset !== 'number' || !Number.isSafeInteger(offset) || offset < 0) return invalid;
   const result = currentOffers();
   if (result.status !== 'ok') return result;
   const filters = { species, cut, harvest, state, storeId, maxKm } as SearchFilters;
-  const matches = result.ranked.filter(entry => fits(entry, filters));
+  const cheapestFirst = result.ranked.filter(entry => fits(entry, filters));
+  const matches = order === 'price-high' ? highestFirst(cheapestFirst) : cheapestFirst;
   // A stable sort keeps the cheaper offer first at a given driving distance.
   if (order === 'drive') matches.sort((a, b) => a.store.drivingKm - b.store.drivingKm);
   return { status: 'ok', catalogStale: result.catalogStale, total: matches.length, entries: matches.slice(offset, offset + limit) } as const;
@@ -139,7 +141,7 @@ export function registerSalmonTools() {
   };
   register({
     name: 'search_salmon_offers',
-    description: 'Find current ranked salmon near L5A 4E6, Mississauga, cheapest per kg first. CAD prices, 170 g servings, conditions and sources. Check catalogStale.',
+    description: 'Find current ranked salmon near L5A 4E6, Mississauga, cheapest per kg first unless order says otherwise. CAD prices, 170 g servings, conditions and sources. Check catalogStale.',
     annotations: { readOnlyHint: true },
     inputSchema: schema({
       species: { type: 'string', enum: Object.keys(SPECIES_CHOICES), description: 'Confirmed species group only.' },
@@ -147,7 +149,7 @@ export function registerSalmonTools() {
       state: { type: 'string', enum: Object.keys(STATE_CHOICES), description: 'Freshness or retailer label.' },
       cut: { type: 'string', enum: Object.keys(CUT_CHOICES), description: 'Fillet includes sides. Steak includes tails.' },
       storeId: { type: 'string', minLength: 1, description: 'Limit results to a store from a previous search.' },
-      order: { type: 'string', enum: ['price', 'drive'], default: 'price' },
+      order: { type: 'string', enum: ['price', 'price-high', 'drive'], default: 'price', description: 'price is lowest first. price-high is highest first.' },
       maxKm: { type: 'number', minimum: 0, description: 'Maximum driving kilometres from L5A 4E6.' },
       offset: { type: 'integer', minimum: 0, default: 0, description: 'Skip this many matches to get the next page.' },
       limit: { type: 'integer', minimum: 1, maximum: 10, default: 5 },

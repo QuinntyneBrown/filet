@@ -40,7 +40,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | # | Title | Type | Status | Journey | Effort | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
 | [001](001-epic-find-best-deal.md) | Find best deal | Epic | Completed | J01 | 23 days | — |
-| [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Completed | J02 | 21 days | — |
+| [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Completed | J02 | 22 days | — |
 | [003](003-epic-refresh-verified-prices.md) | Refresh verified prices | Epic | Completed | J03 | 3 days | — |
 | [004](004-epic-verify-a-price.md) | Verify a price | Epic | Completed | J04 | 5.5 days | — |
 | [005](005-epic-switch-price-units.md) | Switch price units | Epic | Completed | J05 | 3 days | — |
@@ -109,3 +109,4 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [068](068-chat-next-offer-and-plain-words.md) | Move to the next offer and read more plain words in Ask filet | Slice | Completed | J02 | 1 day | #067 |
 | [069](069-chat-storage-and-kitchen-questions.md) | Answer storage and kitchen questions in Ask filet | Slice | Completed | J02 | 0.5 days | #068 |
 | [070](070-chat-short-follow-ups.md) | Understand short follow-ups in Ask filet | Slice | Completed | J02 | 0.5 days | #069 |
+| [071](071-highest-price-and-sort.md) | Show the highest price and sort from highest to lowest | Slice | Completed | J02 | 1 day | #070 |

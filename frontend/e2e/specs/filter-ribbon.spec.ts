@@ -116,6 +116,16 @@ test('L2-018.5 at 360px the dock quick filters toggle the same filters and Filte
   await expect(sheet.opener()).toHaveText('Filters');
 });
 
+test('L2-018.4 at 360px every quick filter scrolls fully into view when it takes focus', async ({ page }) => {
+  const { ribbon, sheet } = await open(page, 360);
+  await sheet.opener().focus();
+  for (const label of ['Fillet or side', 'Within 5 km', 'Fresh', 'Wild', 'Coho', 'Smoked']) {
+    await page.keyboard.press('Tab');
+    await expect(ribbon.quick(label)).toBeFocused();
+    await expect(ribbon.quick(label)).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test('L2-018.5 a quick filter with no offers is disabled', async ({ page }) => {
   const home = new HomePage(page);
   const ribbon = new FilterRibbon(page);

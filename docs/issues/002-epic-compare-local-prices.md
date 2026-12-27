@@ -1,6 +1,6 @@
 # 002 — Compare local prices
 
-**Status:** Completed · **Type:** Epic · **Journey:** J02 · **Effort:** 21 days
+**Status:** Completed · **Type:** Epic · **Journey:** J02 · **Effort:** 22 days
 
 ## Goal
 
@@ -24,6 +24,7 @@ Value rank 2 of 14 in [journeys](../journeys.md).
 - [x] [#068 — Move to the next offer and read more plain words in Ask filet](068-chat-next-offer-and-plain-words.md) (1 day)
 - [x] [#069 — Answer storage and kitchen questions in Ask filet](069-chat-storage-and-kitchen-questions.md) (0.5 days)
 - [x] [#070 — Understand short follow-ups in Ask filet](070-chat-short-follow-ups.md) (0.5 days)
+- [x] [#071 — Show the highest price and sort from highest to lowest](071-highest-price-and-sort.md) (1 day)
 
 ## Requirements
 

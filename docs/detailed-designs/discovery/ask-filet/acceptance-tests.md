@@ -42,3 +42,6 @@ The browser suite uses the static Angular build with the recorded Dec 24 catalog
 | L2-061.12 | Dec 27 | After an offer, say “others”, “not Metro”, “is it close”, “valid until” or “is that the cheapest” | The next offer; the next offer; the drive; the end date; that nothing is cheaper |
 | L2-061.11 | Dec 27 | After an offer for 2, say “x4”, then “double it”; say “for a family” | Four servings, then eight; a question about how many |
 | L2-061.14 | Dec 27 | With a smoked pack on screen, ask “how do I freeze it” | No raw fish advice; a pointer to the pack |
+| L2-061.15 | Dec 27 | Ask where the most expensive salmon is, then “next”, “for 2 people” and “cheapest” | The highest price; the next one down; the same order for two; the lowest price |
+| L2-061.15 | Dec 27 | Ask for the most expensive under $30/kg, for the cheapest and most expensive, or to sort from highest to lowest | The highest price within the limit; both ends of the range; the highest price and the sort to choose on the price list |
+| L2-061.13, L2-061.15 | Dec 27 | Ask whether Metro is more expensive than Loblaws for fresh salmon | The store that costs more |

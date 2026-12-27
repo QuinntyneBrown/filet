@@ -224,6 +224,15 @@ export class Leaderboard {
     await this.page.getByRole('button', { name: /^Show offers starting soon/ }).click();
   }
 
+  /** The space between a row's words and its price, in pixels. */
+  priceGap(row: Locator) {
+    return row.evaluate((el) => {
+      const words = document.createRange();
+      words.selectNodeContents(el.querySelector('.ledger__amount')!);
+      return words.getBoundingClientRect().left - el.querySelector('.ledger__main')!.getBoundingClientRect().right;
+    });
+  }
+
   sortControl() {
     return this.root().getByRole('combobox', { name: 'Sort by' });
   }

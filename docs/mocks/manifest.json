@@ -103,6 +103,7 @@
         "default",
         "unit-lb",
         "unit-100g",
+        "sort-high",
         "sort-value",
         "sort-drive",
         "filtered",

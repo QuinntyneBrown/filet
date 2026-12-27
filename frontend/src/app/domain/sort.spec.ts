@@ -28,6 +28,17 @@ describe('the sort orders', () => {
     expect(sortRanked(tied, 'price', given).map((e) => e.offer.id)).toEqual(['b', 'c', 'a', 'd']);
   });
 
+  it('L2-017.5 puts the highest price first and breaks a tie the same way', () => {
+    const prices = sortRanked(ranked, 'price-high', scores).map(perKg);
+    expect(prices).toEqual([...prices].sort((a, b) => b - a));
+    const at = ranked[0];
+    const entry = (id: string, drivingKm: number, price: number): Listed => ({ ...at, offer: { ...at.offer, id, price }, store: { ...at.store, drivingKm } });
+    const sample = [...scores.values()][0];
+    const given = new Map(['a', 'b', 'c'].map((id) => [id, { ...sample, total: 50 }]));
+    const mixed = [entry('a', 1, 5), entry('c', 3, 9), entry('b', 2, 9)];
+    expect(sortRanked(mixed, 'price-high', given).map((e) => e.offer.id)).toEqual(['b', 'c', 'a']);
+  });
+
   it('L2-017.2 orders by drive, then price per kg, then id', () => {
     const sorted = sortRanked(ranked, 'drive', scores);
     for (let i = 1; i < sorted.length; i++) {

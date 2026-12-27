@@ -22,7 +22,7 @@ The list shows honest gaps: unpriced stores appear with their audit note, and cl
 - **`board`**, **`listOffers`** (`domain/leaderboard.ts`) — pure functions that split current offers into ranked and unranked and assign competition ranks.
 - **`OfferRowComponent`** — one offer; `offerView` builds its text from the catalog. A "More" button discloses product, origin, caveat and dated provenance. The row shows the Il Taglio score or "Not rated" with its reason; flyers that have not started are listed only under "Starting soon", and "Sort by" offers price or score. The store dossier control (#037) and the "Compare" (#040) and "Add to La Mia Lista" (#042) actions are added by their issues.
 - **`FilterRibbonComponent`** — toggle chips for species and cut, selects for harvest, state, distance and store, with counts. **`ActiveFiltersComponent`** shows the removable chips and "Clear filters"; **`NoMatchesComponent`** names the filters and offers each one whose removal alone returns offers (`L2-044.4`).
-- **`FilterDockComponent`** — below 768px: quick filters, the three sorts and "Filters (n)" (`L2-018.5`).
+- **`FilterDockComponent`** — below 768px: "Filters (n)" at the start of the row of quick filters, with the four sorts in a full-width row below (`L2-018.5`).
 - **`FilterSheetComponent`** — a native dialog opened from the dock, hosting the same ribbon. A sheet that is already open stays mounted when the width crosses 768px, with its content and focus, until it is closed (`L2-051`).
 - **`UnpricedStoresComponent`** — lists stores without a current price and the reason.
 
@@ -32,8 +32,9 @@ The list shows honest gaps: unpriced stores appear with their audit note, and cl
 |---|---|
 | `Filters` | `{species: Set; cut: Set; harvest; state; maxKm: 2\|5\|8\|10\|15\|null; store: string\|null}` — one store at a time, as the mock's select draws it |
 | `applyFilters(views, filters)` | OR within a filter, AND across filters |
-| `sortRanked(ranked, sort, scores)` | `'price'` (default), `'value'`, `'drive'`; orders the ranked list, which the unranked list follows (`domain/sort.ts`) |
-| `place(ordered, keep, tiedUnder(sort, scores))` | competition ranking: equal cent `$/kg` share a rank under price sort |
+| `sortRanked(ranked, sort, scores)` | `'price'` (default), `'price-high'`, `'value'`, `'drive'`; orders the ranked list, which the unranked list follows (`domain/sort.ts`) |
+| `place(ordered, keep, tiedUnder(sort, scores))` | competition ranking: equal cent `$/kg` share a rank under both price sorts |
+| `highestFirst(cheapestFirst)` | the same offers from the highest `$/kg` down; a stable sort, so equal prices keep the closer store first |
 | `optionCounts(views)` | count per choice; zero means disabled |
 
 Under value and drive sort, the rank column shows the position in the active order; equal positions are shared only when every sort key before offer id is equal.
@@ -84,7 +85,7 @@ The [acceptance test design](acceptance-tests.md) holds one scenario for each ac
 | `L2-006` | `L1-002` | Each row shows rank, store, product, species, cut, wild/farmed/unspecified, fresh state, origin, price in the selected unit, advertised price and unit, cost per 170g, Il Taglio score, driving km, validity, `Verified on <date>` and source link. Unranked offers (unweighed or anomaly-flagged) follow all ranked ones under a labelled heading. |
 | `L2-007` | `L1-002` | The store set is the catalog's audited retailers, not the brief's example list. Regional and closure notes are published (A-07). |
 | `L2-016` | `L1-005` | Choices within one filter combine with OR; different filters combine with AND. (The accompanying table is in `L2.md`.) |
-| `L2-017` | `L1-005` | Sort choices: **Lowest $/kg** (default; then driving km, score descending, offer id), **Highest Il Taglio** (L2-015), **Closest drive** (driving km, then `$/kg`, offer id). Unranked offers stay after ranked ones in every sort. |
+| `L2-017` | `L1-005` | Sort choices: **Lowest $/kg** (default; then driving km, score descending, offer id), **Highest $/kg** (highest first, with the same tie order), **Highest Il Taglio** (L2-015), **Closest drive** (driving km, then `$/kg`, offer id). Unranked offers stay after ranked ones in every sort. |
 | `L2-018` | `L1-005` | Filter ribbon usability. The obligation is stated by the acceptance criteria in `L2.md`. |
 
 Specification: [L2 requirements](../../../specs/L2.md).

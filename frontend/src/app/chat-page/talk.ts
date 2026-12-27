@@ -35,7 +35,7 @@ const TOPICAL: [Social, RegExp][] = [
   ['rank', /\bhow (do|are|did) (you|they|these|prices) .*\b(rank|ranked|sort|sorted|order|ordered)\b/],
   ['units', /\bper (kg|kilo|lb|pound)\b.*\bor\b.*\b(kg|kilo|lb|pound)\b/],
   ['ask', /\bwhat (should|do|can) i (ask|say)\b/],
-  ['judge', /^(so )?(is|are) (?!there)(?!.*\bstill\b).*\b(any good|good|bad|worth it|good for (you|me|us)|bad for (you|me|us))[\s?.!]*$|\bpopular\b|\b(healthy|healthiest|health|nutrition|nutritious|calories|omega|protein|mercury|quality|as good as|should i eat|allerg(y|ic|ies))\b/],
+  ['judge', /\b(highest|top|best)[ -]rated\b|^(so )?(is|are) (?!there)(?!.*\bstill\b).*\b(any good|good|bad|worth it|good for (you|me|us)|bad for (you|me|us))[\s?.!]*$|\bpopular\b|\b(healthy|healthiest|health|nutrition|nutritious|calories|omega|protein|mercury|quality|as good as|should i eat|allerg(y|ic|ies))\b/],
   ['open', /\b(which|what|any) (stores?|shops?|places?)\b.*\bopen\b/],
   ['flyers', /\bwhen (do|does|will) (the |your )?(new )?(prices?|flyers?|deals?|sales?) (change|start|update|come out|begin)\b/],
   ['when', /\b(yesterday|last (week|month|year)|tomorrow|next (week|month|year))\b/],

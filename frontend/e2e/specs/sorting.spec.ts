@@ -40,7 +40,7 @@ test('L2-017.3 changing the sort leaves the filtered set as it was', async ({ pa
   const { board, ribbon } = await open(page);
   await ribbon.choose('Cut', 'Smoked');
   const before = (await board.currentIds()).sort();
-  for (const choice of ['Highest Il Taglio', 'Closest drive', 'Lowest $/kg'] as const) {
+  for (const choice of ['Highest $/kg', 'Highest Il Taglio', 'Closest drive', 'Lowest $/kg'] as const) {
     await ribbon.sortBy(choice);
     await expect(ribbon.sortControl()).toHaveValue(/price|value|drive/);
     expect((await board.currentIds()).sort()).toEqual(before);
@@ -66,4 +66,33 @@ test('L2-017.2 at 360px the dock sorts by closest drive', async ({ page }) => {
   await expect(board.ranked().first()).toContainText('Closest drive');
   const drives = (await board.rankedIds()).map(km);
   expect(drives).toEqual([...drives].sort((a, b) => a - b));
+});
+
+test('L2-017.5 Highest $/kg runs from the highest price down and shares a rank on a tie', async ({ page }) => {
+  const { board, ribbon } = await open(page);
+  await ribbon.sortBy('Highest $/kg');
+  await expect(board.ranked().first()).toContainText('Highest per kg');
+  await expect(board.ranked().first()).toContainText('$100.00');
+  const rows = await board.ranking();
+  const shown = rows.map((row) => row.price);
+  expect(shown).toEqual([...shown].sort((a, b) => b - a));
+  rows.forEach((row, i) => expect(row.rank, `row ${i + 1}`).toBe(shown.indexOf(row.price) + 1));
+  await expect(board.unranked()).toHaveCount(3);
+  await ribbon.sortBy('Lowest $/kg');
+  await expect(board.ranked().first()).toContainText('Cheapest per kg');
+});
+
+test('L2-017.5 at 360px the dock sorts by highest price and every sort fits', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const { board, ribbon } = await open(page);
+  await ribbon.dockSort('Priciest').click();
+  await expect(ribbon.dockSort('Priciest')).toHaveAttribute('aria-pressed', 'true');
+  await expect(ribbon.dockSort('Cheapest')).toHaveAttribute('aria-pressed', 'false');
+  await expect(board.ranked().first()).toContainText('Highest per kg');
+  await expect(board.ranked().first()).toContainText('$100.00');
+  expect(await board.priceGap(board.ranked().first())).toBeGreaterThanOrEqual(4);
+  for (const choice of ['Cheapest', 'Priciest', 'Il Taglio', 'Closest'] as const) {
+    await expect(ribbon.dockSort(choice)).toBeInViewport({ ratio: 1 });
+    expect(await ribbon.dockOverflow(choice), choice).toBeLessThanOrEqual(0);
+  }
 });

@@ -11,7 +11,7 @@ export class FilterRibbon {
     return this.board().getByRole('combobox', { name: 'Sort by' });
   }
 
-  async sortBy(choice: 'Lowest $/kg' | 'Highest Il Taglio' | 'Closest drive') {
+  async sortBy(choice: 'Lowest $/kg' | 'Highest $/kg' | 'Highest Il Taglio' | 'Closest drive') {
     await this.sortControl().selectOption({ label: choice });
   }
 
@@ -20,8 +20,13 @@ export class FilterRibbon {
     return this.page.getByRole('group', { name: 'Quick filters' }).getByRole('button', { name: label, exact: true });
   }
 
-  dockSort(choice: 'Cheapest' | 'Il Taglio' | 'Closest') {
+  dockSort(choice: 'Cheapest' | 'Priciest' | 'Il Taglio' | 'Closest') {
     return this.page.getByRole('group', { name: 'Sort by' }).getByRole('button', { name: choice });
+  }
+
+  /** How far a dock button's words run past the button, in pixels. */
+  dockOverflow(choice: 'Cheapest' | 'Priciest' | 'Il Taglio' | 'Closest') {
+    return this.dockSort(choice).evaluate((button) => button.scrollWidth - button.clientWidth);
   }
 
   /** Whether focus is on a control, not on the page body. */

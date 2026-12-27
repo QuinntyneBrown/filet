@@ -49,7 +49,7 @@ test('the phone sort dock reads as a segmented control, not as links', async ({ 
   await page.setViewportSize({ width: 360, height: 800 });
   const board = new LeaderboardPage(page);
   await board.goto();
-  for (const name of ['Cheapest', 'Il Taglio', 'Closest']) {
+  for (const name of ['Cheapest', 'Priciest', 'Il Taglio', 'Closest']) {
     await expect(board.sortOption(name)).toHaveCSS('text-decoration-line', 'none');
   }
   const colour = await board.filtersButton.evaluate((el) => getComputedStyle(el.ownerDocument.body).color);

@@ -23,7 +23,7 @@ const BATCH = 2;
 /** The longest the list waits for the web fonts before it is built in the fallback ones. */
 const FONT_WAIT_MS = 1500;
 
-const SORTED_BY: Record<Sort, string> = { price: 'lowest $/kg', value: 'highest Il Taglio', drive: 'closest drive' };
+const SORTED_BY: Record<Sort, string> = { price: 'lowest $/kg', 'price-high': 'highest $/kg', value: 'highest Il Taglio', drive: 'closest drive' };
 
 /** The salmon offers that apply now, and on request those that have lapsed. */
 @Component({
@@ -55,7 +55,7 @@ export class Leaderboard {
 
   /** Neither is stored: the next visit starts with the cheapest first. */
   protected readonly sort = signal<Sort>('price');
-  protected readonly leadText: Record<Sort, string> = { price: 'Cheapest per kg', value: 'Top Il Taglio score', drive: 'Closest drive' };
+  protected readonly leadText: Record<Sort, string> = { price: 'Cheapest per kg', 'price-high': 'Highest per kg', value: 'Top Il Taglio score', drive: 'Closest drive' };
 
   /** Said once when the order changes, which the counts do not show (L2-047.4). Nothing is said on arrival. */
   protected readonly sortSaid = linkedSignal<Sort, string>({
