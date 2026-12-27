@@ -37,6 +37,14 @@ export class ShellPage {
     return this.page.getByRole('region', { name: 'Salmon price leaderboard' });
   }
 
+  comparisonProof(id: string) {
+    return this.page.locator(`td.versus__proof[data-column="${id}"]`);
+  }
+
+  savedOffers() {
+    return this.page.getByRole('list', { name: 'Saved offers' }).getByRole('listitem');
+  }
+
   async tab() {
     await this.page.keyboard.press('Tab');
   }

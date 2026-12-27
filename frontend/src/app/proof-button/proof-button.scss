@@ -1,0 +1,11 @@
+:host {
+  display: inline;
+}
+
+
+/* It takes the colour of the line it sits in, which already meets contrast on every row. */
+.btn--link {
+  color: inherit;
+  min-width: var(--space-6);
+  margin-block: 0;
+}

@@ -1,3 +1,9 @@
+@if (staleSince(); as date) {
+  <div class="notice notice--warn banner" role="status">
+    <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01" /></svg>
+    <div class="notice__body"><strong>These prices need checking. </strong>Data was last verified on {{ date }}. Confirm any price in store before you go.</div>
+  </div>
+}
 @if (message && !dismissed()) {
   <div class="notice banner" role="status" data-testid="storage-notice">
     <div class="notice__body"><strong>Some saved choices were reset. </strong>{{ message }}</div>

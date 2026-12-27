@@ -98,6 +98,7 @@
             } @else {
               No source link
             }
+            · <app-proof-button [offerId]="column.id" [subject]="column.product + ' at ' + column.heading" />
           </span>
           <app-save-button [offerId]="column.id" [subject]="column.product + ' at ' + column.heading" />
           <a class="btn btn--sm btn--quiet" [routerLink]="['/deal', column.id]">Deal card<span class="visually-hidden">: {{ column.product }} at {{ column.heading }}</span></a>

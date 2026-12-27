@@ -18,6 +18,7 @@ import { pasteable, ShareService } from '../share/share-service';
 import { TimeStore } from '../time/time-store';
 import { ToastStore } from '../toasts/toast-store';
 import { UnitStore } from '../units/unit-store';
+import { ProofButton } from '../proof-button/proof-button';
 
 const cents = (dollars: number) => formatCad({ num: BigInt(Math.round(dollars * 100)), den: 1n });
 
@@ -43,7 +44,7 @@ function validity({ offer, status }: Listed): string {
 /** One offer on its own card, with its proof and a way to send it (L2-027). */
 @Component({
   selector: 'app-deal-page',
-  imports: [LoadError, LoadingSkeleton, ManualCopy, RouterLink, ScoreDialog],
+  imports: [ProofButton, LoadError, LoadingSkeleton, ManualCopy, RouterLink, ScoreDialog],
   templateUrl: './deal-page.html',
   styleUrl: './deal-page.scss',
 })

@@ -21,6 +21,10 @@ export class Leaderboard {
     return this.heading().evaluate((el) => getComputedStyle(el).fontSize);
   }
 
+  coverage() {
+    return this.page.getByTestId('catalog-summary');
+  }
+
   count() {
     return this.page.getByTestId('board-count');
   }

@@ -33,9 +33,10 @@ type TextKey = 'species' | 'cut' | 'harvest' | 'state' | 'origin' | 'score' | 'y
 interface Row { key: TextKey; label: string }
 
 import { SaveButton } from '../save-button/save-button';
+import { ProofButton } from '../proof-button/proof-button';
 /** The offers head to head, one row per fact. */
 @Component({
-  imports: [RouterLink, SaveButton],
+  imports: [ProofButton, RouterLink, SaveButton],
   selector: 'app-comparison-table',
   templateUrl: './comparison-table.html',
   styleUrl: './comparison-table.scss',

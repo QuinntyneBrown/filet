@@ -1,5 +1,5 @@
 <div class="dock" role="group" aria-label="Sort and filter">
-  <div class="dock__quick" role="group" aria-label="Quick filters">
+  <div class="dock__quick" role="group" aria-label="Quick filters" [attr.tabindex]="idle() ? 0 : null">
     @for (choice of quick(); track choice.label) {
       <button class="chip dock__chip" type="button" [attr.aria-pressed]="choice.pressed" [disabled]="choice.disabled" (click)="toggle(choice.toggle)">{{ choice.label }}</button>
     }

@@ -75,6 +75,7 @@
           } @else {
             Verified on {{ deal.verifiedOn }} · No source link
           }
+          · <app-proof-button [offerId]="deal.id" [subject]="deal.product + ' at ' + deal.name" />
         </p>
       </div>
     </div>

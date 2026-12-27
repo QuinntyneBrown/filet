@@ -7,3 +7,9 @@
 <app-footer />
 <app-tab-bar />
 <app-toasts />
+@if (priceSource.offerId()) {
+  <!-- Fetched when first asked for, so no route waits for it (L2-053.2). -->
+  @defer (on immediate) {
+    <app-price-source />
+  }
+}

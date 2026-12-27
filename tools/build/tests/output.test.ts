@@ -47,3 +47,12 @@ test('L2-036.4 the output holds the catalog the application names, and every fon
   assert.ok(used.some((f) => f.endsWith('.woff2')) && used.some((f) => f.startsWith('art/')), `fonts and art are not referenced: ${used}`);
   assert.deepEqual(used.filter((f) => !existsSync(inDist(f))), []);
 });
+
+// Traces to: L2-036
+test('L2-036.4 every proof image the catalog names is in the output', () => {
+  const [name] = files(inDist('data')).filter((f) => /catalog\.[0-9a-f]+\.json$/.test(f));
+  const { offers } = JSON.parse(read(path.isAbsolute(name) ? name : path.join(dist, 'data', path.basename(name))));
+  const named: string[] = offers.flatMap((offer: { proofImage?: string }) => offer.proofImage ?? []);
+  assert.ok(named.length > 0, 'no offer has a proof image');
+  assert.deepEqual(named.filter((image) => !existsSync(inDist(image))), []);
+});

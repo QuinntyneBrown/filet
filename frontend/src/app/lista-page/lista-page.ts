@@ -12,13 +12,14 @@ import { offerView } from '../offer-row/offer-view';
 import { ShortlistStore } from '../shortlist/shortlist-store';
 import { TimeStore } from '../time/time-store';
 import { UnitStore } from '../units/unit-store';
+import { ProofButton } from '../proof-button/proof-button';
 
 const dollars = (cents: bigint) => formatCad({ num: cents, den: 1n });
 
 /** La Mia Lista as a butcher ticket (L2-026). */
 @Component({
   selector: 'app-lista-page',
-  imports: [LoadError, LoadingSkeleton, RouterLink],
+  imports: [ProofButton, LoadError, LoadingSkeleton, RouterLink],
   templateUrl: './lista-page.html',
   styleUrl: './lista-page.scss',
 })

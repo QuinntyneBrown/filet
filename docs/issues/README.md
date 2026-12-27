@@ -42,7 +42,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [001](001-epic-find-best-deal.md) | Find best deal | Epic | Open | J01 | 21 days | — |
 | [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Open | J02 | 11 days | — |
 | [003](003-epic-refresh-verified-prices.md) | Refresh verified prices | Epic | Completed | J03 | 3 days | — |
-| [004](004-epic-verify-a-price.md) | Verify a price | Epic | Open | J04 | 4 days | — |
+| [004](004-epic-verify-a-price.md) | Verify a price | Epic | Completed | J04 | 4 days | — |
 | [005](005-epic-switch-price-units.md) | Switch price units | Epic | Completed | J05 | 3 days | — |
 | [006](006-epic-get-to-the-store.md) | Get to the store | Epic | Completed | J06 | 5 days | — |
 | [007](007-epic-filter-and-sort-offers.md) | Filter and sort offers | Epic | Completed | J07 | 3 days | — |
@@ -82,7 +82,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [041](041-compare-content.md) | Compare offers on true cost and quality | Slice | Completed | J10 | 2 days | #040 |
 | [042](042-la-mia-lista.md) | Keep a shopping ticket in La Mia Lista | Slice | Completed | J11 | 3 days | #027, #037 |
 | [043](043-price-share-card.md) | Share a deal card | Slice | Completed | J13 | 2 days | #042 |
-| [044](044-price-provenance.md) | Open the proof behind any price | Slice | Open | J04 | 2 days | #037, #041, #043 |
+| [044](044-price-provenance.md) | Open the proof behind any price | Slice | Completed | J04 | 2 days | #037, #041, #043 |
 | [045](045-buyer-guide.md) | Publish the buyer's guide | Slice | Open | J14 | 2 days | #039, #043, #044 |
 | [046](046-load-failure-and-offline.md) | Recover from load failures and going offline | Slice | Open | J02 | 2 days | #034, #039, #044 |
 | [047](047-storage-resilience.md) | Work when device storage is blocked or full | Slice | Open | J02 | 2 days | #042 |

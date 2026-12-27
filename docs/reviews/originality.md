@@ -20,3 +20,20 @@ artwork is used.
 Tab-bar icons are from Lucide, copyright Lucide Contributors, ISC licence: permission to use, copy, modify and
 distribute for any purpose with or without fee, provided the copyright notice and this permission notice appear in
 all copies. Parts derived from Feather are MIT, copyright Cole Bemis.
+
+## Proof crops (#044)
+
+These are not filet artwork. Each is a crop of a research screenshot (`docs/research/filet-v1/r01-l5a-salmon-market/screenshots/`) holding only the words a retailer or flyer service printed: product name, price and, where shown, the dates. No logo, photograph, illustration or flyer art is included (manual review of every crop, 2026-12-26). They are shown only as evidence of the price. Whether such crops satisfy `L2-029`, or full screenshots get a recorded exception, is still an open product-owner decision.
+
+- `adonis-fresh-atlantic-fillet-999.png`
+- `angelos-smoked-atlantic-pieces-2699.png`
+- `angelos-smoked-atlantic-slices-13.png`
+- `angelos-sushi-grade-atlantic-2799.png`
+- `farmboy-coho-fillet-1199.png`
+- `foodbasics-fresh-atlantic-fillet-898.png`
+- `loblaws-fresh-atlantic-fillet-888.png`
+- `longos-canadian-atlantic-side-1299.png`
+- `metro-fresh-atlantic-valuepack-999.png`
+- `rcss-fresh-atlantic-fillet-888.png`
+- `starsky-fresh-atlantic-fillet-1299.png`
+- `tnt-atlantic-steak-898-expired-dec21.png`

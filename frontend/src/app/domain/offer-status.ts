@@ -65,6 +65,12 @@ export function offerStatus(offer: Dated, deviceNow: number): OfferStatus {
 
 export const isCurrent = (status: OfferStatus) => status.kind === 'active' || status.kind === 'endsToday';
 
+/** The data needs checking when nothing applies today or the whole check is more than 7 days old (L2-030.4). */
+export function isCatalogStale(verifiedDate: string, offers: Dated[], now: number): boolean {
+  const age = (Date.parse(torontoDate(now)) - Date.parse(verifiedDate)) / DAY;
+  return age > FRESH_DAYS || statusCounts(offers, now).current === 0;
+}
+
 /** Counts by status; `current` includes the offers ending today. */
 export function statusCounts(offers: Dated[], now: number) {
   const counts = { current: 0, endsToday: 0, expired: 0, upcoming: 0, stale: 0 };

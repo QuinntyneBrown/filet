@@ -1,4 +1,4 @@
-import { isCurrent, offerStatus } from './offer-status.ts';
+import { isCatalogStale, isCurrent, offerStatus } from './offer-status.ts';
 
 const verifiedAt = '2026-12-24T04:10:00-05:00';
 const windowed = (from: string, to: string) => ({ window: { from, to }, verifiedAt });
@@ -49,5 +49,20 @@ describe('prices without a flyer window', () => {
     const status = offerStatus(windowed('2026-12-17', '2027-01-01'), at('2027-01-01T12:00:00-05:00'));
     expect(status).toMatchObject({ kind: 'endsToday', ageDays: 8 });
     expect(isCurrent(status)).toBe(true);
+  });
+});
+
+// Traces to: L2-030
+describe('L2-030.4 when the data needs checking', () => {
+  const offers = [{ window: { from: '2026-12-17', to: '2027-01-31' }, verifiedAt: '2026-12-24T04:10:00-05:00' }];
+  const noon = (date: string) => Date.parse(`${date}T12:00:00-05:00`);
+
+  it('is from the eighth day after the check', () => {
+    expect(isCatalogStale('2026-12-24', offers, noon('2026-12-31'))).toBe(false);
+    expect(isCatalogStale('2026-12-24', offers, noon('2027-01-01'))).toBe(true);
+  });
+
+  it('is at once when no offer applies', () => {
+    expect(isCatalogStale('2026-12-24', [], noon('2026-12-24'))).toBe(true);
   });
 });

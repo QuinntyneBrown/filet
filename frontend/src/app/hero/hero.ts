@@ -44,10 +44,11 @@ const dollars = (amount: number) => `$${amount.toFixed(2)}`;
 const together = new Intl.ListFormat('en-CA', { style: 'long', type: 'conjunction' });
 
 import { SaveButton } from '../save-button/save-button';
+import { ProofButton } from '../proof-button/proof-button';
 /** The Catch of the Week: the best fresh fillet deal today, or plainly that there is none (L2-001). */
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, SaveButton, CompareButton, Countdown],
+  imports: [ProofButton, RouterLink, SaveButton, CompareButton, Countdown],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

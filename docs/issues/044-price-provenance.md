@@ -1,6 +1,6 @@
 # 044 — Open the proof behind any price
 
-**Status:** Open · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days · **Depends on:** #037, #041, #043
+**Status:** Completed · **Type:** Slice · **Journey:** J04 · **Effort:** 2 days · **Depends on:** #037, #041, #043
 
 **Build step:** B11 Buyer guide and verification. **Epic:** [004 — Verify a price](004-epic-verify-a-price.md)
 
@@ -72,16 +72,20 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
+
+- Built: every offer view (hero, leaderboard, dossier, comparator, ticket, card) has a "Proof" control that opens one dialog; the old-data banner is in the app shell. 12 offers have a text-only proof crop in `frontend/public/proof/`; the rest say "No proof image".
+- Steps 3 to 5: the price-source dialog, banner and price-proof component already existed in the MagicOS project, mocks and design system; no new design. Differences from the mock: the proof image is shown in the dialog instead of a link to the full screenshot (which carries retailer artwork).
+- `L2-035.2` and `L2-035.3` passed on their first run because every figure already came from the catalog. Each was checked to fail when the changed catalog is not served.
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.

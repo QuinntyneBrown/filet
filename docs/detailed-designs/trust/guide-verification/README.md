@@ -16,18 +16,18 @@ The guide is original copy. It states nothing about food safety without a named 
 
 ### Components
 
-- **`ProvenanceComponent`** — "Verified on <date>", the age ("Verified N days ago") when a windowed offer is current past 7 days (`L2-033`), source link and a disclosure with proof image and catalog notes. Every view that shows an offer embeds it.
+- **`ProofButton`** and **`PriceSource`** — each view keeps its own "Verified on <date>" line and source link and adds a "Proof" control. It opens one lazy dialog with the stamp, advertised price, arithmetic, check date, catalog notes, proof image and source link.
 - **`StaleBadgeComponent`** — icon plus "Expired <date>" or "Stale — verified <date>".
 - **`LapsedToggleComponent`** — states how many lapsed offers exist and reveals them.
-- **`StaleBannerComponent`** — in the app shell, shown when no offer is current or the catalog is more than 7 days old.
+- **Old-data banner** — part of `NoticeArea` in the app shell, shown when no offer is current or the catalog is more than 7 days old (`isCatalogStale`). It cannot be dismissed.
 - **`GuidePageComponent`** — lazy route `/guide` with a table of contents and one section per topic, from typed content in `guide.content.ts`.
 
 ### Interfaces
 
 | Interface | Contract |
 |---|---|
-| `ProvenanceComponent` | input `view: OfferView` |
-| `isCatalogStale(metadata, offers, today)` | boolean |
+| `ProofButton` | inputs `offerId`, `subject` |
+| `isCatalogStale(verifiedDate, offers, now)` | boolean |
 | `GuideSection` | `{id; heading; paragraphs; sources: {name; url; retailer?: string}[]; verifiedDate?}` |
 
 ### Data

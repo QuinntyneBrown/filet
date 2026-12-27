@@ -42,6 +42,9 @@ export class FilterDock {
     }),
   );
 
+  /** With every chip disabled the scrolling row itself has to take the keyboard. */
+  protected readonly idle = computed(() => this.quick().every((choice) => choice.disabled));
+
   protected toggle(toggle: Quick['toggle']): void {
     this.filters.update(toggle);
   }

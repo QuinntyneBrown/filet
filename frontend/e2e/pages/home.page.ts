@@ -17,6 +17,14 @@ export class HomePage {
     return this.page.getByRole('heading', { level: 1, name });
   }
 
+  body() {
+    return this.page.locator('body');
+  }
+
+  catch() {
+    return this.page.getByTestId('hero');
+  }
+
   status() {
     return this.page.getByRole('status');
   }

@@ -5,10 +5,11 @@ import { CompareButton } from '../compare-button/compare-button';
 import type { OfferView } from './offer-view';
 
 import { SaveButton } from '../save-button/save-button';
+import { ProofButton } from '../proof-button/proof-button';
 /** One offer on the board. From 768px the advertised price and serving cost have their own column. */
 @Component({
   selector: 'li[app-offer-row]',
-  imports: [RouterLink, SaveButton, CompareButton],
+  imports: [ProofButton, RouterLink, SaveButton, CompareButton],
   templateUrl: './offer-row.html',
   styleUrl: './offer-row.scss',
   host: {

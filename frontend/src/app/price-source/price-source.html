@@ -1,0 +1,74 @@
+@if (view(); as view) {
+  <dialog #dialog class="scrim" aria-labelledby="price-source-title" (close)="source.close()" (click)="closeOnBackdrop($event)">
+    <div class="dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title" id="price-source-title">Where this price came from</h2>
+          <p class="dialog__sub">{{ view.product }}, {{ view.store }}</p>
+        </div>
+        <button class="btn btn--icon btn--quiet" type="button" aria-label="Close" (click)="close()">
+          <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <div class="dialog__body">
+        @if (view.anomaly) {
+          <div class="notice notice--warn">
+            <div class="notice__body"><strong>Online anomaly. </strong>This price was not advertised in a flyer. Confirm it in store. It is not ranked or scored.</div>
+          </div>
+        }
+        <div class="proof" role="group" aria-label="Proof of price" tabindex="0">
+          <div class="ticket ticket--proof">
+            <div class="proof__stamp" [class.proof__stamp--lapsed]="view.stamp.lapsed">
+              <strong class="proof__when">{{ view.stamp.when }}</strong>
+              <span class="proof__rule">{{ view.stamp.rule }}</span>
+            </div>
+            <p class="proof__price"><span class="proof__amount">{{ view.amount }}</span>&ngsp;<span>{{ view.per }}</span></p>
+            <ol class="proof__chain">
+              <li class="proof__step">
+                <h3>{{ view.advertisedHeading }}</h3>
+                <p><strong>{{ view.advertised }}.</strong> {{ view.printed }}</p>
+                @for (note of view.notes; track note) {
+                  <p class="proof__note">Catalog note: {{ note }}</p>
+                }
+                @for (line of view.extra; track line) {
+                  <p class="proof__note">{{ line }}</p>
+                }
+              </li>
+              <li class="proof__step">
+                <h3>Our arithmetic</h3>
+                <p>{{ view.arithmetic }}</p>
+              </li>
+              <li class="proof__step">
+                <h3>Checked on {{ view.checked }}</h3>
+                @if (view.age) {
+                  <p>That was {{ view.age }}.</p>
+                }
+                @if (view.site) {
+                  <p>Seen on <strong>{{ view.site }}</strong>.</p>
+                } @else {
+                  <p>No source link is recorded.</p>
+                }
+                @if (!view.image) {
+                  <p>No proof image.</p>
+                } @else if (imageFailed()) {
+                  <p>Proof image unavailable offline. The source link still works when you are online.</p>
+                } @else {
+                  <img class="price-source__image" [src]="view.image" [alt]="view.imageAlt" (error)="imageFailed.set(true)" />
+                }
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="dialog__foot">
+        <div class="proof__links">
+          @if (view.sourceUrl; as url) {
+            <a class="btn btn--primary" [href]="url" [attr.aria-label]="view.sourceLabel" target="_blank" rel="noopener noreferrer">Open the source</a>
+          } @else {
+            <p>No source link</p>
+          }
+        </div>
+      </div>
+    </div>
+  </dialog>
+}
