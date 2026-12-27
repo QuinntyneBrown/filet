@@ -60,3 +60,24 @@ and first screen up to 3382 ms against 3000 ms. The sixth run passed all seven. 
 
 Two `L2-043.1` tests failed on the first pass of shard 1/4 because axe scans of a held catalog outlasted the app's
 10-second limit; they now switch that limit off, as `L2-043.4` does, and passed 120 of 120 repeats.
+
+## Run for issues 060 and 064 (2026-12-27)
+
+Run on commit `8769dfc4ebc93862f7ee197c33548245e39639c9`, after `npm ci` earlier in the same checkout. Every part of
+`npm test` ran, in parts because one command outlasts the job's limit, without `git clean`. The commit named in the run
+for issue 060 above was rebased before it was pushed; this run replaces it.
+
+| Part | Command | Result |
+|---|---|---|
+| Catalog, build, unit, scripts | as in `npm test` | 29 passed; built; 116 passed; 29 passed |
+| App browser | `specs/ --shard=1/5` to `5/5` | 939 of 940 passed on the first run |
+| Performance | `npm run test:perf` | 9 passed; LCP 2312 ms at 360px, 2320 ms at 1280px |
+| Issues viewer, logo, mocks | mock browser suite as `--shard=1/2`, `2/2` | 8 + 7, 61, 6 + 477 passed |
+
+The one failure was `L2-010.5` in shard 4, run with six workers: the calculator had not appeared within 5 seconds. Its
+file then passed 55 of 55 (`--repeat-each=5`, four workers). Shards 4 and 5 and the mock browser suite used six workers.
+
+`npm run test:budgets` was within every budget, `npm run test:secrets` clean and `npm run test:audit` found nothing.
+
+The load timings depend on what else the machine is doing. Earlier the same day the build without #064 gave 2456 to
+2856 ms, and the build with it 2184 to 2636 ms on a busier machine. No limit or test was changed.
