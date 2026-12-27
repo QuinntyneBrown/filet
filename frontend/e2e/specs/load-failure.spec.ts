@@ -29,6 +29,11 @@ test('L2-046.3 offline at load says the device is offline and retries once when 
   await expect(error.message()).toContainText('We try again when you are back online.');
   await expect(error.retryButton()).toBeVisible();
   await expect(home.body()).not.toContainText(/\$\d/);
+  // The drawing was never asked for before the signal went, so it has to come with the page.
+  for (const theme of ['light', 'dark'] as const) {
+    await home.chooseTheme(theme);
+    expect(await error.artWidth(), theme).toBeGreaterThan(0);
+  }
   expect(connection.catalogRequests()).toBe(1);
   await connection.restoreCatalog();
   await connection.goOnline();

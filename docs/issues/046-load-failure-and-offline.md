@@ -90,3 +90,7 @@ See [the definition of done](../definition-of-done.md).
 - GREEN: `npx playwright test --config frontend/playwright.config.ts specs/load-failure specs/diagnostics`.
 - `L2-046.5` faults the production build itself (an init script breaks `Intl.ListFormat`, which only the catch uses), so no `e2e` build flag was added.
 - Sections use Angular `@boundary`; the catch, list, radar and calculator each have their own.
+
+## Follow-up (2026-12-27)
+
+Comparing with the mocks showed the offline-at-load view without its drawing: the image was requested only after the signal had gone. `L2-046.3` (`frontend/e2e/specs/load-failure.spec.ts`) now measures it in both themes: RED, width 0; GREEN after the two drawings were built into the error view from the same files in `public/art/`.

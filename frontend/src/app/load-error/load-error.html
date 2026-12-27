@@ -1,7 +1,7 @@
 <div class="closed">
   <div class="closed__head" role="alert">
-    <img class="closed__art closed__art--light" alt="" src="art/closed-art-1-light.svg" />
-    <img class="closed__art closed__art--dark" alt="" src="art/closed-art-1-dark.svg" />
+    <img class="closed__art closed__art--light" alt="" [src]="art.light" />
+    <img class="closed__art closed__art--dark" alt="" [src]="art.dark" />
     <div>
       <h1 id="view-title" tabindex="-1">
         @if (reason() === 'offline') {No signal at the <span lang="it">banco</span>} @else {{{ copy().title }}}
