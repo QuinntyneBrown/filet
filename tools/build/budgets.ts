@@ -25,7 +25,8 @@ const sum = (list: Iterable<string>) => [...new Set(list)].reduce((total, file) 
 
 const html = read('index.html').toString();
 const refs = (pattern: RegExp, text: string) => [...text.matchAll(pattern)].map((m) => m[1].replace(/^(\.\/|\/)/, ''));
-const scripts = [...refs(/<script[^>]+src="([^"]+)"/g, html), ...refs(/<link[^>]+rel="modulepreload"[^>]+href="([^"]+)"/g, html)];
+// The application script is named twice, by its preload and by its tag, and is transferred once.
+const scripts = [...new Set([...refs(/<script[^>]+src="([^"]+)"/g, html), ...refs(/<link[^>]+rel="modulepreload"[^>]+href="([^"]+)"/g, html)])];
 
 // The home route also fetches these by itself, without a tap or a scroll (their `@defer` blocks in home.html).
 // The radar waits to come near the screen, so it is not part of the initial load.

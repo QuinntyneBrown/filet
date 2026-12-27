@@ -22,6 +22,7 @@ Value rank 1 of 14 in [journeys](../journeys.md).
 - [x] [#054 — Judge the countdown and stale prices by the same clock](054-one-clock-for-countdown-and-status.md) (0.5 days)
 - [x] [#058 — Run every suite and count every chunk in npm test](058-release-gate-runs-every-suite.md) (0.5 days)
 - [x] [#059 — Assert the clauses no test checked](059-assert-every-criterion-clause.md) (1 day)
+- [x] [#064 — Ask for the application script before the theme script](064-preload-app-script.md) (0.5 days)
 
 ## Requirements
 

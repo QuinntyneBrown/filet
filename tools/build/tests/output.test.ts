@@ -56,3 +56,13 @@ test('L2-036.4 the output holds exactly the proof images the catalog names', () 
   const held = files(inDist('proof')).map((file) => `proof/${file}`);
   assert.deepEqual(held.toSorted(), [...new Set(named)].toSorted());
 });
+
+// Traces to: L2-052
+test('L2-052.2 index.html asks for the application script before the theme script holds the parser', () => {
+  const html = read(inDist('index.html'));
+  const [, main] = html.match(/<script src="(main-[^"]+\.js)" type="module"><\/script>/) ?? [];
+  assert.ok(main, 'index.html names no application script');
+  const preload = html.indexOf(`<link rel="modulepreload" href="${main}">`);
+  assert.ok(preload > -1, `${main} is not preloaded`);
+  assert.ok(preload < html.indexOf('<script src="theme-init.js">'), 'the preload comes after the script that blocks the parser');
+});

@@ -31,7 +31,12 @@ const THEME = '<script src="theme-init.js"></script>';
 const built = readFileSync(index, 'utf8');
 const early = built.match(/<link rel="(?:stylesheet|modulepreload)"[^>]*>/g) ?? [];
 const rest = [THEME, ...early].reduce((html, tag) => html.replace(tag, ''), built);
-const head = [preload, ...early, THEME, `<meta name="build-revision" content="${revision()}">`].join('');
+// The application script is named at the end of the body, so the parser would not reach it until the theme script
+// had arrived.
+const [, main] = built.match(/<script src="(main-[^"]+\.js)" type="module">/) ?? [];
+if (!main) throw new Error('index.html names no application script');
+const app = `<link rel="modulepreload" href="${main}">`;
+const head = [preload, ...early, app, THEME, `<meta name="build-revision" content="${revision()}">`].join('');
 if (!built.includes(THEME)) throw new Error('index.html has no theme script to place');
 
 writeFileSync(index, rest.replace('</head>', `${head}</head>`));

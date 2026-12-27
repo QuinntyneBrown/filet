@@ -17,7 +17,7 @@ Nothing is deployed and no DNS record is changed by this work.
 ### Components
 
 - **Angular application builder** — production build of `frontend/` with no server rendering entry.
-- **`tools/build/postbuild.ts`** — writes route copies for `/guide`, `/lista`, `/compare`, `/chat`, every `store/<id>/` and every `deal/<id>/`, and `404.html`.
+- **`tools/build/postbuild.ts`** — writes route copies for `/guide`, `/lista`, `/compare`, `/chat`, every `store/<id>/` and every `deal/<id>/`, and `404.html`. It names the catalog, the stylesheet and the application script ahead of the blocking theme script, so none of them waits a round trip for it (`L2-052.2`).
 - **`public/`** — `CNAME` (`filet.to`), `.nojekyll`, catalog, fonts, proof images and `theme-init.js`.
 - **`tools/build/serve.ts`** — test server with compression, `404.html` for unknown paths and no rewrite rule.
 - **`tools/build/budgets.ts`** — sums compressed transfers by type and fails naming the budget.
