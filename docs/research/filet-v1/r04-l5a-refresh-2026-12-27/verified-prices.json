@@ -1,0 +1,806 @@
+{
+  "checkedOn": "2026-12-27",
+  "anchor": {
+    "postalCode": "L5A 4E6",
+    "lat": 43.571173,
+    "lon": -79.602794
+  },
+  "verifiedOffers": [
+    {
+      "offerId": "freshpalace-fresh-fillet-999",
+      "storeId": "freshpalace-creditview",
+      "productName": "Fresh Salmon Fillet",
+      "url": "https://www.freshpalace.ca/index.html",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:14:10-05:00",
+      "flyerWindow": {
+        "from": "2026-12-25",
+        "to": "2026-12-31"
+      },
+      "cut": "Fillet",
+      "species": "atlantic",
+      "speciesConfirmed": false,
+      "harvest": null,
+      "origin": null,
+      "price": 9.99,
+      "unit": "lb",
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "freshpalace-flyer-dec25-31.jpg",
+      "printedRegularPrice": 12.99,
+      "notes": "Flyer does not name the species; \"atlantic\" is the catalog value, unconfirmed."
+    },
+    {
+      "offerId": "freshpalace-salmon-steak-888",
+      "storeId": "freshpalace-creditview",
+      "productName": "Fresh Salmon Steak",
+      "url": "https://www.freshpalace.ca/index.html",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:14:10-05:00",
+      "flyerWindow": {
+        "from": "2026-12-25",
+        "to": "2026-12-31"
+      },
+      "cut": "Steak (bone-in not stated)",
+      "species": "atlantic",
+      "speciesConfirmed": false,
+      "harvest": null,
+      "origin": null,
+      "price": 8.88,
+      "unit": "lb",
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "freshpalace-flyer-dec25-31.jpg",
+      "printedRegularPrice": 9.99,
+      "notes": "Flyer does not name the species; \"atlantic\" is the catalog value, unconfirmed."
+    },
+    {
+      "offerId": "angelos-sushi-grade-atlantic-2799",
+      "storeId": "angelos-waterfront",
+      "productName": "Fresh Sushi-Grade Atlantic Salmon Fillet",
+      "url": "https://angeloswaterfront.ca/fillets/",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:27-05:00",
+      "flyerWindow": null,
+      "cut": "Fillet, sushi grade",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "origin": "New Brunswick, Canada",
+      "price": 27.99,
+      "unit": "lb",
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-fillets.jpg",
+      "originSource": "https://angeloswaterfront.ca/fresh-atlantic-salmon-fillet/"
+    },
+    {
+      "offerId": "angelos-smoked-atlantic-pieces-2699",
+      "storeId": "angelos-waterfront",
+      "productName": "Smoked Canadian Atlantic Salmon Pieces",
+      "url": "https://angeloswaterfront.ca/smoked-seafood/",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:28-05:00",
+      "flyerWindow": null,
+      "cut": "Smoked pieces (plain or maple)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "origin": "New Brunswick, Canada",
+      "price": 26.99,
+      "unit": "lb",
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-smoked.jpg",
+      "originSource": "https://angeloswaterfront.ca/smoked-atlantic-salmon-pieces/",
+      "notes": "Origin and farmed status follow from the pieces page (trimmings of the sushi-grade fish) plus the sushi-grade fillet page."
+    },
+    {
+      "offerId": "angelos-smoked-atlantic-slices-13",
+      "storeId": "angelos-waterfront",
+      "productName": "Smoked Canadian Atlantic Salmon Slices",
+      "url": "https://angeloswaterfront.ca/smoked-seafood/",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:28-05:00",
+      "flyerWindow": null,
+      "cut": "Smoked slices, 7-8 per sheet",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "origin": "New Brunswick, Canada",
+      "price": 13.0,
+      "unit": "sheet (weight not published)",
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-smoked.jpg",
+      "originSource": "https://angeloswaterfront.ca/smoked-canadian-atlantic-salmon-slices/",
+      "notes": "Origin and farmed status follow from the slices page (sushi-grade fish sent for smoking) plus the sushi-grade fillet page."
+    }
+  ],
+  "seenButUnitNotStated": [
+    {
+      "offerId": "angelos-wild-smoked-sockeye-1899",
+      "storeId": "angelos-waterfront",
+      "productName": "Frozen Wild Smoked Sockeye Salmon Slices",
+      "url": "https://angeloswaterfront.ca/frozen/",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:29-05:00",
+      "flyerWindow": null,
+      "cut": "Frozen smoked slices",
+      "species": "sockeye",
+      "speciesConfirmed": true,
+      "harvest": "wild",
+      "origin": "British Columbia, Canada",
+      "price": 18.99,
+      "unit": null,
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-frozen.jpg",
+      "originSource": "https://angeloswaterfront.ca/wild-smoked-sockeye-salmon/",
+      "notes": "Listing shows $18.99 with no unit or weight. The catalog treats it as an unweighed pack; the page does not say so."
+    },
+    {
+      "offerId": "angelos-atlantic-steaks-1799",
+      "storeId": "angelos-waterfront",
+      "productName": "Fresh Atlantic Salmon Steaks",
+      "url": "https://angeloswaterfront.ca/fillets/",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:27-05:00",
+      "flyerWindow": null,
+      "cut": "Steak, bone-in",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "origin": "Canada",
+      "price": 17.99,
+      "unit": null,
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-fillets.jpg",
+      "originSource": "https://angeloswaterfront.ca/fresh-atlantic-salmon-steaks/"
+    },
+    {
+      "offerId": "angelos-atlantic-tails-2199",
+      "storeId": "angelos-waterfront",
+      "productName": "Fresh Atlantic Salmon Tails",
+      "url": "https://angeloswaterfront.ca/collections/all",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:30-05:00",
+      "flyerWindow": null,
+      "cut": "Tail, boneless",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "origin": "Canada",
+      "price": 21.99,
+      "unit": null,
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-all-products.jpg",
+      "originSource": "https://angeloswaterfront.ca/fresh-atlantic-salmon-tails/",
+      "resolvedUrl": "https://angeloswaterfront.ca/products/"
+    },
+    {
+      "offerId": "angelos-organic-irish-atlantic-3299",
+      "storeId": "angelos-waterfront",
+      "productName": "Fresh Organic Atlantic Salmon",
+      "url": "https://angeloswaterfront.ca/fillets/",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:27-05:00",
+      "flyerWindow": null,
+      "cut": "Fillet (per product page)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": "farmed",
+      "origin": "Ireland",
+      "price": 32.99,
+      "unit": null,
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-fillets.jpg",
+      "originSource": "https://angeloswaterfront.ca/fresh-organic-atlantic-salmon/"
+    },
+    {
+      "offerId": "new",
+      "storeId": "angelos-waterfront",
+      "productName": "Salmon/Sea Bass Roast",
+      "url": "https://angeloswaterfront.ca/salmon-sea-bass-roast/",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:42-05:00",
+      "flyerWindow": null,
+      "cut": "Stuffed roast, mixed species, 24 h notice (prepared product)",
+      "species": "atlantic + Chilean sea bass",
+      "speciesConfirmed": true,
+      "harvest": null,
+      "origin": null,
+      "price": 34.99,
+      "unit": null,
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-home-prices-hours.jpg"
+    }
+  ],
+  "priceChanges": [],
+  "noLongerShown": [
+    {
+      "offerId": "freshpalace-salmon-steak-798",
+      "storeId": "freshpalace-creditview",
+      "catalogPrice": 7.98,
+      "note": "The Dec 25-31 flyer lists Fresh Salmon Steak at $8.88/lb only. The catalog source for $7.98 was a Flipp page, which was not opened.",
+      "checkedUrl": "https://www.freshpalace.ca/index.html"
+    },
+    {
+      "offerId": "farmboy-coho-fillet-1199",
+      "storeId": "farmboy-port-credit",
+      "catalogPrice": 11.99,
+      "note": "Not in the Dec 26-31 flyer (no fresh or previously frozen salmon). This does not show whether the store still sells it.",
+      "checkedUrl": "https://www.farmboy.ca/wp-content/uploads/2026/12/P8W5-FY27_FinalFlyer-1.pdf"
+    }
+  ],
+  "confirmedStoreDetails": [
+    {
+      "storeId": "angelos-waterfront",
+      "url": "https://angeloswaterfront.ca/",
+      "timeChecked": "2026-12-27T07:12:26-05:00",
+      "hours": "Mon Closed; Tue 10-6; Wed 9-6; Thu-Fri 9-7; Sat 9-5; Sun 11-4",
+      "phone": "(905) 624-3477",
+      "differsFromCatalog": false
+    },
+    {
+      "storeId": "freshpalace-creditview",
+      "url": "https://www.freshpalace.ca/index.html",
+      "timeChecked": "2026-12-27T07:14:10-05:00",
+      "hours": "9 AM-9 PM (printed on the Dec 25-31 flyer)",
+      "phone": "(905) 896-1666",
+      "address": "4040 Creditview Rd, Mississauga, ON L5C 3Y8",
+      "closures": "Flyer says open Dec 24 and 25.",
+      "differsFromCatalog": false
+    },
+    {
+      "storeId": "yuanming-burnhamthorpe",
+      "url": "https://yuanming.ca/",
+      "timeChecked": "2026-12-27T07:12:18-05:00",
+      "hours": "Daily 8:30 AM-9 PM",
+      "phone": "(905) 949-1921",
+      "address": "1000 Burnhamthorpe Rd W, Mississauga, ON L5C 2S4",
+      "closures": "Flyer says open Dec 25, Dec 26 and Jan 1.",
+      "differsFromCatalog": false
+    },
+    {
+      "storeId": "foodworldplus-matheson",
+      "url": "https://foodworldplus.ca/",
+      "timeChecked": "2026-12-27T07:22:22-05:00",
+      "hours": "Mon-Sat 9 AM-9 PM; Sun 8 AM-8 PM",
+      "address": "50 Matheson Blvd E, Mississauga, ON L4Z 1N5",
+      "differsFromCatalog": false,
+      "note": "No phone number on the page."
+    },
+    {
+      "storeId": "farmboy-port-credit",
+      "url": "https://www.farmboy.ca/stores/port-credit/",
+      "timeChecked": "2026-12-27T07:13:47-05:00",
+      "hours": "Daily 8 AM-9 PM",
+      "phone": "(905) 271-6469",
+      "address": "175 Lakeshore Rd W, Mississauga, ON L5H 1G5",
+      "closures": "Dec 31 open 8 AM-7 PM; Jan 1 closed.",
+      "differsFromCatalog": false
+    },
+    {
+      "storeId": "starsky-dundas-e",
+      "url": "https://starskycanada.com/find-a-store/",
+      "timeChecked": "2026-12-27T07:22:00-05:00",
+      "hours": "Mon-Fri 8 AM-9 PM; Sat 8 AM-8 PM; Sun 9 AM-6 PM",
+      "phone": "(905) 279-8889",
+      "address": "2040 Dundas St E, Mississauga, ON L4X 2X8",
+      "closures": "Holiday page https://starskycanada.com/christmas-holiday-hours/: Dec 31 8 AM-5 PM; Jan 1 closed.",
+      "differsFromCatalog": false
+    }
+  ],
+  "storeChecks": [
+    {
+      "storeId": "freshco-hurontario",
+      "status": "refused",
+      "reason": "Site blocked automated visits on 2026-12-24 (HTTP 403), per the earlier report; not retried."
+    },
+    {
+      "storeId": "foodbasics-hurontario",
+      "status": "terms-forbid",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "storeId": "metro-iona",
+      "status": "terms-forbid",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "storeId": "adonis-eglinton",
+      "status": "terms-forbid",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "storeId": "nations-eglinton",
+      "status": "terms-forbid",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "storeId": "oceans-hurontario",
+      "status": "terms-forbid",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "storeId": "a1-kennedy",
+      "status": "terms-forbid",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "storeId": "btrust-central-pkwy",
+      "status": "terms-forbid",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "storeId": "longos-applewood",
+      "status": "refused",
+      "reason": "Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "storeId": "sobeys-maplegrove",
+      "status": "refused",
+      "reason": "Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "storeId": "tnt-central-pkwy",
+      "status": "refused",
+      "reason": "Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "storeId": "loblaws-port-credit",
+      "status": "refused",
+      "reason": "Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "storeId": "walmart-sq1",
+      "status": "refused",
+      "reason": "Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "storeId": "wholefoods-sq1",
+      "status": "refused",
+      "reason": "Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "storeId": "rcss-mavis",
+      "status": "refused",
+      "reason": "Loblaw banner; the earlier report records Loblaw refusing automated visits. Not opened."
+    },
+    {
+      "storeId": "nofrills-vitos",
+      "status": "terms-unread",
+      "reason": "Loblaw's general legal page allows limited personal non-commercial copies, but this banner's own terms page never finished loading in an automated browser, so its terms are unread and no price page was opened."
+    },
+    {
+      "storeId": "fortinos-oakville",
+      "status": "terms-unread",
+      "reason": "Loblaw's general legal page allows limited personal non-commercial copies, but this banner's own terms page never finished loading in an automated browser, so its terms are unread and no price page was opened."
+    },
+    {
+      "storeId": "terra-dundas-w",
+      "status": "terms-forbid",
+      "reason": "Official site is https://www.terrafoodmart.com (the earlier report recorded a timeout). Its terms of service say not to reproduce, duplicate or copy any portion of the service without written permission. The home and flyer pages were loaded before the terms had been read; no price, hours or contact detail was recorded and the captures were discarded or not handed over."
+    },
+    {
+      "storeId": "montanha-cawthra",
+      "status": "no-own-source",
+      "reason": "No website of its own with prices is known. The catalog source is a Yellow Pages listing, which was not opened."
+    },
+    {
+      "storeId": "costco-dundas-e",
+      "status": "no-price-found",
+      "reason": "Terms allow personal viewing only, no re-posting. The one warehouse page opened was Etobicoke, not Dundas St E, and showed no salmon price. The Flipp flyer in the catalog was not opened."
+    },
+    {
+      "storeId": "starsky-dundas-e",
+      "status": "flyer-refused",
+      "reason": "Own site readable (no terms page found). Its flyer viewer is hosted on Yumpu, which answered HTTP 403 for the flyer data. Not worked around."
+    },
+    {
+      "storeId": "farmboy-port-credit",
+      "status": "checked",
+      "reason": "Terms allow personal use and one copy; no re-posting."
+    },
+    {
+      "storeId": "angelos-waterfront",
+      "status": "checked",
+      "reason": "Terms page has no copying restriction."
+    },
+    {
+      "storeId": "freshpalace-creditview",
+      "status": "checked",
+      "reason": "No terms page found; no robots.txt."
+    },
+    {
+      "storeId": "yuanming-burnhamthorpe",
+      "status": "checked",
+      "reason": "No terms page found; robots.txt allows all. No salmon in the Dec 25-31 flyer (both pages read)."
+    },
+    {
+      "storeId": "foodworldplus-matheson",
+      "status": "checked",
+      "reason": "No terms page found (footer \"Terms\" is not a link); robots.txt allows reading pages. No salmon seen among the 129 flyer images (Dec 26 - Jan 6; produce to Jan 2)."
+    }
+  ],
+  "offersNotChecked": [
+    {
+      "offerId": "rcss-fresh-atlantic-fillet-888",
+      "storeId": "rcss-mavis",
+      "catalogPrice": 8.88,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062417691-real-canadian-superstore-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Loblaw banner; the earlier report records Loblaw refusing automated visits. Not opened."
+    },
+    {
+      "offerId": "nofrills-fresh-atlantic-fillet-888",
+      "storeId": "nofrills-vitos",
+      "catalogPrice": 8.88,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061043030-no-frills-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Loblaw's general legal page allows limited personal non-commercial copies, but this banner's own terms page never finished loading in an automated browser, so its terms are unread and no price page was opened."
+    },
+    {
+      "offerId": "loblaws-fresh-atlantic-fillet-888",
+      "storeId": "loblaws-port-credit",
+      "catalogPrice": 8.88,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060988550-loblaws-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "walmart-coho-side-897",
+      "storeId": "walmart-sq1",
+      "catalogPrice": 8.97,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060322689-walmart-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "foodbasics-fresh-atlantic-fillet-898",
+      "storeId": "foodbasics-hurontario",
+      "catalogPrice": 8.98,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1059700311-food-basics-weekly-ad",
+      "reason": "Catalog source is Flipp, which is not used. Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "foodbasics-online-skinless-fillet-599-anomaly",
+      "storeId": "foodbasics-hurontario",
+      "catalogPrice": 5.99,
+      "catalogSourceUrl": "https://www.foodbasics.ca/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/fresh-skinless-atlantic-salmon-fillet/p/237812",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "sobeys-coho-fillet-899",
+      "storeId": "sobeys-maplegrove",
+      "catalogPrice": 8.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060432128-sobeys-weekly-eflyer-1217-1224",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "metro-fresh-atlantic-valuepack-999",
+      "storeId": "metro-iona",
+      "catalogPrice": 9.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061283024-metro-ontario",
+      "reason": "Catalog source is Flipp, which is not used. Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "metro-boneless-coho-valuepack-999",
+      "storeId": "metro-iona",
+      "catalogPrice": 9.99,
+      "catalogSourceUrl": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/boneless-coho-salmon-fillet/p/239135",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "metro-atlantic-fillet-std-1099",
+      "storeId": "metro-iona",
+      "catalogPrice": 10.99,
+      "catalogSourceUrl": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/atlantic-salmon-fillet/p/216846",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "adonis-fresh-atlantic-fillet-999",
+      "storeId": "adonis-eglinton",
+      "catalogPrice": 9.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062446234-adonis-weekly",
+      "reason": "Catalog source is Flipp, which is not used. Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "adonis-marinated-salmon-fillet-1099",
+      "storeId": "adonis-eglinton",
+      "catalogPrice": 10.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062446587-adonis-weekly",
+      "reason": "Catalog source is Flipp, which is not used. Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "longos-canadian-atlantic-side-1299",
+      "storeId": "longos-applewood",
+      "catalogPrice": 12.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060396934-longos-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "starsky-fresh-atlantic-fillet-1299",
+      "storeId": "starsky-dundas-e",
+      "catalogPrice": 12.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061704141-starsky-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Own site readable (no terms page found). Its flyer viewer is hosted on Yumpu, which answered HTTP 403 for the flyer data. Not worked around."
+    },
+    {
+      "offerId": "sobeys-fresh-atlantic-family-1499",
+      "storeId": "sobeys-maplegrove",
+      "catalogPrice": 14.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060432434-sobeys-weekly-eflyer-1217-1224",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "longos-truenorth-skinless-side-900g-30",
+      "storeId": "longos-applewood",
+      "catalogPrice": 30.0,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061408153-longos-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "fortinos-wester-ross-scottish-2199",
+      "storeId": "fortinos-oakville",
+      "catalogPrice": 21.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061088972-fortinos-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Loblaw's general legal page allows limited personal non-commercial copies, but this banner's own terms page never finished loading in an automated browser, so its terms are unread and no price page was opened."
+    },
+    {
+      "offerId": "longos-organic-atlantic-fillet-2299",
+      "storeId": "longos-applewood",
+      "catalogPrice": 22.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060398218-longos-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "terra-salmon-steak-888",
+      "storeId": "terra-dundas-w",
+      "catalogPrice": 8.88,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062205402-terra-foodmart-indexed-weekly",
+      "reason": "Catalog source is Flipp, which is not used. Official site is https://www.terrafoodmart.com (the earlier report recorded a timeout). Its terms of service say not to reproduce, duplicate or copy any portion of the service without written permission. The home and flyer pages were loaded before the terms had been read; no price, hours or contact detail was recorded and the captures were discarded or not handed over."
+    },
+    {
+      "offerId": "longos-atlantic-steak-999",
+      "storeId": "longos-applewood",
+      "catalogPrice": 9.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060398214-longos-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "fortinos-atlantic-steak-1299",
+      "storeId": "fortinos-oakville",
+      "catalogPrice": 12.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061088937-fortinos-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Loblaw's general legal page allows limited personal non-commercial copies, but this banner's own terms page never finished loading in an automated browser, so its terms are unread and no price page was opened."
+    },
+    {
+      "offerId": "walmart-yfm-atlantic-portion-1813",
+      "storeId": "walmart-sq1",
+      "catalogPrice": 18.13,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061536897-walmart-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "metro-fresh-atlantic-portion-113g-499",
+      "storeId": "metro-iona",
+      "catalogPrice": 4.99,
+      "catalogSourceUrl": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/fresh-fish/salmon-trout-tuna/fresh-atlantic-salmon-portion/p/223459",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "sobeys-boxing-skinless-908g-35",
+      "storeId": "sobeys-maplegrove",
+      "catalogPrice": 35.0,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062774508-sobeys-weekly-eflyer-1225-1231",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "rcss-boxing-portions-113g-450",
+      "storeId": "rcss-mavis",
+      "catalogPrice": 4.5,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062470266-real-canadian-superstore-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Loblaw banner; the earlier report records Loblaw refusing automated visits. Not opened."
+    },
+    {
+      "offerId": "loblaws-boxing-portions-113g-500",
+      "storeId": "loblaws-port-credit",
+      "catalogPrice": 5.0,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062493892-loblaws-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "a1-frozen-portions-5lb-3998",
+      "storeId": "a1-kennedy",
+      "catalogPrice": 39.98,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1063120865-a1-cash-carry-monthly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "foodbasics-selection-frozen-700g-1499",
+      "storeId": "foodbasics-hurontario",
+      "catalogPrice": 14.99,
+      "catalogSourceUrl": "https://www.foodbasics.ca/aisles/frozen/fish-seafood/fish-filets-steaks/frozen-boneless-skin-on-salmon-fillets/p/059749991476",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "foodbasics-chelsea-pink-400g-899",
+      "storeId": "foodbasics-hurontario",
+      "catalogPrice": 8.99,
+      "catalogSourceUrl": "https://www.foodbasics.ca/aisles/frozen/fish-seafood/fish-filets-steaks/frozen-pink-salmon/p/773365312315",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "foodbasics-highliner-wild-pacific-400g-1399",
+      "storeId": "foodbasics-hurontario",
+      "catalogPrice": 13.99,
+      "catalogSourceUrl": "https://www.foodbasics.ca/aisles/frozen/fish-seafood/fish-filets-steaks/frozen-wild-pacific-salmon-fillets/p/061763085468",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "metro-catchoftheday-wild-pacific-680g-2399",
+      "storeId": "metro-iona",
+      "catalogPrice": 23.99,
+      "catalogSourceUrl": "https://www.metro.ca/en/online-grocery/aisles/fish-seafood/frozen-fish-seafood/packages-bulk/frozen-pacific-wild-salmon-fillets/p/061763061141",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "nofrills-dom-smoked-steelhead-250g-888",
+      "storeId": "nofrills-vitos",
+      "catalogPrice": 8.88,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061043030-no-frills-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Loblaw's general legal page allows limited personal non-commercial copies, but this banner's own terms page never finished loading in an automated browser, so its terms are unread and no price page was opened."
+    },
+    {
+      "offerId": "metro-dom-smoked-steelhead-250g-999",
+      "storeId": "metro-iona",
+      "catalogPrice": 9.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061283024-metro-ontario",
+      "reason": "Catalog source is Flipp, which is not used. Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "metro-vasco-smoked-atlantic-300g-1299",
+      "storeId": "metro-iona",
+      "catalogPrice": 12.99,
+      "catalogSourceUrl": "https://www.metro.ca/en/online-grocery/aisles/frozen/fish-seafood/fish-filets-steaks/smoked-atlantic-salmon/p/8436544902395",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "oceans-dom-smoked-400g-1999",
+      "storeId": "oceans-hurontario",
+      "catalogPrice": 19.99,
+      "catalogSourceUrl": "https://www.nationsfreshfoods.ca/flyer?store=oceans-mississauga",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "fortinos-pc-smoked-atlantic-150g-799",
+      "storeId": "fortinos-oakville",
+      "catalogPrice": 7.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061088503-fortinos-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Loblaw's general legal page allows limited personal non-commercial copies, but this banner's own terms page never finished loading in an automated browser, so its terms are unread and no price page was opened."
+    },
+    {
+      "offerId": "adonis-royal-harbour-smoked-200g-1099",
+      "storeId": "adonis-eglinton",
+      "catalogPrice": 10.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062446509-adonis-weekly",
+      "reason": "Catalog source is Flipp, which is not used. Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "starsky-smoked-chunks-599-100g",
+      "storeId": "starsky-dundas-e",
+      "catalogPrice": 5.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061704147-starsky-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Own site readable (no terms page found). Its flyer viewer is hosted on Yumpu, which answered HTTP 403 for the flyer data. Not worked around."
+    },
+    {
+      "offerId": "loblaws-pc-smoked-atlantic-150g-900",
+      "storeId": "loblaws-port-credit",
+      "catalogPrice": 9.0,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060988245-loblaws-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "longos-smoked-coho-200g-1299",
+      "storeId": "longos-applewood",
+      "catalogPrice": 12.99,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060398184-longos-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "starsky-smoked-sliced-679-100g",
+      "storeId": "starsky-dundas-e",
+      "catalogPrice": 6.79,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1061704138-starsky-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Own site readable (no terms page found). Its flyer viewer is hosted on Yumpu, which answered HTTP 403 for the flyer data. Not worked around."
+    },
+    {
+      "offerId": "loblaws-pc-tataki-130g-1300",
+      "storeId": "loblaws-port-credit",
+      "catalogPrice": 13.0,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1060989327-loblaws-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    },
+    {
+      "offerId": "nations-whole-salmon-479-expired-dec20",
+      "storeId": "nations-eglinton",
+      "catalogPrice": 4.79,
+      "catalogSourceUrl": "https://www.nationsfreshfoods.ca/flyer?store=nations-mississauga",
+      "reason": "Terms forbid copying or scraping (decision carried from the 2026-12-27 refresh report; terms not re-read and site not opened in this run)."
+    },
+    {
+      "offerId": "tnt-atlantic-steak-898-expired-dec21",
+      "storeId": "tnt-central-pkwy",
+      "catalogPrice": 8.98,
+      "catalogSourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062011339-tt-supermarket-weekly-flyer",
+      "reason": "Catalog source is Flipp, which is not used. Site refused automated visits (HTTP 403 or 456) in the earlier 2026-12-27 refresh; not retried and not worked around."
+    }
+  ],
+  "counts": {
+    "catalogOffers": 56,
+    "verified": 5,
+    "priceSeenUnitNotStated": 4,
+    "changedPrices": 0,
+    "newListings": 2,
+    "noLongerShown": 2,
+    "notChecked": 44,
+    "leftOutForLackOfPublishableEvidence": 1
+  },
+  "notes": [
+    "An earlier refresh dated 2026-12-27 is already on origin/main; this run re-opened the sources itself and carried no price forward.",
+    "No next-week flyer was found on any source read.",
+    "Angelo's pages say online prices may differ from in-store prices, and their footer reads \"Updated November 20, 2026\".",
+    "Wild/farmed, origin and member condition are null where the source does not state them."
+  ],
+  "leftOutForLackOfPublishableEvidence": [
+    {
+      "offerId": "farmboy-cold-smoked-150g-899",
+      "storeId": "farmboy-port-credit",
+      "productName": "Farm Boy Cold Smoked Atlantic Salmon, frozen, product of Canada, 150 g",
+      "url": "https://www.farmboy.ca/wp-content/uploads/2026/12/P8W5-FY27_FinalFlyer-1.pdf",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:14:10-05:00",
+      "flyerWindow": {
+        "from": "2026-12-26",
+        "to": "2026-12-31"
+      },
+      "cut": "Cold smoked",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": null,
+      "origin": "Canada",
+      "price": 8.99,
+      "unit": "pkg",
+      "packGrams": 150,
+      "memberCondition": null,
+      "screenshot": null,
+      "screenshotStatus": "do not publish screenshot",
+      "printedSaving": "Save $1/pkg",
+      "notes": "Page 2 of the flyer PDF, rendered and read. Terms allow one personal copy, no re-posting. The catalog window for this offer is Dec 17 - Jan 1; this flyer prints Dec 26-31."
+    }
+  ],
+  "newListingsNotAdded": [
+    {
+      "offerId": "new",
+      "storeId": "angelos-waterfront",
+      "productName": "Gluten-Free Atlantic Salmon Burgers",
+      "url": "https://angeloswaterfront.ca/atlantic-salmon-burgers-gluten-free/",
+      "dateChecked": "2026-12-27",
+      "timeChecked": "2026-12-27T07:12:39-05:00",
+      "flyerWindow": null,
+      "cut": "Burgers, made in store (prepared product)",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "harvest": null,
+      "origin": null,
+      "price": 13.0,
+      "unit": "each",
+      "packGrams": null,
+      "memberCondition": null,
+      "screenshot": "angelos-home-prices-hours.jpg",
+      "notes": "Product page says each package has 2 burgers and aioli; \"$13 each\" does not say whether that is per package. Weight not published. Owner to decide whether prepared products belong in the catalog."
+    }
+  ]
+}

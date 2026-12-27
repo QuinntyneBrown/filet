@@ -101,3 +101,4 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [060](060-proof-crop-licence-decision.md) | Decide how retailer proof images are licensed | Slice | Open | J04 | 0.5 days | #059 |
 | [061](061-webmcp-salmon-tools.md) | Expose salmon offers through WebMCP | Slice | Completed | J02 | 2 days | #059 |
 | [062](062-ask-filet.md) | Ask filet about local salmon prices on device | Slice | Completed | J02 | 3 days | #061 |
+| [063](063-refresh-catalog-2026-12-27-second-read.md) | Refresh the salmon prices on 2026-12-27 | Slice | Completed | n/a | 0.5 days | #062 |

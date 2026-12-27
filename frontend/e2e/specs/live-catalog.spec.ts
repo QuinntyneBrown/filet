@@ -1,18 +1,23 @@
-// Traces to: L2-001, L2-003, L2-014, L2-030, L2-032, L2-033
+// Traces to: L2-001, L2-003, L2-014, L2-030, L2-032, L2-033, L2-060
 // The published catalog, as refreshed on 2026-12-27, on its own server. Every other journey runs on a frozen
 // snapshot; these expected values were worked out by hand from the flyers and the requirements.
 import { Hero } from '../components/hero.component';
 import { Leaderboard } from '../components/leaderboard.component';
 import { expect, test } from '../fixtures/test';
 import { HomePage } from '../pages/home.page';
+import { WebMcpPage } from '../pages/webmcp.page';
 
-test.use({ baseURL: 'http://127.0.0.1:4323' });
+test.use({
+  baseURL: 'http://127.0.0.1:4323',
+  launchOptions: { args: ['--enable-experimental-web-platform-features', '--enable-blink-features=WebMCP,WebMCPTesting'] },
+});
 
 const FRESH_PALACE = 'freshpalace-fresh-fillet-999';
 const FRESH_PALACE_STEAK = 'freshpalace-salmon-steak-888';
 const ADONIS = 'adonis-fresh-atlantic-fillet-999';
 const SUSHI = 'angelos-sushi-grade-atlantic-2799';
 const COUNTER_STEAKS = 'angelos-atlantic-steaks-1799';
+const SMOKED_PIECES = 'angelos-smoked-atlantic-pieces-2699';
 const LOBLAWS_LAPSED = 'loblaws-fresh-atlantic-fillet-888';
 
 test('the refreshed catalog leads with the catch, its saving and its scores on 2026-12-27', async ({ page }) => {
@@ -74,4 +79,25 @@ test('once the flyers lapse on 2027-01-01 only the prices checked within seven d
   await board.showLapsed();
   await expect(board.offer(COUNTER_STEAKS)).toContainText('Stale — verified Dec 24, 2026');
   await expect(board.offer(FRESH_PALACE)).toContainText('Expired Dec 31');
+});
+
+// The times are those of the 2026-12-27 check, from docs/research/filet-v1/r04-l5a-refresh-2026-12-27/.
+test('each price re-read on 2026-12-27 carries the time it was last read', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-27T12:00:00-05:00'));
+  const app = new WebMcpPage(page);
+  await app.open();
+
+  const freshPalace = await app.search({ storeId: 'freshpalace-creditview', limit: 10 });
+  const angelos = await app.search({ storeId: 'angelos-waterfront', limit: 10 });
+  const read = [...freshPalace.offers, ...angelos.offers];
+  for (const [offerId, verifiedAt] of [
+    [FRESH_PALACE, '2026-12-27T07:14:10-05:00'],
+    [FRESH_PALACE_STEAK, '2026-12-27T07:14:10-05:00'],
+    [SUSHI, '2026-12-27T07:12:27-05:00'],
+    [SMOKED_PIECES, '2026-12-27T07:12:28-05:00'],
+    // Shown today without a unit, so this run did not count it: it keeps its Dec 24 check.
+    [COUNTER_STEAKS, '2026-12-24T04:10:00-05:00'],
+  ]) {
+    expect(read).toContainEqual(expect.objectContaining({ offerId, verifiedAt }));
+  }
 });
