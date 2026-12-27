@@ -80,4 +80,20 @@ npm run test:unit
 | L2-061.13 | “Coho or Atlantic” priced coho only |
 | L2-061.14 | “Hi” gave the scope message; “where can I buy it?” lost the guide’s species |
 
-@@RESULTS@@
+### Regression
+
+Every part of `npm test` passed on the rebased commit, with independent suites run side by side:
+
+| Suite | Result |
+| --- | --- |
+| Catalog, build scripts, logo | 29, 29 and 61 passed |
+| Unit | 119 passed |
+| App browser tests | 1,021 passed |
+| Load timings, run alone | 9 passed |
+| Issues viewer | 8 unit and 7 browser passed |
+| Mocks | 6 unit and 477 browser passed |
+| Budgets and secrets | Passed |
+
+### Follow-up
+
+A later read of 100 new conversations found questions that still get a weak or wrong answer, such as “Is Nations open today?” and “the second cheapest”. [#067](067-chat-follow-up-questions.md) covers them.
