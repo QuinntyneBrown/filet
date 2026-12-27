@@ -947,3 +947,10 @@ html { scroll-padding: var(--size-80) 0; }
 .card--selected { border-color: var(--color-salmon); border-width: var(--border-2); }
 .card--interactive:hover, .card--interactive[data-state="hover"] { border-color: var(--color-line-strong); box-shadow: var(--shadow-2); }
 @media (prefers-reduced-motion: reduce) { .spinner, .progress__fill { animation: none; } .switch__input::before { transition: none; } }
+/* Accessibility sweep (#048). A price breaks before its cents or unit only when enlarged or re-spaced text leaves no room. */
+.slab__figure { white-space: normal; }
+.calc__big { overflow-wrap: anywhere; }
+.app .dossier__phone, .app .dossier__source { display: inline-flex; align-items: center; min-height: var(--space-6); }
+/* Nothing loops past five seconds, which would need a pause control (L2-049.2). */
+.skel { animation-iteration-count: 3; }
+.weigh__dial { animation-iteration-count: 5; }

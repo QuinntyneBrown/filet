@@ -81,7 +81,8 @@ export class HomePage {
     const released = new Promise<void>((resolve) => (release = resolve));
     await this.page.route(CATALOG, async (route) => {
       await released;
-      await route.continue();
+      // A route registered earlier, such as a failing one, still gets its say.
+      await route.fallback();
     });
     return release;
   }

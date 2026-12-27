@@ -10,7 +10,7 @@
         </div>
         <h1 class="slab__title" id="view-title" tabindex="-1">Catch of the Week</h1>
         <p class="slab__price">
-          <span data-testid="hero-price" [attr.data-per]="deal.unit">{{ deal.price }}</span>
+          <span class="slab__figure" data-testid="hero-price" [attr.data-per]="deal.unit">{{ deal.price.slice(0, -3) }}<wbr />{{ deal.price.slice(-3) }}</span>
           <span class="slab__unit">{{ deal.per }}</span>
         </p>
         @if (deal.perKg) {

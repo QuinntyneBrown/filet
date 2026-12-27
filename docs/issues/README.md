@@ -86,6 +86,6 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [045](045-buyer-guide.md) | Publish the buyer's guide | Slice | Completed | J14 | 2 days | #039, #043, #044 |
 | [046](046-load-failure-and-offline.md) | Recover from load failures and going offline | Slice | Completed | J02 | 2 days | #034, #039, #044 |
 | [047](047-storage-resilience.md) | Work when device storage is blocked or full | Slice | Completed | J02 | 2 days | #042 |
-| [048](048-keyboard-and-visual-access.md) | Pass the keyboard, contrast and layout sweep | Slice | Open | J01 | 3 days | #045, #046, #047 |
+| [048](048-keyboard-and-visual-access.md) | Pass the keyboard, contrast and layout sweep | Slice | Completed | J01 | 3 days | #045, #046, #047 |
 | [049](049-canonical-shots-release-gate.md) | Verify shots A to F and the release gate | Slice | Open | J01 | 3 days | #048 |
 | [050](050-load-catalog-states.md) | Load the catalog with loading, error and retry states | Slice | Completed | J02 | 1 day | #017, #018, #020 |

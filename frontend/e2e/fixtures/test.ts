@@ -50,7 +50,8 @@ export async function axeViolations(page: Page): Promise<string[]> {
   const viewport = page.viewportSize()!;
   // With the catch on the page, the list and the calculator are still on their way. Either one arriving under the
   // scan would change the height of the page.
-  if (await page.locator('app-hero').count()) {
+  // The same holds when the catch itself failed and only the list below it was put up.
+  if (await page.locator('app-hero, app-leaderboard').count()) {
     await expect(page.locator('app-leaderboard > [data-drawn]')).toBeAttached();
     await expect(page.locator('app-truth-calculator')).toBeAttached();
     // The radar is built when it comes near the screen: it is brought there, so the scan covers it too.
@@ -60,7 +61,14 @@ export async function axeViolations(page: Page): Promise<string[]> {
       await page.evaluate(() => window.scrollTo(0, 0));
     }
   }
-  await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, await page.evaluate(() => document.documentElement.scrollHeight)) });
+  // Grown again if the page grew meanwhile: left short, the sticky bar would lie across a control. Views sized
+  // from the window grow with it, so the attempts are limited.
+  for (let attempt = 0, height = viewport.height; attempt < 3; attempt++) {
+    const needed = await page.evaluate(() => document.documentElement.scrollHeight);
+    if (attempt > 0 && needed <= height) break;
+    height = Math.max(viewport.height, needed);
+    await page.setViewportSize({ width: viewport.width, height });
+  }
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   await page.setViewportSize(viewport);
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);

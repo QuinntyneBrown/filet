@@ -1,6 +1,6 @@
 # 048 — Pass the keyboard, contrast and layout sweep
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #045, #046, #047
+**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #045, #046, #047
 
 **Build step:** B12 Offline, error and focus states. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -76,14 +76,14 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated — N/A — no requirement changed; statuses updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) — N/A — no new screen or state; fixes keep the designed look
+- [x] 4. HTML mocks match the design (UI) — dossier mocks carry the new link classes
+- [x] 5. Design system updated (UI) — `components.css` and the motion foundation
+- [x] 6. Detailed design written (exists; update it if the build differs) — N/A — the build matches the design
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
@@ -92,17 +92,25 @@ See [the definition of done](../definition-of-done.md).
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
 
-## Progress (2026-12-26) — open
+## Results (2026-12-26)
 
-Done: `L2-048.2` (`tools/build/tests/contrast.test.ts`; it passed first time, and a seeded low-contrast `--color-fg-muted` made it fail).
+Command for every row: `npx playwright test --config frontend/playwright.config.ts <spec>` against the production build (`npm run build`), then `npm test`.
 
-Not done: `L2-047.1`, `.2`, `.4`, `.5`, `L2-048.1`, `.3` to `.6`, `L2-049.2`, `L2-051.1`. A first uncommitted sweep was stopped by the job's time limit before its failure messages were printed, so these are leads to investigate, not confirmed defects:
+| Criterion | Test | RED | GREEN |
+|---|---|---|---|
+| `L2-047.1` | `keyboard.spec.ts` | Passed first time; `sweep-faults.spec.ts` shows an unreachable control is caught. | Every journey completes. |
+| `L2-047.2` | `keyboard.spec.ts` | Passed first time; a removed ring and a covering bar are caught. | 13 views in both themes. |
+| `L2-047.4` | `keyboard.spec.ts` | The failed-load case failed on the test's own route order (the load never failed); fixed. | One announcement each. |
+| `L2-047.5` | `keyboard.spec.ts` | The saved ticket read a price with its unit two lines later. | The unit is read with the price. |
+| `L2-048.1` | `visual-accessibility.spec.ts` | Passed first time (earlier slices scan their own views). | No violation. |
+| `L2-048.2` | `tools/build/tests/contrast.test.ts` | A seeded low-contrast token failed it. | Passes. |
+| `L2-048.3` | `visual-accessibility.spec.ts` | Dossier phone and source links were 17px and 20px tall. | 24px or more. |
+| `L2-048.4` | `visual-accessibility.spec.ts` | Calculator result scrolled 116px sideways at 200% text. | The unit wraps. |
+| `L2-048.5` | `visual-accessibility.spec.ts` | The catch price ran past the edge under text spacing. | It breaks before the cents only then. |
+| `L2-048.6` | `visual-accessibility.spec.ts` | Failed on a detector fault (underline and fill not counted); a seeded colour-only state is caught. | No state by colour alone. |
+| `L2-049.2` | `motion-language.spec.ts` | The skeleton pulse and scale dial looped for ever. | Both rest within 5 seconds. |
+| `L2-051.1` | `responsive-sweep.spec.ts` | Passed first time; content past the edge is caught. | Seven widths, both themes. |
 
-- `L2-047.2`: ring cases failed for the leaderboard and filter sheet in light, after about 3 minutes each.
-- `L2-047.3`: the existing skip-link case failed once under the sweep's load.
-- `L2-047.4`: the assertive announcement of a failed load.
-- `L2-047.5`: names or price units on the catch, leaderboard, dossier, comparator, ticket, price proof, score explanation and filter sheet.
-- `L2-049.2`: several views, the loading skeleton among them; the skeleton pulse and scales dial in `components.css` repeat without end.
-- `L2-048.1`: axe or layout cases for the offline, storage, no-matches, loading and not-found states.
+Quoted catalog text (a member-price condition, a dated store note) is read as published; the price audit accepts its own wording for what a figure buys.
 
-The sweep is saved in the maintainer's checkout as the Git stash "B12 WIP: 048/049 sweep specs".
+Why the earlier run stopped: the ring walk pressed Tab 450 times on every page, so single cases took minutes and timed out. It now ends after one lap (26 cases in about a minute).

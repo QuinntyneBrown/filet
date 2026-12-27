@@ -1,5 +1,7 @@
 // Traces to: L2-049
+import { Audit } from '../components/audit.component';
 import { expect, test } from '../fixtures/test';
+import { VIEWS } from '../fixtures/views';
 import { ShellPage } from '../pages/shell.page';
 
 const routes = ['/', '/guide', '/lista', '/compare'];
@@ -24,3 +26,12 @@ test('L2-049.3 the page is Canadian English and Italian words are marked', async
     expect(await shell.unmarkedItalian(['filetto', 'La Mia Lista', 'Il Taglio']), route).toEqual([]);
   }
 });
+
+for (const view of VIEWS) {
+  test(`L2-049.2 ${view.name} runs nothing longer than five seconds and nothing flashes`, async ({ page, guards }) => {
+    const audit = new Audit(page);
+    await view.go(page, guards);
+    expect(await audit.longAnimations()).toEqual([]);
+    expect(await audit.fastestRepeat()).toBeLessThanOrEqual(3);
+  });
+}

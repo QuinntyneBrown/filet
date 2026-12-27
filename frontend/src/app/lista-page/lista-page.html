@@ -37,11 +37,11 @@
                       <p class="ticket__main">
                         <strong class="ticket__store" data-testid="ticket-store">{{ offer.store }}</strong>
                         <span class="ticket__leader" aria-hidden="true"></span>
-                        <span class="ticket__price">{{ offer.amount }}</span>
+                        <span class="ticket__price">{{ offer.amount }}<span class="visually-hidden"> {{ offer.weighed ? offer.per : 'as sold' }}</span></span>
                       </p>
                       <p class="ticket__what">
                         <span>{{ offer.product }}</span>
-                        <span>{{ offer.weighed ? offer.per : 'as sold' }}</span>
+                        <span aria-hidden="true">{{ offer.weighed ? offer.per : 'as sold' }}</span>
                       </p>
                       @if (line.lapsed) {
                         <span class="visually-hidden">Not a current price.</span>
