@@ -46,6 +46,7 @@ test('L2-044.4 each filter whose removal alone helps is offered with what it wou
   const { board, ribbon, nothing } = await matchNothing(page);
   await expect(nothing.ways()).toHaveCount(2);
   await expect(nothing.way('Let go of Coho')).toContainText('2 offers, lowest at Food Basics & Pharmacy, 1.77 km');
+  await expect(nothing.way('Let go of Coho')).toContainText('$22.48/kg');
   await expect(nothing.way('Drive past 2 km')).toContainText('1 offer, at Longo’s, 3.85 km'.replace('’', "'"));
   await nothing.take('Let go of Coho');
   await expect(board.count()).toContainText('2 offers');

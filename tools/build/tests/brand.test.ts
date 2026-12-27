@@ -82,3 +82,14 @@ test('L2-050.2 rounds 01 to 50 are recorded in full and every shot has its champ
   }
   assert.deepEqual(missing, []);
 });
+
+// Traces to: L2-050
+test('L2-050.3 the design system pages use no utility classes', () => {
+  const pages = files(path.join(root, 'docs/design-system')).filter((f) => f.endsWith('.html'));
+  assert.ok(pages.length > 0, 'no design system pages found');
+  const utility = /^(-?(m|p)[trblxy]?-\d+|(w|h|gap|space-[xy])-\d+|text-(xs|sm|base|lg|xl|\d?xl)|(bg|text|border)-[a-z]+-\d{2,3}|flex-(row|col|wrap)|items-center|justify-(between|center)|rounded-(sm|md|lg|xl|full))$/;
+  const found = pages.flatMap((page) =>
+    [...read(path.join(root, 'docs/design-system', page)).matchAll(/\sclass="([^"]*)"/g)].flatMap(([, list]) => list.split(/\s+/).filter((name) => utility.test(name)).map((name) => `${page}: ${name}`)),
+  );
+  assert.deepEqual(found, []);
+});

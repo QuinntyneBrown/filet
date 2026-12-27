@@ -177,6 +177,14 @@ export class Leaderboard {
     return this.root().locator('.ledger__lead');
   }
 
+  proof(row: Locator) {
+    return row.getByRole('button', { name: /^Proof/ });
+  }
+
+  dialog() {
+    return this.page.getByRole('dialog');
+  }
+
   /** The score control on a row; it opens the explanation. */
   score(row: Locator) {
     return row.getByRole('button', { name: /Il Taglio score out of 100, how this is scored/ });

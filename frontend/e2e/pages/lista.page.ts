@@ -56,6 +56,11 @@ export class ListaPage {
     return this.page.getByRole('status').filter({ hasText: `Removed ${store} from your list.` });
   }
 
+  /** The live region that speaks of a removal, empty until there is one. */
+  removalRegion() {
+    return this.page.getByTestId('lista-removed');
+  }
+
   undoButton() {
     return this.page.getByRole('button', { name: 'Undo' });
   }

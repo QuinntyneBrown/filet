@@ -92,6 +92,33 @@ export class FocusWalk {
     return rings;
   }
 
+  /**
+   * Tabs from the top until focus comes round again. `backwards` names each control reached after one that
+   * follows it in the page; `returned` says the lap ended where it began, so nothing held focus on the way.
+   */
+  async lap(limit = 600): Promise<{ stops: number; backwards: string[]; returned: boolean }> {
+    const backwards: string[] = [];
+    let stops = 0;
+    for (let i = 0; i < limit; i++) {
+      await this.page.keyboard.press('Tab');
+      const step = await this.page.evaluate(() => {
+        const w = window as unknown as { first?: Element; last?: Element };
+        const el = document.activeElement;
+        if (!el || el === document.body) return { outside: true, back: null, again: false };
+        if (el === w.first) return { outside: false, back: null, again: true };
+        const back = w.last && !(w.last.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) ? el.outerHTML.slice(0, 80) : null;
+        w.first ??= el;
+        w.last = el;
+        return { outside: false, back, again: false };
+      });
+      if (step.again) return { stops, backwards, returned: true };
+      if (step.outside) continue;
+      stops++;
+      if (step.back) backwards.push(step.back);
+    }
+    return { stops, backwards, returned: false };
+  }
+
   /** Starts keeping what live regions say from now on. */
   async listen() {
     await this.page.evaluate(() => {

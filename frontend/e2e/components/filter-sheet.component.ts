@@ -17,6 +17,11 @@ export class FilterSheet {
     await this.opener().click();
   }
 
+  /** The sheet itself, inside the dimmed backdrop. */
+  panel() {
+    return this.root().locator('.dialog');
+  }
+
   closeButton() {
     return this.root().getByRole('button', { name: 'Close' });
   }

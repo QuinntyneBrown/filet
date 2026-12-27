@@ -1,4 +1,4 @@
-// Traces to: L2-001, L2-032, L2-033
+// Traces to: L2-001, L2-032, L2-033, L2-044
 import { Hero } from '../components/hero.component';
 import { Leaderboard } from '../components/leaderboard.component';
 import { catalog } from '../fixtures/catalog';
@@ -36,7 +36,7 @@ test('L2-033.2 the day a shelf price turns stale it leaves the catch and the med
   await expect(hero.saving()).toContainText(`(${before - windowless.length} offers)`);
 });
 
-test('L2-001.6 the reveal control of a day with no deal shows stale offers as well as expired ones', async ({ page }) => {
+test('L2-001.6 L2-044.3 the reveal control of a day with no deal shows stale offers as well as expired ones', async ({ page }) => {
   const home = new HomePage(page);
   const hero = new Hero(page);
   const board = new Leaderboard(page);

@@ -9,14 +9,17 @@
       <app-load-error [reason]="errorReason()" (retry)="retry()" />
     }
     @case ('ready') {
-      @if (removed()) {
-        <div class="lista__undo">
-          <div class="notice notice--info" role="status">
-            <div class="notice__body">Removed {{ removed() }} from your list.</div>
-            <button class="btn btn--sm" type="button" data-undo (click)="undo()">Undo</button>
+      <!-- The region stays, so that what is put into it is spoken (L2-047.4). -->
+      <div role="status" data-testid="lista-removed">
+        @if (removed()) {
+          <div class="lista__undo">
+            <div class="notice notice--info">
+              <div class="notice__body">Removed {{ removed() }} from your list.</div>
+              <button class="btn btn--sm" type="button" data-undo (click)="undo()">Undo</button>
+            </div>
           </div>
-        </div>
-      }
+        }
+      </div>
       <div class="ticketwrap">
         <div class="ticket">
           <div class="ticket__head">

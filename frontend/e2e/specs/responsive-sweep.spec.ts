@@ -4,11 +4,11 @@ import { expect, test } from '../fixtures/test';
 import { VIEWS } from '../fixtures/views';
 import { HomePage } from '../pages/home.page';
 
-const WIDTHS = [320, 360, 414, 768, 1024, 1280, 1440];
+const WIDTHS = [320, 360, 414, 576, 768, 992, 1024, 1200, 1280, 1440];
 
 for (const view of VIEWS) {
   for (const theme of ['light', 'dark'] as const) {
-    test(`L2-051.1 ${view.name} in ${theme} neither scrolls sideways, clips nor overlaps at seven widths`, async ({ page, guards }) => {
+    test(`L2-051.1 ${view.name} in ${theme} neither scrolls sideways, clips nor overlaps at ten widths`, async ({ page, guards }) => {
       const audit = new Audit(page);
       await new HomePage(page).chooseTheme(theme);
       await page.setViewportSize({ width: view.phone ? 360 : 1280, height: 800 });

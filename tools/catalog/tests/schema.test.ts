@@ -70,3 +70,41 @@ test('L2-031.5 the schema stores no status that depends on the date', () => {
   assert.ok(!Object.keys(schema.$defs.offer.properties).includes('status'));
   assert.ok(!names.includes('expires_tonight') && !names.includes('expiresTonight'));
 });
+
+// Traces to: L2-031
+test('L2-031.4 a store with an empty list of sources fails, naming the store', () => {
+  const { code, output } = validate(variant((c) => (store(c, 'metro-iona').sourceUrls = [])));
+  assert.equal(code, 1, output);
+  assert.match(output, /metro-iona.*sourceUrls/);
+});
+
+// Traces to: L2-009
+test('L2-009.4 a pack without a positive weight is rejected by validation', () => {
+  for (const grams of [{ min: 0, max: 0 }, undefined]) {
+    const { code, output } = validate(variant((c) => {
+      const pack = offer(c, 'sobeys-boxing-skinless-908g-35');
+      pack.packageGrams = grams;
+      delete pack.recordedNormalized;
+    }));
+    assert.equal(code, 1, output);
+    assert.match(output, /sobeys-boxing-skinless-908g-35/);
+  }
+});
+
+// Traces to: L2-013
+test('L2-013.5 a Sockeye not recorded as wild fails validation', () => {
+  const { code, output } = validate(variant((c) => {
+    const fish = offer(c, 'sobeys-coho-fillet-899');
+    fish.species = 'sockeye';
+    fish.harvest = 'farmed';
+  }));
+  assert.equal(code, 1, output);
+  assert.match(output, /sobeys-coho-fillet-899/);
+});
+
+// Traces to: L2-034
+test('L2-034.2 a verification date that is not a date fails, naming the record', () => {
+  const { code, output } = validate(variant((c) => (offer(c, 'sobeys-coho-fillet-899').verifiedAt = 'last Tuesday')));
+  assert.equal(code, 1, output);
+  assert.match(output, /sobeys-coho-fillet-899.*verifiedAt/);
+});

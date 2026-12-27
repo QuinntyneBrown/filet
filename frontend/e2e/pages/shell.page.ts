@@ -41,6 +41,19 @@ export class ShellPage {
     return this.page.getByRole('dialog');
   }
 
+  outsideLinks() {
+    return this.page.locator('a[href^="http"]');
+  }
+
+  /** Outside links that keep a handle on this page, or carry something beyond the address they were given. */
+  unsafeOutsideLinks(): Promise<string[]> {
+    return this.outsideLinks().evaluateAll((links) =>
+      (links as HTMLAnchorElement[])
+        .filter((a) => !/noopener/.test(a.rel) || !/noreferrer/.test(a.rel) || /[?&](ref|utm_\w+|uid|session|visitor)=/i.test(a.href))
+        .map((a) => a.href),
+    );
+  }
+
   /** The scripts fetched from now on, by their text. */
   watchScripts(): Promise<string>[] {
     const scripts: Promise<string>[] = [];
