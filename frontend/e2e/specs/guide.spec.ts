@@ -120,6 +120,7 @@ test('L2-028.1 the whole-fish yield leads on to the Truth Calculator', async ({ 
 // Traces to: L2-028
 test('L2-028.1 the guide still reads when the prices cannot be loaded, and Retry brings them', async ({ page, guards }) => {
   guards.allowStatus.push(500);
+  guards.allowMessages.push('filet: the price catalog did not load');
   const home = new HomePage(page);
   const guide = new GuidePage(page);
   await home.failCatalog(500);

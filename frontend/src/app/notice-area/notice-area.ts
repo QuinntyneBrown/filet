@@ -1,13 +1,15 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { CatalogRepository } from '../catalog/catalog-repository';
 import { CompareStore } from '../compare/compare-store';
+import { ConnectivityStore } from '../connectivity/connectivity-store';
 import { listaCodec } from '../core/codecs';
 import { DeviceStorage } from '../core/device-storage';
 import { isCatalogStale } from '../domain/offer-status';
 import { longDate } from '../offer-row/offer-view';
 import { TimeStore } from '../time/time-store';
+import { ToastStore } from '../toasts/toast-store';
 
-/** Says once which stored choices had to be put back to their defaults (L2-041). */
+/** The site's standing messages: stale data, no connection, and what the device would not keep. */
 @Component({
   selector: 'app-notice-area',
   templateUrl: './notice-area.html',
@@ -21,7 +23,15 @@ export class NoticeArea {
   protected readonly dropped = inject(CompareStore).dropped;
   protected readonly droppedDismissed = signal(false);
 
+  /** Choices that will not outlast the visit (L2-040). */
+  protected readonly unsaved = this.storage.unavailable;
+  protected readonly unsavedDismissed = signal(false);
+
   private readonly repository = inject(CatalogRepository);
+  private readonly toasts = inject(ToastStore);
+  private readonly connectivity = inject(ConnectivityStore);
+  /** Offline with prices already on the screen; without them the error view says it (L2-046.4). */
+  protected readonly offline = computed(() => !this.connectivity.online() && this.repository.state().kind === 'ready');
   private readonly time = inject(TimeStore);
   /** The date the data was last verified, while it needs checking; it cannot be dismissed (L2-030.4). */
   protected readonly staleSince = computed(() => {
@@ -30,6 +40,15 @@ export class NoticeArea {
     const { metadata, offers } = state.catalog;
     return isCatalogStale(metadata.verifiedDate, offers, this.time.asOf()) ? longDate(metadata.verifiedDate) : null;
   });
+
+  constructor() {
+    let wasOnline = true;
+    effect(() => {
+      const online = this.connectivity.online();
+      if (online && !wasOnline) untracked(() => this.toasts.show({ tone: 'good', text: 'You are back online.' }));
+      wasOnline = online;
+    });
+  }
 
   private describe(): string {
     const { reset } = this.storage;

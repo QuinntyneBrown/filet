@@ -68,7 +68,7 @@ The ordered implementation issues, excluding epic containers. Build steps run on
 
 ## Coverage
 
-- Requirements: 59 of 59 L2 and 262 of 262 acceptance criteria are each assigned to exactly one issue.
+- Requirements: 59 of 59 L2 and 263 of 263 acceptance criteria are each assigned to exactly one issue.
 - Journeys: all 14 rows of [journeys](../journeys.md) have an epic, and each epic's slice effort equals the row's effort (71 days in total).
 - Order: 36 slices; every dependency points to an earlier row, so the graph has no cycle.
 

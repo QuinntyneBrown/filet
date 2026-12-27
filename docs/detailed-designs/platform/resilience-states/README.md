@@ -19,7 +19,9 @@ A shopper uses filet on a phone with weak signal and may block browser storage. 
 - **`NoticeAreaComponent`** — a dismissible notice naming the keys reset on this visit.
 - **`LoadingSkeletonComponent`**, **`LoadErrorComponent`**, **`NoMatchesComponent`**, **`NoCurrentOffersComponent`**, **`OfflineIndicatorComponent`**.
 - **`ConnectivityStore`** — signal over `navigator.onLine` and the `online` and `offline` events.
-- **`SectionBoundary`** — guards the view-model computation of one section and renders a retry message when it throws.
+- **Section boundaries** — the catch, list, radar and calculator each sit in an Angular `@boundary`; its `@error` block shows `SectionErrorComponent`, whose "Try again" resets the boundary.
+- **`StickerSumComponent`** — on the load-error view, turns one typed price into $/kg with no connection (`L2-046.6`).
+- **`prepareForOffline`** — after load, when idle, imports every lazy part so it is there if the connection drops.
 
 ### Interfaces
 
@@ -28,7 +30,6 @@ A shopper uses filet on a phone with weak signal and may block browser storage. 
 | `DeviceStorage.read(key, codec)` | value or default |
 | `DeviceStorage.write(key, value)` | boolean; never throws |
 | `DeviceStorage.watch(key, changed)` | called when another tab changes the value |
-| `guarded(() => viewModel)` | `Signal<{ok; value} \| {ok: false}>` |
 | Catalog timeout | 10 s, by aborting the request |
 
 ### Data
@@ -65,7 +66,7 @@ Stored text is untrusted: the codec accepts only the listed shapes. Failure logs
 
 ### Test strategy
 
-Unit tests cover codecs. Playwright uses init scripts to make storage throw and request interception to hold, fail or corrupt the catalog. A section fault is injected through a flag compiled only into the `e2e` build configuration, and a unit test covers `guarded`.
+Unit tests cover codecs. Playwright uses init scripts to make storage throw and request interception to hold, fail or corrupt the catalog. A section fault is injected into the running production build by breaking a browser API that only that section uses, so no test-only code ships.
 
 The [acceptance test design](acceptance-tests.md) holds one scenario for each acceptance criterion of this feature.
 

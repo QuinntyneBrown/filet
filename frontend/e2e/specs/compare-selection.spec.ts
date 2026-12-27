@@ -178,6 +178,7 @@ test('L2-024.5 a catalog that fails to load keeps the selection and can be retri
   const home = new HomePage(page);
   const compare = new ComparePage(page);
   guards.allowStatus.push(500);
+  guards.allowMessages.push('filet: the price catalog did not load');
   await compare.seed([LOBLAWS, WALMART]);
   await home.failCatalog(500);
   await compare.open();

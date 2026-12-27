@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { CODECS, type Codec } from './codecs';
 
 /** Every value is stored with the schema version it was written in. */
@@ -11,6 +11,10 @@ export class DeviceStorage {
   private readonly memory = new Map<string, unknown>();
   /** Keys whose stored content could not be read and was put back to its default on this visit. */
   readonly reset: Codec<unknown>[] = [];
+
+  private readonly blocked = signal(false);
+  /** Set once the browser has refused to read or keep something: choices then last only for this visit. */
+  readonly unavailable = this.blocked.asReadonly();
 
   private readonly watchers = new Map<string, () => void>();
 
@@ -44,6 +48,7 @@ export class DeviceStorage {
       this.window!.localStorage.setItem(codec.key, JSON.stringify({ v: VERSION, value }));
       return true;
     } catch {
+      this.refused();
       return false;
     }
   }
@@ -53,11 +58,19 @@ export class DeviceStorage {
     return this.read(codec).length > 0;
   }
 
+  /** Said once, and without what was being stored (L2-059.3). */
+  private refused(): void {
+    if (this.blocked()) return;
+    console.warn('filet: choices cannot be saved on this device (storage is blocked or full)');
+    this.blocked.set(true);
+  }
+
   private load(codec: Codec<unknown>): void {
     let raw: string | null;
     try {
       raw = this.window!.localStorage.getItem(codec.key);
     } catch {
+      this.refused();
       return;
     }
     if (raw === null) return;

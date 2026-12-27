@@ -1,0 +1,28 @@
+<form class="closed__sum" aria-labelledby="closed-sum" (submit)="$event.preventDefault()">
+  <h2 id="closed-sum">Show me the sticker.</h2>
+  <p class="closed__say">One price and I will do the sum.</p>
+  <div class="closed__row">
+    <label class="closed__field">
+      <span>Sticker price $</span>
+      <input #price inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="closed-out" [attr.aria-invalid]="!!error()" [value]="this.price()" (input)="this.price.set(price.value)" />
+    </label>
+    <label class="closed__field">
+      <span>Priced per</span>
+      <select #per (change)="this.per.set(per.value === 'lb' ? 'lb' : '100g')">
+        <option value="lb">lb</option>
+        <option value="100g">100 g</option>
+      </select>
+    </label>
+  </div>
+  <p class="closed__out" id="closed-out" aria-live="polite" data-testid="sticker-sum">
+    @if (result(); as result) {
+      @if (result.error) {
+        <span>{{ result.error }}</span>
+      } @else {
+        <span class="closed__figure">{{ result.perKg }}</span>&ngsp;<span>per kg</span>
+      }
+    } @else {
+      <span class="closed__hint">Your true price per kg shows here. No connection needed.</span>
+    }
+  </p>
+</form>

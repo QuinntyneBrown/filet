@@ -11,6 +11,7 @@ import { Leaderboard } from '../leaderboard/leaderboard';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
 import { Marble } from '../marble/marble';
+import { SectionError } from '../section-error/section-error';
 import { TruthCalculator } from '../truth-calculator/truth-calculator';
 import { storeCounts } from '../domain/leaderboard';
 import { statusCounts } from '../domain/offer-status';
@@ -19,7 +20,7 @@ import { TimeStore } from '../time/time-store';
 
 @Component({
   selector: 'app-home',
-  imports: [Radar, Dossier, StoreNotFound, Hero, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator],
+  imports: [Radar, Dossier, StoreNotFound, Hero, LoadingSkeleton, LoadError, Leaderboard, Marble, TruthCalculator, SectionError],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

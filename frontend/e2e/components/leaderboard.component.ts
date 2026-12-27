@@ -249,6 +249,13 @@ export class Leaderboard {
     return row.getByRole('button', { name: /^Compare/ });
   }
 
+  /** Opens a row's detail if it is shut. */
+  async open(id: string) {
+    await this.drawn();
+    const row = this.offer(id);
+    if (!(await this.detail(row).count())) await this.more(row).click();
+  }
+
   /** Marks a row for comparison, opening its detail first if it is shut. */
   async compare(id: string) {
     await this.drawn();

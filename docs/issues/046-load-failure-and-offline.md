@@ -1,6 +1,6 @@
 # 046 — Recover from load failures and going offline
 
-**Status:** Open · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days · **Depends on:** #034, #039, #044
+**Status:** Completed · **Type:** Slice · **Journey:** J02 · **Effort:** 2 days · **Depends on:** #034, #039, #044
 
 **Build step:** B12 Offline, error and focus states. **Epic:** [002 — Compare local prices](002-epic-compare-local-prices.md)
 
@@ -69,16 +69,24 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated — added L2-046.6 (the sticker sum on the error view, drawn in the mocks)
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI) — existing mocks and frames cover the states; no new design needed
+- [x] 4. HTML mocks match the design (UI) — N/A: mocks already exist
+- [x] 5. Design system updated (UI) — N/A: no new component style or token
+- [x] 6. Detailed design written (exists; update it if the build differs) — resilience design updated
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
 
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Result (2026-12-26)
+
+- Added criterion `L2-046.6`: with no catalog, a typed price per lb or 100 g is turned into $/kg (`frontend/e2e/specs/load-failure.spec.ts`).
+- RED before production code: the six cases for `L2-046.3` to `.6` and `L2-059.3` failed on the missing offline text, readiness mark, section fallback, sticker field and log lines.
+- GREEN: `npx playwright test --config frontend/playwright.config.ts specs/load-failure specs/diagnostics`.
+- `L2-046.5` faults the production build itself (an init script breaks `Intl.ListFormat`, which only the catch uses), so no `e2e` build flag was added.
+- Sections use Angular `@boundary`; the catch, list, radar and calculator each have their own.

@@ -52,7 +52,8 @@ test('L2-042.1 a damaged stored value falls back to the system theme and a new c
   await expect(shell.header.themeToggle()).toHaveAccessibleName('Theme: light. Switch to dark');
 });
 
-test('L2-042.2 with storage blocked the choice still applies for the visit', async ({ page }) => {
+test('L2-042.2 with storage blocked the choice still applies for the visit', async ({ page, guards }) => {
+  guards.allowMessages.push('filet: choices cannot be saved');
   const shell = new ShellPage(page);
   await shell.blockStorage();
   await shell.open('/');

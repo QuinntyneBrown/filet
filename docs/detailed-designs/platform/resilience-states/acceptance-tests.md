@@ -74,7 +74,8 @@ Test file: `frontend/e2e/specs/load-failure.spec.ts`
 | `L2-046.2` | E2E | Then serve the catalog and Retry, with a window marker set. | Content appears; marker survives, so no reload. |
 | `L2-046.3` | E2E | Fail the catalog while offline, then go online. | Says offline; exactly one automatic retry. |
 | `L2-046.4` | E2E | Load, wait for the preloaded chunks, go offline, then open the comparator, list, guide, deal card and radar. | Each view works; offline indicator shown; an unopened proof image reads "Proof image unavailable offline". |
-| `L2-046.5` | E2E | Fault one section in the `e2e` build. | That section shows a recoverable message; others work. |
+| `L2-046.6` | E2E | Fail the catalog, type a sticker price per lb, per 100 g and a bad one. | $/kg shown; bad entry named. |
+| `L2-046.5` | E2E | Break an API one section uses, in the production build. | That section shows a recoverable message; others work. |
 
 ## Expected RED
 

@@ -1,0 +1,11 @@
+<div class="notice notice--danger" role="alert">
+  <div class="notice__body">
+    @if (top()) {
+      <h1 class="section-error__title" id="view-title" tabindex="-1">{{ name() }} could not be shown.</h1>
+    } @else {
+      <strong>{{ name() }} could not be shown.</strong>
+    }
+    <span> The rest of the page works.</span>
+  </div>
+  <button class="btn btn--sm" type="button" (click)="retry.emit()">Try again</button>
+</div>

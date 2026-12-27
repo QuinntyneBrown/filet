@@ -4,7 +4,7 @@ import { expect, test as base, type Page } from '@playwright/test';
 /** The frozen "today" of the catalog fixtures: Thursday 2026-12-24, noon in Toronto. */
 export const NOW = new Date('2026-12-24T12:00:00-05:00');
 
-interface Guards {
+export interface Guards {
   /** Console errors and warnings, and uncaught page errors. */
   problems: string[];
   /** Requests that leave the site or are not GET. */
@@ -13,18 +13,20 @@ interface Guards {
   allowStatus: number[];
   /** Set by a journey that drops a connection on purpose. */
   allowNetworkFailure?: boolean;
+  /** Text of console messages a journey causes on purpose. */
+  allowMessages: string[];
 }
 
 export const test = base.extend<{ guards: Guards }>({
   guards: [
     async ({ page, baseURL }, use) => {
-      const guards: Guards = { problems: [], foreignRequests: [], allowStatus: [] };
+      const guards: Guards = { problems: [], foreignRequests: [], allowStatus: [], allowMessages: [] };
       page.on('console', (message) => {
         if (message.type() !== 'error' && message.type() !== 'warning') return;
-        const expected = guards.allowStatus.some((status) => message.text().includes(`status of ${status}`)) || (guards.allowNetworkFailure && message.text().includes('net::ERR_FAILED'));
+        const expected = guards.allowStatus.some((status) => message.text().includes(`status of ${status}`)) || (guards.allowNetworkFailure && message.text().includes('net::ERR_FAILED')) || guards.allowMessages.some((text) => message.text().includes(text));
         if (!expected) guards.problems.push(message.text());
       });
-      page.on('pageerror', (error) => guards.problems.push(error.message));
+      page.on('pageerror', (error) => guards.allowMessages.some((text) => error.message.includes(text)) || guards.problems.push(error.message));
       page.on('request', (request) => {
         const url = request.url();
         if (url.startsWith('data:')) return;

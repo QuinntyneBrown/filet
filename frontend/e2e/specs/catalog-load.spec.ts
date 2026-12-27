@@ -71,6 +71,8 @@ test.describe('the loaded catalog', () => {
 
 // Traces to: L2-046
 test.describe('load failure and retry', () => {
+  // The one line the app logs for a failed load is expected here (L2-059.3).
+  test.beforeEach(({ guards }) => void guards.allowMessages.push('filet: the price catalog did not load'));
   for (const how of [404, 500, 'abort', 'bad json'] as const) {
     test(`L2-046.1 ${how} shows an error with Retry and no price, and L2-046.2 Retry recovers in place`, async ({ page, guards }) => {
       const home = new HomePage(page);
@@ -128,6 +130,7 @@ test.describe('load failure and retry', () => {
 
 // Traces to: L2-038
 test.describe('catalog version', () => {
+  test.beforeEach(({ guards }) => void guards.allowMessages.push('filet: the price catalog did not load'));
   test('L2-038.2 a higher minor version with an extra field loads', async ({ page }) => {
     const home = new HomePage(page);
     await home.serveCatalog((catalog) => {

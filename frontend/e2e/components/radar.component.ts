@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 /** The store map and the equivalent list beside it. */
 export class Radar {
@@ -14,8 +14,11 @@ export class Radar {
 
   /** The radar is built when it comes near the screen. */
   async show() {
-    await this.heading().scrollIntoViewIfNeeded();
-    await this.list().waitFor();
+    // The placeholder is swapped for the radar as it comes into view, so a scroll can lose its target once.
+    await expect(async () => {
+      await this.heading().scrollIntoViewIfNeeded();
+      await this.list().waitFor({ timeout: 1000 });
+    }).toPass();
   }
 
   map() {

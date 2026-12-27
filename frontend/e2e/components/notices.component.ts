@@ -8,6 +8,14 @@ export class Notices {
     return this.page.getByTestId('storage-notice');
   }
 
+  unsaved() {
+    return this.page.getByTestId('unsaved-notice');
+  }
+
+  async dismissUnsaved() {
+    await this.unsaved().getByRole('button', { name: 'Dismiss notice' }).click();
+  }
+
   async dismiss() {
     await this.page.getByRole('button', { name: 'Dismiss notice' }).click();
   }

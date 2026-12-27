@@ -6,7 +6,7 @@ import { parseCatalog } from './parse-catalog';
 export type CatalogState =
   | { kind: 'loading' }
   | { kind: 'ready'; catalog: Catalog; rejected: string[] }
-  | { kind: 'error'; reason: 'load' | 'version' };
+  | { kind: 'error'; reason: 'load' | 'version' | 'offline' };
 
 /** After this long without an answer the load has failed (L2-046). */
 const TIMEOUT_MS = 10_000;
@@ -32,7 +32,31 @@ export class CatalogRepository {
   /** Asks again without reloading the page. */
   async reload(): Promise<void> {
     this.current.set({ kind: 'loading' });
-    this.current.set(await this.load());
+    const answer = await this.load();
+    this.current.set(answer);
+    if (answer.kind === 'error' && answer.reason === 'offline') this.retryOnReturn();
+  }
+
+  private waiting = false;
+
+  /** One try when the connection comes back, however many failures asked for it (L2-046.3). */
+  private retryOnReturn(): void {
+    if (this.waiting) return;
+    this.waiting = true;
+    window.addEventListener(
+      'online',
+      () => {
+        this.waiting = false;
+        if (this.current().kind === 'error') void this.reload();
+      },
+      { once: true },
+    );
+  }
+
+  /** One line for whoever reads the console: what failed, and nothing that was in the answer (L2-059.3). */
+  private failed(why: string, reason: 'load' | 'version' = 'load'): CatalogState {
+    console.warn(`filet: the price catalog did not load (${why})`);
+    return { kind: 'error', reason: navigator.onLine ? reason : 'offline' };
   }
 
   private async load(): Promise<CatalogState> {
@@ -40,12 +64,12 @@ export class CatalogRepository {
     const timer = setTimeout(() => abort.abort(), TIMEOUT_MS);
     try {
       const response = await fetch(CATALOG_URL, { signal: abort.signal });
-      if (!response.ok) return { kind: 'error', reason: 'load' };
+      if (!response.ok) return this.failed(`HTTP ${response.status}`);
       const parsed = parseCatalog(await response.json());
       if (parsed.kind === 'ok') return { kind: 'ready', catalog: parsed.catalog, rejected: parsed.rejected };
-      return { kind: 'error', reason: parsed.kind === 'version' ? 'version' : 'load' };
-    } catch {
-      return { kind: 'error', reason: 'load' };
+      return parsed.kind === 'version' ? this.failed('unsupported schema version', 'version') : this.failed('the file is not a catalog');
+    } catch (error) {
+      return this.failed(abort.signal.aborted ? 'no answer in 10 seconds' : error instanceof SyntaxError ? 'the file is not JSON' : 'the request failed');
     } finally {
       clearTimeout(timer);
     }

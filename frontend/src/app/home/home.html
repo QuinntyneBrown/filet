@@ -27,14 +27,23 @@
             </div>
           </div>
         }
-        <app-hero [catalog]="summary.catalog" (revealLapsed)="revealLapsed()" (checkSticker)="checkSticker()" />
+        @boundary {
+          <app-hero [catalog]="summary.catalog" (revealLapsed)="revealLapsed()" (checkSticker)="checkSticker()" />
+        } @error (let error; reset = $reset) {
+          <div class="container region"><app-section-error name="Catch of the Week" [top]="true" (retry)="reset()" /></div>
+        }
         <div class="container"><app-marble /></div>
         <!-- The catch is painted first; the long list and the calculator follow it (L2-052). -->
         <section class="container region home__below" id="prices" tabindex="-1" aria-labelledby="board-title">
-          @defer (on immediate) {
-            <app-leaderboard #board [catalog]="summary.catalog" [coverage]="coverage()" />
-          } @placeholder {
-            <div class="home__hold"></div>
+          @boundary {
+            @defer (on immediate) {
+              <app-leaderboard #board [catalog]="summary.catalog" [coverage]="coverage()" />
+            } @placeholder {
+              <div class="home__hold"></div>
+            }
+          } @error (let error; reset = $reset) {
+            <h2 id="board-title">Salmon price leaderboard</h2>
+            <app-section-error name="Salmon price leaderboard" (retry)="reset()" />
           }
         </section>
       }
@@ -42,6 +51,7 @@
   }
 </div>
 @if (summary(); as summary) {
+  @boundary {
   @defer (on viewport; when radarWanted()) {
     <app-radar #radarView [catalog]="summary.catalog" />
   } @placeholder {
@@ -60,10 +70,22 @@
       </div>
     </section>
   }
+  } @error (let error; reset = $reset) {
+    <section class="container region" id="radar" aria-labelledby="radar-h">
+      <h2 class="radar__title" id="radar-h">Store radar</h2>
+      <app-section-error name="Store radar" (retry)="reset()" />
+    </section>
+  }
 }
 @if (summary(); as summary) {
-  @defer (on idle; when calculatorWanted()) {
-    <app-truth-calculator #calculator [catalog]="summary.catalog" />
+  @boundary {
+    @defer (on idle; when calculatorWanted()) {
+      <app-truth-calculator #calculator [catalog]="summary.catalog" />
+    }
+  } @error (let error; reset = $reset) {
+    <section class="container region" aria-label="Truth Calculator">
+      <app-section-error name="Truth Calculator" (retry)="reset()" />
+    </section>
   }
 }
 }
