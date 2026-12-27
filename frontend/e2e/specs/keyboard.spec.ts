@@ -90,7 +90,8 @@ for (const view of VIEWS.filter((v) => RINGED.includes(v.name))) {
 }
 
 test('L2-047.1 the price journeys complete by keyboard: unit, proof, save, compare and calculator', async ({ page }) => {
-  test.slow();
+  // Hundreds of Tab presses, each a round trip: more than the usual limit when every worker is busy.
+  test.setTimeout(180_000);
   const walk = new FocusWalk(page);
   const home = new HomePage(page);
   const hero = new Hero(page);
@@ -193,7 +194,8 @@ test('L2-047.1 comparing two offers and sharing the card complete by keyboard', 
 });
 
 test('L2-047.1 the score explanation, directions and phone filter sheet open and close by keyboard', async ({ page }) => {
-  test.slow();
+  // Hundreds of Tab presses, each a round trip: more than the usual limit when every worker is busy.
+  test.setTimeout(180_000);
   const walk = new FocusWalk(page);
   const list = new Leaderboard(page);
   const score = new ScoreDialog(page);

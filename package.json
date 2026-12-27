@@ -22,7 +22,7 @@
     "test:scripts": "node --test tools/build/tests/*.test.ts",
     "test:e2e:app": "playwright test --config frontend/playwright.config.ts specs/",
     "test:e2e": "npm run build && npm run test:e2e:app && npm run test:perf",
-    "test:app": "npm run build && npm run test:unit && npm run test:scripts && npm run test:e2e:app",
+    "test:app": "npm run build && npm run test:unit && npm run test:scripts && npm run test:e2e:app && npm run test:perf",
     "test:budgets": "node tools/build/budgets.ts",
     "test:secrets": "node tools/build/secrets.ts",
     "test:audit": "npm audit --omit=dev --audit-level=high",

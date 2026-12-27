@@ -1,11 +1,15 @@
 // Turns the Angular output into a site a plain static host can serve on every known path.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
 const index = path.join(dist, 'index.html');
+
+// The map of chunks is read by the budget check and is no part of the site.
+mkdirSync(path.resolve(dist, '../test-results'), { recursive: true });
+renameSync(path.join(dist, 'browser-stats.json'), path.resolve(dist, '../test-results/build-stats.json'));
 
 // The footer names the build it came from (L2-059), so a report about a price can be traced to a revision.
 function revision(): string {

@@ -26,6 +26,23 @@ const sum = (list: Iterable<string>) => [...new Set(list)].reduce((total, file) 
 const html = read('index.html').toString();
 const refs = (pattern: RegExp, text: string) => [...text.matchAll(pattern)].map((m) => m[1].replace(/^(\.\/|\/)/, ''));
 const scripts = [...refs(/<script[^>]+src="([^"]+)"/g, html), ...refs(/<link[^>]+rel="modulepreload"[^>]+href="([^"]+)"/g, html)];
+
+// The home route also fetches these by itself, without a tap or a scroll (their `@defer` blocks in home.html).
+// The radar waits to come near the screen, so it is not part of the initial load.
+const DEFERRED = ['src/app/leaderboard/leaderboard.ts', 'src/app/truth-calculator/truth-calculator.ts'];
+type Chunk = { entryPoint?: string; imports: { path: string; kind: string }[] };
+const chunks: Record<string, Chunk> = JSON.parse(readFileSync(path.resolve(dist, '../test-results/build-stats.json'), 'utf8')).outputs;
+const deferred = DEFERRED.map((entry) => {
+  const found = Object.keys(chunks).find((file) => chunks[file].entryPoint === entry);
+  if (!found) throw new Error(`no chunk was built for ${entry}`);
+  return found;
+});
+const reach = [...deferred];
+for (let i = 0; i < reach.length; i++) {
+  for (const { path: file, kind } of chunks[reach[i]].imports) if (kind === 'import-statement' && !reach.includes(file)) reach.push(file);
+}
+scripts.push(...reach);
+console.log(`deferred on the home route: ${DEFERRED.map((entry) => path.basename(entry, '.ts')).join(', ')}`);
 const styles = refs(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g, html);
 const fonts = styles.flatMap((sheet) => refs(/url\(["']?([^"')]+\.woff2)["']?\)/g, read(sheet).toString()));
 const images = [
