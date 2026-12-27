@@ -25,6 +25,7 @@ function offerCard(entry: Ranked, unit: Unit, grams: number) {
   return {
     /** The amount asked about costs less than the pack it comes in. */
     whole: entry.offer.basis === 'pack' && Number(num) * grams < entry.offer.price * 100_000 * Number(den),
+    ...wholePacks(entry, grams),
     ...view,
     unit,
     warnings: view.badges.slice(1),
@@ -34,6 +35,15 @@ function offerCard(entry: Ranked, unit: Unit, grams: number) {
     // Scale the exact price once. Multiplying a displayed serving price can lose a cent.
     estimate: formatCad({ num: num * BigInt(grams), den: den * 1000n }),
   };
+}
+
+/** A pack a few grams short, such as three of 113 g for 340 g, still counts as enough. */
+const packsFor = (grams: number, pack: number) => Math.max(1, Math.ceil(grams / pack - 0.05));
+
+/** An amount above one pack still has to be bought in whole packs. */
+function wholePacks({ offer }: Ranked, grams: number) {
+  const packs = offer.basis === 'pack' ? packsFor(grams, offer.packageGrams!.min) : 0;
+  return { packs, packsPrice: formatCad({ num: BigInt(Math.round(offer.price * 100)) * BigInt(packs), den: 1n }) };
 }
 
 const NAMES: Partial<Record<SpeciesChoice, string>> = { atlantic: 'Atlantic', chinook: 'chinook', pinkPacific: 'pink or Pacific' };
@@ -110,13 +120,13 @@ export function answers(turns: Turn[], catalog: Catalog, time: number, chosen: U
     const advice = query.social ? ADVICE[query.social] : undefined;
     const lead = stale ? 'These prices need checking. I can’t recommend a current price.'
       : expired ? 'This offer has expired. Check again for a current price.'
-      : store ? describeStore(store, query.about!)
+      : store && query.about ? describeStore(store, query.about)
       : detail ? entries.map(entry => describeOffer(entry, query.about!)).join(' ')
       : advice ? `${advice.source.name.split(':')[0]}: ${advice.text}`
       : query.social ? smallTalk(query, catalog, ranked)
       : intent === 'guide' ? topics.map(topic => topics.length > 1 ? `${topic.heading}: ${topic.intro}` : topic.intro).join(' ') || (query.species ? `The buyer’s guide doesn’t cover ${speciesName(query.species)} salmon. I can look for a price.` : SCOPE)
       : intent === 'scope' ? `${SCOPE} ${TRY}`
-      : caution(query) + (bought ? budgetLead(query, bought, grams, stores) : pack && !bought ? `Yes. ${storeName(pack.store).name} sells a pack within $${query.limit!.dollars.toFixed(2)}.` : introduction(query, result, cards, stores, lapsed))
+      : caution(query) + (bought ? budgetLead(query, bought, grams, stores) : pack && !bought ? `Yes. ${storeName(pack.store).name} sells a pack within $${query.limit!.dollars.toFixed(2)}.` : introduction(result.packs ? { ...query, state: 'frozen' } : query, result, cards, stores, lapsed))
         + (query.directions && entries[0] ? ` ${describeStore(entries[0].store, 'where')}` : '');
     const next = stale ? null : expired ? 'Check again' : compare ? 'Compare the top two'
       : missing ? query.sides ? 'Try any salmon' : wayForward(query, ranked) : null;
@@ -151,7 +161,7 @@ function packWithin(query: Query, first: Ranked | undefined, ranked: Ranked[], u
 function withinBudget(query: Query, first: Ranked | undefined, ranked: Ranked[], grams: number): Ranked | undefined {
   const { limit } = query;
   if (!limit || limit.per || !first || !(limit.budget || grams)) return undefined;
-  return ranked.find(({ offer, ...entry }) => fits({ offer, ...entry }, query) && (offer.basis === 'pack' ? offer.price * Math.max(1, Math.ceil(grams / offer.packageGrams!.min)) <= limit.dollars
+  return ranked.find(({ offer, ...entry }) => fits({ offer, ...entry }, query) && (offer.basis === 'pack' ? offer.price * packsFor(grams, offer.packageGrams!.min) <= limit.dollars
     : !grams || Number(pricePerKg(offer)!.num) / Number(pricePerKg(offer)!.den) * grams / 1000 <= limit.dollars * 100));
 }
 
@@ -203,6 +213,7 @@ function smallTalk({ social, topics }: Query, catalog: Catalog, ranked: Ranked[]
     case 'order': return 'I don’t sell or deliver salmon, or contact stores. I show what nearby stores charge, so ask the store directly.';
     case 'taste': return `I can’t rank them by taste. The guide says this of Atlantic: “${ATLANTIC.intro}”`;
     case 'fresh': return `Look for ${ATLANTIC.lookFor} Ask: “${ATLANTIC.ask}”`;
+    case 'raised': return 'The buyer’s guide doesn’t cover wild and farmed. An offer says which it is when the store does. Ask for either to see its price.';
     case 'either': return 'I can’t tell you which is better, but I can price either. Ask which is cheaper.';
     case 'which': return 'Which store? Name a store, or ask for the cheapest or closest salmon first.';
     case 'serving': return 'I count 170 g as bought for one serving. Portion packs vary, and each offer shows its weight.';
@@ -211,6 +222,7 @@ function smallTalk({ social, topics }: Query, catalog: Catalog, ranked: Ranked[]
     case 'tax': return 'I show each price as the store advertises it and don’t work out tax.';
     case 'private': return 'This chat stays on this device. I measure from L5A 4E6 and don’t read your location.';
     case 'pack': return 'A pack price is for the whole pack, and the offer shows its weight. Ask for a single portion to see the smallest.';
+    case 'keepSmoked': return 'I don’t have sourced advice on keeping smoked salmon. Follow the date and directions on the pack.';
     case 'cooked': return 'I don’t have sourced advice on keeping cooked fish. For raw fish, ask how long it keeps.';
     case 'ending': {
       const dated = ranked.filter(({ offer }) => offer.window).sort((a, b) => a.offer.window!.to.localeCompare(b.offer.window!.to));
@@ -261,6 +273,8 @@ function introduction(query: Query, result: Result, cards: Card[], stores: Store
     if (cards.length < 2) return gap + (cards.length ? leader(cards[0], { ...query, ...present }, stores) : '');
     return gap + (query.nearer ? nearest(cards) : verdict(result, cards));
   }
+  // Past the last offer is the end of the list, not a missing price.
+  if (query.skip !== undefined && result.total && cards.length < 2) return `That’s every current price I have for ${wanted(query, stores, relaxed)}.`;
   if (!cards.length) {
     const gap = narrowed(query, relaxed)
       ? `I couldn’t find a verified current price for ${wanted(query, stores, relaxed)}.`
@@ -271,11 +285,17 @@ function introduction(query: Query, result: Result, cards: Card[], stores: Store
   const [first] = cards;
   const best = lowest(query, stores, relaxed);
   const near = query.intent === 'closest' ? `${first.store} is the closest match for ${narrowed(query, relaxed) ? wanted(query, stores, relaxed) : simple(query)}.` : undefined;
+  if (query.skip !== undefined && !query.nearer && cards.length > 1) {
+    const [, second] = cards;
+    const { limit } = query;
+    const over = limit?.per && Number(second.amount.replace(/[$,]/g, '')) > limit.dollars ? `, over $${limit.dollars.toFixed(2)}/${second.unit}` : '';
+    return `${second.store === first.store ? second.product : second.store} is next, at ${second.amount}/${second.unit}${over}.`;
+  }
   if (query.limit) {
     const { dollars, per } = query.limit;
     // Without a unit, a limit is for the amount asked about, or else the unit on screen.
     const total = !per && (query.weight || query.people || query.limit.budget);
-    const price = Number((total ? first.estimate : first.amount).replace(/[$,]/g, ''));
+    const price = Number((total ? first.packs ? first.packsPrice : first.estimate : first.amount).replace(/[$,]/g, ''));
     const cap = `$${dollars.toFixed(2)}${total ? '' : `/${first.unit}`}`;
     const amount = total ? ' for that amount' : '';
     if (near) return `${near} Its price is ${price <= dollars ? 'within' : 'over'} ${cap}${amount}.`;
@@ -284,10 +304,11 @@ function introduction(query: Query, result: Result, cards: Card[], stores: Store
   }
   if (near) return near;
   if (query.intent === 'compare') {
-    if (query.skip !== undefined && cards.length > 1) return `${cards[1].store === cards[0].store ? cards[1].product : cards[1].store} is next, at ${cards[1].amount}/${cards[1].unit}.`;
+    if (query.nearer && cards.length > 1) return nearest(cards);
     return cards.length < 2 ? `I found just one current match for ${wanted(query, stores, relaxed)}.` : verdict(result, cards);
   }
   if (query.cheaper) return `Nothing cheaper. That’s still ${best}${query.storeId ? '' : `, at ${first.store}`}.`;
+  if (result.packs) return `I found no ${wanted({ ...query, state: undefined }, stores)}${query.storeId ? '' : ' at the counter'}. ${leader(first, query, stores, relaxed)}`;
   return (relaxed && query.cut ? `I found no ${wanted(query, stores)} at the counter, so this includes frozen packs. ` : '') + leader(first, query, stores, relaxed);
 }
 

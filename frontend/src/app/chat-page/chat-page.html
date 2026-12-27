@@ -36,6 +36,7 @@
                   Allow {{ turn.grams }}&nbsp;g as bought at {{ turn.serving }}&nbsp;g per person.
                 }
                 @if (turn.grams && turn.cards.length === 1 && turn.cards[0].whole) { It is sold only as a whole pack. }
+                @else if (turn.grams && turn.cards.length === 1 && turn.cards[0].packs > 1) { It takes {{ turn.cards[0].packs }} whole packs, {{ turn.cards[0].packsPrice }} in all. }
               </p>
               @for (topic of turn.topics; track topic.id) {
                 <a class="chat__link" routerLink="/guide" [fragment]="topic.id">

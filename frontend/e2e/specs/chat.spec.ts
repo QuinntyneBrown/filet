@@ -905,3 +905,241 @@ test('L2-061.8 a suggestion from Nano never outweighs the plain words', async ({
     ['the wild one', 'couldn’t find a verified current price for fresh wild salmon at Metro'],
   ]);
 });
+
+// Traces to: L2-061.11
+test('L2-061.11 a group, a unit and a distance are read however they are put', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Where do I get fresh salmon for dinner?', 'lowest price I found for fresh salmon'],
+    ['there will be 4 of us', 'Four servings at 170 g each come to 680 g'],
+    ['in pounds please', '/lb'],
+    ['Smoked salmon for a brunch of 6', 'Six servings'],
+    ['I’d like to buy two salmon portions', 'lowest price I found for portions. Two servings'],
+    ['Anything within 5 km?', 'within 5 km'],
+  ]);
+});
+
+// Traces to: L2-061.12
+test('L2-061.12 a follow-up moves to the next offer or says where the last one is', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Cheapest salmon', 'A1 Cash + Carry has the lowest salmon price I found'],
+    ['at which store', 'A1 Cash + Carry is at 6400 Kennedy Rd'],
+    ['Where can I get it?', 'A1 Cash + Carry is at 6400 Kennedy Rd'],
+    ['next', 'Food Basics & Pharmacy is next'],
+    ['how far is it', 'Food Basics & Pharmacy is at'],
+    ['anything else', 'is next'],
+  ]);
+  await expect(chat.latest()).not.toContainText('Food Basics & Pharmacy is next');
+  await chat.open();
+  await converse(chat, [
+    ['Fresh or frozen, which is cheaper?', 'lower cost per 170 g serving'],
+    ['where is the second one', 'A1 Cash + Carry is at 6400 Kennedy Rd'],
+    ['What are Superstore’s hours?', 'Real Canadian Superstore lists its hours as'],
+    ['Where can I buy sockeye?', 'couldn’t find a verified current sockeye price'],
+    ['any other salmon then', 'A1 Cash + Carry has the lowest'],
+  ]);
+  await expect(chat.latest()).not.toContainText('is next');
+  await chat.open();
+  // The list of offers has an end, and reaching it is not a price gap.
+  await converse(chat, [
+    ['Cheapest smoked salmon at Farm Boy', 'At Farm Boy, this is the lowest price'],
+    ['next', 'That’s every current price I have for smoked salmon at Farm Boy'],
+    ['next', 'That’s every current price I have for smoked salmon at Farm Boy'],
+  ]);
+});
+
+// Traces to: L2-061.14
+test('L2-061.14 questions about species, terms, sources and stores get a direct reply', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['What is sockeye like?', 'Firm and full-flavoured'],
+    ['how is it different from coho', 'Sockeye: Firm and full-flavoured'],
+    ['how much is it', 'couldn’t find a verified current sockeye price'],
+    ['What does sashimi-grade mean?', 'a seller’s words'],
+    ['Is wild salmon better?', 'can’t tell you which is better'],
+    ['How do you find these prices?', 'I read flyers and retailer pages'],
+    ['Which stores are included?', 'Name one to see what it has'],
+    ['What kinds of salmon can I buy?', 'I have current prices for'],
+  ]);
+});
+
+// Traces to: L2-061.7
+test('L2-061.7 a slow model never leaves a question waiting', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.install({ time: dec27 });
+  await installPromptApi(page, { replies: ['hold', { people: 2 }] });
+  await chat.open();
+  await chat.ask('Where can I buy Coho single portion for the best price now');
+  await expect(chat.action('Stop')).toBeVisible();
+  await page.clock.fastForward(8_000);
+  await expect(chat.latest()).toContainText('couldn’t find a verified current');
+  await expect(chat.latest()).toContainText('coho');
+  // The slow session was released, so Nano can read the next question.
+  await chat.ask('any species, for two');
+  await expect(chat.replies()).toHaveCount(2);
+  await expect(chat.latest()).toContainText('Two servings');
+});
+
+// Traces to: L2-061.11, L2-061.12
+test('L2-061.12 a follow-up keeps the fish, the limit and the pair it came from', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Closest smoked salmon', 'Farm Boy is the closest match for smoked salmon'],
+    ['what does it cost for 5', 'Farm Boy is the closest match for smoked salmon. Five servings'],
+  ]);
+  await chat.open();
+  await converse(chat, [
+    ['Closest place for salmon', 'is the closest match for salmon'],
+    ['fresh', 'is the closest match for fresh salmon'],
+  ]);
+  await chat.open();
+  await converse(chat, [
+    ['Smoked salmon under $50 per kg', 'within $50.00/kg'],
+    ['next', 'is next, at'],
+  ]);
+  await expect(chat.latest()).toContainText('over $50.00/kg');
+  await chat.open();
+  await converse(chat, [
+    ['Compare the two cheapest', 'lower cost per 170 g serving'],
+    ['for 5 people', 'lower cost per 170 g serving'],
+    ['which is closer', 'is the shortest drive'],
+  ]);
+  await chat.open();
+  await converse(chat, [
+    ['What does Farm Boy charge for smoked salmon?', 'At Farm Boy'],
+    ['is Metro cheaper', 'Metro has the lower cost per 170 g serving'],
+    ['Which is closer, Metro or Farm Boy?', 'Farm Boy is the shortest drive'],
+  ]);
+});
+
+// Traces to: L2-061.11
+test('L2-061.11 an amount that takes several packs says what they cost', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['2 adults and 2 kids', 'Four servings'],
+    ['How much for 3 kg of salmon?', 'It takes 2 whole packs, $79.96 in all.'],
+    ['Smoked salmon for 2 people, max $15', 'Nothing current is under $15.00 for that amount'],
+    ['How much salmon per person?', 'I count 170 g as bought for one serving'],
+  ]);
+});
+
+// Traces to: L2-061.14
+test('L2-061.14 short, misspelt and plain questions still get a direct reply', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Describe sockeye', 'Firm and full-flavoured'],
+    ['How is wild different from farmed?', 'doesn’t cover wild and farmed'],
+    ['which is cheaper', 'lower cost per 170 g serving'],
+    ['Cheapest salmon', 'A1 Cash + Carry has the lowest'],
+    ['adress', 'A1 Cash + Carry is at 6400 Kennedy Rd'],
+    ['ok thx', 'You’re welcome'],
+  ]);
+});
+
+// Traces to: L2-061.11
+test('L2-061.11 portions, packs and money keep their meaning in a follow-up', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Where can I buy a single portion for the best price now', 'lowest price I found for portions'],
+    ['for two people', 'lowest price I found for portions. Two servings'],
+  ]);
+  await chat.open();
+  await converse(chat, [
+    ['What can $25 buy?', 'within $25.00'],
+    ['how many people does 1 kg feed', 'I count 170 g'],
+  ]);
+  await chat.open();
+  await converse(chat, [
+    ['Cheapest wild fillets', 'I found no wild fillets at the counter', 'lowest price I found for frozen wild salmon'],
+  ]);
+});
+
+// Traces to: L2-061.12
+test('L2-061.12 “they”, “that” and “the next one” point at what is on screen', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Why is A1 the cheapest?', 'by cost per kilogram'],
+    ['how far is it', 'A1 Cash + Carry is at 6400 Kennedy Rd'],
+    ['Cheapest salmon', 'A1 Cash + Carry has the lowest'],
+    ['where are they', 'A1 Cash + Carry is at 6400 Kennedy Rd'],
+    ['who has that', 'A1 Cash + Carry is at 6400 Kennedy Rd'],
+    ['how long is that good for', 'price runs through'],
+    ['show me the next one', 'is next, at'],
+  ]);
+});
+
+// Traces to: L2-061.13, L2-061.14
+test('L2-061.14 a guide question leads on to a price for the same thing', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['Tell me about frozen salmon', 'steadiest way to keep salmon'],
+    ['cheapest', 'lowest price I found for frozen salmon'],
+    ['What is the difference between fresh and frozen?', 'steadiest way to keep salmon'],
+    ['which is cheaper', 'lower cost per 170 g serving'],
+    ['What is farmed salmon?', 'doesn’t cover wild and farmed'],
+    ['Tell me about Atlantic', 'everyday fillet'],
+    ['is it farmed', 'doesn’t cover wild and farmed'],
+    ['where can I buy it', 'Atlantic'],
+    ['How accurate are your prices?', 'I read flyers and retailer pages'],
+    ['Does Real Canadian Superstore have portions?', 'At Real Canadian Superstore'],
+    ['thnx', 'You’re welcome'],
+  ]);
+  await chat.open();
+  await chat.ask('Does Real Canadian Superstore have portions?');
+  await expect(chat.latest()).toContainText('At Real Canadian Superstore');
+  await expect(chat.latest()).not.toContainText('can’t filter');
+});
+
+// Traces to: L2-061.12, L2-061.13, L2-061.14
+test('L2-061.14 advice for raw fish is never given for smoked, and a comparison can be narrowed', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['How long does smoked salmon last?', 'don’t have sourced advice on keeping smoked salmon'],
+    ['Which is the nearest store that has smoked salmon', 'Farm Boy is the closest match for smoked salmon'],
+    ['I’m cooking for 5', 'Five servings'],
+    ['Cheapest salmon at Superstore', 'At Real Canadian Superstore'],
+    ['is there anything cheaper elsewhere', 'A1 Cash + Carry has the lowest'],
+    ['Can you compare Metro and Farm Boy?', 'lower cost per 170 g serving'],
+    ['for smoked salmon', 'Metro has the lower cost per 170 g serving'],
+    ['which is closer', 'Farm Boy is the shortest drive'],
+  ]);
+});
+
+// Traces to: L2-061.11, L2-061.12
+test('L2-061.12 “nothing cheaper” is never said of the closest store', async ({ page }) => {
+  const chat = new ChatPage(page);
+  await page.clock.setFixedTime(dec27);
+  await chat.open();
+  await converse(chat, [
+    ['What is the closest store with smoked salmon?', 'Farm Boy is the closest match'],
+    ['is there anything cheaper', 'Metro has the lowest price I found for smoked salmon'],
+  ]);
+  await expect(chat.latest()).not.toContainText('Nothing cheaper');
+  await chat.open();
+  await converse(chat, [
+    ['Closest coho', 'couldn’t find a verified current coho price'],
+    ['any species', 'is the closest match for salmon'],
+    ['How much for 2 single portions?', 'lowest price I found for portions. Two servings'],
+  ]);
+});

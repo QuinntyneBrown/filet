@@ -11,6 +11,8 @@ export interface Result {
   cheapestIds?: string[];
   /** Nothing in the asked cut was current, so any cut was searched. */
   relaxed?: boolean;
+  /** Only frozen packs were left to search, though the shopper did not ask for frozen. */
+  packs?: boolean;
   /** Which sides of a comparison have no current offer. */
   missing?: number[];
 }
@@ -65,11 +67,18 @@ export class SalmonReader {
     const input = { ...filters, limit: 2, offset: query.skip, order: intent === 'closest' ? 'drive' : 'price' };
     let found = await this.search(single ? { ...input, cut: 'portion' } : input, signal);
     // Frozen packs are filed by pack, whatever the cut inside, so “frozen fillets” has to look past the cut.
-    const relaxed = !found.total && (!!single || (state === 'frozen' && (cut === 'fillet' || cut === 'portion')));
+    let relaxed = !found.total && (!!single || (state === 'frozen' && (cut === 'fillet' || cut === 'portion')));
     if (relaxed) found = await this.search({ ...input, cut: undefined }, signal);
+    // The same goes for “wild fillets”, where the only ones on sale may be in a frozen pack.
+    let packs = false;
+    if (!found.total && !relaxed && !state && (cut === 'fillet' || cut === 'portion')) {
+      const frozen = await this.search({ ...input, cut: undefined, state: 'frozen' }, signal);
+      packs = relaxed = frozen.total > 0;
+      if (packs) found = frozen;
+    }
     const { ids, stale, total } = found;
-    if (intent !== 'compare') return { ids: ids.slice(0, 1), stale, total, relaxed };
-    return { ...await this.compare(found.entries, stale, signal), total, relaxed };
+    if (intent !== 'compare') return { ids: ids.slice(0, 1), stale, total, relaxed, packs };
+    return { ...await this.compare(found.entries, stale, signal), total, relaxed, packs };
   }
 
   private async compare(entries: Ranked[], stale: boolean, signal: AbortSignal): Promise<Omit<Result, 'total'>> {

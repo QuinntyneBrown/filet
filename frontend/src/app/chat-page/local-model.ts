@@ -18,6 +18,9 @@ interface PromptApi {
 const text = [{ type: 'text', languages: ['en'] }];
 const english = { expectedInputs: text, expectedOutputs: text };
 
+/** Starting Nano can take longer than a shopper will wait. A warm reply takes about two seconds. */
+const PATIENCE_MS = 8_000;
+
 export type Mode = 'checking' | 'nano' | 'download' | 'basic';
 
 export class LocalModel {
@@ -46,8 +49,29 @@ export class LocalModel {
     session.destroy();
   }
 
+  /** What Nano makes of a question, or nothing if it is too slow. The shopper's own words then decide alone. */
+  async suggest(question: string, previous: Query | undefined, signal: AbortSignal): Promise<Plan | undefined> {
+    const patience = new AbortController();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const waited = new Promise<undefined>((resolve) => {
+      timer = setTimeout(() => {
+        resolve(undefined);
+        patience.abort();
+      }, PATIENCE_MS);
+    });
+    const read = this.interpret(question, previous, AbortSignal.any([signal, patience.signal])).catch((error) => {
+      if (patience.signal.aborted) return undefined;
+      throw error;
+    });
+    try {
+      return await Promise.race([read, waited]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   /** Each turn gets a clean session. Only validated shopping context carries over. */
-  async interpret(question: string, previous: Query | undefined, signal: AbortSignal): Promise<Plan> {
+  private async interpret(question: string, previous: Query | undefined, signal: AbortSignal): Promise<Plan> {
     if (await this.availability() !== 'nano') throw new Error('Model unavailable');
     signal.throwIfAborted();
     const session = await this.api!.create({

@@ -22,3 +22,14 @@ The browser suite uses the static Angular build with the recorded Dec 24 catalog
 | L2-061.11 | Dec 27 | Ask for dinner for 8, a quarter pound, or say “I have $25” | The right amount, and only offers that the budget covers in full |
 | L2-061.12 | Dec 27 | Ask whether a named store is open, for the second cheapest, or what the closest store would cost | Its published hours, the next offer, and the same store |
 | L2-061.14 | Dec 27 | Ask about pregnancy, portion size, privacy or whether frozen salmon is good | Health Canada’s advice with its source, or a short direct reply |
+| L2-061.11 | Dec 27 | Say “there will be 4 of us”, “in pounds please”, “a brunch of 6” or “anything within 5 km?” | The group, unit and distance shape the reply |
+| L2-061.12 | Dec 27 | Say “next” until the offers run out, or “any other salmon” after a gap | Each next offer in turn, then the end of the list; after a gap, the lowest price for any species |
+| L2-061.14 | Dec 27 | Ask what sockeye is like, what sashimi-grade means or which stores are included | A guide answer or a short direct reply |
+| L2-061.7 | Nano never answers | Ask for a single coho portion and wait 8 seconds | An answer from the words alone; Nano reads the next question |
+| L2-061.11 | Dec 27 | Ask for 3 kg from a store that sells 5 lb cases, or for smoked salmon for 2 at most $15 | Two whole packs and their total; nothing current within $15 |
+| L2-061.12 | Dec 27 | Ask what the closest smoked salmon costs for 5, or which of the top two is closer | The same store and fish, and the same pair |
+| L2-061.11 | Dec 27 | Ask for a single portion, then “for two people”; ask for wild fillets | Portion packs for two; the frozen pack, named as frozen |
+| L2-061.12 | Dec 27 | Ask “where are they”, “who has that” or “how long is that good for” about an offer | Its address, or the day its price ends |
+| L2-061.14 | Dec 27 | Ask about frozen salmon, then “cheapest”; ask how fresh differs from frozen, then “which is cheaper” | The lowest frozen price; the two compared |
+| L2-061.14 | Dec 27 | Ask how long smoked salmon lasts | No raw fish advice; a pointer to the pack |
+| L2-061.13 | Dec 27 | Compare two stores, then “for smoked salmon” | The same two stores, for smoked salmon |
