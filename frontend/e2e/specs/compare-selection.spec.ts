@@ -198,6 +198,8 @@ test('L2-024.1 the confirmation leaves after a while, the refusal stays', async 
   await home.open();
   await home.passTime(2000);
   await board.compare(LOBLAWS);
+  // Start the interval only once Angular has rendered the confirmation.
+  await expect(toasts.added()).toBeVisible();
   await home.passTime(7000);
   await expect(toasts.added()).toBeVisible();
   await home.passTime(2000);

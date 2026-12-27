@@ -69,6 +69,13 @@ export async function axeViolations(page: Page): Promise<string[]> {
     height = Math.max(viewport.height, needed);
     await page.setViewportSize({ width: viewport.width, height });
   }
+  // Traces to: L2-018, L2-027, L2-029. A dialog is visible before its entrance fade finishes.
+  // Sample its foreground and background at full opacity, even on fast machines.
+  await page.getByRole('dialog').evaluateAll(async (dialogs) => {
+    const entrances = dialogs.flatMap((dialog) => dialog.getAnimations({ subtree: true }))
+      .filter((animation) => animation.playState === 'running' && Number.isFinite(animation.effect?.getComputedTiming().endTime));
+    await Promise.allSettled(entrances.map((animation) => animation.finished));
+  });
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   await page.setViewportSize(viewport);
   return violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
