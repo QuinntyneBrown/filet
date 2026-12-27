@@ -113,6 +113,8 @@ export class Home {
     const wantsRadar = (url: string) => {
       if (url.endsWith('#radar')) this.radarWanted.set(true);
       if (url.endsWith('#leaderboard')) this.boardWanted.set(true);
+      // The guide sends a shopper straight to the calculator.
+      if (url.endsWith('#calculator')) this.calculatorWanted.set(true);
     };
     wantsRadar(router.url);
     router.events

@@ -37,7 +37,7 @@ test('L2-047.6 a route change names the view in the title and focuses its headin
   await expect(page).toHaveTitle('Catch of the Week · filet');
   await expect(shell.focusedHeading()).toHaveCount(0);
   for (const [link, title, heading] of [
-    ['Guide', 'Guide · filet', "Buyer's guide"],
+    ['Guide', 'Guide · filet', 'At the fish counter'],
     ['Compare', 'Compare · filet', 'Compare deals'],
     ['La Mia Lista', 'La Mia Lista · filet', 'La Mia Lista'],
     ['Prices', 'Catch of the Week · filet', 'Catch of the Week'],

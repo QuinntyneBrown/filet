@@ -95,7 +95,6 @@ The validator's conversion and score checks are completed in steps 2 and 3, when
 | Price data refresh | Most dated offers end on 2026-12-24 or 2026-12-25 | No current fresh fillet from 2027-01-01 without it. |
 | Proof images against `L2-029` and `L2-050` | Open product-owner decision; default is unbranded crops | Fewer offers show a proof image. |
 | Source for the 62% whole-salmon yield | Research estimate only; no external URL states it | Shown as "about 62% (estimate)". |
-| Guide copy and food-safety sources | `<TO SUPPLY>`, written from named sources | Blocks `L2-028`. |
 
 The [foundation check](../foundation-check.md) lists the data gaps the designs display rather than fill.
 

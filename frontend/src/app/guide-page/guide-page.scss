@@ -1,0 +1,13 @@
+/* Running text is held to a readable measure at every width (L2-028.5). */
+p {
+  max-width: 50ch;
+}
+
+/* A topic reached from the contents is not left under the header. */
+h2 {
+  scroll-margin-top: var(--space-16);
+}
+
+.guidepage__lede {
+  max-width: 50ch;
+}

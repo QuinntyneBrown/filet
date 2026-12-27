@@ -13,4 +13,4 @@
 | J11 | Keep a shopping list | Save offers to La Mia Lista for the grocery run. | 100% | 3 | [011](issues/011-epic-keep-a-shopping-list.md) |
 | J12 | Explore store radar | Spot nearby stores by direction and distance from L5A 4E6. | 100% | 3 | [012](issues/012-epic-explore-store-radar.md) |
 | J13 | Share a deal | Send someone a deal card showing price, store and proof. | 100% | 2 | [013](issues/013-epic-share-a-deal.md) |
-| J14 | Learn to buy salmon | Read about species, cuts, freshness cues and counter questions. | 0% | 2 | [014](issues/014-epic-learn-to-buy-salmon.md) |
+| J14 | Learn to buy salmon | Read about species, cuts, freshness cues and counter questions. | 100% | 2 | [014](issues/014-epic-learn-to-buy-salmon.md) |

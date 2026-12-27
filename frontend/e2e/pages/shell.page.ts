@@ -37,6 +37,31 @@ export class ShellPage {
     return this.page.getByRole('region', { name: 'Salmon price leaderboard' });
   }
 
+  storeDrawer() {
+    return this.page.getByRole('dialog');
+  }
+
+  /** The scripts fetched from now on, by their text. */
+  watchScripts(): Promise<string>[] {
+    const scripts: Promise<string>[] = [];
+    this.page.on('response', (response) => {
+      if (response.url().endsWith('.js')) scripts.push(response.text().catch(() => ''));
+    });
+    return scripts;
+  }
+
+  /** Holds every image, and every script the page itself does not name, for good. */
+  async holdBelowTheFold(): Promise<() => number> {
+    const html = await (await this.page.request.get('/')).text();
+    let held = 0;
+    await this.page.route(/\.(js|svg|png)$/, async (route) => {
+      const file = new URL(route.request().url()).pathname.slice(1);
+      if (file.endsWith('.js') && html.includes(`"${file}"`)) await route.continue();
+      else held += 1;
+    });
+    return () => held;
+  }
+
   comparisonProof(id: string) {
     return this.page.locator(`td.versus__proof[data-column="${id}"]`);
   }

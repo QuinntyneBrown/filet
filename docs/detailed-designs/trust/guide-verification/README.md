@@ -20,7 +20,7 @@ The guide is original copy. It states nothing about food safety without a named 
 - **`StaleBadgeComponent`** — icon plus "Expired <date>" or "Stale — verified <date>".
 - **`LapsedToggleComponent`** — states how many lapsed offers exist and reveals them.
 - **Old-data banner** — part of `NoticeArea` in the app shell, shown when no offer is current or the catalog is more than 7 days old (`isCatalogStale`). It cannot be dismissed.
-- **`GuidePageComponent`** — lazy route `/guide` with a table of contents and one section per topic, from typed content in `guide.content.ts`.
+- **`GuidePage`** — lazy route `/guide`: cut chart and dated availability lines from the catalog, a table of contents and one section per topic from typed content in `guide.content.ts`. The topics read even when the catalog cannot be loaded.
 
 ### Interfaces
 
@@ -32,7 +32,7 @@ The guide is original copy. It states nothing about food safety without a named 
 
 ### Data
 
-Provenance fields come from the offer. Proof images are crops of the research screenshots that show the price text without retailer logos or artwork, because `L2-050` forbids those. They are kept in `public/proof/` and load only when the disclosure opens. An offer whose screenshot cannot be cropped that way has no `proofImage`. Whether unbranded crops satisfy `L2-029`, or full screenshots get a recorded exception, is an open product-owner decision. Guide content is compiled into the lazy chunk. The guide copy and its safety sources are `<TO SUPPLY>`.
+Provenance fields come from the offer. Proof images are crops of the research screenshots that show the price text without retailer logos or artwork, because `L2-050` forbids those. They are kept in `public/proof/` and load only when the disclosure opens. An offer whose screenshot cannot be cropped that way has no `proofImage`. Whether unbranded crops satisfy `L2-029`, or full screenshots get a recorded exception, is an open product-owner decision. Guide content is compiled into the lazy chunk. Safety statements each carry their named source (Health Canada, or the retailer for its own claim) in `guide.content.ts`.
 
 ### Failure handling
 

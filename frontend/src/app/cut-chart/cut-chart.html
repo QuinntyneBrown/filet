@@ -1,0 +1,28 @@
+<figure class="cuts" aria-labelledby="cuts-title">
+  <figcaption class="cuts__head">
+    <h2 class="cuts__title" id="cuts-title">Know your cut</h2>
+    <p class="cuts__lede" data-testid="availability">The lowest current fresh price we hold for each cut, from Mississauga flyers and counter boards. Verified {{ verified() }}.</p>
+  </figcaption>
+  @for (theme of ['light', 'dark']; track theme) {
+    <img class="cuts__fish" [class]="'cuts__fish--' + theme" [src]="'art/cuts-fish-' + theme + '.svg'" width="1000" height="312" alt="Drawing of a whole salmon marked with five cuts: 1 steak behind the head, 2 fillet along the flank, 3 portion within the fillet, 4 tail, 5 the whole fish" />
+  }
+  <ol class="cuts__list">
+    @for (cut of cuts(); track cut.name) {
+      <li class="cuts__item" [class.cuts__item--none]="!cut.amount">
+        <span class="cuts__no" aria-hidden="true">{{ cut.no }}</span>
+        <p class="cuts__name"><strong class="cuts__cut">{{ cut.name }}</strong><span class="cuts__what">{{ cut.what }}</span></p>
+        @if (cut.amount) {
+          <p class="cuts__price"><span class="cuts__amount">{{ cut.amount }}</span>&ngsp;<span class="cuts__per">{{ cut.per }}</span></p>
+        } @else {
+          <p class="cuts__price cuts__price--none">No current price</p>
+        }
+        <p class="cuts__src">
+          {{ cut.note }}
+          @if (cut.sourceUrl; as url) {
+            <a [href]="url" [attr.aria-label]="cut.sourceLabel" target="_blank" rel="noopener noreferrer">Source</a>
+          }
+        </p>
+      </li>
+    }
+  </ol>
+</figure>

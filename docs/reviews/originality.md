@@ -37,3 +37,10 @@ These are not filet artwork. Each is a crop of a research screenshot (`docs/rese
 - `rcss-fresh-atlantic-fillet-888.png`
 - `starsky-fresh-atlantic-fillet-1299.png`
 - `tnt-atlantic-steak-898-expired-dec21.png`
+
+## Cut chart art (#045)
+
+Original filet drawings of a salmon marked with its cuts, made for this project in the mock set and design system.
+
+- `cuts-fish-light.svg`
+- `cuts-fish-dark.svg`

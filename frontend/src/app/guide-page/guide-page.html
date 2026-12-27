@@ -1,0 +1,68 @@
+<section class="container region guidepage" aria-labelledby="view-title">
+  <h1 class="guidepage__title" id="view-title" tabindex="-1">At the fish counter</h1>
+  <p class="guidepage__lede">What each salmon is, how to judge it, and what to ask before it goes in your bag.</p>
+  @if (state().kind === 'error') {
+    <div class="notice notice--danger" role="alert">
+      <div class="notice__body"><strong>Prices could not be loaded. </strong>The guide below still reads.</div>
+      <button class="btn btn--sm" type="button" (click)="retry()">Retry</button>
+    </div>
+  }
+  @if (cuts().length) {
+    <app-cut-chart [cuts]="cuts()" [verified]="verified()!" />
+    <app-marble />
+  }
+  <div class="guide">
+    <nav aria-label="Guide topics">
+      <ul class="guide__toc">
+        @for (topic of topics; track topic.id) {
+          <li><a class="chip" [href]="'guide#' + topic.id" (click)="follow(topic.id, $event)">{{ topic.heading }}</a></li>
+        }
+      </ul>
+    </nav>
+    <div>
+      @for (topic of topics; track topic.id) {
+        <article class="guide__topic" [id]="topic.id" [attr.aria-labelledby]="topic.id + '-h'">
+          <h2 [id]="topic.id + '-h'" tabindex="-1">{{ topic.heading }}</h2>
+          <p>{{ topic.intro }}</p>
+          <p class="ask"><span class="ask__lead">Ask at the <em lang="it">banco</em></span> <q class="ask__q">{{ topic.ask }}</q></p>
+          @if (topic.cuts || topic.lookFor) {
+            <p>
+              @if (topic.cuts) {
+                <strong>Cuts:</strong> {{ topic.cuts }}
+              }
+              @if (topic.lookFor) {
+                <strong>Look for:</strong> {{ topic.lookFor }}
+              }
+            </p>
+          }
+          @for (fact of topic.facts; track fact.text) {
+            <p>{{ fact.text }} <a [href]="fact.source.url" target="_blank" rel="noopener noreferrer">{{ fact.source.name }}</a></p>
+          }
+          @if (topic.id === 'whole' && yieldSum(); as sum) {
+            <p>{{ sum.text }}</p>
+            <p><a class="btn" routerLink="/" fragment="calculator">Try it in the Truth Calculator</a></p>
+          }
+          @if (availability()[topic.id]; as line) {
+            <p class="guide__note" data-testid="availability">{{ line }}</p>
+          }
+        </article>
+      }
+      <article class="guide__topic" aria-labelledby="home-h">
+        <h2 id="home-h">Once it is home</h2>
+        @for (fact of atHome; track fact.text) {
+          <p>{{ fact.text }} <a [href]="fact.source.url" target="_blank" rel="noopener noreferrer">{{ fact.source.name }}</a></p>
+        }
+      </article>
+      <article class="guide__topic" aria-labelledby="verify-h">
+        <h2 id="verify-h">How we verify</h2>
+        <p>Every price carries the date we checked it and a link to where we saw it. “Proof” beside a price shows what was advertised, our arithmetic and, where we hold one, a crop of the price as printed.</p>
+        <p>A flyer price ends at midnight Toronto time on its last day. After that it reads “Expired” and is neither ranked nor scored. A counter price with no end date goes stale after 7 days.</p>
+        <p>When nothing we hold applies today, or the whole list is more than 7 days old, every page says that prices need checking.</p>
+        <div class="notice notice--warn">
+          <svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01" /></svg>
+          <div class="notice__body"><strong>Always confirm at the counter. </strong>Stores change prices and sell out.</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

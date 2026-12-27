@@ -1,6 +1,6 @@
 # 045 — Publish the buyer's guide
 
-**Status:** Open · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days · **Depends on:** #039, #043, #044
+**Status:** Completed · **Type:** Slice · **Journey:** J14 · **Effort:** 2 days · **Depends on:** #039, #043, #044
 
 **Build step:** B11 Buyer guide and verification. **Epic:** [014 — Learn to buy salmon](014-epic-learn-to-buy-salmon.md)
 
@@ -68,16 +68,21 @@ Page objects live in `frontend/e2e/pages/` and `frontend/e2e/components/` and ow
 
 See [the definition of done](../definition-of-done.md).
 
-- [ ] 1. L1/L2 requirements added or updated
-- [ ] 2. Journeys updated at start
-- [ ] 3. Magic Patterns design confirmed (UI)
-- [ ] 4. HTML mocks match the design (UI)
-- [ ] 5. Design system updated (UI)
-- [ ] 6. Detailed design written (exists; update it if the build differs)
-- [ ] 7. Acceptance tests written and failing, then passing; `npm test` green
-- [ ] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
+- [x] 1. L1/L2 requirements added or updated
+- [x] 2. Journeys updated at start
+- [x] 3. Magic Patterns design confirmed (UI)
+- [x] 4. HTML mocks match the design (UI)
+- [x] 5. Design system updated (UI)
+- [x] 6. Detailed design written (exists; update it if the build differs)
+- [x] 7. Acceptance tests written and failing, then passing; `npm test` green
+- [x] 8. Requirement statuses, journeys and this issue's status updated; pushed to `main`
 
 ## Notes
+
+- Built: `/guide` is a lazy route with the cut chart, nine topics, "Once it is home" (sourced kitchen safety) and "How we verify" (verification and flyer expiry). Availability lines and cut prices are worked out from the catalog and dated.
+- Sources read on 2026-12-26: Health Canada pages on defrosting, cooking temperatures, storage and safer food choices; NOAA Fisheries species pages for Sockeye, Chinook and Coho; Angelo's Waterfront's sushi-grade product page for its 48-hour claim. The Steelhead naming sentence is the wording `L2-028.2` requires; the CFIA Fish List entry could not be read, so it carries no source link.
+- Steps 3 to 5: the guide screen already existed in the MagicOS project, mocks and design system (cut chart); no new design. Differences from the mock: statements without a source there (Coho "leaner", "deeper colour"; Steelhead "a little leaner") were dropped or replaced with cited ones, and the topic "Where it turned up" lines are computed from the catalog.
+- `L2-053.2`'s "catch renders while code and images are held" check passed before the guide existed, as the hero never depended on it; the companion check that the guide is fetched only on request failed first.
 
 - Lazy-load comparator, ticket, card and guide so none blocks the hero (`L2-053.2`).
 - Extend the old-data banner spec (`L2-030.4`) to `/guide`.

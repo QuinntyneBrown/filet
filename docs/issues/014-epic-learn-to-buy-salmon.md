@@ -1,6 +1,6 @@
 # 014 — Learn to buy salmon
 
-**Status:** Open · **Type:** Epic · **Journey:** J14 · **Effort:** 2 days
+**Status:** Completed · **Type:** Epic · **Journey:** J14 · **Effort:** 2 days
 
 ## Goal
 
@@ -10,7 +10,7 @@ Value rank 14 of 14 in [journeys](../journeys.md).
 
 ## Issues
 
-- [ ] [#045 — Publish the buyer's guide](045-buyer-guide.md) (B11, 2 days)
+- [x] [#045 — Publish the buyer's guide](045-buyer-guide.md) (B11, 2 days)
 
 ## Requirements
 
