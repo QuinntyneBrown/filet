@@ -39,7 +39,7 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 
 | # | Title | Type | Status | Journey | Effort | Depends on |
 | --- | --- | --- | --- | --- | --- | --- |
-| [001](001-epic-find-best-deal.md) | Find best deal | Epic | Completed | J01 | 21 days | — |
+| [001](001-epic-find-best-deal.md) | Find best deal | Epic | Open | J01 | 21 days | — |
 | [002](002-epic-compare-local-prices.md) | Compare local prices | Epic | Completed | J02 | 12 days | — |
 | [003](003-epic-refresh-verified-prices.md) | Refresh verified prices | Epic | Completed | J03 | 3 days | — |
 | [004](004-epic-verify-a-price.md) | Verify a price | Epic | Completed | J04 | 4 days | — |
@@ -87,6 +87,6 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [046](046-load-failure-and-offline.md) | Recover from load failures and going offline | Slice | Completed | J02 | 2 days | #034, #039, #044 |
 | [047](047-storage-resilience.md) | Work when device storage is blocked or full | Slice | Completed | J02 | 2 days | #042 |
 | [048](048-keyboard-and-visual-access.md) | Pass the keyboard, contrast and layout sweep | Slice | Completed | J01 | 3 days | #045, #046, #047 |
-| [049](049-canonical-shots-release-gate.md) | Verify shots A to F and the release gate | Slice | Completed | J01 | 3 days | #048 |
+| [049](049-canonical-shots-release-gate.md) | Verify shots A to F and the release gate | Slice | Open | J01 | 3 days | #048 |
 | [050](050-load-catalog-states.md) | Load the catalog with loading, error and retry states | Slice | Completed | J02 | 1 day | #017, #018, #020 |
 | [051](051-sticker-check-while-loading.md) | Check a sticker price while the list loads | Slice | Completed | J02 | 1 day | #046 |

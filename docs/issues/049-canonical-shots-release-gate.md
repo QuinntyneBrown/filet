@@ -1,6 +1,6 @@
 # 049 — Verify shots A to F and the release gate
 
-**Status:** Completed · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #048
+**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 3 days · **Depends on:** #048
 
 **Build step:** B12 Offline, error and focus states. **Epic:** [001 — Find best deal](001-epic-find-best-deal.md)
 
@@ -93,7 +93,9 @@ See [the definition of done](../definition-of-done.md).
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
 
-## Results (2026-12-27)
+## Results (2026-12-27) — open until the full run passes
+
+Not done: the clean-tree `npm test` for `L2-058.3` did not finish, `docs/reviews/clean-run.md` is not written, and these commits are not pushed. Tree reinstalled with `git clean -fdX` and `npm ci` at `ca178f0`: every non-browser suite, budgets and the secret scan passed; app shard 1/2 ran 273 passed, 1 failed (`L2-022.2`, "Unexpected end of JSON input"), 116 not run at the time limit. Then run every app and mock shard one at a time, plus `npm run test:perf`.
 
 | Criterion | Test or record | RED | GREEN |
 |---|---|---|---|
