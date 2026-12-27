@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, linkedSignal, input, signal, viewChild } from '@angular/core';
 import { ActiveFilters } from '../active-filters/active-filters';
 import type { Catalog } from '../domain/catalog.ts';
 import { activeFilters, applyFilters, matches, NO_FILTERS, optionCounts, type Filters } from '../domain/filters';
@@ -22,6 +22,8 @@ import { UnitStore } from '../units/unit-store';
 const BATCH = 2;
 /** The longest the list waits for the web fonts before it is built in the fallback ones. */
 const FONT_WAIT_MS = 1500;
+
+const SORTED_BY: Record<Sort, string> = { price: 'lowest $/kg', value: 'highest Il Taglio', drive: 'closest drive' };
 
 /** The salmon offers that apply now, and on request those that have lapsed. */
 @Component({
@@ -54,6 +56,12 @@ export class Leaderboard {
   /** Neither is stored: the next visit starts with the cheapest first. */
   protected readonly sort = signal<Sort>('price');
   protected readonly leadText: Record<Sort, string> = { price: 'Cheapest per kg', value: 'Top Il Taglio score', drive: 'Closest drive' };
+
+  /** Said once when the order changes, which the counts do not show (L2-047.4). Nothing is said on arrival. */
+  protected readonly sortSaid = linkedSignal<Sort, string>({
+    source: this.sort,
+    computation: (sort, previous) => (previous ? `Sorted by ${SORTED_BY[sort]}` : ''),
+  });
 
   /** Not stored either (L2-039): every visit starts with everything. */
   protected readonly filters = signal<Filters>(NO_FILTERS);

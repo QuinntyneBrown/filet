@@ -74,7 +74,7 @@
   @for (row of rows(); track row.key) {
     <tbody [attr.data-attribute]="row.key">
       <tr>
-        <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">{{ row.label }}</th>
+        <th class="versus__label" [attr.colspan]="columns().length" scope="colgroup">@if (row.key === 'score') {<span lang="it">Il Taglio</span> score, out of 100} @else {{{ row.label }}}</th>
       </tr>
       <tr>
         @for (column of columns(); track column.id) {

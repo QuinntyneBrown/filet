@@ -6,7 +6,13 @@
       <img class="slab__fish slab__fish--light" alt="" src="art/slab-fish-1-light.svg" />
       <img class="slab__fish slab__fish--dark" alt="" src="art/slab-fish-1-dark.svg" />
     </div>
-    <p class="ledger__lead">{{ lead() }}</p>
+    <p class="ledger__lead">
+      @if (lead()!.includes('Il Taglio')) {
+        Top <span lang="it">Il Taglio</span> score
+      } @else {
+        {{ lead() }}
+      }
+    </p>
   </div>
 }
 <ng-content />

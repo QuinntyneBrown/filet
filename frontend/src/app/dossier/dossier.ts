@@ -26,6 +26,9 @@ const range = ({ min, max }: { min: number; max: number }) => `${min}–${max} m
 
 const TABBABLE = 'a[href], button:not([disabled]), summary, [tabindex="0"]';
 
+/** Words that make a note a statement about eating the fish raw. */
+const RAW_CLAIM = /\b(sashimi|sushi)\b|usable raw/i;
+
 /** One store, as a drawer from 768px and a bottom sheet below it (L2-020, L2-021). */
 @Component({
   selector: 'app-dossier',
@@ -71,6 +74,8 @@ export class Dossier {
       distance: kilometres(store.drivingKm),
       verified: longDate(store.verifiedDate),
       sources: store.sourceUrls.filter((url): url is string => !!url),
+      // A note about eating fish raw is the retailer's own claim, and is shown as theirs (L2-028.3).
+      claim: RAW_CLAIM.test(store.tips),
     };
   });
 

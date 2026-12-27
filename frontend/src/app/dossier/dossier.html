@@ -66,7 +66,16 @@
       <section aria-labelledby="dossier-counter">
         <h3 id="dossier-counter">At the fish counter</h3>
         <p>{{ view().store.counterType }}</p>
-        <p class="dialog__note dossier__tip">Note from {{ view().verified }}: {{ view().store.tips }}</p>
+        @if (view().claim) {
+          <p class="dialog__note dossier__tip">
+            {{ view().store.name }}'s claim, not filet's advice, noted {{ view().verified }}: {{ view().store.tips }}
+            @if (view().sources[0]; as url) {
+              <a class="dossier__source" [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source for ' + view().store.name + '\'s claim'">Source for this claim</a>
+            }
+          </p>
+        } @else {
+          <p class="dialog__note dossier__tip">Note from {{ view().verified }}: {{ view().store.tips }}</p>
+        }
       </section>
       <section aria-labelledby="dossier-cycle">
         <h3 id="dossier-cycle">Flyer cycle</h3>

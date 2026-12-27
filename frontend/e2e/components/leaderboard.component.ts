@@ -172,6 +172,11 @@ export class Leaderboard {
     return tab;
   }
 
+  /** The line over the first row, saying why it leads. */
+  lead() {
+    return this.root().locator('.ledger__lead');
+  }
+
   /** The score control on a row; it opens the explanation. */
   score(row: Locator) {
     return row.getByRole('button', { name: /Il Taglio score out of 100, how this is scored/ });
