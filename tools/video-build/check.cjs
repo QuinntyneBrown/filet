@@ -3,13 +3,13 @@ const assert = require("node:assert/strict"),
   fs = require("node:fs");
 const text = (f) => fs.readFileSync(f, "utf8");
 const catalog = require("../../docs/videos/series.json");
-const completed = text("docs/journeys.md")
+const journeys = text("docs/journeys.md")
   .split("\n")
-  .filter((l) => l.includes("| 100% |"))
+  .filter((line) => /^\| J\d+ \|/.test(line))
   .map((l) => l.split("|")[1].trim());
 assert.deepEqual(
   catalog.map(([name]) => "J" + name.slice(0, 2)),
-  completed,
+  journeys,
 );
 for (const [index, [name, a, b, file, start, end]] of catalog.entries()) {
   const d = "docs/videos/" + name + "/";

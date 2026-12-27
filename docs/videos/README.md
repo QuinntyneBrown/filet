@@ -1,6 +1,6 @@
 # The salmon counter
 
-Fourteen short demonstrations cover [every completed journey](../journeys.md) in the December 27, 2026 edition of Filet. Play the local gallery in `~/Movies/Filet/index.html`, a single numbered film, or the entire chaptered reel. The video files and licensed audio stay local. This repository contains the scripts, timed slide references and rendering tools.
+Fourteen short demonstrations cover [all fourteen listed journeys](../journeys.md) in the December 27, 2026 edition of Filet. Play the local gallery in `~/Movies/Filet/index.html`, a single numbered film, or the entire chaptered reel. The video files and licensed audio stay local. This repository contains the scripts, timed slide references and rendering tools.
 
 | Journey | Film | Outcome | Length |
 | --- | --- | --- | --- |
@@ -22,6 +22,8 @@ Fourteen short demonstrations cover [every completed journey](../journeys.md) in
 ## Production notes
 
 The opening plates use Three.js and WebGPU. The click sequences combine Playwright screenshots of the live static build with animated pointer paths, focus masks and swipes. The script paragraphs drive the edit. The source frames show syntax-highlighted excerpts of the real files at the inclusive line ranges in [series.json](series.json). The slide decks review four key frames per film.
+
+The price verification demo uses the proof dialog as implemented. The [retailer image decision](../issues/060-proof-crop-licence-decision.md) remains open. Keep the local flyer footage out of public distribution pending review.
 
 J03 pairs the archived Fresh Palace flyer with fields from the source record, then shows real validation and build output. J06 stops at the directions controls. J13 disables Web Share and clipboard access in the recording tab to show the manual copy dialog. The local URL in that example only works on the machine serving the app. No messages are sent.
 
