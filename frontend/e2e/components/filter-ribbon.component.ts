@@ -46,6 +46,11 @@ export class FilterRibbon {
     return this.select(name).locator('option', { hasText: label });
   }
 
+  /** The words of every choice in a list, in order. */
+  choices(name: SelectName) {
+    return this.select(name).locator('option');
+  }
+
   async choose(group: ChipGroup, label: string) {
     await this.option(group, label).click();
   }

@@ -92,13 +92,17 @@
           <p class="lapsed__tag">{{ last.day }}'s lowest. Not today's price.</p>
           <p class="lapsed__price"><s class="lapsed__figure">{{ last.price }}</s><span>{{ last.per }}</span></p>
           <p class="lapsed__what">
-            <strong>{{ last.store }}</strong>{{ last.lapse }} · {{ last.what }} ·
+            <strong>{{ last.store }}</strong>{{ last.lapse }} · {{ last.what }} · Verified on {{ last.verifiedOn }} ·
             @if (last.sourceUrl; as url) {
               <a [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source for the lapsed price at ' + last.name">Source</a>
             } @else {
               No source link
             }
+            · <app-proof-button [offerId]="last.id" [subject]="last.product + ' at ' + last.name" />
           </p>
+          @if (last.condition) {
+            <p class="lapsed__what">{{ last.condition }}</p>
+          }
         </div>
       }
       <div class="lapsed__acts">

@@ -11,7 +11,7 @@ import { freshFillets } from '../domain/hero';
 import { listOffers, type Listed } from '../domain/leaderboard';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
-import { capital, CUT_NAMES, FRESHNESS, HARVEST, kilometres, offerView, shortDate, SPECIES_NAMES } from '../offer-row/offer-view';
+import { capital, CUT_NAMES, FRESHNESS, HARVEST, kilometres, placedName, offerView, shortDate, SPECIES_NAMES } from '../offer-row/offer-view';
 import { Verdict, type Call } from '../verdict/verdict';
 import { TimeStore } from '../time/time-store';
 import { UNIT_NAMES } from '../units/unit-names';
@@ -124,20 +124,21 @@ export class ComparePage {
     const { winner, next, cents, less } = called;
     const of = (entry: Listed) => this.views().find((one) => one.entry === entry)!.view;
     const [a, b] = [of(winner), of(next)];
+    const [first, second] = [placedName(winner.store, a.store), placedName(next.store, b.store)];
     const cut = (entry: Listed) => (entry.offer.format === 'whole_dressed' ? 'whole fish' : CUT_NAMES[entry.offer.format]);
     const fish = (entry: Listed) => `${SPECIES_NAMES[entry.offer.species]} ${cut(entry)}`;
-    const other = a.store === b.store ? `the ${b.product}` : b.store;
+    const other = a.store === b.store ? `the ${b.product}` : second;
     const validity = winner.offer.window
       ? `${a.badges[0].text.replace(/^Ends/, 'ends')}, verified ${shortDate(winner.offer.verifiedAt.slice(0, 10))}`
       : a.badges[0].text.toLowerCase();
     return {
-      store: a.store,
+      store: first,
       cut: cut(winner),
       price: formatCad({ num: cents, den: 1n }),
       why: [
         less ? `a 170g serving, ${formatCad({ num: less, den: 1n })} under ${other}.` : `a 170g serving, the same as ${other}.`,
         fish(winner) === fish(next) ? null : `Not like for like: ${fish(winner)} against ${fish(next)}.`,
-        `The ${a.store} price: ${validity}.`,
+        `The ${first} price: ${validity}.`,
         a.condition && `Condition: ${a.condition}.`,
       ].filter(Boolean).join(' '),
     };
@@ -159,7 +160,7 @@ export class ComparePage {
       .filter((entry) => !this.store.has(entry.offer.id))
       .map((entry) => {
         const view = offerView(entry, unit);
-        return { id: entry.offer.id, text: `+ ${view.store}, ${view.amount}/${unit}` };
+        return { id: entry.offer.id, text: [`+ ${view.store}, ${view.amount}/${unit}`, view.condition].filter(Boolean).join(' · ') };
       });
   });
 

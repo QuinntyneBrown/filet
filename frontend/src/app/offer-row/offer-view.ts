@@ -41,6 +41,9 @@ export const longDate = (date: string) => long.format(Date.parse(date));
 /** Driving distance, as every list and dossier shows it (L2-023). */
 export const kilometres = (km: number) => `${km.toFixed(2)} km`;
 
+/** A store's name where nothing else on the screen says it is out of town (L2-005.4). */
+export const placedName = (store: Store, name = storeName(store).name) => (store.inMississauga ? name : `${name} (Outside Mississauga)`);
+
 const money = (dollars: number) => formatCad({ num: BigInt(Math.round(dollars * 100)), den: 1n });
 export const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
 

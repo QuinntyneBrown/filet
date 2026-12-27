@@ -101,7 +101,7 @@
               } @else {
                 <strong>{{ versus.delta }}/kg ({{ versus.percent }}%) {{ versus.direction }} than</strong>
               }
-              the Catch of the Week, {{ versus.heroPerKg }}/kg at {{ versus.store }}.
+              the Catch of the Week, {{ versus.heroPerKg }}/kg at {{ versus.store }}.@if (versus.condition) { Condition: {{ versus.condition }}.}
             </p>
           }
           @if (example(); as example) {

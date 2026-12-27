@@ -49,7 +49,7 @@ export class TruthCalculator {
     const deal = selectHero(listOffers(offers, stores, this.time.asOf()))?.hero;
     if (!deal) return null;
     const perKg = pricePerKg(deal.offer)!;
-    return { perKg, shown: unitPrices(deal.offer)!.perKg, store: storeName(deal.store).name };
+    return { perKg, shown: unitPrices(deal.offer)!.perKg, store: storeName(deal.store).name, condition: deal.offer.memberCondition ?? null };
   });
 
   protected readonly basis = computed(() => this.model().basis as CalcBasis);
@@ -93,7 +93,7 @@ export class TruthCalculator {
       ...figures,
       working: working(this.basis(), shown, grams.trim(), count.trim()),
       yield: this.model().yield.trim(),
-      versus: hero && { ...compareToHero(typedPerKg(input), hero.perKg), heroPerKg: hero.shown, store: hero.store },
+      versus: hero && { ...compareToHero(typedPerKg(input), hero.perKg), heroPerKg: hero.shown, store: hero.store, condition: hero.condition },
     };
   });
 

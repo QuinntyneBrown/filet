@@ -8,7 +8,7 @@ import { isAnomaly, listOffers } from '../domain/leaderboard';
 import { isCurrent } from '../domain/offer-status';
 import { LoadError } from '../load-error/load-error';
 import { LoadingSkeleton } from '../loading-skeleton/loading-skeleton';
-import { offerView } from '../offer-row/offer-view';
+import { offerView, placedName } from '../offer-row/offer-view';
 import { ShortlistStore } from '../shortlist/shortlist-store';
 import { TimeStore } from '../time/time-store';
 import { UnitStore } from '../units/unit-store';
@@ -73,8 +73,9 @@ export class ListaPage {
           high: dollars(high.cents),
           low: dollars(low.cents),
           less: dollars(high.cents - low.cents),
-          cheapStore: offerView(low.entry, unit).store,
-          dearStore: offerView(high.entry, unit).store,
+          cheapStore: placedName(low.entry.store),
+          dearStore: placedName(high.entry.store),
+          condition: low.entry.offer.memberCondition ?? null,
           cutsDiffer: low.entry.offer.format !== high.entry.offer.format,
         }
       : null;

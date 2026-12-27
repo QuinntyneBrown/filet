@@ -103,7 +103,7 @@
               <div class="ticket__stub" data-testid="ticket-stub">
                 <p class="ticket__stub-label">A 170g serving, cheapest to dearest on your ticket</p>
                 <p class="ticket__stub-sum">{{ stub.high }} − {{ stub.low }} = <strong>{{ stub.less }}</strong></p>
-                <p>less for a serving at {{ stub.cheapStore }} than at {{ stub.dearStore }}.@if (stub.cutsDiffer) { The cuts differ.}</p>
+                <p>less for a serving at {{ stub.cheapStore }} than at {{ stub.dearStore }}.@if (stub.cutsDiffer) { The cuts differ.}@if (stub.condition) { Condition at {{ stub.cheapStore }}: {{ stub.condition }}.}</p>
               </div>
             }
             <p class="ticket__bye"><span lang="it">Grazie, a presto.</span> Confirm prices at the counter.</p>

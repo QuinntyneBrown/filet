@@ -2,7 +2,7 @@ import { Component, ElementRef, afterNextRender, computed, input, output, viewCh
 import { WEIGHTS, isThawed, notRatedReason, type Score } from '../domain/il-taglio';
 import type { Rational } from '../domain/conversion';
 import type { Listed } from '../domain/leaderboard';
-import { CUT_NAMES, NOT_RATED, SPECIES_NAMES, storeName } from '../offer-row/offer-view';
+import { CUT_NAMES, NOT_RATED, SPECIES_NAMES, placedName } from '../offer-row/offer-view';
 
 /** The offer being explained; `score` is absent when it is not rated. */
 export interface ScoreSubject { entry: Listed; score?: Score }
@@ -24,7 +24,7 @@ export class ScoreDialog {
 
   protected readonly name = computed(() => {
     const { offer, store } = this.subject().entry;
-    return `${offer.productName}, ${storeName(store).name}`;
+    return `${offer.productName}, ${placedName(store)}`;
   });
 
   protected readonly reason = computed(() => {

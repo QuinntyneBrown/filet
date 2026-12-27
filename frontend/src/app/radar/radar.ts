@@ -77,6 +77,7 @@ export class Radar {
           `${index + 1} ${name}`,
           `${km.toFixed(1)} km straight-line`,
           price ?? 'no current price',
+          view?.condition,
           best.has(store.id) && 'lowest fillet',
           !store.inMississauga && 'outside Mississauga',
         ];
@@ -98,6 +99,7 @@ export class Radar {
           distance: kilometres(store.drivingKm),
           drive: `${store.driveMin.min}–${store.driveMin.max} min drive (estimate)`,
           ends: view?.badges[0].text,
+          condition: view?.condition ?? null,
           flag: view && `${view.badges[0].text} · verified ${shortDate(entry.offer.verifiedAt.slice(0, 10))}`,
           directions: directionsUrls(store.address).google,
         };

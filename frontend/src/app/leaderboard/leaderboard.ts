@@ -11,7 +11,7 @@ import { isCurrent } from '../domain/offer-status';
 import { FilterRibbon, type StoreChoice } from '../filter-ribbon/filter-ribbon';
 import { NoMatches, type Way } from '../no-matches/no-matches';
 import { OfferRow } from '../offer-row/offer-row';
-import { kilometres, longDate, offerView, storeName } from '../offer-row/offer-view';
+import { kilometres, longDate, offerView, placedName, storeName } from '../offer-row/offer-view';
 import { ScoreDialog } from '../score-dialog/score-dialog';
 import { UnpricedStores } from '../unpriced-stores/unpriced-stores';
 import { TimeStore } from '../time/time-store';
@@ -70,11 +70,11 @@ export class Leaderboard {
     const stores = this.catalog().stores
       .filter((store) => priced.has(store.id) || store.id === chosen)
       .sort((a, b) => a.drivingKm - b.drivingKm || a.id.localeCompare(b.id))
-      .map((store) => ({ id: store.id, ...storeName(store) }));
-    return stores.map(({ id, name, branch }) => ({ id, name: stores.some((s) => s.id !== id && s.name === name) ? `${name}, ${branch}` : name }));
+      .map((store) => ({ id: store.id, store, ...storeName(store) }));
+    return stores.map(({ id, store, name, branch }) => ({ id, name: placedName(store, stores.some((s) => s.id !== id && s.name === name) ? `${name}, ${branch}` : name) }));
   });
 
-  protected readonly active = computed(() => activeFilters(this.filters(), this.catalog().stores, (store) => storeName(store).name));
+  protected readonly active = computed(() => activeFilters(this.filters(), this.catalog().stores, (store) => placedName(store)));
   protected readonly summary = computed(() => this.active().map((filter) => filter.label).join(' + '));
   protected readonly verified = computed(() => longDate(this.catalog().metadata.verifiedDate));
 
@@ -198,7 +198,9 @@ export class Leaderboard {
         without: filter.without,
         amount: view.amount,
         unit: view.weighed ? unit : null,
-        what: `${offers} ${view.store}, ${kilometres(lowest.store.drivingKm)} · ${view.badges[0].text}`,
+        what: [`${offers} ${view.store}, ${kilometres(lowest.store.drivingKm)}`, view.badges[0].text, !lowest.store.inMississauga && 'Outside Mississauga', view.condition]
+          .filter(Boolean)
+          .join(' · '),
       }];
     });
   });

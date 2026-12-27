@@ -13,6 +13,9 @@
             <button class="banco__store" type="button" (click)="openDossier(store.id, $event)">
               <strong>{{ store.number }}. {{ store.name }}</strong>
               <span>{{ store.distance }} · {{ store.ends }}</span>
+              @if (store.condition) {
+                <span>{{ store.condition }}</span>
+              }
             </button>
             <a class="banco__go" [href]="store.directions" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Directions to ' + store.name + ', lowest fillet, in Google Maps'"><svg aria-hidden="true" class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>Directions</a>
           </li>
@@ -95,6 +98,9 @@
                 }
               </span>
               <span class="radar__meta"><strong class="radar__km">{{ store.distance }}</strong> · {{ store.drive }}</span>
+              @if (store.condition) {
+                <span class="radar__meta">{{ store.condition }}</span>
+              }
               @if (store.flag || store.outside) {
                 <span class="radar__flags">
                   @if (store.flag) {
