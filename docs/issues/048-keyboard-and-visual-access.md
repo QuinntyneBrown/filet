@@ -91,3 +91,18 @@ See [the definition of done](../definition-of-done.md).
 - Earlier issues already check their own views, so this is a sweep, not first-time work.
 - Skills: `implementing-issues`, `implementing-incrementally`, `angular-developer` (no Tailwind).
 - Report each criterion with test path, commands, RED, GREEN and regression output. Do not deploy.
+
+## Progress (2026-12-26) — open
+
+Done: `L2-048.2` (`tools/build/tests/contrast.test.ts`; it passed first time, and a seeded low-contrast `--color-fg-muted` made it fail).
+
+Not done: `L2-047.1`, `.2`, `.4`, `.5`, `L2-048.1`, `.3` to `.6`, `L2-049.2`, `L2-051.1`. A first uncommitted sweep was stopped by the job's time limit before its failure messages were printed, so these are leads to investigate, not confirmed defects:
+
+- `L2-047.2`: ring cases failed for the leaderboard and filter sheet in light, after about 3 minutes each.
+- `L2-047.3`: the existing skip-link case failed once under the sweep's load.
+- `L2-047.4`: the assertive announcement of a failed load.
+- `L2-047.5`: names or price units on the catch, leaderboard, dossier, comparator, ticket, price proof, score explanation and filter sheet.
+- `L2-049.2`: several views, the loading skeleton among them; the skeleton pulse and scales dial in `components.css` repeat without end.
+- `L2-048.1`: axe or layout cases for the offline, storage, no-matches, loading and not-found states.
+
+The sweep is saved in the maintainer's checkout as the Git stash "B12 WIP: 048/049 sweep specs".
