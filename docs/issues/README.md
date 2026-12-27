@@ -90,3 +90,4 @@ Epics 001–014 follow the value order of [journeys](../journeys.md). Slices fol
 | [049](049-canonical-shots-release-gate.md) | Verify shots A to F and the release gate | Slice | Completed | J01 | 3 days | #048 |
 | [050](050-load-catalog-states.md) | Load the catalog with loading, error and retry states | Slice | Completed | J02 | 1 day | #017, #018, #020 |
 | [051](051-sticker-check-while-loading.md) | Check a sticker price while the list loads | Slice | Completed | J02 | 1 day | #046 |
+| [052](052-refresh-catalog-2026-12-27.md) | Refresh the salmon prices on 2026-12-27 | Slice | Completed | n/a | 0.5 days | #049 |

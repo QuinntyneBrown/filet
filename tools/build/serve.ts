@@ -1,6 +1,6 @@
 // Serves dist/ the way a plain static host does: no rewrite rule, 404.html for unknown paths.
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -8,6 +8,11 @@ import path from 'node:path';
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
 const flag = process.argv.indexOf('--port');
 const port = Number(flag > 0 ? process.argv[flag + 1] : (process.env['PORT'] ?? 4173));
+// --catalog <dir> answers for the built price list with the one `catalog:build --out <dir>` wrote there, so tests
+// can hold the market still.
+const swap = process.argv.indexOf('--catalog');
+const held = swap > 0 ? path.resolve(process.argv[swap + 1]) : null;
+const catalog = held && path.join(held, readdirSync(held).find((name) => /^catalog\.[0-9a-f]+\.json$/.test(name))!);
 
 const types: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -45,6 +50,7 @@ createServer((request, response) => {
     return;
   }
   let file = url.pathname.endsWith('/') ? path.join(target, 'index.html') : target;
+  if (catalog && /^\/data\/catalog\.[0-9a-f]+\.json$/.test(url.pathname)) file = catalog;
   let status = 200;
   if (!isFile(file)) {
     file = path.join(dist, '404.html');

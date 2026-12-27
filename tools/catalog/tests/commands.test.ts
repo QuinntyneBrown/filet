@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { offer, root, run, sourceFile, store, validate, variant } from './lib.ts';
+import { offer, publishedFile, root, run, sourceFile, store, validate, variant } from './lib.ts';
 
 // Traces to: L2-034
 test('L2-034.3 two bad records are both named and the exit code is 1', () => {
@@ -115,4 +115,12 @@ test('L2-034.2 validation computes Il Taglio results for the given date and repo
   assert.match(christmas.output, /Il Taglio results on 2026-12-25: ok \(\d+ offers scored\)/);
   // Without a date the scores are computed for the day the catalog was verified.
   assert.match(validate(sourceFile).output, /Il Taglio results on 2026-12-24: ok \(47 offers scored\)/);
+});
+
+// Traces to: L2-032, L2-034
+test('L2-034.4 the published catalog, refreshed on 2026-12-27, counts what applies that day and after its flyers lapse', () => {
+  const on = (date: string) => validate(publishedFile, '--date', date);
+  assert.equal(on('2026-12-27').code, 0, on('2026-12-27').output);
+  assert.match(on('2026-12-27').output, /current: 27\b.*expired: 29\b.*upcoming: 0\b.*stale: 0\b/);
+  assert.match(on('2027-01-01').output, /stale: [1-9]/);
 });

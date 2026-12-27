@@ -1,4 +1,4 @@
-import source from '../../../../data/catalog.source.json';
+import source from '../../../../data/fixtures/catalog-2026-12-24.json';
 import type { Catalog, Format, Offer, Species, Store } from './catalog.ts';
 import type { Rational } from './conversion.ts';
 import {

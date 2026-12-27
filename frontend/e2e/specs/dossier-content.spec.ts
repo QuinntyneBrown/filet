@@ -4,7 +4,7 @@ import { Dossier } from '../components/dossier.component';
 import { expect, test } from '../fixtures/test';
 import { HomePage } from '../pages/home.page';
 
-const catalog = JSON.parse(readFileSync(`${__dirname}/../../../data/catalog.source.json`, 'utf8'));
+const catalog = JSON.parse(readFileSync(`${__dirname}/../../../data/fixtures/catalog-2026-12-24.json`, 'utf8'));
 const range = ({ min, max }: { min: number; max: number }) => `${min}–${max} min`;
 
 test('L2-021.1 every store shows its address, phone, hours, counter, travel, cycle, check date and source', async ({ page }) => {

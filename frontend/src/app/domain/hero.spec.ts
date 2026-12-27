@@ -1,4 +1,4 @@
-import source from '../../../../data/catalog.source.json';
+import source from '../../../../data/fixtures/catalog-2026-12-24.json';
 import type { Catalog, Offer, Store } from './catalog.ts';
 import { lastCatch, savingPercent, selectHero } from './hero.ts';
 import { listOffers } from './leaderboard.ts';

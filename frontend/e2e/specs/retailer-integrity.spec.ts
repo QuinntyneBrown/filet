@@ -4,7 +4,7 @@ import { Dossier } from '../components/dossier.component';
 import { expect, test } from '../fixtures/test';
 import { HomePage } from '../pages/home.page';
 
-const catalog = JSON.parse(readFileSync(`${__dirname}/../../../data/catalog.source.json`, 'utf8'));
+const catalog = JSON.parse(readFileSync(`${__dirname}/../../../data/fixtures/catalog-2026-12-24.json`, 'utf8'));
 
 test('L2-007.1 the store counts are 26 audited, 24 in Mississauga and 2 in Oakville', async ({ page }) => {
   const home = new HomePage(page);

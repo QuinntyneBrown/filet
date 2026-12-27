@@ -7,7 +7,7 @@ import { expect, test } from '../fixtures/test';
 import { HomePage } from '../pages/home.page';
 
 const catalog: { offers: { id: string; storeId: string; price: number; basis: string }[]; stores: { id: string; drivingKm: number }[] } = JSON.parse(
-  readFileSync(`${__dirname}/../../../data/catalog.source.json`, 'utf8'),
+  readFileSync(`${__dirname}/../../../data/fixtures/catalog-2026-12-24.json`, 'utf8'),
 );
 const km = (id: string) => catalog.stores.find((s) => s.id === catalog.offers.find((o) => o.id === id)!.storeId)!.drivingKm;
 

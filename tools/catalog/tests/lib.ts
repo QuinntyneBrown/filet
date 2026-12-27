@@ -5,7 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-export const sourceFile = path.join(root, 'data/catalog.source.json');
+/** The catalog the site is built from. */
+export const publishedFile = path.join(root, 'data/catalog.source.json');
+/** A frozen copy of 2026-12-24, so counts and scores below stay put when prices are refreshed. */
+export const sourceFile = path.join(root, 'data/fixtures/catalog-2026-12-24.json');
 export const schemaFile = path.join(root, 'data/catalog.schema.json');
 
 export const source = () => JSON.parse(readFileSync(sourceFile, 'utf8'));

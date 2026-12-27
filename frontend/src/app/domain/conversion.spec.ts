@@ -1,4 +1,4 @@
-import source from '../../../../data/catalog.source.json';
+import source from '../../../../data/fixtures/catalog-2026-12-24.json';
 import type { Basis, Offer } from './catalog.ts';
 import { priceError, unitPrices } from './conversion.ts';
 

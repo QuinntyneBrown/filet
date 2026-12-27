@@ -94,11 +94,11 @@
       "status": "open",
       "city": "Mississauga",
       "inMississauga": true,
-      "address": "175 Lakeshore Rd W, Mississauga, ON L5H 0A6",
-      "phone": "(905) 271-5055",
+      "address": "175 Lakeshore Rd W, Mississauga, ON L5H 1G5",
+      "phone": "(905) 271-6469",
       "hours": "Mon-Sun 8:00 AM - 9:00 PM",
-      "holidayNote": "Reduced Christmas Eve hours; closed Dec 25. Boxing Week flyer runs Dec 26 - Jan 1.",
-      "flyerCycle": "Ontario Thursday-Wednesday (Christmas: Dec 17-24; Boxing Week: Dec 26-Jan 1)",
+      "holidayNote": "Dec 31: 8 AM - 7 PM. Closed Jan 1.",
+      "flyerCycle": "Current flyer: Dec 26 - Dec 31",
       "counterType": "Full-service Butcher & Sustainable Seafood counter ('Good Catch' program) + private-label smoked salmon",
       "tips": "Quick 6-minute run south down Hurontario to Lakeshore. Explicitly labels origin (Chile Coho vs Product of Canada smoked) and previously-frozen status.",
       "coordinates": {
@@ -115,12 +115,12 @@
         "max": 18
       },
       "transitRoute": "MiWay Route 2 Hurontario Southbound -> Route 23 Lakeshore West",
-      "auditNote": "Verified live via Flipp (#8281204) and Farm Boy official digital flyer (Dec 17-24 PDF + Dec 26-Jan 1 Simple Flyer).",
+      "auditNote": "Address, phone and hours read on Dec 27 from farmboy.ca. The smoked salmon offer keeps its Dec 24 check.",
       "sourceUrls": [
-        "https://flipp.com/en-ca/mississauga-on/item/1061438591-farm-boy-weekly",
+        "https://www.farmboy.ca/stores/port-credit/",
         "https://www.farmboy.ca/weekly-flyer-specials/"
       ],
-      "verifiedDate": "2026-12-24"
+      "verifiedDate": "2026-12-27"
     },
     {
       "id": "montanha-cawthra",
@@ -548,9 +548,9 @@
       "inMississauga": true,
       "address": "1000 Burnhamthorpe Rd W, Mississauga, ON L5C 2S4",
       "phone": "(905) 949-1921",
-      "hours": "Mon-Sun 8:30 AM - 9:00 PM (verified directly on yuanming.ca)",
-      "holidayNote": "Typically open holidays; call (905) 949-1921 to confirm Christmas Day.",
-      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24)",
+      "hours": "Mon-Sun 8:30 AM - 9:00 PM",
+      "holidayNote": "Open Dec 25, Dec 26 and Jan 1, per the Dec 25-31 flyer.",
+      "flyerCycle": "Friday-Thursday (current: Dec 25-31)",
       "counterType": "55,000 sq ft Asian supermarket with large live/fresh seafood counter",
       "tips": "Across the plaza corridor from BTrust. Check in-store daily salmon steak/belly board when flyer focuses on lobster/shrimp.",
       "coordinates": {
@@ -567,12 +567,11 @@
         "max": 30
       },
       "transitRoute": "MiWay Route 2 Hurontario -> Route 26 Burnhamthorpe West",
-      "auditNote": "Audited Dec 18-24 Flipp flyer (#8287309, 93 items) and yuanming.ca homepage: zero salmon items advertised this week (seafood specials were Live Lobster $10.99/lb and Black Tiger Shrimp $9.99).",
+      "auditNote": "Read the Dec 25-31 flyer on yuanming.ca on Dec 27: no salmon advertised.",
       "sourceUrls": [
-        "https://yuanming.ca/",
-        "https://flipp.com/en-ca/mississauga-on/flyer/8287309-yuan-ming-supermarket-indexed-weekly"
+        "https://yuanming.ca/"
       ],
-      "verifiedDate": "2026-12-24"
+      "verifiedDate": "2026-12-27"
     },
     {
       "id": "angelos-waterfront",
@@ -583,8 +582,8 @@
       "inMississauga": true,
       "address": "3631 Dixie Rd, Unit 5, Mississauga, ON L4Y 4H2",
       "phone": "(905) 624-3477",
-      "hours": "Mon Closed; Tue 10:00 AM - 6:00 PM; Wed-Fri 9:00 AM - 6:00 PM; Sat 9:00 AM - 5:00 PM; Sun 10:00 AM - 3:00 PM",
-      "holidayNote": "Closed Mondays year-round; call (905) 624-3477 for Dec 24 holiday cutoff.",
+      "hours": "Mon Closed; Tue 10:00 AM - 6:00 PM; Wed 9:00 AM - 6:00 PM; Thu-Fri 9:00 AM - 7:00 PM; Sat 9:00 AM - 5:00 PM; Sun 11:00 AM - 4:00 PM",
+      "holidayNote": "Closed Mondays. Call (905) 624-3477 about holiday hours.",
       "flyerCycle": "Ongoing fishmonger counter price board published live at angeloswaterfront.ca",
       "counterType": "Mississauga's premier dedicated traditional fishmonger (sushi-grade New Brunswick Atlantic, Irish Organic Atlantic, house-cut steaks/tails, house-smoked pieces/slices, BC wild smoked sockeye)",
       "tips": "THE destination for raw sushi/sashimi preparation at home: their $27.99/lb New Brunswick Atlantic fillet is explicitly sold as sushi-grade usable raw within 48 hours of purchase. Note: Online prices may differ slightly from daily in-store board.",
@@ -602,14 +601,15 @@
         "max": 34
       },
       "transitRoute": "MiWay Route 2 Hurontario -> Route 26 Burnhamthorpe East to Dixie",
-      "auditNote": "Verified live directly on angeloswaterfront.ca (/fillets/, /smoked-seafood/, /frozen/, /collections/all) with Playwright proof screenshots.",
+      "auditNote": "Read on Dec 27 from angeloswaterfront.ca: address, hours, and the sushi-grade, smoked and sockeye prices. Steak, tail and organic fillet prices were unchanged but shown without a unit, so they keep their Dec 24 check.",
       "sourceUrls": [
+        "https://angeloswaterfront.ca/",
         "https://angeloswaterfront.ca/fillets/",
         "https://angeloswaterfront.ca/smoked-seafood/",
         "https://angeloswaterfront.ca/frozen/",
         "https://angeloswaterfront.ca/fresh-atlantic-salmon-fillet/"
       ],
-      "verifiedDate": "2026-12-24"
+      "verifiedDate": "2026-12-27"
     },
     {
       "id": "starsky-dundas-e",
@@ -619,9 +619,9 @@
       "city": "Mississauga",
       "inMississauga": true,
       "address": "2040 Dundas St E, Mississauga, ON L4X 2X8",
-      "phone": "(905) 282-1515",
+      "phone": "(905) 279-8889",
       "hours": "Mon-Fri 8:00 AM - 9:00 PM; Sat 8:00 AM - 8:00 PM; Sun 9:00 AM - 6:00 PM",
-      "holidayNote": "Verified live on starskycanada.com: Open Dec 24 (Christmas Eve) 8:00 AM - 5:00 PM at both Mississauga East and West.",
+      "holidayNote": "Closed Dec 26 and Jan 1; Dec 31: 8 AM - 5 PM.",
       "flyerCycle": "Bi-weekly holiday circular (Dec 17 - Dec 30, 2026)",
       "counterType": "European-style fresh seafood & massive smoked-fish deli counter",
       "tips": "Best European deli smoked-fish counter in Mississauga. Active through Dec 30 (rare post-Christmas continuity!): Fresh Atlantic Fillet $12.99/lb + smoked salmon chunks $5.99/100g & sliced $6.79/100g.",
@@ -639,13 +639,15 @@
         "max": 32
       },
       "transitRoute": "MiWay Route 2 Hurontario -> Route 1 Dundas Eastbound",
-      "auditNote": "Verified live via Flipp (#8283014) and starskycanada.com/newest-flyers/ with Playwright proof screenshot.",
+      "auditNote": "Address, phone and hours read on Dec 27 from starskycanada.com. Its flyer viewer did not load, so the Dec 17-30 offers keep their Dec 24 check.",
       "sourceUrls": [
+        "https://starskycanada.com/",
+        "https://starskycanada.com/christmas-holiday-hours/",
         "https://flipp.com/en-ca/mississauga-on/item/1061704141-starsky-flyer",
         "https://flipp.com/en-ca/mississauga-on/item/1061704147-starsky-flyer",
         "https://flipp.com/en-ca/mississauga-on/item/1061704138-starsky-flyer"
       ],
-      "verifiedDate": "2026-12-24"
+      "verifiedDate": "2026-12-27"
     },
     {
       "id": "freshpalace-creditview",
@@ -655,12 +657,12 @@
       "city": "Mississauga",
       "inMississauga": true,
       "address": "4040 Creditview Rd, Mississauga, ON L5C 3Y8",
-      "phone": "(905) 272-8886",
+      "phone": "(905) 896-1666",
       "hours": "Mon-Sun 9:00 AM - 9:00 PM",
-      "holidayNote": "Verify holiday schedule by phone.",
-      "flyerCycle": "Ontario Friday-Thursday (Dec 18-24)",
+      "holidayNote": "The Dec 25-31 flyer says the store was open Dec 24 and 25.",
+      "flyerCycle": "Friday-Thursday (current: Dec 25-31)",
       "counterType": "Full Asian live & fresh ice seafood market",
-      "tips": "Today's #1 active fresh raw salmon steak steal in Mississauga: $7.98/lb ($17.59/kg, Reg $9.99) plus Fresh Salmon Fillet at $9.99/lb ($22.02/kg, Reg $12.99) through Dec 24!",
+      "tips": "Fresh salmon steak $8.88/lb and fillet $9.99/lb in the Dec 25-31 flyer. The flyer names no species or origin: ask at the counter.",
       "coordinates": {
         "lat": 43.56845,
         "lon": -79.665747
@@ -675,12 +677,11 @@
         "max": 35
       },
       "transitRoute": "MiWay Route 2 Hurontario -> Route 26 Burnhamthorpe West to Creditview",
-      "auditNote": "Verified live via Flipp (#8287898) and visible in Flipp search proof screenshot.",
+      "auditNote": "Address, phone, 9 AM-9 PM hours and salmon prices read on Dec 27 from the store's own flyer at freshpalace.ca.",
       "sourceUrls": [
-        "https://flipp.com/en-ca/mississauga-on/item/1062295502-fresh-palace-indexed-weekly",
-        "https://flipp.com/en-ca/mississauga-on/item/1062295519-fresh-palace-indexed-weekly"
+        "https://www.freshpalace.ca/index.html"
       ],
-      "verifiedDate": "2026-12-24"
+      "verifiedDate": "2026-12-27"
     },
     {
       "id": "foodworldplus-matheson",
@@ -690,10 +691,10 @@
       "city": "Mississauga",
       "inMississauga": true,
       "address": "50 Matheson Blvd E, Mississauga, ON L4Z 1N5",
-      "phone": "(905) 502-8880",
-      "hours": "Mon-Sat 7:00 AM - 9:00 PM (website header lists Thu 9:00 AM - 9:00 PM); Sun 8:00 AM - 8:00 PM",
-      "holidayNote": "Website header live on Dec 24 shows 'THU - 9:00 AM - 9:00 PM'.",
-      "flyerCycle": "Ontario Thursday weekly release (Dec 10-24 flyer ending; next flyer 'Coming Soon' on site)",
+      "phone": "(905) 829-0506",
+      "hours": "Mon-Sat 9:00 AM - 9:00 PM; Sun 8:00 AM - 8:00 PM",
+      "holidayNote": "Ask the store about New Year hours.",
+      "flyerCycle": "Boxing Week sale Dec 26 - Jan 6 (produce to Jan 2)",
       "counterType": "Large 176,000 sq ft international mega-market seafood counter with free scaling/gutting/filleting/steaking",
       "tips": "IMPORTANT 2026 UPDATE: Highland Farms at 50 Matheson Blvd E permanently closed Nov 23, 2025 after 27 years. Food World Plus opened here late Oct 2026 with a full fresh fish market!",
       "coordinates": {
@@ -710,12 +711,12 @@
         "max": 28
       },
       "transitRoute": "MiWay Route 2 / Route 103 Hurontario Northbound",
-      "auditNote": "Audited Flipp flyer (#8267786 Dec 10-24, 134 items): zero salmon deals. Official page foodworldplus.ca/pages/weekly-flyer-and-deals shows 'Weekly Flyer And Deals Coming Soon' on Dec 24. (Highland Farms' remaining Vaughan/Scarborough stores advertise $13.99/lb fresh Atlantic Dec 10-24 and $22.99 400g smoked steelhead Dec 24-31, noted separately as non-Mississauga.)",
+      "auditNote": "Read the Dec 26 - Jan 6 flyer on foodworldplus.ca on Dec 27: no salmon advertised.",
       "sourceUrls": [
-        "https://foodworldplus.ca/pages/weekly-flyer-and-deals",
-        "https://flipp.com/en-ca/mississauga-on/flyer/8267786-food-world-plus-flyer"
+        "https://foodworldplus.ca/",
+        "https://foodworldplus.ca/pages/weekly-flyer-and-deals"
       ],
-      "verifiedDate": "2026-12-24"
+      "verifiedDate": "2026-12-27"
     },
     {
       "id": "terra-dundas-w",
@@ -1296,8 +1297,8 @@
       "storeId": "freshpalace-creditview",
       "productName": "Fresh Salmon Fillet",
       "species": "atlantic",
-      "speciesConfirmed": true,
-      "harvest": "farmed",
+      "speciesConfirmed": false,
+      "harvest": "unspecified",
       "format": "fresh_fillet_unspecified",
       "freshness": "fresh",
       "origin": null,
@@ -1306,18 +1307,19 @@
       "advertisedUnit": "lb",
       "packageGrams": null,
       "window": {
-        "from": "2026-12-18",
-        "to": "2026-12-24"
+        "from": "2026-12-25",
+        "to": "2026-12-31"
       },
       "verification": "verified_flyer",
-      "verifiedAt": "2026-12-24T04:10:00-05:00",
-      "sourceUrl": "https://flipp.com/en-ca/mississauga-on/item/1062295519-fresh-palace-indexed-weekly",
+      "verifiedAt": "2026-12-27T02:30:00-05:00",
+      "sourceUrl": "https://www.freshpalace.ca/index.html",
       "recordedNormalized": {
         "perLb": 9.99,
         "perKg": 22.02,
         "per100g": 2.2,
         "perServing": 3.74
-      }
+      },
+      "caveat": "Fresh Palace's flyer says to check the price on display in store; the species is not named on it."
     },
     {
       "id": "farmboy-coho-fillet-1199",
@@ -1544,7 +1546,7 @@
       "packageGrams": null,
       "window": null,
       "verification": "verified_retailer_direct",
-      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "verifiedAt": "2026-12-27T02:30:00-05:00",
       "sourceUrl": "https://angeloswaterfront.ca/fillets/",
       "proofImage": "proof/angelos-sushi-grade-atlantic-2799.png",
       "recordedNormalized": {
@@ -1603,6 +1605,35 @@
         "per100g": 4.85,
         "perServing": 8.24
       }
+    },
+    {
+      "id": "freshpalace-salmon-steak-888",
+      "storeId": "freshpalace-creditview",
+      "productName": "Fresh Salmon Steak",
+      "species": "atlantic",
+      "speciesConfirmed": false,
+      "harvest": "unspecified",
+      "format": "fresh_steak",
+      "freshness": "fresh",
+      "origin": null,
+      "price": 8.88,
+      "basis": "lb",
+      "advertisedUnit": "lb",
+      "packageGrams": null,
+      "window": {
+        "from": "2026-12-25",
+        "to": "2026-12-31"
+      },
+      "verification": "verified_flyer",
+      "verifiedAt": "2026-12-27T02:30:00-05:00",
+      "sourceUrl": "https://www.freshpalace.ca/index.html",
+      "recordedNormalized": {
+        "perLb": 8.88,
+        "perKg": 19.58,
+        "per100g": 1.96,
+        "perServing": 3.33
+      },
+      "caveat": "Fresh Palace's flyer says to check the price on display in store; the species is not named on it."
     },
     {
       "id": "freshpalace-salmon-steak-798",
@@ -2245,7 +2276,7 @@
       "packageGrams": null,
       "window": null,
       "verification": "verified_retailer_direct",
-      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "verifiedAt": "2026-12-27T02:30:00-05:00",
       "sourceUrl": "https://angeloswaterfront.ca/smoked-seafood/",
       "proofImage": "proof/angelos-smoked-atlantic-pieces-2699.png",
       "recordedNormalized": {
@@ -2459,9 +2490,10 @@
       "packageGrams": null,
       "window": null,
       "verification": "verified_retailer_direct",
-      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "verifiedAt": "2026-12-27T02:30:00-05:00",
       "sourceUrl": "https://angeloswaterfront.ca/frozen/",
-      "caveat": "Net package weight not listed on angeloswaterfront.ca/frozen/; requires in-store label check before per-kg comparison."
+      "caveat": "Net package weight not listed on angeloswaterfront.ca/frozen/; requires in-store label check before per-kg comparison.",
+      "proofImage": "proof/angelos-wild-smoked-sockeye-1899.png"
     },
     {
       "id": "angelos-smoked-atlantic-slices-13",
@@ -2479,7 +2511,7 @@
       "packageGrams": null,
       "window": null,
       "verification": "verified_retailer_direct",
-      "verifiedAt": "2026-12-24T04:10:00-05:00",
+      "verifiedAt": "2026-12-27T02:30:00-05:00",
       "sourceUrl": "https://angeloswaterfront.ca/smoked-seafood/",
       "proofImage": "proof/angelos-smoked-atlantic-slices-13.png",
       "caveat": "Sheet weight varies / not published online; Angelo's site explicitly advises comparing sheet weight vs $26.99/lb pieces."

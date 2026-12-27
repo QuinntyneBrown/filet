@@ -35,6 +35,7 @@ function badges(offer: Offer): string[] {
     fresh ? `Fresh ${cut}` : capital(cut),
     ...(fresh ? [] : [offer.freshness === 'frozen' ? 'Frozen' : 'Frozen or previously frozen']),
     SPECIES_NAMES[offer.species],
+    ...(offer.speciesConfirmed ? [] : ['Species not confirmed']),
     offer.harvest === 'unspecified' ? 'Harvest not stated' : capital(offer.harvest),
   ];
 }

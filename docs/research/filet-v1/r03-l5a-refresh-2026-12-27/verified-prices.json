@@ -1,0 +1,100 @@
+{
+  "checkedOn": "2026-12-27",
+  "anchor": {
+    "postalCode": "L5A 4E6",
+    "lat": 43.571173,
+    "lon": -79.602794
+  },
+  "verifiedOffers": [
+    {
+      "offerId": "freshpalace-fresh-fillet-999",
+      "storeId": "freshpalace-creditview",
+      "url": "https://www.freshpalace.ca/index.html",
+      "dateChecked": "2026-12-27",
+      "flyerWindow": {
+        "from": "2026-12-25",
+        "to": "2026-12-31"
+      },
+      "cut": "Fillet",
+      "species": "atlantic",
+      "speciesConfirmed": false,
+      "origin": null,
+      "price": 9.99,
+      "unit": "lb",
+      "screenshot": "screenshots/freshpalace-flyer-dec25-31.jpg"
+    },
+    {
+      "offerId": "angelos-sushi-grade-atlantic-2799",
+      "storeId": "angelos-waterfront",
+      "url": "https://angeloswaterfront.ca/fillets/",
+      "dateChecked": "2026-12-27",
+      "flyerWindow": null,
+      "cut": "Fillet, sushi grade",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "origin": "New Brunswick, Canada",
+      "price": 27.99,
+      "unit": "lb",
+      "screenshot": "screenshots/angelos-fillets-full.jpg"
+    },
+    {
+      "offerId": "freshpalace-salmon-steak-888",
+      "storeId": "freshpalace-creditview",
+      "url": "https://www.freshpalace.ca/index.html",
+      "dateChecked": "2026-12-27",
+      "flyerWindow": {
+        "from": "2026-12-25",
+        "to": "2026-12-31"
+      },
+      "cut": "Steak (bone-in not stated)",
+      "species": "atlantic",
+      "speciesConfirmed": false,
+      "origin": null,
+      "price": 8.88,
+      "unit": "lb",
+      "screenshot": "screenshots/freshpalace-flyer-dec25-31.jpg"
+    },
+    {
+      "offerId": "angelos-smoked-atlantic-pieces-2699",
+      "storeId": "angelos-waterfront",
+      "url": "https://angeloswaterfront.ca/smoked-seafood/",
+      "dateChecked": "2026-12-27",
+      "flyerWindow": null,
+      "cut": "Smoked pieces",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "origin": "New Brunswick, Canada",
+      "price": 26.99,
+      "unit": "lb",
+      "screenshot": "screenshots/angelos-smoked-full.jpg"
+    },
+    {
+      "offerId": "angelos-wild-smoked-sockeye-1899",
+      "storeId": "angelos-waterfront",
+      "url": "https://angeloswaterfront.ca/frozen/",
+      "dateChecked": "2026-12-27",
+      "flyerWindow": null,
+      "cut": "Frozen smoked slices",
+      "species": "sockeye",
+      "speciesConfirmed": true,
+      "origin": "British Columbia, Canada",
+      "price": 18.99,
+      "unit": "pkg (weight not published online)",
+      "screenshot": "screenshots/angelos-frozen-full.jpg"
+    },
+    {
+      "offerId": "angelos-smoked-atlantic-slices-13",
+      "storeId": "angelos-waterfront",
+      "url": "https://angeloswaterfront.ca/smoked-seafood/",
+      "dateChecked": "2026-12-27",
+      "flyerWindow": null,
+      "cut": "Smoked slices, per sheet",
+      "species": "atlantic",
+      "speciesConfirmed": true,
+      "origin": "New Brunswick, Canada",
+      "price": 13.0,
+      "unit": "sheet (weight not published online)",
+      "screenshot": "screenshots/angelos-smoked-full.jpg"
+    }
+  ]
+}

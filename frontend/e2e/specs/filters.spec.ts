@@ -7,7 +7,7 @@ import { HomePage } from '../pages/home.page';
 
 interface Offer { id: string; storeId: string; species: string; format: string; harvest: string }
 const catalog: { offers: Offer[]; stores: { id: string; drivingKm: number }[] } = JSON.parse(
-  readFileSync(`${__dirname}/../../../data/catalog.source.json`, 'utf8'),
+  readFileSync(`${__dirname}/../../../data/fixtures/catalog-2026-12-24.json`, 'utf8'),
 );
 const offer = (id: string) => catalog.offers.find((o) => o.id === id)!;
 const km = (id: string) => catalog.stores.find((s) => s.id === offer(id).storeId)!.drivingKm;

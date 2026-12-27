@@ -1,4 +1,4 @@
-import source from '../../../../data/catalog.source.json';
+import source from '../../../../data/fixtures/catalog-2026-12-24.json';
 import type { Catalog } from './catalog.ts';
 import { pricePerKg } from './conversion.ts';
 import { scoreAll } from './il-taglio.ts';

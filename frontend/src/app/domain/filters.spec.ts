@@ -1,4 +1,4 @@
-import source from '../../../../data/catalog.source.json';
+import source from '../../../../data/fixtures/catalog-2026-12-24.json';
 import { FORMATS, SPECIES, type Catalog } from './catalog.ts';
 import { applyFilters, CUT_CHOICES, CUT_GROUP, NO_FILTERS, optionCounts, SPECIES_CHOICES, SPECIES_GROUP, statesOf } from './filters.ts';
 import { listOffers } from './leaderboard.ts';
