@@ -1,6 +1,6 @@
 # 002 — Compare local prices
 
-**Status:** Completed · **Type:** Epic · **Journey:** J02 · **Effort:** 12 days
+**Status:** Completed · **Type:** Epic · **Journey:** J02 · **Effort:** 14 days
 
 ## Goal
 
@@ -17,10 +17,11 @@ Value rank 2 of 14 in [journeys](../journeys.md).
 - [x] [#046 — Recover from load failures and going offline](046-load-failure-and-offline.md) (B12, 2 days)
 - [x] [#047 — Work when device storage is blocked or full](047-storage-resilience.md) (B12, 2 days)
 - [x] [#051 — Check a sticker price while the list loads](051-sticker-check-while-loading.md) (B12, 1 day)
+- [x] [#061 — Expose salmon offers through WebMCP](061-webmcp-salmon-tools.md) (2 days)
 
 ## Requirements
 
-[L2-005](../specs/L2.md#l2-005-leaderboard-coverage-and-unpriced-stores), [L2-006](../specs/L2.md#l2-006-leaderboard-rows-and-ranking), [L2-007](../specs/L2.md#l2-007-retailer-list-integrity), [L2-009](../specs/L2.md#l2-009-exact-conversion-and-rounding), [L2-036](../specs/L2.md#l2-036-static-production-build), [L2-038](../specs/L2.md#l2-038-catalog-delivery-and-versioning), [L2-039](../specs/L2.md#l2-039-what-is-stored-on-the-device), [L2-040](../specs/L2.md#l2-040-storage-unavailable-or-full), [L2-043](../specs/L2.md#l2-043-loading-state), [L2-045](../specs/L2.md#l2-045-invalid-records), [L2-046](../specs/L2.md#l2-046-load-failure-offline-and-retry), [L2-056](../specs/L2.md#l2-056-untrusted-input-and-content-security), [L2-059](../specs/L2.md#l2-059-build-and-data-diagnostics)
+[L2-060](../specs/L2.md#l2-060-webmcp-salmon-tools), [L2-005](../specs/L2.md#l2-005-leaderboard-coverage-and-unpriced-stores), [L2-006](../specs/L2.md#l2-006-leaderboard-rows-and-ranking), [L2-007](../specs/L2.md#l2-007-retailer-list-integrity), [L2-009](../specs/L2.md#l2-009-exact-conversion-and-rounding), [L2-036](../specs/L2.md#l2-036-static-production-build), [L2-038](../specs/L2.md#l2-038-catalog-delivery-and-versioning), [L2-039](../specs/L2.md#l2-039-what-is-stored-on-the-device), [L2-040](../specs/L2.md#l2-040-storage-unavailable-or-full), [L2-043](../specs/L2.md#l2-043-loading-state), [L2-045](../specs/L2.md#l2-045-invalid-records), [L2-046](../specs/L2.md#l2-046-load-failure-offline-and-retry), [L2-056](../specs/L2.md#l2-056-untrusted-input-and-content-security), [L2-059](../specs/L2.md#l2-059-build-and-data-diagnostics)
 
 ## Also needs
 

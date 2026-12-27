@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Component>
+System_Ext(browser, "Browser")
+Container_Boundary(app, "Angular page") {
+Component(adapter, "Salmon tools", "Angular")
+Component(repo, "CatalogRepository", "Signals")
+Component(domain, "Leaderboard and comparator", "TypeScript")
+Component(list, "ShortlistStore", "Signals")
+}
+Rel(browser, adapter, "Calls")
+Rel(adapter, repo, "Reads current state")
+Rel(adapter, domain, "Ranks and compares")
+Rel(adapter, list, "Adds approved ID")
+@enduml

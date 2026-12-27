@@ -1,0 +1,22 @@
+@startuml
+actor Shopper
+box "Browser"
+participant Browser
+end box
+box "Frontend"
+participant Page
+end box
+Browser -> Page: Save an offer ID
+alt current ranked offer
+ Page -> Browser: Confirm product, price and store
+ Browser -> Shopper: Ask for approval
+ alt approved and still eligible
+ Page -> Page: ShortlistStore.add(id)
+ Page --> Browser: Added, present or full
+ else declined, aborted or expired
+ Page --> Browser: Cancelled or unavailable
+ end
+else invalid or missing
+ Page --> Browser: Failure
+end
+@enduml

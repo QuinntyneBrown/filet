@@ -1,0 +1,22 @@
+@startuml
+class SalmonTools {
+ search(input)
+ compare(input)
+ save(input, signal)
+}
+class CatalogRepository {
+ state()
+}
+class ShortlistStore {
+ add(id)
+}
+class Ranked {
+ offer
+ store
+ status
+ rank
+}
+SalmonTools --> CatalogRepository
+SalmonTools ..> Ranked
+SalmonTools --> ShortlistStore
+@enduml

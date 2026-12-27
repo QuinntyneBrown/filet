@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Container>
+System_Ext(browser, "Browser assistant")
+System_Boundary(site, "Filet") {
+Container(app, "Page", "Angular")
+Container(catalog, "Price catalog", "Static JSON")
+ContainerDb(storage, "Device storage", "localStorage")
+}
+Rel(browser, app, "Invokes tools", "WebMCP")
+Rel(app, catalog, "Loads", "GET")
+Rel(app, storage, "Persists approved picks")
+@enduml

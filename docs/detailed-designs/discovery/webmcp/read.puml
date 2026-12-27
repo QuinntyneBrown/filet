@@ -1,0 +1,20 @@
+@startuml
+actor Shopper
+box "Browser"
+participant Browser
+end box
+box "Frontend"
+participant Page
+end box
+Browser -> Page: Search filters or comparison IDs
+alt invalid input or catalog unavailable
+ Page --> Browser: Invalid, loading or error
+else ready
+ Page -> Page: Rank at current Toronto time
+ alt search
+ Page --> Browser: Filtered prices and evidence
+ else compare
+ Page --> Browser: Serving winners or unavailable ID
+ end
+end
+@enduml

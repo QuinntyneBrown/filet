@@ -4,12 +4,13 @@ Detailed software design for **filet** (`filet.to`, edition `filet-v1`), written
 
 ## Coverage
 
-59 of 59 L2 requirements and 262 of 262 acceptance criteria are designed.
+60 of 60 L2 requirements and 268 of 268 acceptance criteria are designed.
 
 ## Feature designs
 
 | Feature | L2 requirements | Acceptance tests |
 |---|---|---|
+| [WebMCP salmon tools](discovery/webmcp/README.md) | L2-060 | [6 scenarios](discovery/webmcp/acceptance-tests.md) |
 | [Catalog schema, validation and delivery](catalog/catalog-validation/README.md) | L2-031, L2-034, L2-035, L2-038, L2-045 | [21 scenarios](catalog/catalog-validation/acceptance-tests.md) |
 | [Flyer windows, staleness and Toronto time](catalog/offer-status/README.md) | L2-032, L2-033 | [9 scenarios](catalog/offer-status/acceptance-tests.md) |
 | [Side-by-side deal comparator](decisions/deal-comparator/README.md) | L2-024, L2-025 | [11 scenarios](decisions/deal-comparator/acceptance-tests.md) |
@@ -203,3 +204,4 @@ frontend/e2e/
 | `L2-057` Canonical shots verification | `L1-018` | 3 | [delivery/verification](delivery/verification/README.md) |
 | `L2-058` Code structure and ATDD traceability | `L1-018` | 4 | [delivery/verification](delivery/verification/README.md) |
 | `L2-059` Build and data diagnostics | `L1-018` | 3 | [platform/app-shell-theming](platform/app-shell-theming/README.md) |
+| `L2-060` WebMCP salmon tools | `L1-002` | 6 | [discovery/webmcp](discovery/webmcp/README.md) |

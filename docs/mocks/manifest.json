@@ -597,6 +597,7 @@
     "L2-055": "Privacy and third parties: verified from requests and links.",
     "L2-056": "Untrusted input and content security: verified with hostile fixtures and the built CSP.",
     "L2-057": "Canonical shot verification: test coverage of the screens above.",
-    "L2-058": "Code structure and ATDD traceability: repository rule."
+    "L2-058": "Code structure and ATDD traceability: repository rule.",
+    "L2-060": "WebMCP exposes browser tools. Approval uses the native browser dialog and the existing La Mia Lista interface."
   }
 }

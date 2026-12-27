@@ -1,0 +1,15 @@
+@startuml
+actor Shopper
+box "Browser"
+participant Browser
+end box
+box "Frontend"
+participant Page
+end box
+Page -> Browser: Register each tool if available
+alt rejected or unsupported
+ Page -> Page: Continue ordinary navigation
+else available
+ Browser --> Shopper: Offer search, comparison and save
+end
+@enduml
